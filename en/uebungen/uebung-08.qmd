@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-08.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Clean an error-prone yield data set with documented rules, demonstrate the effect and produce a yield map.
 
 **Data:** `ertrag_schlag1.csv` (3,748 points, winter wheat, harvest on 5 August 2026, synthetic, with built-in errors) and `hof_hasetal.gpkg`.

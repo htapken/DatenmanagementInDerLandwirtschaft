@@ -45,6 +45,12 @@ $font-family-sans-serif: Arial, Helvetica, sans-serif;
 .reveal .slide-number {{ position: absolute; right: 9.3%; bottom: 1%; z-index: 2; background: none; color: #000; font: 13px Arial, sans-serif; }}
 .reveal .slide-number::before {{ content: "Folie "; }}
 .reveal:lang(en) .slide-number::before, html[lang="en"] .reveal .slide-number::before {{ content: "Slide "; }}
+/* PDF-Export (?print-pdf): Master je Seite, Innenabstand erzwingen */
+html.print-pdf .reveal::before {{ display: none; }}
+html.print-pdf .reveal .pdf-page::before {{ content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url("{master}") center/contain no-repeat; }}
+html.print-pdf .reveal .slides .pdf-page section {{ box-sizing: border-box; height: 720px !important; }}
+html.print-pdf .reveal .slides .pdf-page section:not(#title-slide):not(.level1) {{ padding: 118px 56px 64px !important; }}
+html.print-pdf .reveal .slides .pdf-page section#title-slide, html.print-pdf .reveal .slides .pdf-page section.level1 {{ padding: 0 !important; }}
 /* Titel- und Abschnittsfolien */
 .reveal .slides section#title-slide, .reveal .slides section.level1 {{ padding: 0; }}
 .reveal .slides section#title-slide::before, .reveal .slides section.level1::before {{ content: ""; position: absolute; left: 63px; top: 120px; width: 564px; height: 376px; background: url("{jpg('ppt/media/image2.jpeg')}") center/cover no-repeat; }}

@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-06.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Wetterdaten aggregieren und daraus agrarmeteorologische Kenngrößen berechnen.
 
 **Daten:** `wetter_tag.csv` (Tmax, Tmin, Niederschlag, 122 Tage April bis Juli 2026, synthetisch), `wetter_stunden.csv` (Stundenwerte, UTC) und `stationen.csv` (vier Stationen). Optional können Sie den Ablauf mit echten DWD-Daten wiederholen, zum Beispiel über Bright Sky oder DWD Open Data.

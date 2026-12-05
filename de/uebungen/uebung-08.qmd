@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-08.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Einen fehlerbehafteten Ertragsdatensatz mit dokumentierten Regeln bereinigen, die Wirkung belegen und eine Ertragskarte erzeugen.
 
 **Daten:** `ertrag_schlag1.csv` (3.748 Punkte, Winterweizen, Ernte am 5. August 2026, synthetisch, mit eingebauten Fehlern) und `hof_hasetal.gpkg`.

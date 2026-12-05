@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-05.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen.
 
 **Daten:** `sensor_sim.py` (Simulator, veröffentlicht drei Bodenfeuchtesensoren im Zeitraffer).

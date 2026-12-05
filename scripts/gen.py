@@ -92,7 +92,7 @@ def build_vl(i, lang):
     foot = ('Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/%s.html) · [Übersicht](../index.html)' if lang == 'de' else 'Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/%s.html) · [Overview](../index.html)') % slug(i)
     s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: true\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
     skr = [f'---\ntitle: "{c["vl"]} {num}: {title.replace(chr(34), chr(39))}"\nlang: {lang}\n---\n',
-           f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
+           f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}} [PDF](../folien/downloads/{slug(i)}.pdf){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
     for sl_ in sl[1:]:
         lay = sl_['layout']; ttl = t(sl_['title'], lang).replace('\n', ' ')
         body = items_md(sl_, lang, sl)

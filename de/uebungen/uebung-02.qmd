@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-02.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Koordinatensysteme sicher handhaben und Flächen korrekt berechnen.
 
 **Daten:** `hof_hasetal.gpkg`.

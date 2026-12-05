@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/hinweise.pdf">⬇ PDF</a></p>
+```
+
 Agrarsystemtechnologien, 4. Semester, Hochschule Osnabrück
 
 ## Beispielbetrieb

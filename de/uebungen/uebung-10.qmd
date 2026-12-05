@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert.
 
 **Szenario:** Winterweizen auf allen zwölf Schlägen des Hof Hasetal, Saison 2026. Bearbeitungszeit: eine Woche (Projektaufgabe, Funktionen aus den Übungen 6 und 7 werden wiederverwendet). Eingaben: `wetter_tag.csv` (Übung 6), der Szenenstapel `szenen/*.tif` (Übung 7), `bodenpunkte.csv`, `hof_hasetal.gpkg` und `historie.csv` (10 Jahre, 12 Schläge, 120 Zeilen mit NDVI-Maximum, Temperatursumme und Wasserbilanz von Mai bis Juli, Bodenpunkten und Ertrag).

@@ -28,7 +28,7 @@ format:
 <div class="tags"><span>44 slides</span><span>Form groups, set up environment</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl01.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl01.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl01.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl01.pdf">⬇ PDF</a><a class="btn" href="folien/vl01.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
 </article>
 <article class="card">
@@ -37,7 +37,7 @@ format:
 <div class="tags"><span>36 slides</span><span>Exercise 1: Data model, PostgreSQL, SQL</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl02.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl02.pdf">⬇ PDF</a><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-01.html">Sheet 1</a></div></div>
 </article>
 <article class="card">
@@ -46,7 +46,7 @@ format:
 <div class="tags"><span>35 slides</span><span>Exercise 2: Geodata, CRS, areas</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl03.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl03.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl03.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl03.pdf">⬇ PDF</a><a class="btn" href="folien/vl03.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-02.html">Sheet 2</a></div></div>
 </article>
 <article class="card">
@@ -55,7 +55,7 @@ format:
 <div class="tags"><span>38 slides</span><span>Exercise 3: PostGIS, overlay, spatial index</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl04.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl04.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl04.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl04.pdf">⬇ PDF</a><a class="btn" href="folien/vl04.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-03.html">Sheet 3</a></div></div>
 </article>
 <article class="card">
@@ -64,7 +64,7 @@ format:
 <div class="tags"><span>29 slides</span><span>Exercise 4: ISO-XML, machine data</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl05.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl05.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl05.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl05.pdf">⬇ PDF</a><a class="btn" href="folien/vl05.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-04.html">Sheet 4</a></div></div>
 </article>
 <article class="card">
@@ -73,7 +73,7 @@ format:
 <div class="tags"><span>27 slides</span><span>Exercise 5: MQTT, time series</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl06.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl06.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl06.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl06.pdf">⬇ PDF</a><a class="btn" href="folien/vl06.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-05.html">Sheet 5</a></div></div>
 </article>
 <article class="card">
@@ -82,7 +82,7 @@ format:
 <div class="tags"><span>24 slides</span><span>Exercise 6: Weather, growing degree days, water balance</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl07.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl07.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl07.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl07.pdf">⬇ PDF</a><a class="btn" href="folien/vl07.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-06.html">Sheet 6</a></div></div>
 </article>
 <article class="card">
@@ -91,7 +91,7 @@ format:
 <div class="tags"><span>26 slides</span><span>Exercise 7: Sentinel-2, NDVI time series</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl08.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl08.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl08.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl08.pdf">⬇ PDF</a><a class="btn" href="folien/vl08.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
 </article>
 <article class="card">
@@ -100,7 +100,7 @@ format:
 <div class="tags"><span>32 slides</span><span>Exercise 7: Sentinel-2, NDVI time series</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl09.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl09.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl09.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl09.pdf">⬇ PDF</a><a class="btn" href="folien/vl09.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
 </article>
 <article class="card">
@@ -109,7 +109,7 @@ format:
 <div class="tags"><span>22 slides</span><span>Exercise 8: Cleaning yield data</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl10.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl10.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl10.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl10.pdf">⬇ PDF</a><a class="btn" href="folien/vl10.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-08.html">Sheet 8</a></div></div>
 </article>
 <article class="card">
@@ -118,7 +118,7 @@ format:
 <div class="tags"><span>28 slides</span><span>Exercise 9: REST API, OGC, metadata</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl11.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl11.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl11.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl11.pdf">⬇ PDF</a><a class="btn" href="folien/vl11.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-09.html">Sheet 9</a></div></div>
 </article>
 <article class="card">
@@ -127,7 +127,7 @@ format:
 <div class="tags"><span>28 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl12.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl12.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl12.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl12.pdf">⬇ PDF</a><a class="btn" href="folien/vl12.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
 </article>
 <article class="card">
@@ -136,7 +136,7 @@ format:
 <div class="tags"><span>29 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl13.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl13.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl13.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl13.pdf">⬇ PDF</a><a class="btn" href="folien/vl13.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
 </article>
 <article class="card">
@@ -145,22 +145,22 @@ format:
 <div class="tags"><span>30 slides</span><span>Exam preparation</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl14.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl14.html">Read</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl14.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl14.pdf">⬇ PDF</a><a class="btn" href="folien/vl14.pptx">⬇ PPTX</a></div>
 <div class="lbl">Exercise</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
 </article>
 </section>
 <section class="uebs"><h3>Exercise sheets</h3><p class="uhint">Release in week <em>x</em>, due in week <em>x</em>+1, groups of two students. Data and environment: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">General notes</a>.</p>
 <table><thead><tr><th>Sheet</th><th>Topic</th><th>Release → due</th><th></th></tr></thead><tbody>
-<tr><td><strong>Sheet 1</strong></td><td>Data model, PostgreSQL, SQL</td><td>Week 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 2</strong></td><td>Geodata, CRS, areas</td><td>Week 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 3</strong></td><td>PostGIS, overlay, spatial index</td><td>Week 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 4</strong></td><td>ISO-XML, machine data</td><td>Week 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 5</strong></td><td>MQTT, time series</td><td>Week 6 → 7</td><td><a class="btn" href="uebungen/uebung-05.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 6</strong></td><td>Weather, growing degree days, water balance</td><td>Week 7 → 8</td><td><a class="btn" href="uebungen/uebung-06.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 7</strong></td><td>Sentinel-2, NDVI time series</td><td>Week 9 → 10</td><td><a class="btn" href="uebungen/uebung-07.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 8</strong></td><td>Cleaning yield data</td><td>Week 10 → 11</td><td><a class="btn" href="uebungen/uebung-08.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 9</strong></td><td>REST API, OGC, metadata</td><td>Week 11 → 12</td><td><a class="btn" href="uebungen/uebung-09.html">Tasks</a></td></tr>
-<tr><td><strong>Sheet 10</strong></td><td>Mini project: pipeline with model</td><td>Week 13 → 14</td><td><a class="btn" href="uebungen/uebung-10.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 1</strong></td><td>Data model, PostgreSQL, SQL</td><td>Week 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 2</strong></td><td>Geodata, CRS, areas</td><td>Week 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-02.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 3</strong></td><td>PostGIS, overlay, spatial index</td><td>Week 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-03.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 4</strong></td><td>ISO-XML, machine data</td><td>Week 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-04.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 5</strong></td><td>MQTT, time series</td><td>Week 6 → 7</td><td><a class="btn" href="uebungen/uebung-05.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-05.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 6</strong></td><td>Weather, growing degree days, water balance</td><td>Week 7 → 8</td><td><a class="btn" href="uebungen/uebung-06.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-06.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 7</strong></td><td>Sentinel-2, NDVI time series</td><td>Week 9 → 10</td><td><a class="btn" href="uebungen/uebung-07.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-07.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 8</strong></td><td>Cleaning yield data</td><td>Week 10 → 11</td><td><a class="btn" href="uebungen/uebung-08.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-08.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 9</strong></td><td>REST API, OGC, metadata</td><td>Week 11 → 12</td><td><a class="btn" href="uebungen/uebung-09.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-09.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 10</strong></td><td>Mini project: pipeline with model</td><td>Week 13 → 14</td><td><a class="btn" href="uebungen/uebung-10.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-10.pdf">⬇ PDF</a></td></tr>
 </tbody></table></section>
 <section class="howto"><h3>How to use the slides</h3><div class="how"><div><strong>Navigate</strong><p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>F</kbd> fullscreen · <kbd>O</kbd> overview · <kbd>S</kbd> speaker notes</p></div>
 <div><strong>📄 Lecture notes</strong><p>All slides as one long page – for reading, searching (<kbd>Ctrl</kbd>+<kbd>F</kbd>) and printing.</p></div>

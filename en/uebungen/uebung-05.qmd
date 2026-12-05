@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-05.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Receive a data stream robustly, validate it, store it and check for typical sensor errors.
 
 **Data:** `sensor_sim.py` (simulator, publishes three soil moisture sensors in fast motion).

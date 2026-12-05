@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-09.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Schlagdaten über eine versionierte, abgesicherte Schnittstelle bereitstellen, einen OGC-API-Features-ähnlichen Endpunkt anbieten und Metadaten ausliefern.
 
 **Voraussetzung:** Datenbank aus Übung 1 (Tabelle `massnahme`), `hof_hasetal.gpkg`, `ertrag_schlag1.csv`. Pakete: `fastapi`, `httpx`, `geopandas`, `sqlalchemy`, `psycopg`.

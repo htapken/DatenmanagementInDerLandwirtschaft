@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-01.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Design a farm data model, implement it in PostgreSQL and analyse it with SQL.
 
 **Data:** `hof_hasetal.gpkg` (fields with name and crop 2026).

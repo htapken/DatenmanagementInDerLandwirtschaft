@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-09.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Provide field data through a versioned, secured interface, offer an endpoint similar to OGC API Features and deliver metadata.
 
 **Prerequisite:** Database from exercise 1 (table `massnahme`), `hof_hasetal.gpkg`, `ertrag_schlag1.csv`. Packages: `fastapi`, `httpx`, `geopandas`, `sqlalchemy`, `psycopg`.

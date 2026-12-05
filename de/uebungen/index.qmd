@@ -8,15 +8,15 @@ format:
 
 [Allgemeine Hinweise](hinweise.qmd) · Daten: [`daten/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten) · Umgebung: [`umgebung/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung) (Docker Compose)
 
-| Nr. | Thema | zu VL | Ausgabe (Woche) | Abgabe (Woche) |
-|---|---|---|---|---|
-| 1 | [Datenmodell, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 |
-| 2 | [Geodaten, CRS, Flächen](uebung-02.qmd) | 3 | 3 | 4 |
-| 3 | [PostGIS, Verschneidung, Raumindex](uebung-03.qmd) | 4 | 4 | 5 |
-| 4 | [ISO-XML, Maschinendaten](uebung-04.qmd) | 5 | 5 | 6 |
-| 5 | [MQTT, Zeitreihen](uebung-05.qmd) | 6 | 6 | 7 |
-| 6 | [Wetter, Temperatursumme, Wasserbilanz](uebung-06.qmd) | 7 | 7 | 8 |
-| 7 | [Sentinel-2, NDVI-Zeitreihe](uebung-07.qmd) | 8, 9 | 9 | 10 |
-| 8 | [Ertragsdaten bereinigen](uebung-08.qmd) | 10 | 10 | 11 |
-| 9 | [REST-API, OGC, Metadaten](uebung-09.qmd) | 11 | 11 | 12 |
-| 10 | [Mini-Projekt: Pipeline mit Modell](uebung-10.qmd) | 12, 13 | 13 | 14 |
+| Nr. | Thema | zu VL | Ausgabe (Woche) | Abgabe (Woche) | Download |
+|---|---|---|---|---|---|
+| 1 | [Datenmodell, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 | [PDF](downloads/uebung-01.pdf) |
+| 2 | [Geodaten, CRS, Flächen](uebung-02.qmd) | 3 | 3 | 4 | [PDF](downloads/uebung-02.pdf) |
+| 3 | [PostGIS, Verschneidung, Raumindex](uebung-03.qmd) | 4 | 4 | 5 | [PDF](downloads/uebung-03.pdf) |
+| 4 | [ISO-XML, Maschinendaten](uebung-04.qmd) | 5 | 5 | 6 | [PDF](downloads/uebung-04.pdf) |
+| 5 | [MQTT, Zeitreihen](uebung-05.qmd) | 6 | 6 | 7 | [PDF](downloads/uebung-05.pdf) |
+| 6 | [Wetter, Temperatursumme, Wasserbilanz](uebung-06.qmd) | 7 | 7 | 8 | [PDF](downloads/uebung-06.pdf) |
+| 7 | [Sentinel-2, NDVI-Zeitreihe](uebung-07.qmd) | 8, 9 | 9 | 10 | [PDF](downloads/uebung-07.pdf) |
+| 8 | [Ertragsdaten bereinigen](uebung-08.qmd) | 10 | 10 | 11 | [PDF](downloads/uebung-08.pdf) |
+| 9 | [REST-API, OGC, Metadaten](uebung-09.qmd) | 11 | 11 | 12 | [PDF](downloads/uebung-09.pdf) |
+| 10 | [Mini-Projekt: Pipeline mit Modell](uebung-10.qmd) | 12, 13 | 13 | 14 | [PDF](downloads/uebung-10.pdf) |

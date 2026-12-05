@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Read task data in ISO-XML format, georeference a machine log and check it for plausibility.
 
 **Data:** `TASKDATA.XML` (12 fields, 12 tasks) and `protokoll_schlag3.csv` (fertiliser spreader, target 120 kg N/ha, simplified time log).

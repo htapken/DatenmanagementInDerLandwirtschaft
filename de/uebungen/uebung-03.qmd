@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-03.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1.
 
 **Daten:** `hof_hasetal.gpkg`, `gewaesser.gpkg` (eine Linie), `boden.gpkg` (drei Bodenarten).

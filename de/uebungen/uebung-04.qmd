@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf">⬇ PDF</a></p>
+```
+
 **Lernziel:** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen.
 
 **Daten:** `TASKDATA.XML` (12 Schläge, 12 Aufträge) und `protokoll_schlag3.csv` (Düngerstreuer, Soll 120 kg N/ha, vereinfachtes Zeitprotokoll).

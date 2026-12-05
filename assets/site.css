@@ -63,3 +63,9 @@ a { color: var(--blau-d); }
   .hero h1 { font-size: 2.4rem; }
   .feedback { flex-direction: column; align-items: flex-start; }
 }
+/* Druck / PDF-Export */
+@media print {
+  #quarto-header, .hs-links, #quarto-margin-sidebar, .nav-footer, .pdf-link, #quarto-sidebar-toc-left, .page-navigation { display: none !important; }
+  body { background: #fff; }
+  .hs-topbar { padding: 0 0 6px; }
+}

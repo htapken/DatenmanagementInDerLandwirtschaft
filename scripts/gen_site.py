@@ -48,13 +48,13 @@ def home(lang):
 <div class="tags"><span>{n} {T["sl"]}</span><span>{esc(tag)}</span></div>
 <div class="links"><div class="lbl">{T["l_sl"]}</div><div class="lnk"><a class="btn pri" href="folien/vl{i+1:02d}.html">{T["open"]}</a></div>
 <div class="lbl">{T["l_sk"]}</div><div class="lnk"><a class="btn" href="skript/vl{i+1:02d}.html">{T["read"]}</a></div>
-<div class="lbl">{T["l_dl"]}</div><div class="lnk"><a class="btn" href="folien/vl{i+1:02d}.pptx">⬇ PPTX</a></div>
+<div class="lbl">{T["l_dl"]}</div><div class="lnk"><a class="btn" href="folien/downloads/vl{i+1:02d}.pdf">⬇ PDF</a><a class="btn" href="folien/vl{i+1:02d}.pptx">⬇ PPTX</a></div>
 <div class="lbl">{T["l_ex"]}</div><div class="lnk">{exl}</div></div>
 </article>''')
     rows = []
     for k in range(1, 11):
         v, a, b = gs.EX[k]
-        rows.append(f'<tr><td><strong>{T["sheet"]} {k}</strong></td><td>{esc(gs.ueb_title(k, lang))}</td><td>{T["wk"]} {a} → {b}</td><td><a class="btn" href="uebungen/uebung-{k:02d}.html">{"Aufgaben" if de else "Tasks"}</a></td></tr>')
+        rows.append(f'<tr><td><strong>{T["sheet"]} {k}</strong></td><td>{esc(gs.ueb_title(k, lang))}</td><td>{T["wk"]} {a} → {b}</td><td><a class="btn" href="uebungen/uebung-{k:02d}.html">{"Aufgaben" if de else "Tasks"}</a><a class="btn" href="uebungen/downloads/uebung-{k:02d}.pdf">⬇ PDF</a></td></tr>')
     th = ('Blatt', 'Thema', 'Ausgabe → Abgabe', '') if de else ('Sheet', 'Topic', 'Release → due', '')
     ue_h = 'Übungsblätter' if de else 'Exercise sheets'
     ue_hint = ('Ausgabe in Woche <em>x</em>, Abgabe in Woche <em>x</em>+1, Gruppen mit zwei Studierenden. Datenbasis und Umgebung: <a href="%s/tree/main/daten">daten/</a> · <a href="%s/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">Allgemeine Hinweise</a>.' % (REPO, REPO)) if de else \

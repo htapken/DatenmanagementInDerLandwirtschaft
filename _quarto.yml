@@ -3,6 +3,10 @@ project:
   output-dir: _site
   resources:
     - assets/tutor-index-*.json
+    - de/folien/downloads/*.pdf
+    - en/folien/downloads/*.pdf
+    - de/uebungen/downloads/*.pdf
+    - en/uebungen/downloads/*.pdf
   pre-render: python3 scripts/build_index.py
   render:
     - index.qmd

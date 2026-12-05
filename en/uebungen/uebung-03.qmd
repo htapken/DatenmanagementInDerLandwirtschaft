@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-03.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Formulate spatial queries in PostGIS and measure the benefit of a spatial index. The prerequisite is the database from exercise 1.
 
 **Data:** `hof_hasetal.gpkg`, `gewaesser.gpkg` (one line), `boden.gpkg` (three soil types).

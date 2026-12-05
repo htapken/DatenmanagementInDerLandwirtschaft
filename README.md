@@ -36,6 +36,8 @@ quarto render                           # erzeugt _site/ (build_index.py läuft 
 `scripts/gen.py` und `scripts/gen_static.py` erzeugen die `.qmd`-Dateien aus `scripts/slides.json`, `i18n/` und `src_md/` (nur im privaten Repo; im öffentlichen Repo sind die erzeugten `.qmd` enthalten).
 Reihenfolge: `python3 scripts/gen.py de en && python3 scripts/gen_static.py`.
 
+PDF-Downloads (Folien und Übungen, DE/EN) liegen in `{de,en}/{folien,uebungen}/downloads/`. Neu erzeugen nach Inhaltsänderungen: `quarto render` → `python3 scripts/make_pdfs.py` (Python-Playwright + Chromium) → `quarto render`.
+
 ## AI-Tutor
 
 Statische Seite (`assets/tutor.js`), kein Server. Die Studierenden tragen ihren **eigenen Anthropic-API-Schlüssel** ein; er bleibt im Browser (sessionStorage, optional localStorage) und wird nur an `api.anthropic.com` gesendet. Der Tutor sucht per Stichwortsuche passende Stellen (`assets/tutor-index-*.json`, aus Skript, Folien, Aufgabenblättern; **keine Lösungen**) und arbeitet **sokratisch**: Rückfragen, Hinweise, keine fertigen Übungslösungen. Kosten trägt, wer den Schlüssel nutzt. Hinweis an Studierende: Eingaben gehen an die Anthropic-API (Datenschutz beachten, keine personenbezogenen Daten eingeben). Modell einstellbar (Standard `claude-sonnet-5-5`).

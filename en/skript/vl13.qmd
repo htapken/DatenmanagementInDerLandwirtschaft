@@ -7,7 +7,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="minimal"}
-[Slides (Reveal.js)](../folien/vl13.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl13.pptx){.btn .btn-outline-primary .btn-sm}
+[Slides (Reveal.js)](../folien/vl13.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl13.pptx){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl13.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 
 

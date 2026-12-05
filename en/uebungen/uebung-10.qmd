@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Build a reproducible, idempotent pipeline that combines weather, satellite and field data into features, validates a yield model and delivers a forecast with a report.
 
 **Scenario:** Winter wheat on all twelve fields of Hof Hasetal, season 2026. Working time: one week (project task, functions from exercises 6 and 7 are reused). Inputs: `wetter_tag.csv` (exercise 6), the scene stack `szenen/*.tif` (exercise 7), `bodenpunkte.csv`, `hof_hasetal.gpkg` and `historie.csv` (10 years, 12 fields, 120 rows with NDVI maximum, growing degree days and water balance from May to July, soil points and yield).

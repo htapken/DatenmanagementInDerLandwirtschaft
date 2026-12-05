@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-06.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Aggregate weather data and compute agrometeorological indicators from it.
 
 **Data:** `wetter_tag.csv` (Tmax, Tmin, precipitation, 122 days April to July 2026, synthetic), `wetter_stunden.csv` (hourly values, UTC) and `stationen.csv` (four stations). Optionally you can repeat the procedure with real DWD data, for example via Bright Sky or DWD Open Data.

@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-07.pdf">⬇ PDF</a></p>
+```
+
 **Learning goal:** Search scenes, compute NDVI per field, mask clouds and produce a smoothed time series with key figures.
 
 **Data:** Scene stack `szenen/s2_YYYYMMDD.tif` (26 scenes from March to July 2026, three bands each: red, NIR, SCL; scaling 10,000, offset 1,000; synthetic, winter wheat on all fields; 13 scenes contain a cloud with shadow).

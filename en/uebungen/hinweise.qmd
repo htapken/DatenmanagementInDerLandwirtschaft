@@ -6,6 +6,10 @@ format:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
 
+```{=html}
+<p class="pdf-link"><a class="btn pri" href="downloads/hinweise.pdf">⬇ PDF</a></p>
+```
+
 Agricultural Systems Technology, 4th semester, Osnabrück University of Applied Sciences
 
 ## Example farm
