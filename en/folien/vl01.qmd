@@ -190,6 +190,13 @@ Every step produces data that must fit the next step. Whoever has a gap breaks t
 :::
 
 
+## Example: fertilising as a data cycle {.example}
+
+![](../../assets/figs/kreislauf-en.svg){fig-alt="Cycle measure, decide, execute, document"}
+
+Measure: soil sample and NDVI. Decide: 120 kg N/ha. Execute: fertiliser spreader. Document: field register (444 kg CAN per ha).
+
+
 ## From farm to single plant: increasing resolution
 
 | Level | Typical data | Example |
@@ -226,7 +233,7 @@ Cycle and format differ greatly. That is why integration later (L 11) takes so m
 :::
 
 
-## Example winter wheat: data over the year
+## Example winter wheat: data over the year {.example}
 
 | Source | Rhythm | Examples through the year (Oct–Aug) |
 |---|---|---|
@@ -292,7 +299,7 @@ Excerpts from the exercise data (synthetic). Same world, three representations: 
 :::
 
 
-## Worked example: data points per field
+## Worked example: data points per field {.example}
 
 - Driving speed 6 km/h equals 1.67 m/s
 - 278  yield points per ha
@@ -363,6 +370,13 @@ Each stage needs people in charge, rules and documentation. Errors that arise ea
 ::: notes
 Eight stages. Each needs people in charge and documentation. The arrow on the left shows the feedback.
 :::
+
+
+## Example: life cycle of a fertilisation record {.example}
+
+![](../../assets/figs/lebenszyklus-en.svg){fig-alt="Six stages of the data life cycle"}
+
+**Create**: spreader measures 120.4 kg/ha · **Capture**: 1,129 log points · **Store**: file and database · **Process**: plausibility check · **Use**: evidence and analysis · **Archive**: observe retention periods
 
 
 ## Life cycle: key questions and tools in the module
@@ -493,7 +507,7 @@ Section 3: Concrete examples with recalculated numbers from the exercise data. T
 :::
 
 
-## Example farm "Hof Hasetal"
+## Example farm "Hof Hasetal" {.example}
 
 | Crop 2026 | Fields | Area |
 |---|---|---|
@@ -509,7 +523,7 @@ Fictitious farm, all data are synthetic. It accompanies all lectures and exercis
 :::
 
 
-## Example: one point, four coordinate systems
+## Example: one point, four coordinate systems {.example}
 
 | EPSG | Name | Unit | Longitude / easting | Latitude / northing |
 |---|---|---|---|---|
@@ -530,7 +544,7 @@ The point Osnabrück Cathedral (52.2799 N, 8.0472 E) in four systems. The area o
 :::
 
 
-## Example: load fields, compute area
+## Example: load fields, compute area {.example}
 
 - Output (shortened)
 
@@ -555,7 +569,7 @@ First Python example with GeoPandas. Result from exercise 2: all twelve fields h
 :::
 
 
-## Example: the first rows of a yield file
+## Example: the first rows of a yield file {.example}
 
 | time (UTC) | Easting | Northing | km/h | Yield dt/ha | Moisture % |
 |---|---|---|---|---|---|
@@ -574,7 +588,7 @@ Real excerpt from ertrag_schlag1.csv (synthetic). The first points lie at the fi
 :::
 
 
-## Example: yield data raw and cleaned
+## Example: yield data raw and cleaned {.example}
 
 ![](../../assets/charts/chart-en-9174c73096.svg){fig-alt="raw, cleaned"}
 
@@ -589,7 +603,7 @@ Distribution of the 3,748 yield points of field 1 before and after cleaning (sta
 :::
 
 
-## Example: three sensors, three error patterns
+## Example: three sensors, three error patterns {.example}
 
 ![](../../assets/charts/chart-en-b29775b648.svg){fig-alt="Field 1, Field 2, Field 3"}
 
@@ -602,7 +616,7 @@ Simulated soil moisture from exercise 5, shown every two hours, 1 to 5 May. Sens
 :::
 
 
-## Example: compute growing degree days
+## Example: compute growing degree days {.example}
 
 | Day | Tmax °C | Tmin °C | Mean °C | Contribution | Sum |
 |---|---|---|---|---|---|
@@ -625,7 +639,7 @@ Five days with example values, base temperature 5 °C (example value, depends on
 :::
 
 
-## Example: compute NDVI from two bands
+## Example: compute NDVI from two bands {.example}
 
 ![](../../assets/charts/chart-en-c9f47f8897.svg){fig-alt="NDVI"}
 
@@ -643,7 +657,7 @@ Example values for illustration, not measured values. For Sentinel-2, red = band
 :::
 
 
-## Example: unit traps with amounts and yields
+## Example: unit traps with amounts and yields {.example}
 
 | Input | Amount (kg product/ha) | N content | Calculation | kg N/ha |
 |---|---|---|---|---|
@@ -663,7 +677,7 @@ Product amount is not nutrient amount: 444 kg CAN 27 per hectare gives 119.88 kg
 :::
 
 
-## Example: timestamps, UTC and daylight saving time
+## Example: timestamps, UTC and daylight saving time {.example}
 
 | Timestamp in UTC | Local time | Time zone |
 |---|---|---|
@@ -681,7 +695,7 @@ On 25 Oct 2026 summer time ends at 01:00 UTC. The local time 02:30 therefore occ
 :::
 
 
-## Example: harmonise terms with a code list
+## Example: harmonise terms with a code list {.example}
 
 | Spelling | Source | Crop (code list) | kultur_id |
 |---|---|---|---|
@@ -699,7 +713,7 @@ Five spellings for the same crop from five systems (examples). Without a code li
 :::
 
 
-## Example: a question to the field record
+## Example: a question to the field record {.example}
 
 - Result
 
@@ -731,7 +745,7 @@ Query (b) from exercise 1, tested in the container. Result: field 1 121.5 kg N/h
 :::
 
 
-## Example: which fields lie by the stream?
+## Example: which fields lie by the stream? {.example}
 
 ![](../../assets/charts/chart-en-1c7973d0fd.svg){fig-alt="Area in the 20 m buffer strip (ha)"}
 

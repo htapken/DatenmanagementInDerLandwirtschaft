@@ -150,6 +150,18 @@ Five example values. RMSE = square root of the mean of squared errors = 3.13 dt/
 :::
 
 
+## Example: baseline models as yardstick {.example}
+
+Yield history of the farm (12 fields × 10 years, synthetic):
+
+| Baseline model | RMSE |
+|---|---|
+| Always the overall mean | 8.2 dt/ha |
+| Mean per field | 4.5 dt/ha |
+
+A model with RMSE 4.0 dt/ha is only slightly better than the field mean. Only the comparison shows the value.
+
+
 ## Random forest with grouped cross-validation
 
 ```python

@@ -248,6 +248,21 @@ dissolve merges fields of the same crop into one geometry. Because the fields do
 Distance of the fields to the stream in metres (distance). Four fields have distance 0 because the stream crosses them. Field 6 lies 13 m away, field 9 is farthest at 687 m. Exercise 3 computes the same with ST_Distance and the KNN operator.
 
 
+### Example: buffer-strip check at the stream
+
+Assumption for the example: check required below 20 m distance to the stream.
+
+| Field | Crop | Distance to stream | Check needed |
+|---|---|---|---|
+| 1, 2, 7, 8 | wheat, beet, maize, grassland | 0 m (stream crosses) | yes |
+| 6 | Sugar beet | 12.6 m | yes |
+| 3 | Silage maize | 136.8 m | no |
+| 5 | Winter wheat | 153.3 m | no |
+| 4, 9–12 | various | 273 to 687 m | no |
+
+**5 of 12 fields** (67.5 ha) are affected. A distance query gives the answer, not a visual guess.
+
+
 ### Key figures of field 1: centroid, hull, box
 
 | Expression | Meaning | Value for field 1 |

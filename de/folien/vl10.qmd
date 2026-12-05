@@ -169,6 +169,19 @@ Verbleibende Punkte nach jeder Regel (sequentiell): Rohdaten: 3.748, Stillstand 
 :::
 
 
+## Beispiel: Drei Punkte, drei Entscheidungen {.example}
+
+Ertragsdatei Schlag 1 (3.748 Punkte, Mittel 85,0 dt/ha, Median 87,3 dt/ha):
+
+| Punkt | Wert | Befund | Entscheidung |
+|---|---|---|---|
+| A | 296,1 dt/ha | physikalisch unmöglich | entfernen |
+| B | 0,0 dt/ha bei 6 km/h | Messung ohne Erntegut | entfernen, Regel dokumentieren |
+| C | Feuchte 17,9 % | hoch, aber plausibel | behalten, markieren |
+
+Der Mittelwert wird durch A und B nach unten bzw. oben verzogen, der Median kaum.
+
+
 ## Ertragskarte vor und nach der Bereinigung
 
 - **Roh**: Mittel 85,0 dt/ha

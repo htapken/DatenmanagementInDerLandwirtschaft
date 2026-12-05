@@ -282,6 +282,13 @@ Example values, not the data of a specific device. Ground resolution improves wi
 Number of pixels = area / pixel area, for one band. An orthomosaic at 2 cm has over 300 million pixels per band.
 
 
+### Example: the same area at three resolutions
+
+![](../../assets/figs/rasterstufen-en.svg){fig-alt="The same field at three resolutions"}
+
+13.5 ha = 135,000 m²: at 10 m **1,350 pixels**, at 3 m **15,000 pixels**, at 0.1 m **13.5 million pixels**. More resolution means more detail, but also more storage and computing time.
+
+
 ### Drone workflow: from flight to analysis
 
 - **Flight planning**: Altitude, overlap, area. Example: about 96 images for 13.5 ha at 80 % and 70 % overlap

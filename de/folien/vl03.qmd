@@ -72,6 +72,13 @@ Zwölf Schläge in EPSG:25832 (UTM 32N), synthetische Daten. Die Zahlen auf den 
 :::
 
 
+## Beispiel: Der Hof in ETRS89 / UTM 32N {.example}
+
+![](../../assets/figs/hofkarte-de.svg){fig-alt="Karte des Hof Hasetal mit zwölf Schlägen und Bach"}
+
+EPSG:25832: Rechtswert etwa 435.000 m, Hochwert etwa 5.794.000 m. Zwölf Schläge à 13,5 ha, der Bach quert die Schläge 1, 2, 7 und 8.
+
+
 # 1  Bezugssysteme
 
 ::: notes
@@ -208,6 +215,19 @@ Für Schläge reicht UTM. Für Europa oder Förderanträge über mehrere Zonen e
 ::: notes
 Werte aus Übung 2. UTM und flächentreue Fläche weichen um weniger als 0,1 Prozent ab.
 :::
+
+
+## Beispiel: 2 m Versatz der Schlaggrenze {.example}
+
+Annahme: Schlag 1 ist quadratisch (13,5 ha, Seitenlänge etwa 367 m).
+
+| Fall | Seitenlänge | Fläche |
+|---|---|---|
+| Grenze korrekt | 367,4 m | 13,50 ha |
+| Grenze 2 m nach innen versetzt | 363,4 m | 13,21 ha |
+| Unterschied | | 0,29 ha (−2,2 %) |
+
+Ein kleiner Lagefehler verändert die Fläche, auf der Förderung, Düngebedarf und Ertrag je Hektar berechnet werden.
 
 
 ## Achsenreihenfolge: Länge oder Breite zuerst?

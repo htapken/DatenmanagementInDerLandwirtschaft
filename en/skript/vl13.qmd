@@ -118,6 +118,13 @@ Every stage is reproducible from the previous one: bronze → silver → gold.
 File sizes from the run of the example pipeline in the container.
 
 
+### Example: a log in three stages
+
+![](../../assets/figs/pipeline-en.svg){fig-alt="Medallion pattern bronze, silver, gold"}
+
+**Bronze**: 1,129 rows unchanged · **Silver**: checked and georeferenced · **Gold**: mean 120.4 kg N/ha per field.
+
+
 ## 2  Pipeline: live logs
 
 Part 2: a real pipeline, run twice.
@@ -323,6 +330,13 @@ Every building block was covered in the module: the twin puts them together.
 The model on the next slide is deliberately simple: a bucket for the soil water.
 
 The cycle from L 1 (measure, decide, execute, document) is modelled in the twin.
+
+
+### Example: soil water twin for field 3
+
+![](../../assets/figs/zwilling-en.svg){fig-alt="Control loop of a field twin"}
+
+Weather and sensor feed the bucket model. Calibration against the measurement keeps the twin close to reality.
 
 
 ### Example: soil water twin

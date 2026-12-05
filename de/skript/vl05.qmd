@@ -147,6 +147,13 @@ Genauigkeit bestimmt, ob teilflächenspezifische Maßnahmen überhaupt sinnvoll 
 Bei 24 m Arbeitsbreite führt ein Spurversatz e zu Überlappung oder Lücke von e / 24 m Breite. RTK mit 2,5 cm: 0,1 Prozent, 30 cm: 1,25 Prozent, 1 m: 4,17 Prozent, 2 m: 8,33 Prozent. Überlappung bedeutet Doppeldüngung, Lücke Unterversorgung.
 
 
+### Beispiel: 2 m Fehler, 24 m Arbeitsbreite
+
+![](../../assets/figs/gnss-de.svg){fig-alt="Spuren mit und ohne Positionsfehler"}
+
+2 m von 24 m sind **8,3 %**: Auf der Überlappung wird doppelt gedüngt, in der Lücke gar nicht.
+
+
 ## 2  ISO-XML: Austauschformat für Aufträge
 
 Teil 2: Struktur, Elemente, Parsing.

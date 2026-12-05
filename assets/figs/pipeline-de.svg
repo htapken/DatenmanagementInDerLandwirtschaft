@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="572.4pt" height="202.896pt" viewBox="0 0 572.4 202.896" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T21:22:36.574355</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 202.896 
+L 572.4 202.896 
+L 572.4 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.548 135.8208 
+L 148.932 135.8208 
+Q 153.396 135.8208 153.396 131.3856 
+L 153.396 54.8784 
+Q 153.396 50.4432 148.932 50.4432 
+L 10.548 50.4432 
+Q 6.084 50.4432 6.084 54.8784 
+L 6.084 131.3856 
+Q 6.084 135.8208 10.548 135.8208 
+z
+" clip-path="url(#p5feb6150d2)" style="fill: #b08d57"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 200.268 135.8208 
+L 338.652 135.8208 
+Q 343.116 135.8208 343.116 131.3856 
+L 343.116 54.8784 
+Q 343.116 50.4432 338.652 50.4432 
+L 200.268 50.4432 
+Q 195.804 50.4432 195.804 54.8784 
+L 195.804 131.3856 
+Q 195.804 135.8208 200.268 135.8208 
+z
+" clip-path="url(#p5feb6150d2)" style="fill: #8a9ba8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 389.988 135.8208 
+L 528.372 135.8208 
+Q 532.836 135.8208 532.836 131.3856 
+L 532.836 54.8784 
+Q 532.836 50.4432 528.372 50.4432 
+L 389.988 50.4432 
+Q 385.524 50.4432 385.524 54.8784 
+L 385.524 131.3856 
+Q 385.524 135.8208 389.988 135.8208 
+z
+" clip-path="url(#p5feb6150d2)" style="fill: #d4af37"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 154.282588 93.132 
+Q 174.600678 93.132 192.682701 93.132 
+" clip-path="url(#p5feb6150d2)" style="fill: none; stroke: #7f7f7f; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 185.482701 89.532 
+L 192.682701 93.132 
+L 185.482701 96.732 
+z
+" clip-path="url(#p5feb6150d2)" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 344.002588 93.132 
+Q 364.320678 93.132 382.402701 93.132 
+" clip-path="url(#p5feb6150d2)" style="fill: none; stroke: #7f7f7f; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 375.202701 89.532 
+L 382.402701 93.132 
+L 375.202701 96.732 
+z
+" clip-path="url(#p5feb6150d2)" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(56.252813 81.821062)">Bronze</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(47.174063 97.60575)">Rohdaten</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(32.262188 112.584187)">(unverändert)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(249.702188 82.00575)">Silber</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(236.240625 96.396375)">bereinigt,</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(241.138125 113.20575)">validiert</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(443.781563 82.00575)">Gold</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(416.138438 96.211687)">Auswertung,</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(434.825625 113.20575)">Bericht</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7f7f7f" x="174.6" y="84.816" transform="rotate(-0 174.6 84.816)">prüfen</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="286.2" y="167.976" transform="rotate(-0 286.2 167.976)">idempotent: zweiter Lauf = gleiches Ergebnis, keine Dubletten</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5feb6150d2">
+   <rect x="7.2" y="7.2" width="558" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

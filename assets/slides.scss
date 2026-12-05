@@ -45,4 +45,8 @@ html.print-pdf .reveal .slides .pdf-page section#title-slide, html.print-pdf .re
 .reveal .slides section.level2 img { display: block; margin: 0 auto; max-height: calc(520px * var(--fit, 1)); max-width: 1168px; }
 .reveal .slides section.level2 figure, .reveal .slides section.level2 p:has(> img) { margin: 0; }
 .reveal .slides section.level2 img.r-stretch, .reveal .slides section.level2 .r-stretch img { height: auto !important; width: auto !important; max-height: calc(520px * var(--fit, 1)) !important; max-width: 1168px !important; }
+.reveal .slides section.example::before { content: "BEISPIEL"; position: absolute; top: 40px; left: 28px; background: #00B0F0; color: #fff; font: bold 15px Arial, sans-serif; letter-spacing: .08em; padding: 5px 12px; border-radius: 4px; z-index: 5; }
+html[lang=en] .reveal .slides section.example::before { content: "EXAMPLE"; }
+.reveal .slides section.level2 img[src*='/figs/'] { height: calc(400px * var(--fit, 1)) !important; width: auto !important; max-width: 1168px !important; max-height: none !important; display: block; margin: 0 auto; }
+.reveal .slides section.level2 img[src*='er-elmasri'], .reveal .slides section.level2 img[src*='/schema-'] { height: calc(520px * var(--fit, 1)) !important; }
 .reveal .slides section.stack { padding: 0 !important; }

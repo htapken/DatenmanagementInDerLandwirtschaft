@@ -168,6 +168,13 @@ Aus den Beispiel-DN-Werten berechnet. Der Skalierungsfaktor kürzt sich im NDVI 
 :::
 
 
+## Beispiel: Aus zwei Bändern ein Index {.example}
+
+![](../../assets/figs/baender-de.svg){fig-alt="Rotband, Nahinfrarotband und NDVI der Szene vom 12. April"}
+
+Die helle Fläche links oben ist eine Wolke. Ohne Wolkenmaske würde sie den Schlagmittelwert verfälschen.
+
+
 ## NDVI-Karte des Hofs (synthetisch)
 
 - **Grünland**: NDVI etwa 0,83

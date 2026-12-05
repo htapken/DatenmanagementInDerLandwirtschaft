@@ -63,6 +63,15 @@ Jede Stufe kann ausfallen. Eine robuste Lösung speichert Rohdaten und erkennt A
 Der Broker entkoppelt Sender und Empfänger. Mehrere Empfänger (Speicherung, Alarm) bekommen dieselben Nachrichten.
 
 
+### Beispiel: Weg einer Bodenfeuchte-Messung
+
+![](../../assets/figs/mqtt-de.svg){fig-alt="Weg einer Messung vom Sensor zum Dashboard"}
+
+```json
+{"ts": "2026-05-12T08:00:00Z", "wert": 27.4, "einheit": "Vol-%"}
+```
+
+
 ### Typische Sensoren im Betrieb
 
 | Sensor | Messgröße | Typischer Takt | Funk |

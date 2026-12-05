@@ -121,6 +121,18 @@ Teil 2: Training, Kennzahlen, Kreuzvalidierung, Datenlecks.
 Fünf Beispielwerte. RMSE = Wurzel aus dem Mittel der Fehlerquadrate = 3,13 dt/ha. Bias = mittlerer Fehler = 0,6 dt/ha. R² = 1 − Fehlerquadratsumme / Gesamtvarianz = 0,80.
 
 
+### Beispiel: Basismodelle als Maßstab
+
+Ertragshistorie des Hofs (12 Schläge × 10 Jahre, synthetisch):
+
+| Basismodell | RMSE |
+|---|---|
+| Immer der Gesamtmittelwert | 8,2 dt/ha |
+| Mittelwert je Schlag | 4,5 dt/ha |
+
+Ein Modell mit RMSE 4,0 dt/ha ist nur wenig besser als der Schlagmittelwert. Erst der Vergleich zeigt den Wert.
+
+
 ### Random Forest mit gruppierter Kreuzvalidierung
 
 ```python

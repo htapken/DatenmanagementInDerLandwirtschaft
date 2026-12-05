@@ -119,6 +119,13 @@ Jede Stufe ist reproduzierbar aus der vorherigen: Bronze → Silber → Gold.
 Dateigrößen aus dem Lauf der Beispiel-Pipeline im Container.
 
 
+### Beispiel: Protokoll in drei Stufen
+
+![](../../assets/figs/pipeline-de.svg){fig-alt="Medaillon-Muster Bronze, Silber, Gold"}
+
+**Bronze**: 1.129 Zeilen unverändert · **Silber**: geprüft und georeferenziert · **Gold**: Ø 120,4 kg N/ha je Schlag.
+
+
 ## 2  Pipeline: Live-Protokolle
 
 Teil 2: Eine echte Pipeline, zweimal ausgeführt.
@@ -324,6 +331,13 @@ Jeder Baustein wurde im Modul behandelt: Der Zwilling setzt sie zusammen.
 Das Modell der nächsten Folie ist bewusst einfach: ein Eimer für das Bodenwasser.
 
 Der Kreislauf aus VL 1 (Messen, Entscheiden, Ausführen, Dokumentieren) wird im Zwilling modelliert.
+
+
+### Beispiel: Bodenwasser-Zwilling für Schlag 3
+
+![](../../assets/figs/zwilling-de.svg){fig-alt="Regelkreis eines Schlag-Zwillings"}
+
+Wetter und Sensor füttern das Eimermodell. Der Abgleich mit der Messung hält den Zwilling nahe an der Wirklichkeit.
 
 
 ### Beispiel: Bodenwasser-Zwilling

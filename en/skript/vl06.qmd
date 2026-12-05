@@ -63,6 +63,15 @@ Every stage can fail. A robust solution stores raw data and detects outages.
 The broker decouples sender and receiver. Several receivers (storage, alarm) get the same messages.
 
 
+### Example: path of a soil moisture value
+
+![](../../assets/figs/mqtt-en.svg){fig-alt="Path of a measurement from sensor to dashboard"}
+
+```json
+{"ts": "2026-05-12T08:00:00Z", "value": 27.4, "unit": "vol-%"}
+```
+
+
 ### Typical sensors on the farm
 
 | Sensor | Measured quantity | Typical cycle | Radio |

@@ -161,6 +161,13 @@ Every step produces data that must fit the next step. Value only arises when the
 Every step produces data that must fit the next step. Whoever has a gap breaks the cycle.
 
 
+### Example: fertilising as a data cycle
+
+![](../../assets/figs/kreislauf-en.svg){fig-alt="Cycle measure, decide, execute, document"}
+
+Measure: soil sample and NDVI. Decide: 120 kg N/ha. Execute: fertiliser spreader. Document: field register (444 kg CAN per ha).
+
+
 ### From farm to single plant: increasing resolution
 
 | Level | Typical data | Example |
@@ -316,6 +323,13 @@ Section 2: What happens to data, and who is involved?
 Each stage needs people in charge, rules and documentation. Errors that arise early keep acting in all later stages.
 
 Eight stages. Each needs people in charge and documentation. The arrow on the left shows the feedback.
+
+
+### Example: life cycle of a fertilisation record
+
+![](../../assets/figs/lebenszyklus-en.svg){fig-alt="Six stages of the data life cycle"}
+
+**Create**: spreader measures 120.4 kg/ha · **Capture**: 1,129 log points · **Store**: file and database · **Process**: plausibility check · **Use**: evidence and analysis · **Archive**: observe retention periods
 
 
 ### Life cycle: key questions and tools in the module

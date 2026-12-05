@@ -168,6 +168,13 @@ Computed from the example DN values. The scaling factor cancels in NDVI, the off
 :::
 
 
+## Example: two bands make one index {.example}
+
+![](../../assets/figs/baender-en.svg){fig-alt="Red band, near-infrared band and NDVI of the 12 April scene"}
+
+The bright area at the top left is a cloud. Without a cloud mask it would distort the field mean.
+
+
 ## NDVI map of the farm (synthetic)
 
 - **Grassland**: NDVI about 0.83

@@ -161,6 +161,13 @@ Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Der Wert 
 Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Wer eine Lücke hat, bricht den Kreislauf.
 
 
+### Beispiel: Düngung als Datenkreislauf
+
+![](../../assets/figs/kreislauf-de.svg){fig-alt="Kreislauf Messen, Entscheiden, Ausführen, Dokumentieren"}
+
+Messen: Bodenprobe und NDVI. Entscheiden: 120 kg N/ha. Ausführen: Düngerstreuer. Dokumentieren: Schlagkartei (444 kg KAS je ha).
+
+
 ### Vom Betrieb zur Einzelpflanze: wachsende Auflösung
 
 | Ebene | Typische Daten | Beispiel |
@@ -316,6 +323,13 @@ Abschnitt 2: Was passiert mit Daten, und wer ist beteiligt?
 Jede Stufe braucht Verantwortliche, Regeln und Dokumentation. Fehler, die früh entstehen, wirken in allen späteren Stufen weiter.
 
 Acht Stufen. Jede braucht Verantwortliche und Dokumentation. Der Pfeil links zeigt die Rückkopplung.
+
+
+### Beispiel: Lebenszyklus eines Düngedatums
+
+![](../../assets/figs/lebenszyklus-de.svg){fig-alt="Sechs Stufen des Datenlebenszyklus"}
+
+**Erzeugen**: Streuer misst 120,4 kg/ha · **Erfassen**: 1.129 Protokollpunkte · **Speichern**: Datei und Datenbank · **Aufbereiten**: Plausibilitätsprüfung · **Nutzen**: Nachweis und Auswertung · **Archivieren**: Aufbewahrungsfristen beachten
 
 
 ### Lebenszyklus: Kernfragen und Werkzeuge im Modul

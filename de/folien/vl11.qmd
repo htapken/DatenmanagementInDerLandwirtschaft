@@ -88,6 +88,11 @@ Quelle: Wilkinson et al. (2016). FAIR heißt nicht offen: Auch geschützte Daten
 :::
 
 
+## FAIR auf einen Blick
+
+![](../../assets/figs/fair-de.svg){fig-alt="Die vier FAIR-Prinzipien"}
+
+
 ## FAIR-Check am Ertragsdatensatz
 
 | Frage | Antwort für ertrag_schlag1.csv | Bewertung |
@@ -200,6 +205,15 @@ def schlag(schlag_id: int):
 ::: notes
 Die Funktion liefert ein GeoJSON-Feature in EPSG:4326. FastAPI erzeugt daraus automatisch eine OpenAPI-Beschreibung. Im Container mit dem TestClient geprüft.
 :::
+
+
+## Beispiel: Schlag über die Schnittstelle {.example}
+
+![](../../assets/figs/api-de.svg){fig-alt="Anfrage und Antwort einer REST-Schnittstelle"}
+
+```json
+{"schlag_id": 3, "bezeichnung": "Schlag 3", "kultur": "Silomais", "flaeche_ha": 13.5}
+```
 
 
 ## Antworten der Schnittstelle (Test im Container)

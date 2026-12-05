@@ -167,7 +167,7 @@ Constructed example sentence (position as field 1). The checksum is the XOR of a
 :::
 
 
-## Example: overlap due to position error
+## Example: overlap due to position error {.example}
 
 ![](../../assets/charts/chart-en-ca31ad99b9.svg){fig-alt="Share of working width (%)"}
 
@@ -180,6 +180,13 @@ Accuracy determines whether site-specific measures make sense at all.
 ::: notes
 With a 24 m working width a track offset e leads to overlap or gap of e / 24 m width. RTK with 2.5 cm: 0.1 percent, 30 cm: 1.25 percent, 1 m: 4.17 percent, 2 m: 8.33 percent. Overlap means double fertilising, gap means undersupply.
 :::
+
+
+## Example: 2 m error, 24 m working width {.example}
+
+![](../../assets/figs/gnss-en.svg){fig-alt="Passes with and without position error"}
+
+2 m of 24 m is **8.3 %**: the overlap is fertilised twice, the gap not at all.
 
 
 # 2  ISO-XML: exchange format for jobs

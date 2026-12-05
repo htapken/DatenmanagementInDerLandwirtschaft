@@ -135,6 +135,13 @@ Without the offset NDVI would be 0.57 instead of 0.80: a crop looks much thinner
 Computed from the example DN values. The scaling factor cancels in NDVI, the offset does not.
 
 
+### Example: two bands make one index
+
+![](../../assets/figs/baender-en.svg){fig-alt="Red band, near-infrared band and NDVI of the 12 April scene"}
+
+The bright area at the top left is a cloud. Without a cloud mask it would distort the field mean.
+
+
 ### NDVI map of the farm (synthetic)
 
 - **Grassland**: NDVI about 0.83

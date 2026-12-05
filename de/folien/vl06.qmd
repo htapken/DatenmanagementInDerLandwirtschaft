@@ -84,6 +84,15 @@ Der Broker entkoppelt Sender und Empfänger. Mehrere Empfänger (Speicherung, Al
 :::
 
 
+## Beispiel: Weg einer Bodenfeuchte-Messung {.example}
+
+![](../../assets/figs/mqtt-de.svg){fig-alt="Weg einer Messung vom Sensor zum Dashboard"}
+
+```json
+{"ts": "2026-05-12T08:00:00Z", "wert": 27.4, "einheit": "Vol-%"}
+```
+
+
 ## Typische Sensoren im Betrieb
 
 | Sensor | Messgröße | Typischer Takt | Funk |
@@ -228,7 +237,7 @@ Last Will ist ein einfacher Weg, Sensorausfälle zu melden. Sicherheit ist Pflic
 :::
 
 
-## Beispielkonfiguration für den Betrieb (Mosquitto)
+## Beispielkonfiguration für den Betrieb (Mosquitto) {.example}
 
 ```text
 listener 8883

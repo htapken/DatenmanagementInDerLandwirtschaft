@@ -72,6 +72,13 @@ Twelve fields in EPSG:25832 (UTM 32N), synthetic data. The numbers on the axes a
 :::
 
 
+## Example: the farm in ETRS89 / UTM 32N {.example}
+
+![](../../assets/figs/hofkarte-en.svg){fig-alt="Map of Hof Hasetal with twelve fields and stream"}
+
+EPSG:25832: easting about 435,000 m, northing about 5,794,000 m. Twelve fields of 13.5 ha, the stream crosses fields 1, 2, 7 and 8.
+
+
 # 1  Reference systems
 
 ::: notes
@@ -208,6 +215,19 @@ For fields UTM is enough. For Europe or subsidy applications across several zone
 ::: notes
 Values from exercise 2. UTM and equal-area area differ by less than 0.1 percent.
 :::
+
+
+## Example: 2 m offset of the field boundary {.example}
+
+Assumption: field 1 is square (13.5 ha, side length about 367 m).
+
+| Case | Side length | Area |
+|---|---|---|
+| Boundary correct | 367.4 m | 13.50 ha |
+| Boundary shifted 2 m inwards | 363.4 m | 13.21 ha |
+| Difference | | 0.29 ha (−2.2 %) |
+
+A small positional error changes the area on which subsidies, fertiliser demand and yield per hectare are calculated.
 
 
 ## Axis order: longitude or latitude first?

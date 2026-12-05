@@ -152,6 +152,13 @@ Zwei Gradtage in der Woche der Aussaat zählen anders als zwei Gradtage zur Blü
 Temperatursumme (Gradtage) mit Basistemperatur 5 Grad (Beispielwert, kulturabhängig): Beitrag = max(0, Tagesmittel − Basis), aufsummiert ab 1. April. Synthetische Reihe, nach 122 Tagen etwa 1203 Gradtage.
 
 
+### Beispiel: Wetter April bis Juli 2026
+
+![](../../assets/figs/wetter-de.svg){fig-alt="Niederschlag und Temperatursumme April bis Juli"}
+
+122 Tage: **212,9 mm** Niederschlag und **1.813 °C·d** Temperatursumme (Tagesmittel aus Tmax und Tmin, Basis 0 °C).
+
+
 ### Referenzverdunstung nach Hargreaves
 
 ```python

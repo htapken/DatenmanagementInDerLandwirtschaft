@@ -190,6 +190,13 @@ Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Wer eine 
 :::
 
 
+## Beispiel: Düngung als Datenkreislauf {.example}
+
+![](../../assets/figs/kreislauf-de.svg){fig-alt="Kreislauf Messen, Entscheiden, Ausführen, Dokumentieren"}
+
+Messen: Bodenprobe und NDVI. Entscheiden: 120 kg N/ha. Ausführen: Düngerstreuer. Dokumentieren: Schlagkartei (444 kg KAS je ha).
+
+
 ## Vom Betrieb zur Einzelpflanze: wachsende Auflösung
 
 | Ebene | Typische Daten | Beispiel |
@@ -226,7 +233,7 @@ Takt und Format unterscheiden sich stark. Das ist der Grund, warum Integration s
 :::
 
 
-## Beispiel Winterweizen: Daten im Jahresverlauf
+## Beispiel Winterweizen: Daten im Jahresverlauf {.example}
 
 | Quelle | Takt | Beispiele im Jahresverlauf (Okt–Aug) |
 |---|---|---|
@@ -292,7 +299,7 @@ Auszüge aus den Übungsdaten (synthetisch). Gleiche Welt, drei Darstellungen: Z
 :::
 
 
-## Rechenbeispiel: Datenpunkte je Schlag
+## Rechenbeispiel: Datenpunkte je Schlag {.example}
 
 - Fahrgeschwindigkeit 6 km/h entspricht 1,67 m/s
 - 278  Ertragspunkte je ha
@@ -365,6 +372,13 @@ Acht Stufen. Jede braucht Verantwortliche und Dokumentation. Der Pfeil links zei
 :::
 
 
+## Beispiel: Lebenszyklus eines Düngedatums {.example}
+
+![](../../assets/figs/lebenszyklus-de.svg){fig-alt="Sechs Stufen des Datenlebenszyklus"}
+
+**Erzeugen**: Streuer misst 120,4 kg/ha · **Erfassen**: 1.129 Protokollpunkte · **Speichern**: Datei und Datenbank · **Aufbereiten**: Plausibilitätsprüfung · **Nutzen**: Nachweis und Auswertung · **Archivieren**: Aufbewahrungsfristen beachten
+
+
 ## Lebenszyklus: Kernfragen und Werkzeuge im Modul
 
 | Stufe | Kernfrage | Werkzeug oder Format im Modul | VL |
@@ -383,7 +397,7 @@ Diese Tabelle ordnet jede Stufe den späteren Vorlesungen zu. Sie dient auch als
 :::
 
 
-## Fallbeispiel Düngung: ein Datum auf Reisen
+## Fallbeispiel Düngung: ein Datum auf Reisen {.example}
 
 | Schritt | Format | Inhalt |
 |---|---|---|
@@ -493,7 +507,7 @@ Abschnitt 3: Konkrete Beispiele mit nachgerechneten Zahlen aus den Übungsdaten.
 :::
 
 
-## Beispielbetrieb „Hof Hasetal“
+## Beispielbetrieb „Hof Hasetal“ {.example}
 
 | Kultur 2026 | Schläge | Fläche |
 |---|---|---|
@@ -509,7 +523,7 @@ Fiktiver Betrieb, alle Daten sind synthetisch. Er begleitet alle Vorlesungen und
 :::
 
 
-## Beispiel: Ein Punkt, vier Koordinatensysteme
+## Beispiel: Ein Punkt, vier Koordinatensysteme {.example}
 
 | EPSG | Name | Einheit | Länge / Rechtswert | Breite / Hochwert |
 |---|---|---|---|---|
@@ -530,7 +544,7 @@ Der Punkt Dom Osnabrück (52,2799 N, 8,0472 E) in vier Systemen. Die Fläche von
 :::
 
 
-## Beispiel: Schläge laden, Fläche berechnen
+## Beispiel: Schläge laden, Fläche berechnen {.example}
 
 - Ausgabe (gekürzt)
 
@@ -555,7 +569,7 @@ Erstes Python-Beispiel mit GeoPandas. Ergebnis aus Übung 2: alle zwölf Schläg
 :::
 
 
-## Beispiel: Die ersten Zeilen einer Ertragsdatei
+## Beispiel: Die ersten Zeilen einer Ertragsdatei {.example}
 
 | zeit (UTC) | Rechtswert | Hochwert | km/h | Ertrag dt/ha | Feuchte % |
 |---|---|---|---|---|---|
@@ -574,7 +588,7 @@ Echter Auszug aus ertrag_schlag1.csv (synthetisch). Die ersten Punkte liegen am 
 :::
 
 
-## Beispiel: Ertragsdaten roh und bereinigt
+## Beispiel: Ertragsdaten roh und bereinigt {.example}
 
 ![](../../assets/charts/chart-de-498163b3b0.svg){fig-alt="roh, bereinigt"}
 
@@ -589,7 +603,7 @@ Verteilung der 3.748 Ertragspunkte von Schlag 1 vor und nach der Bereinigung (St
 :::
 
 
-## Beispiel: Drei Sensoren, drei Fehlerbilder
+## Beispiel: Drei Sensoren, drei Fehlerbilder {.example}
 
 ![](../../assets/charts/chart-de-c041ff03d6.svg){fig-alt="Schlag 1, Schlag 2, Schlag 3"}
 
@@ -602,7 +616,7 @@ Simulierte Bodenfeuchte aus Übung 5, alle zwei Stunden dargestellt, 1. bis 5. M
 :::
 
 
-## Beispiel: Temperatursumme berechnen
+## Beispiel: Temperatursumme berechnen {.example}
 
 | Tag | Tmax °C | Tmin °C | Mittel °C | Beitrag | Summe |
 |---|---|---|---|---|---|
@@ -625,7 +639,7 @@ Fünf Tage mit Beispielwerten, Basistemperatur 5 °C (Beispielwert, kulturabhän
 :::
 
 
-## Beispiel: NDVI aus zwei Bändern berechnen
+## Beispiel: NDVI aus zwei Bändern berechnen {.example}
 
 ![](../../assets/charts/chart-de-4da8ffe95b.svg){fig-alt="NDVI"}
 
@@ -643,7 +657,7 @@ Beispielwerte zur Veranschaulichung, keine Messwerte. Bei Sentinel-2 sind Rot = 
 :::
 
 
-## Beispiel: Einheitenfallen bei Mengen und Erträgen
+## Beispiel: Einheitenfallen bei Mengen und Erträgen {.example}
 
 | Betriebsmittel | Menge (kg Produkt/ha) | N-Gehalt | Rechnung | kg N/ha |
 |---|---|---|---|---|
@@ -663,7 +677,7 @@ Produktmenge ist nicht Nährstoffmenge: 444 kg KAS 27 je Hektar ergeben 119,88 k
 :::
 
 
-## Beispiel: Zeitstempel, UTC und Sommerzeit
+## Beispiel: Zeitstempel, UTC und Sommerzeit {.example}
 
 | Zeitstempel in UTC | Ortszeit | Zeitzone |
 |---|---|---|
@@ -681,7 +695,7 @@ Am 25.10.2026 endet die Sommerzeit um 01:00 UTC. Die Ortszeit 02:30 Uhr tritt de
 :::
 
 
-## Beispiel: Begriffe mit Codeliste vereinheitlichen
+## Beispiel: Begriffe mit Codeliste vereinheitlichen {.example}
 
 | Schreibweise | Quelle | Kultur (Codeliste) | kultur_id |
 |---|---|---|---|
@@ -699,7 +713,7 @@ Fünf Schreibweisen für dieselbe Kultur aus fünf Systemen (Beispiele). Ohne Co
 :::
 
 
-## Beispiel: Eine Frage an die Schlagkartei
+## Beispiel: Eine Frage an die Schlagkartei {.example}
 
 - Ergebnis
 
@@ -731,7 +745,7 @@ Abfrage (b) aus Übung 1, im Container getestet. Ergebnis: Schlag 1 121,5 kg N/h
 :::
 
 
-## Beispiel: Welche Schläge liegen am Bach?
+## Beispiel: Welche Schläge liegen am Bach? {.example}
 
 ![](../../assets/charts/chart-de-2db62dfb12.svg){fig-alt="Fläche im 20-m-Randstreifen (ha)"}
 

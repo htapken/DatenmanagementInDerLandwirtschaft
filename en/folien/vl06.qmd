@@ -84,6 +84,15 @@ The broker decouples sender and receiver. Several receivers (storage, alarm) get
 :::
 
 
+## Example: path of a soil moisture value {.example}
+
+![](../../assets/figs/mqtt-en.svg){fig-alt="Path of a measurement from sensor to dashboard"}
+
+```json
+{"ts": "2026-05-12T08:00:00Z", "value": 27.4, "unit": "vol-%"}
+```
+
+
 ## Typical sensors on the farm
 
 | Sensor | Measured quantity | Typical cycle | Radio |
@@ -228,7 +237,7 @@ Last will is a simple way to report sensor outages. Security is mandatory as soo
 :::
 
 
-## Example configuration for operation (Mosquitto)
+## Example configuration for operation (Mosquitto) {.example}
 
 ```text
 listener 8883

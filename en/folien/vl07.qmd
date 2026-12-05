@@ -193,6 +193,13 @@ Growing degree days with base temperature 5 degrees (example value, depends on c
 :::
 
 
+## Example: weather April to July 2026 {.example}
+
+![](../../assets/figs/wetter-en.svg){fig-alt="Rainfall and growing degree days April to July"}
+
+122 days: **212.9 mm** rainfall and **1,813 °C·d** growing degree days (daily mean of Tmax and Tmin, base 0 °C).
+
+
 ## Reference evapotranspiration after Hargreaves
 
 ```python

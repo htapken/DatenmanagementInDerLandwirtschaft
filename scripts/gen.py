@@ -67,12 +67,29 @@ def chart_md(it, lang):
         fig.tight_layout(); fig.savefig(path, format='svg'); plt.close(fig)
     alt = ', '.join(ser.keys())
     return f'![](../../assets/charts/{fn}){{fig-alt="{alt}"}}'
+def _interleave(items):
+    # Kurze Bezeichner direkt vor gleich vielen Tabellen: jeder Bezeichner wird zur Ueberschrift seiner Tabelle
+    res = []; i = 0
+    def short(it): return it['t'] == 'text' and len(it['v']) == 1 and len(it['v'][0]) <= 40 and '\n' not in it['v'][0] and not re.fullmatch(r'[\d\s.]*', it['v'][0])
+    while i < len(items):
+        j = i
+        while j < len(items) and short(items[j]): j += 1
+        k = j
+        while k < len(items) and items[k]['t'] == 'table': k += 1
+        if j > i and (j - i) >= 2 and (k - j) == (j - i):
+            for a in range(j - i): res.append({'t': 'caption', 'v': items[i + a]['v'][0]}); res.append(items[j + a])
+            i = k
+        else:
+            res.append(items[i]); i += 1
+    return res
 def items_md(sl, lang, slides):
     out = []; run = []
+    sl = dict(sl); sl['items'] = _interleave(sl['items'])
     def flush():
         if run: out.append('\n'.join('- ' + x for x in run)); run.clear()
     for it in sl['items']:
         if it['t'] != 'text': flush()
+        if it['t'] == 'caption': out.append('**' + t(it['v'], lang) + '**'); continue
         if it['t'] == 'text':
             ps = it['v']
             if len(ps) == 1 and re.fullmatch(r'[\d\s.]*', ps[0]): continue
@@ -101,6 +118,7 @@ def vl_meta(i, lang):
 def slug(i): return f'vl{i+1:02d}'
 def write(path, s):
     s = s.replace('**Date**\n\nPosition and orientation of the ellipsoid', '**Datum** (geodetic datum)\n\nPosition and orientation of the ellipsoid')
+    if '/vl02.qmd' in path: s = s.replace('n:m', 'N:M').replace('1:n', '1:N').replace('n:1', 'N:1').replace('N:M-Beziehung', 'N:M-Beziehung')
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write(s)
 
 OVR = {
@@ -143,6 +161,16 @@ _J = lambda a,b,c,d,e,f,h: ["::: {.columns}", "::: {.column width=\"30%\"}", f"*
 OVR.update({'JOIN: Tabellen': {
  'de': _J('schlag','anbau','kultur','Winterweizen','Zuckerrüben','Ergebnis','Der JOIN folgt den Fremdschlüsseln: schlag_id verbindet schlag und anbau, kultur_id verbindet anbau und kultur.'),
  'en': [x.replace('bezeichnung','name').replace('| jahr |','| year |') for x in _J('schlag','anbau','kultur','Winter wheat','Sugar beet','Result','The JOIN follows the foreign keys: schlag_id connects schlag and anbau, kultur_id connects anbau and kultur.')]}})
+import extras
+
+OVR.update({
+ 'ER-Modell: die Bausteine': {
+  'de': ["| Baustein | Symbol (Elmasri/Navathe) | Beispiel Hof Hasetal |", "|---|---|---|", "| Entität | Rechteck (schwach: Doppelrechteck) | Schlag, Kultur, Maßnahme, Betriebsmittel |", "| Attribut | Oval, Schlüssel unterstrichen, Teilschlüssel gestrichelt | bezeichnung, flaeche_ha, datum, menge_kg_ha |", "| Beziehung | Raute (identifizierend: Doppelraute) | Betrieb besitzt Schlag |", "| Kardinalität | 1, N, M an der Verbindungslinie | 1:N (Betrieb–Schlag), N:M (Schlag–Kultur) |", "", "Faustregel: Entitäten sind die Substantive, Beziehungen die Verben im Gespräch mit dem Landwirt. Notation: Elmasri/Navathe, Grundlagen von Datenbanksystemen."],
+  'en': ["| Building block | Symbol (Elmasri/Navathe) | Example Hof Hasetal |", "|---|---|---|", "| Entity | rectangle (weak: double rectangle) | field, crop, operation, input |", "| Attribute | oval, key underlined, partial key dashed | bezeichnung, flaeche_ha, datum, menge_kg_ha |", "| Relationship | diamond (identifying: double diamond) | farm owns field |", "| Cardinality | 1, N, M on the connecting line | 1:N (farm–field), N:M (field–crop) |", "", "Rule of thumb: entities are the nouns, relationships the verbs in the talk with the farmer. Notation: Elmasri/Navathe, Fundamentals of Database Systems."]},
+ 'ER-Diagramm des Hof': {
+  'de': ["![](../../assets/figs/er-elmasri-de.svg){fig-alt=\"ER-Diagramm des Hof Hasetal in der Notation nach Elmasri und Navathe\"}"],
+  'en': ["![](../../assets/figs/er-elmasri-en.svg){fig-alt=\"ER diagram of Hof Hasetal in Elmasri and Navathe notation\"}"]},
+})
 def build_vl(i, lang):
     k, sl, title = vl_meta(i, lang); c = L[lang]
     sub = ''
@@ -174,12 +202,18 @@ def build_vl(i, lang):
             if notes: skr.append(notes + '\n')
             continue
         if not ttl.strip(): ttl = '·'
-        s.append(f'\n## {ttl}\n')
+        cls = ' {.example}' if re.match(r'(Beispiel|Fallbeispiel|Rechenbeispiel|Example|Case example|Worked example|Calculation example|Fall:|Case:)', ttl) else ''
+        s.append(f'\n## {ttl}{cls}\n')
         for b in body: s.append(b + '\n')
         if notes: s.append(f'::: notes\n{notes}\n:::\n')
         skr.append(f'\n### {ttl}\n')
         for b in body: skr.append(b + '\n')
         if notes: skr.append(f'*{notes}*\n' if False else notes + '\n')
+        for (xv, xa, xe, xd) in extras.X:
+            if xv == i + 1 and sl_['title'].startswith(xa):
+                xt, xb = xd[lang]
+                s.append(f'\n## {xt}' + (' {.example}' if xe else '') + '\n'); skr.append(f'\n### {xt}\n')
+                for b in xb: s.append(b + '\n'); skr.append(b + '\n')
     write(f'{ROOT}/{lang}/folien/{slug(i)}.qmd', '\n'.join(s))
     write(f'{ROOT}/{lang}/skript/{slug(i)}.qmd', '\n'.join(skr))
 if __name__ == '__main__':

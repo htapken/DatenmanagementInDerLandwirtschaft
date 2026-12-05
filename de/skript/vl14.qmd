@@ -241,6 +241,18 @@ Ein Lohnunternehmer fährt mit einer vernetzten Maschine für drei Betriebe. Die
 Möglicher Ansatz: Nutzer der Maschine im Sinne des Data Act ist, wer sie besitzt, mietet oder least, hier der Lohnunternehmer. Auftraggeber haben ein berechtigtes Interesse an den Daten ihrer Flächen: vertraglich regeln, wer Zugang und Auswertung erhält. Flächen mit Betrieb sind personenbezogen, Wetterdaten nicht. Trennung der Daten je Auftraggeber, Zweckbindung, Löschung nach Auftragsende. Keine Rechtsberatung.
 
 
+### Beispiel: Wer sieht welche Daten?
+
+![](../../assets/figs/akteure-de.svg){fig-alt="Betrieb und vier Datenpartner"}
+
+| Partner | Zweck | Grundlage |
+|---|---|---|
+| Lohnunternehmer | Auftrag ausführen | Auftragsvertrag |
+| Hersteller, Cloud | Wartung, Auswertung | Vertrag, Data Act |
+| Berater | Düngeplanung | Vereinbarung |
+| Behörde | Antrag, Kontrolle | Fachrecht |
+
+
 ## 3  Ethik und Verantwortung
 
 Teil 3: Folgen, Abhängigkeit, Nachhaltigkeit.

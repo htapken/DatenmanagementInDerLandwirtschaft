@@ -272,7 +272,7 @@ General checklist, does not replace legal review. The Data Act additionally prot
 :::
 
 
-## Case: contractor with three clients
+## Case: contractor with three clients {.example}
 
 - **Facts**: A contractor drives a connected machine for three farms. The machine sends data to the manufacturer.
 - **Question 1**: Who is the user of the machine? Who has an interest in the field data?
@@ -282,6 +282,18 @@ General checklist, does not replace legal review. The Data Act additionally prot
 ::: notes
 Possible approach: the user of the machine under the Data Act is whoever owns, rents or leases it, here the contractor. Clients have a legitimate interest in the data of their fields: regulate by contract who gets access and analysis. Fields with the farm are personal, weather data are not. Separate the data per client, purpose limitation, deletion after the end of the job. Not legal advice.
 :::
+
+
+## Example: who sees which data? {.example}
+
+![](../../assets/figs/akteure-en.svg){fig-alt="Farm and four data partners"}
+
+| Partner | Purpose | Basis |
+|---|---|---|
+| Contractor | carry out the job | service contract |
+| Maker, cloud | maintenance, analysis | contract, Data Act |
+| Advisor | fertiliser planning | agreement |
+| Authority | application, inspection | specialist law |
 
 
 # 3  Ethics and responsibility

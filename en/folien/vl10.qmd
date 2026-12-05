@@ -161,6 +161,19 @@ Remaining points after each rule (sequential): raw data: 3,748, standstill remov
 :::
 
 
+## Example: three points, three decisions {.example}
+
+Yield file field 1 (3,748 points, mean 85.0 dt/ha, median 87.3 dt/ha):
+
+| Point | Value | Finding | Decision |
+|---|---|---|---|
+| A | 296.1 dt/ha | physically impossible | remove |
+| B | 0.0 dt/ha at 6 km/h | measurement without crop | remove, document the rule |
+| C | moisture 17.9 % | high, but plausible | keep, flag |
+
+A and B pull the mean, the median hardly moves.
+
+
 ## Yield map before and after cleaning
 
 - **Raw**: Mean 85.0 dt/ha

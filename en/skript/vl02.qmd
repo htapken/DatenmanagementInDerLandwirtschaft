@@ -73,47 +73,40 @@ Each level answers a different question. Modelling always starts with conversati
 
 ### ER model: the building blocks
 
-| Building block | Meaning | Example Hof Hasetal |
+| Building block | Symbol (Elmasri/Navathe) | Example Hof Hasetal |
 |---|---|---|
-| Entity | Object with its own identity | Field, crop, action, input |
-| Attribute | Property of an entity | Name, area, date, amount |
-| Relationship | Connection between entities | A field has actions |
-| Cardinality | Number of objects involved | 1:n (farm–field), n:m (field–crop) |
+| Entity | rectangle (weak: double rectangle) | field, crop, operation, input |
+| Attribute | oval, key underlined, partial key dashed | bezeichnung, flaeche_ha, datum, menge_kg_ha |
+| Relationship | diamond (identifying: double diamond) | farm owns field |
+| Cardinality | 1, N, M on the connecting line | 1:N (farm–field), N:M (field–crop) |
 
-Rule of thumb: entities are the nouns, relationships the verbs in the conversation with the farmer.
+Rule of thumb: entities are the nouns, relationships the verbs in the talk with the farmer. Notation: Elmasri/Navathe, Fundamentals of Database Systems.
 
 Four building blocks suffice for almost all models. Entities are nouns, relationships verbs.
 
 
 ### ER diagram of Hof Hasetal
 
-- **Farm**: betrieb_id, name
-- **Field**: schlag_id, betrieb_id, bezeichnung, flaeche_ha
-- **Cultivation**: schlag_id, jahr, kultur_id
-- **Crop**: kultur_id, name
-- n
-- n
-- n
-- n
-- **Action**: schlag_id, datum, art, mittel_id, menge_kg_ha
-- **Input**: mittel_id, name, typ, n_gehalt_prozent
-- n
+![](../../assets/figs/er-elmasri-en.svg){fig-alt="ER diagram of Hof Hasetal in Elmasri and Navathe notation"}
 
-Orange: cardinality. Cultivation and action carry the foreign key schlag_id; farm is on the 1 side.
+The model from exercise 1. Cultivation resolves the N:M relationship between field and crop: one main crop per field and year. Action refers to the input (optional; the harvest needs none).
 
-The model from exercise 1. Cultivation resolves the n:m relationship between field and crop: one main crop per field and year. Action refers to the input (optional; the harvest needs none).
+
+### From ER diagram to tables: keys
+
+![](../../assets/figs/schema-en.svg){fig-alt="Relational schema with primary and foreign keys"}
 
 
 ### Cardinalities: justification by example
 
 | Relationship | Cardinality | Justification |
 |---|---|---|
-| Farm – field | 1:n | A farm manages many fields, each field belongs to exactly one farm |
-| Field – crop | n:m | The crop changes over the years, a crop grows on many fields: junction table anbau |
-| Field – action | 1:n | Many actions take place on a field, each action concerns one field |
-| Action – input | n:1 (optional) | Many actions use the same input, the harvest needs none |
+| Farm – field | 1:N | A farm manages many fields, each field belongs to exactly one farm |
+| Field – crop | N:M | The crop changes over the years, a crop grows on many fields: junction table anbau |
+| Field – action | 1:N | Many actions take place on a field, each action concerns one field |
+| Action – input | N:1 (optional) | Many actions use the same input, the harvest needs none |
 
-- An n:m relationship is always resolved with a junction table.
+- An N:M relationship is always resolved with a junction table.
 
 Every cardinality can be checked as a sentence: how many X belong to one Y, and vice versa?
 
@@ -136,10 +129,29 @@ The foreign key is what really connects data. Surrogate keys decouple identity f
 |---|---|---|
 | Entity | Table | Field becomes the table schlag |
 | Attribute | Column with data type | flaeche_ha NUMERIC(8,2) |
-| 1:n relationship | Foreign key on the n side | schlag.betrieb_id refers to betrieb |
-| n:m relationship | Junction table with two foreign keys | anbau (schlag_id, kultur_id, jahr) |
+| 1:N relationship | Foreign key on the n side | schlag.betrieb_id refers to betrieb |
+| N:M relationship | Junction table with two foreign keys | anbau (schlag_id, kultur_id, jahr) |
 
 With these four rules every ER model can be turned mechanically into a schema.
+
+
+### Example: one question across three tables
+
+Question: how much nitrogen did field 3 receive in total?
+
+```sql
+SELECT s.bezeichnung, k.name, s.flaeche_ha,
+       d.n_kg_ha, s.flaeche_ha * d.n_kg_ha AS n_total_kg
+FROM schlag s
+JOIN anbau a USING (schlag_id)
+JOIN kultur k USING (kultur_id)
+JOIN duengung d USING (schlag_id)
+WHERE s.schlag_id = 3;
+```
+
+| bezeichnung | name | flaeche_ha | n_kg_ha | n_total_kg |
+|---|---|---|---|---|
+| Schlag 3 | Silage maize | 13.5 | 120 | 1,620 |
 
 
 ### The schema in SQL (excerpt)
@@ -225,9 +237,7 @@ Rule of thumb: every non-key attribute depends on the key, the whole key and not
 
 ### Result of normalisation: three tables
 
-- schlag
-- betriebsmittel
-- massnahme
+**schlag**
 
 | id | name | ha |
 |---|---|---|
@@ -235,10 +245,14 @@ Rule of thumb: every non-key attribute depends on the key, the whole key and not
 | 2 | Field 2 | 13,5 |
 | 3 | Field 3 | 13,5 |
 
+**betriebsmittel**
+
 | id | name | N % |
 |---|---|---|
 | 1 | CAN 27 | 27 |
 | 2 | Urea | 46 |
+
+**massnahme**
 
 | schlag | date | input | kg/ha |
 |---|---|---|---|
@@ -635,7 +649,7 @@ A laboratory analyses soil samples. Per sample: field, date, depth and several m
 - **Task 2**: How do you avoid one column per measured value? Justify.
 - **Task 3**: Which constraints protect the data?
 
-Groups of two, 8 minutes. Model solution: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), primary key of messwert (probe_id, parameter_id). Cardinalities: field 1:n sample, sample n:m parameter via messwert. One column per measured value would change the schema with every new parameter. Constraints: wert numeric, tiefe_cm greater than 0, UNIQUE (probe_id, parameter_id), value range per parameter (pH 0 to 14).
+Groups of two, 8 minutes. Model solution: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), primary key of messwert (probe_id, parameter_id). Cardinalities: field 1:N sample, sample N:M parameter via messwert. One column per measured value would change the schema with every new parameter. Constraints: wert numeric, tiefe_cm greater than 0, UNIQUE (probe_id, parameter_id), value range per parameter (pH 0 to 14).
 
 
 ### Key sentences

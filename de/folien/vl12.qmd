@@ -150,6 +150,18 @@ Fünf Beispielwerte. RMSE = Wurzel aus dem Mittel der Fehlerquadrate = 3,13 dt/h
 :::
 
 
+## Beispiel: Basismodelle als Maßstab {.example}
+
+Ertragshistorie des Hofs (12 Schläge × 10 Jahre, synthetisch):
+
+| Basismodell | RMSE |
+|---|---|
+| Immer der Gesamtmittelwert | 8,2 dt/ha |
+| Mittelwert je Schlag | 4,5 dt/ha |
+
+Ein Modell mit RMSE 4,0 dt/ha ist nur wenig besser als der Schlagmittelwert. Erst der Vergleich zeigt den Wert.
+
+
 ## Random Forest mit gruppierter Kreuzvalidierung
 
 ```python

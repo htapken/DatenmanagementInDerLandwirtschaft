@@ -185,6 +185,13 @@ Temperatursumme (Gradtage) mit Basistemperatur 5 Grad (Beispielwert, kulturabhä
 :::
 
 
+## Beispiel: Wetter April bis Juli 2026 {.example}
+
+![](../../assets/figs/wetter-de.svg){fig-alt="Niederschlag und Temperatursumme April bis Juli"}
+
+122 Tage: **212,9 mm** Niederschlag und **1.813 °C·d** Temperatursumme (Tagesmittel aus Tmax und Tmin, Basis 0 °C).
+
+
 ## Referenzverdunstung nach Hargreaves
 
 ```python

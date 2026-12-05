@@ -115,7 +115,7 @@ Die Prädikate sind in beiden Werkzeugen dieselben. PostGIS wendet sie auf Spalt
 :::
 
 
-## Beispiel: Welche Schläge schneiden den Bach?
+## Beispiel: Welche Schläge schneiden den Bach? {.example}
 
 - Ausgabe
 
@@ -295,6 +295,21 @@ dissolve fasst Schläge gleicher Kultur zu einer Geometrie zusammen. Da die Schl
 ::: notes
 Abstand der Schläge zum Bach in Metern (distance). Vier Schläge haben Abstand 0, weil der Bach sie quert. Schlag 6 liegt 13 m entfernt, Schlag 9 mit 687 m am weitesten. Übung 3 berechnet dasselbe mit ST_Distance und dem KNN-Operator.
 :::
+
+
+## Beispiel: Randstreifen-Prüfung am Bach {.example}
+
+Annahme für das Beispiel: Prüfung bei weniger als 20 m Abstand zum Bach.
+
+| Schlag | Kultur | Abstand zum Bach | Prüfung nötig |
+|---|---|---|---|
+| 1, 2, 7, 8 | Weizen, Rüben, Mais, Grünland | 0 m (Bach quert) | ja |
+| 6 | Zuckerrüben | 12,6 m | ja |
+| 3 | Silomais | 136,8 m | nein |
+| 5 | Winterweizen | 153,3 m | nein |
+| 4, 9–12 | verschiedene | 273 bis 687 m | nein |
+
+**5 von 12 Schlägen** (67,5 ha) sind betroffen. Die Antwort liefert eine Abstandsabfrage, kein Augenmaß.
 
 
 ## Kennwerte von Schlag 1: Zentroid, Hülle, Box

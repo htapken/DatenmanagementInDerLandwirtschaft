@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="572.4pt" height="191.808pt" viewBox="0 0 572.4 191.808" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T21:22:36.639098</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 191.808 
+L 572.4 191.808 
+L 572.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.548 163.5408 
+L 132.192 163.5408 
+Q 136.656 163.5408 136.656 159.1056 
+L 136.656 38.2464 
+Q 136.656 33.8112 132.192 33.8112 
+L 10.548 33.8112 
+Q 6.084 33.8112 6.084 38.2464 
+L 6.084 159.1056 
+Q 6.084 163.5408 10.548 163.5408 
+z
+" clip-path="url(#p7edb206bf5)" style="fill: #1f3864"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 152.838 163.5408 
+L 274.482 163.5408 
+Q 278.946 163.5408 278.946 159.1056 
+L 278.946 38.2464 
+Q 278.946 33.8112 274.482 33.8112 
+L 152.838 33.8112 
+Q 148.374 33.8112 148.374 38.2464 
+L 148.374 159.1056 
+Q 148.374 163.5408 152.838 163.5408 
+z
+" clip-path="url(#p7edb206bf5)" style="fill: #2e5090"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 295.128 163.5408 
+L 416.772 163.5408 
+Q 421.236 163.5408 421.236 159.1056 
+L 421.236 38.2464 
+Q 421.236 33.8112 416.772 33.8112 
+L 295.128 33.8112 
+Q 290.664 33.8112 290.664 38.2464 
+L 290.664 159.1056 
+Q 290.664 163.5408 295.128 163.5408 
+z
+" clip-path="url(#p7edb206bf5)" style="fill: #00b0f0"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 437.418 163.5408 
+L 559.062 163.5408 
+Q 563.526 163.5408 563.526 159.1056 
+L 563.526 38.2464 
+Q 563.526 33.8112 559.062 33.8112 
+L 437.418 33.8112 
+Q 432.954 33.8112 432.954 38.2464 
+L 432.954 159.1056 
+Q 432.954 163.5408 437.418 163.5408 
+z
+" clip-path="url(#p7edb206bf5)" style="fill: #9bbb59"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(66.929688 86.514906)">F</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(71.37 98.676)"/>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(33.582656 120.422563)">auffindbar</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7f7f7f" x="71.37" y="179.064" transform="rotate(-0 71.37 179.064)">Persistente ID, Metadaten</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(208.629609 86.514906)">A</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(213.66 98.676)"/>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(173.99375 119.203813)">zugänglich</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7f7f7f" x="213.66" y="179.064" transform="rotate(-0 213.66 179.064)">Standardprotokoll, Rechte</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(353.531797 86.514906)">I</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(355.95 98.676)"/>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(306.353984 120.422563)">austauschbar</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7f7f7f" x="355.95" y="179.064" transform="rotate(-0 355.95 179.064)">offenes Format, Codelisten</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(493.235 86.514906)">R</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(498.24 98.676)"/>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(452.357109 120.422563)">nachnutzbar</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7f7f7f" x="498.24" y="179.064" transform="rotate(-0 498.24 179.064)">Lizenz, Herkunft, Qualität</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7edb206bf5">
+   <rect x="7.2" y="7.2" width="558" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

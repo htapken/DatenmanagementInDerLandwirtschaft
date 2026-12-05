@@ -282,6 +282,13 @@ Beispielwerte, nicht die Daten eines bestimmten Geräts. Die Bodenauflösung ste
 Zahl der Pixel = Fläche / Pixelfläche, für einen Band. Ein Orthomosaik mit 2 cm hat über 300 Millionen Pixel je Band.
 
 
+### Beispiel: Dieselbe Fläche in drei Auflösungen
+
+![](../../assets/figs/rasterstufen-de.svg){fig-alt="Dasselbe Feld in drei Auflösungen"}
+
+13,5 ha = 135.000 m²: bei 10 m **1.350 Pixel**, bei 3 m **15.000 Pixel**, bei 0,1 m **13,5 Millionen Pixel**. Mehr Auflösung bedeutet mehr Detail, aber auch mehr Speicher und Rechenzeit.
+
+
 ### Drohnen-Workflow: vom Flug zur Auswertung
 
 - **Flugplanung**: Höhe, Überlappung, Fläche. Beispiel: etwa 96 Bilder für 13,5 ha bei 80 % und 70 % Überlappung

@@ -73,47 +73,40 @@ Jede Ebene beantwortet eine andere Frage. Die Modellierung beginnt immer mit Ges
 
 ### ER-Modell: die Bausteine
 
-| Baustein | Bedeutung | Beispiel Hof Hasetal |
+| Baustein | Symbol (Elmasri/Navathe) | Beispiel Hof Hasetal |
 |---|---|---|
-| Entität | Objekt mit eigener Identität | Schlag, Kultur, Maßnahme, Betriebsmittel |
-| Attribut | Eigenschaft einer Entität | Bezeichnung, Fläche, Datum, Menge |
-| Beziehung | Zusammenhang zwischen Entitäten | Ein Schlag hat Maßnahmen |
-| Kardinalität | Anzahl der beteiligten Objekte | 1:n (Betrieb–Schlag), n:m (Schlag–Kultur) |
+| Entität | Rechteck (schwach: Doppelrechteck) | Schlag, Kultur, Maßnahme, Betriebsmittel |
+| Attribut | Oval, Schlüssel unterstrichen, Teilschlüssel gestrichelt | bezeichnung, flaeche_ha, datum, menge_kg_ha |
+| Beziehung | Raute (identifizierend: Doppelraute) | Betrieb besitzt Schlag |
+| Kardinalität | 1, N, M an der Verbindungslinie | 1:N (Betrieb–Schlag), N:M (Schlag–Kultur) |
 
-Faustregel: Entitäten sind die Substantive, Beziehungen die Verben im Gespräch mit dem Landwirt.
+Faustregel: Entitäten sind die Substantive, Beziehungen die Verben im Gespräch mit dem Landwirt. Notation: Elmasri/Navathe, Grundlagen von Datenbanksystemen.
 
 Vier Bausteine reichen für fast alle Modelle. Entitäten sind Substantive, Beziehungen Verben.
 
 
 ### ER-Diagramm des Hof Hasetal
 
-- **Betrieb**: betrieb_id, name
-- **Schlag**: schlag_id, betrieb_id, bezeichnung, flaeche_ha
-- **Anbau**: schlag_id, jahr, kultur_id
-- **Kultur**: kultur_id, name
-- n
-- n
-- n
-- n
-- **Maßnahme**: schlag_id, datum, art, mittel_id, menge_kg_ha
-- **Betriebsmittel**: mittel_id, name, typ, n_gehalt_prozent
-- n
+![](../../assets/figs/er-elmasri-de.svg){fig-alt="ER-Diagramm des Hof Hasetal in der Notation nach Elmasri und Navathe"}
 
-Orange: Kardinalität. Anbau und Maßnahme tragen den Fremdschlüssel schlag_id, Betrieb steht an der 1-Seite.
+Das Modell aus Übung 1. Anbau löst die N:M-Beziehung zwischen Schlag und Kultur auf: je Schlag und Jahr eine Hauptkultur. Maßnahme verweist auf das Betriebsmittel (optional, die Ernte braucht keines).
 
-Das Modell aus Übung 1. Anbau löst die n:m-Beziehung zwischen Schlag und Kultur auf: je Schlag und Jahr eine Hauptkultur. Maßnahme verweist auf das Betriebsmittel (optional, die Ernte braucht keines).
+
+### Vom ER-Diagramm zu Tabellen: Schlüssel
+
+![](../../assets/figs/schema-de.svg){fig-alt="Relationales Schema mit Primär- und Fremdschlüsseln"}
 
 
 ### Kardinalitäten: Begründung am Beispiel
 
 | Beziehung | Kardinalität | Begründung |
 |---|---|---|
-| Betrieb – Schlag | 1:n | Ein Betrieb bewirtschaftet viele Schläge, jeder Schlag gehört genau einem Betrieb |
-| Schlag – Kultur | n:m | Über die Jahre wechselt die Kultur, eine Kultur steht auf vielen Schlägen: Zwischentabelle anbau |
-| Schlag – Maßnahme | 1:n | Auf einem Schlag finden viele Maßnahmen statt, jede Maßnahme betrifft einen Schlag |
-| Maßnahme – Betriebsmittel | n:1 (optional) | Viele Maßnahmen nutzen dasselbe Mittel, die Ernte braucht keines |
+| Betrieb – Schlag | 1:N | Ein Betrieb bewirtschaftet viele Schläge, jeder Schlag gehört genau einem Betrieb |
+| Schlag – Kultur | N:M | Über die Jahre wechselt die Kultur, eine Kultur steht auf vielen Schlägen: Zwischentabelle anbau |
+| Schlag – Maßnahme | 1:N | Auf einem Schlag finden viele Maßnahmen statt, jede Maßnahme betrifft einen Schlag |
+| Maßnahme – Betriebsmittel | N:1 (optional) | Viele Maßnahmen nutzen dasselbe Mittel, die Ernte braucht keines |
 
-- Eine n:m-Beziehung wird immer über eine Zwischentabelle aufgelöst.
+- Eine N:M-Beziehung wird immer über eine Zwischentabelle aufgelöst.
 
 Jede Kardinalität lässt sich als Satz prüfen: Wie viele X gehören zu einem Y, und umgekehrt?
 
@@ -136,10 +129,29 @@ Der Fremdschlüssel ist das, was Daten wirklich verbindet. Ersatzschlüssel entk
 |---|---|---|
 | Entität | Tabelle | Schlag wird zur Tabelle schlag |
 | Attribut | Spalte mit Datentyp | flaeche_ha NUMERIC(8,2) |
-| 1:n-Beziehung | Fremdschlüssel auf der n-Seite | schlag.betrieb_id verweist auf betrieb |
-| n:m-Beziehung | Zwischentabelle mit zwei Fremdschlüsseln | anbau (schlag_id, kultur_id, jahr) |
+| 1:N-Beziehung | Fremdschlüssel auf der n-Seite | schlag.betrieb_id verweist auf betrieb |
+| N:M-Beziehung | Zwischentabelle mit zwei Fremdschlüsseln | anbau (schlag_id, kultur_id, jahr) |
 
 Mit diesen vier Regeln lässt sich jedes ER-Modell mechanisch in ein Schema überführen.
+
+
+### Beispiel: Eine Frage über drei Tabellen
+
+Frage: Wie viel Stickstoff hat Schlag 3 insgesamt erhalten?
+
+```sql
+SELECT s.bezeichnung, k.name, s.flaeche_ha,
+       d.n_kg_ha, s.flaeche_ha * d.n_kg_ha AS n_gesamt_kg
+FROM schlag s
+JOIN anbau a USING (schlag_id)
+JOIN kultur k USING (kultur_id)
+JOIN duengung d USING (schlag_id)
+WHERE s.schlag_id = 3;
+```
+
+| bezeichnung | name | flaeche_ha | n_kg_ha | n_gesamt_kg |
+|---|---|---|---|---|
+| Schlag 3 | Silomais | 13,5 | 120 | 1.620 |
 
 
 ### Das Schema in SQL (Auszug)
@@ -225,9 +237,7 @@ Faustregel: Jedes Nichtschlüsselattribut hängt vom Schlüssel, vom ganzen Schl
 
 ### Ergebnis der Normalisierung: drei Tabellen
 
-- schlag
-- betriebsmittel
-- massnahme
+**schlag**
 
 | id | bezeichnung | ha |
 |---|---|---|
@@ -235,10 +245,14 @@ Faustregel: Jedes Nichtschlüsselattribut hängt vom Schlüssel, vom ganzen Schl
 | 2 | Schlag 2 | 13,5 |
 | 3 | Schlag 3 | 13,5 |
 
+**betriebsmittel**
+
 | id | name | N % |
 |---|---|---|
 | 1 | KAS 27 | 27 |
 | 2 | Harnstoff | 46 |
+
+**massnahme**
 
 | schlag | datum | mittel | kg/ha |
 |---|---|---|---|
@@ -638,7 +652,7 @@ Ein Labor untersucht Bodenproben. Je Probe: Schlag, Datum, Tiefe und mehrere Mes
 - **Aufgabe 2**: Wie vermeiden Sie eine Spalte je Messwert? Begründen Sie.
 - **Aufgabe 3**: Welche Constraints schützen die Daten?
 
-Zweiergruppen, 8 Minuten. Musterlösung: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), Primärschlüssel von messwert (probe_id, parameter_id). Kardinalitäten: Schlag 1:n Probe, Probe n:m Parameter über messwert. Eine Spalte je Messwert würde bei jedem neuen Parameter das Schema ändern. Constraints: wert numerisch, tiefe_cm größer 0, UNIQUE (probe_id, parameter_id), Wertebereich je Parameter (pH 0 bis 14).
+Zweiergruppen, 8 Minuten. Musterlösung: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), Primärschlüssel von messwert (probe_id, parameter_id). Kardinalitäten: Schlag 1:N Probe, Probe N:M Parameter über messwert. Eine Spalte je Messwert würde bei jedem neuen Parameter das Schema ändern. Constraints: wert numerisch, tiefe_cm größer 0, UNIQUE (probe_id, parameter_id), Wertebereich je Parameter (pH 0 bis 14).
 
 
 ### Merksätze

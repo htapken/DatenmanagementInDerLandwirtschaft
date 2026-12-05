@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="513.178125pt" height="349.9104pt" viewBox="0 0 513.178125 349.9104" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T21:22:35.207056</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 349.9104 
+L 513.178125 349.9104 
+L 513.178125 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="_GeoPandasPolyCollection_1">
+    <defs>
+     <path id="m10b2a30ff0" d="M 108.216718 -126.532769 
+L 161.426091 -129.078881 
+L 165.245259 -49.264821 
+L 112.035886 -46.718709 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m10b2a30ff0" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_2">
+    <defs>
+     <path id="ma12f4bb783" d="M 180.698187 -48.232508 
+L 181.55058 -128.133344 
+L 234.817804 -127.565082 
+L 233.965411 -47.664246 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#ma12f4bb783" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_3">
+    <defs>
+     <path id="m1baeaf337a" d="M 249.703132 -126.107333 
+L 302.869087 -129.43919 
+L 307.866872 -49.690257 
+L 254.700917 -46.3584 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m1baeaf337a" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_4">
+    <defs>
+     <path id="m9950af280e" d="M 321.816696 -126.91046 
+L 375.055348 -128.745109 
+L 377.807322 -48.88713 
+L 324.568669 -47.052481 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m9950af280e" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_5">
+    <defs>
+     <path id="m9f0dd284e3" d="M 107.335185 -149.369062 
+L 112.990105 -229.074094 
+L 166.126793 -225.304147 
+L 160.471872 -145.599115 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m9f0dd284e3" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_6">
+    <defs>
+     <path id="m4804a76943" d="M 177.90185 -224.943228 
+L 230.988669 -229.360209 
+L 237.61414 -149.72998 
+L 184.527321 -145.313 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m4804a76943" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_7">
+    <defs>
+     <path id="ma8e8a8aceb" d="M 250.357222 -226.034264 
+L 303.572157 -228.461348 
+L 307.212782 -148.638945 
+L 253.997847 -146.211861 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#ma8e8a8aceb" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_8">
+    <defs>
+     <path id="mf46e6fd0b8" d="M 321.216157 -225.910233 
+L 374.420031 -228.568786 
+L 378.407861 -148.762976 
+L 325.203987 -146.104423 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#mf46e6fd0b8" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_9">
+    <defs>
+     <path id="m5f41908bc2" d="M 107.560581 -248.633427 
+L 112.743312 -328.370555 
+L 165.901397 -324.9154 
+L 160.718665 -245.178273 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m5f41908bc2" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_10">
+    <defs>
+     <path id="mc0cdcf6bdc" d="M 180.777909 -247.053859 
+L 181.469824 -326.956246 
+L 234.738082 -326.494969 
+L 234.046167 -246.592582 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#mc0cdcf6bdc" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_11">
+    <defs>
+     <path id="m55251e7777" d="M 251.25579 -247.432451 
+L 253.057503 -327.317519 
+L 306.314215 -326.116376 
+L 304.512501 -246.231309 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#m55251e7777" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="_GeoPandasPolyCollection_12">
+    <defs>
+     <path id="mf6edc97c91" d="M 320.277625 -324.634257 
+L 373.400178 -328.5984 
+L 379.346392 -248.91457 
+L 326.223839 -244.950428 
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p7085303db5)">
+     <use xlink:href="#mf6edc97c91" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 101.217485 248.694041 
+L 198.87962 222.058914 
+L 287.663378 177.667035 
+L 411.96064 142.153531 
+" clip-path="url(#p7085303db5)" style="fill: none; stroke: #00b0f0; stroke-width: 4"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="136.730989" y="265.908089" transform="rotate(-0 136.730989 265.908089)">1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="207.757995" y="265.908089" transform="rotate(-0 207.757995 265.908089)">2</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="278.785002" y="265.908089" transform="rotate(-0 278.785002 265.908089)">3</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="349.812009" y="265.908089" transform="rotate(-0 349.812009 265.908089)">4</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="136.730989" y="166.47028" transform="rotate(-0 136.730989 166.47028)">5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="207.757995" y="166.47028" transform="rotate(-0 207.757995 166.47028)">6</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="278.785002" y="166.47028" transform="rotate(-0 278.785002 166.47028)">7</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="349.812009" y="166.47028" transform="rotate(-0 349.812009 166.47028)">8</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="136.730989" y="67.032471" transform="rotate(-0 136.730989 67.032471)">9</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="207.757995" y="67.032471" transform="rotate(-0 207.757995 67.032471)">10</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="278.785002" y="67.032471" transform="rotate(-0 278.785002 67.032471)">11</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="349.812009" y="67.032471" transform="rotate(-0 349.812009 67.032471)">12</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_2">
+     <path d="M 12 335.027587 
+L 36 335.027587 
+L 36 326.627587 
+L 12 326.627587 
+z
+" style="fill: #e8c65a"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="45.6" y="335.027587" transform="rotate(-0 45.6 335.027587)">Winter wheat</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 149.835 335.027587 
+L 173.835 335.027587 
+L 173.835 326.627587 
+L 149.835 326.627587 
+z
+" style="fill: #b07aa1"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="183.435" y="335.027587" transform="rotate(-0 183.435 335.027587)">Sugar beet</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 273.466875 335.027587 
+L 297.466875 335.027587 
+L 297.466875 326.627587 
+L 273.466875 326.627587 
+z
+" style="fill: #8cb369"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="307.066875" y="335.027587" transform="rotate(-0 307.066875 335.027587)">Silage maize</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 407.58 335.027587 
+L 431.58 335.027587 
+L 431.58 326.627587 
+L 407.58 326.627587 
+z
+" style="fill: #4e9f6b"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="441.18" y="335.027587" transform="rotate(-0 441.18 335.027587)">Grassland</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7085303db5">
+   <rect x="85.680328" y="7.2" width="341.81747" height="310.464"/>
+  </clipPath>
+ </defs>
+</svg>
