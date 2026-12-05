@@ -1,5 +1,5 @@
 ---
-title: "Lecture 9: Satellitendaten II, Drohnen und Foundation Models"
+title: "Lecture 9: Satellite data II, drones and foundation models"
 lang: en
 format:
   html:

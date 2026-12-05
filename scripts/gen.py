@@ -72,7 +72,7 @@ def items_md(sl, lang, slides):
     return out
 def vl_meta(i, lang):
     k = KEYS[i]; sl = SL[k]
-    title = t(sl[0]['title'].split('\n')[-1], lang)
+    title = t(sl[0]['title'], lang).split('\n')[-1]
     title = re.sub(r'^(VL|L)\s*\d+:\s*', '', title)
     return k, sl, title
 def slug(i): return f'vl{i+1:02d}'
@@ -87,7 +87,10 @@ def build_vl(i, lang):
     sub = ''
     num = i + 1
     # ---------- slides
-    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{c["vl"]} {num} · Prof. Dr. Heiko Tapken"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    slide-number: true\n    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"\n    scrollable: true\n    smaller: true\n    toc: false\n    code-line-numbers: false\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
+    mod = 'Datenmanagement in der Landwirtschaft' if lang == 'de' else 'Data Management in Agriculture'
+    sub = f'{c["vl"]} {num} · Modul {mod}' if lang == 'de' else f'{c["vl"]} {num} · Module {mod}'
+    foot = ('Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/%s.html) · [Übersicht](../index.html)' if lang == 'de' else 'Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/%s.html) · [Overview](../index.html)') % slug(i)
+    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: true\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
     skr = [f'---\ntitle: "{c["vl"]} {num}: {title.replace(chr(34), chr(39))}"\nlang: {lang}\n---\n',
            f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
     for sl_ in sl[1:]:

@@ -23,7 +23,7 @@ format:
 <main class="wrap" style="padding-top:14px">
 <section class="grid">
 <article class="card">
-<div class="ch"><div class="ico">🌾</div><div><div class="kap">Lecture 1 · Week 1</div><h2>Einführung</h2></div></div>
+<div class="ch"><div class="ico">🌾</div><div><div class="kap">Lecture 1 · Week 1</div><h2>Introduction</h2></div></div>
 <p>Classify data sources, Describe the data life cycle, Understand actors and interests</p>
 <div class="tags"><span>44 slides</span><span>Form groups, set up environment</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl01.html">▶ Open</a></div>
@@ -41,7 +41,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-01.html">Sheet 1</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🗺️</div><div><div class="kap">Lecture 3 · Week 3</div><h2>Geodaten I, Grundlagen</h2></div></div>
+<div class="ch"><div class="ico">🗺️</div><div><div class="kap">Lecture 3 · Week 3</div><h2>Geodata I, fundamentals</h2></div></div>
 <p>Distinguish and transform coordinate systems, Compute areas and distances correctly, Classify vector and raster data, Evaluate file formats</p>
 <div class="tags"><span>35 slides</span><span>Exercise 2: Geodata, CRS, areas</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl03.html">▶ Open</a></div>
@@ -50,7 +50,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-02.html">Sheet 2</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🧭</div><div><div class="kap">Lecture 4 · Week 4</div><h2>Geodaten II, Verarbeitung</h2></div></div>
+<div class="ch"><div class="ico">🧭</div><div><div class="kap">Lecture 4 · Week 4</div><h2>Geodata II, processing</h2></div></div>
 <p>Check spatial relationships, Process geometries, Use PostGIS, Combine raster and vector</p>
 <div class="tags"><span>38 slides</span><span>Exercise 3: PostGIS, overlay, spatial index</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl04.html">▶ Open</a></div>
@@ -95,7 +95,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🚁</div><div><div class="kap">Lecture 9 · Week 9</div><h2>Satellitendaten II, Drohnen und Foundation Models</h2></div></div>
+<div class="ch"><div class="ico">🚁</div><div><div class="kap">Lecture 9 · Week 9</div><h2>Satellite data II, drones and foundation models</h2></div></div>
 <p>Build time series from scenes, Read phenology, Derive management zones, Classify drones, satellites and foundation models</p>
 <div class="tags"><span>32 slides</span><span>Exercise 7: Sentinel-2, NDVI time series</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl09.html">▶ Open</a></div>
@@ -104,7 +104,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🧹</div><div><div class="kap">Lecture 10 · Week 10</div><h2>Datenqualität und Vorverarbeitung</h2></div></div>
+<div class="ch"><div class="ico">🧹</div><div><div class="kap">Lecture 10 · Week 10</div><h2>Data quality and preprocessing</h2></div></div>
 <p>Check quality dimensions, Recognise typical errors, Implement cleaning as a process, Harmonise heterogeneous data</p>
 <div class="tags"><span>22 slides</span><span>Exercise 8: Cleaning yield data</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl10.html">▶ Open</a></div>
@@ -122,7 +122,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-09.html">Sheet 9</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🤖</div><div><div class="kap">Lecture 12 · Week 12</div><h2>Analyse, maschinelles Lernen und LLMs</h2></div></div>
+<div class="ch"><div class="ico">🤖</div><div><div class="kap">Lecture 12 · Week 12</div><h2>Analysis, machine learning and LLMs</h2></div></div>
 <p>Form features from raw data, Train and evaluate a model, Choose validation correctly, Name limits and classify LLMs</p>
 <div class="tags"><span>28 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl12.html">▶ Open</a></div>
@@ -131,7 +131,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">🏗️</div><div><div class="kap">Lecture 13 · Week 13</div><h2>Datenarchitekturen und digitale Zwillinge</h2></div></div>
+<div class="ch"><div class="ico">🏗️</div><div><div class="kap">Lecture 13 · Week 13</div><h2>Data architectures and digital twins</h2></div></div>
 <p>Name building blocks of an architecture, Weigh edge, cloud and hybrid approaches, Design and run a multi-stage pipeline, Ensure reproducibility, classify twins</p>
 <div class="tags"><span>29 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl13.html">▶ Open</a></div>
@@ -140,7 +140,7 @@ format:
 <div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
 </article>
 <article class="card">
-<div class="ch"><div class="ico">⚖️</div><div><div class="kap">Lecture 14 · Week 14</div><h2>Recht, Datensouveränität, Ethik und Zusammenfassung</h2></div></div>
+<div class="ch"><div class="ico">⚖️</div><div><div class="kap">Lecture 14 · Week 14</div><h2>Law, data sovereignty, ethics and summary</h2></div></div>
 <p>Name legal sources for agricultural data, Classify rights and duties for machine data, Recognise personal reference, Data sovereignty, ethics and the big picture</p>
 <div class="tags"><span>30 slides</span><span>Exam preparation</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl14.html">▶ Open</a></div>

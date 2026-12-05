@@ -1,5 +1,5 @@
 ---
-title: "Lecture 13: Datenarchitekturen und digitale Zwillinge"
+title: "Lecture 13: Data architectures and digital twins"
 lang: en
 format:
   html:

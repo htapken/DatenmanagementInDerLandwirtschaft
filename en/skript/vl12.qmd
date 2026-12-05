@@ -1,5 +1,5 @@
 ---
-title: "Lecture 12: Analyse, maschinelles Lernen und LLMs"
+title: "Lecture 12: Analysis, machine learning and LLMs"
 lang: en
 format:
   html:

@@ -1,5 +1,5 @@
 ---
-title: "Lecture 1: Einführung"
+title: "Lecture 1: Introduction"
 lang: en
 format:
   html:

@@ -1,16 +1,20 @@
 ---
-title: "Recht, Datensouveränität, Ethik und Zusammenfassung"
-subtitle: "Lecture 14 · Prof. Dr. Heiko Tapken"
+title: "Law, data sovereignty, ethics and summary"
+subtitle: "Lecture 14 · Module Data Management in Agriculture"
+author: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"
 lang: en
 format:
   revealjs:
     theme: [default, ../../assets/slides.scss]
-    slide-number: true
-    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    width: 1280
+    height: 720
+    margin: 0
+    slide-number: c
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl14.html) · [Overview](../index.html)"
     scrollable: true
-    smaller: true
     toc: false
     code-line-numbers: false
+    link-external-newwindow: true
   pptx:
     reference-doc: ../../assets/hs-template.pptx
     slide-level: 2

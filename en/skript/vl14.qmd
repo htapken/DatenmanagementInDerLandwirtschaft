@@ -1,5 +1,5 @@
 ---
-title: "Lecture 14: Recht, Datensouveränität, Ethik und Zusammenfassung"
+title: "Lecture 14: Law, data sovereignty, ethics and summary"
 lang: en
 format:
   html:

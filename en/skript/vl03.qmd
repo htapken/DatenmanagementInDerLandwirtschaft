@@ -1,5 +1,5 @@
 ---
-title: "Lecture 3: Geodaten I, Grundlagen"
+title: "Lecture 3: Geodata I, fundamentals"
 lang: en
 format:
   html:
