@@ -1,0 +1,532 @@
+---
+title: "Lecture 3: Geodaten I, Grundlagen"
+lang: en
+---
+
+::: {.callout-tip appearance="minimal"}
+[Slides (Reveal.js)](../folien/vl03.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl03.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Learning objectives
+
+- **Distinguish and transform coordinate systems**: Geographic and projected, EPSG codes, UTM, distortion.
+- **Compute areas and distances correctly**: Which system for which calculation, and how large are the errors?
+- **Classify vector and raster data**: Point, line, polygon and cell grid with cell size, origin and NoData.
+- **Evaluate file formats**: Shapefile, GeoJSON, GeoPackage, GeoTIFF and COG with their limits.
+
+Four learning objectives. All numbers come from the exercise data of Hof Hasetal and were recalculated.
+
+
+### Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **27 min**: Part 1: Reference systems
+- **25 min**: Part 2: Vector and raster
+- **20 min**: Part 3: Formats
+- **10 min**: Wrap-up
+- **Computing with coordinates**: One point in four systems, areas in four systems, errors through mix-ups.
+- **Hands on the data**: Fields as vector, yields as raster, the same data in three file formats.
+- **Join in**: Mini task: assign coordinate pairs to the right system.
+
+Timing. Part 1 is the foundation; part 3 can be shortened if time is short.
+
+
+### Link to lecture 2
+
+- **Recap L 2**: The field record exists as a normalised database. The table schlag has no geometry so far.
+- **Today**: How do you describe the position of a field, and what do coordinate numbers mean at all?
+- **Goal**: Master coordinates, areas and file formats before L 4 asks spatial queries.
+
+Transition from L 2 to the geometries.
+
+
+### Hof Hasetal in space
+
+- **12 fields, 162 ha**: 13.5 ha each, slightly rotated, four crops
+- **Coordinates in metres**: Easting about 435,000, northing about 5,794,000
+- **Question**: How does a program know that 435,000 metres and not degrees is meant?
+
+Twelve fields in EPSG:25832 (UTM 32N), synthetic data. The numbers on the axes are metres. Without the coordinate system this would only be a cloud of numbers.
+
+
+## 1  Reference systems
+
+Part 1: geoid, ellipsoid, datum, projection, EPSG, UTM.
+
+
+### The Earth is not flat: geoid, ellipsoid, datum
+
+- **Geoid**: Surface of equal gravity, roughly sea level. Irregular and describable only numerically.
+- **Ellipsoid**: Mathematical model of the Earth as a flattened sphere, for example GRS80 or WGS 84.
+
+**Datum** (geodetic datum)
+
+Position and orientation of the ellipsoid relative to the Earth. ETRS89 is tied to the Eurasian plate, WGS 84 is global.
+
+ETRS89 and WGS 84 differ in Germany today in the metre range because the plate moves.
+
+Simplified illustration. For GPS evaluations on the farm the difference between WGS 84 and ETRS89 is usually negligible, for surveying it is not.
+
+
+### Geographic or projected?
+
+| Feature | Geographic (spherical coordinates) | Projected (map coordinates) |
+|---|---|---|
+| Unit | degrees | Metres |
+| Example | 52,2799° N, 8,0472° E | 434,999 m east, 5,792,598 m north |
+| Areas, distances | not directly computable | directly computable, with distortion |
+| Typical use | GPS, GeoJSON, web APIs | official data, measurements, analysis |
+| EPSG code | 4326 | 25832, 3035, 3857 |
+
+- Computing in degrees is one of the most frequent sources of error with geodata.
+
+Rule of thumb: display and exchange in degrees, compute in metres.
+
+
+### Projections: distortion is unavoidable
+
+- **Conformal**: Shapes are preserved locally, areas are not. Examples: Web Mercator, UTM.
+- **Equal-area**: Areas are right, shapes distort. Example: LAEA Europe (EPSG:3035), suitable for area statistics.
+- **Equidistant**: Only along certain lines. Rarely relevant for farms.
+
+Every projection is a compromise. You choose the one whose distortion is uncritical for the task.
+
+A spherical surface cannot be mapped onto the plane without distortion. UTM is a transverse Mercator with scale factor 0.9996 at the central meridian.
+
+
+### Important coordinate systems (EPSG)
+
+| EPSG | Name | Unit | Use |
+|---|---|---|---|
+| 4326 | WGS 84 | degrees | GPS, GeoJSON, web APIs |
+| 25832 | ETRS89 / UTM zone 32N | m | official data in western Germany |
+| 25833 | ETRS89 / UTM zone 33N | m | official data in eastern Germany |
+| 3035 | ETRS89-extended / LAEA Europe | m | equal-area analyses in Europe |
+| 3857 | Web Mercator | m | map tiles, not for measurements |
+
+Rule: never compute areas and distances in EPSG:4326 and never in EPSG:3857.
+
+EPSG codes are the unambiguous short names of the systems.
+
+
+### UTM: zones and central meridians
+
+- **Zone 32**: 6° to 12° E, central meridian 9° E: Osnabrück, Cologne, Hamburg, Munich
+- **Zone 33**: 12° to 18° E: Berlin, Dresden
+- **Caution**: Some data carry the zone number in the easting: 32435000 instead of 435000.
+
+UTM divides the Earth into strips 6° wide. Germany lies mostly in zones 32 and 33. Osnabrück (8.05° E) lies in zone 32, Berlin (13.4° E) in zone 33. On the central meridian the scale factor is 0.9996. Official data sometimes put the zone number before the easting (32 435000).
+
+
+### One point in four coordinate systems
+
+- Release
+
+```python
+from pyproj import Transformer
+for epsg in (4326, 25832, 3857, 3035):
+    t = Transformer.from_crs(4326, epsg, always_xy=True)
+    print(epsg, t.transform(8.0472, 52.2799))
+```
+
+| EPSG | x / longitude | y / latitude |
+|---|---|---|
+| 4326 | 8,0472 | 52,2799 |
+| 25832 | 434.999,2 | 5.792.597,8 |
+| 3857 | 895.810,2 | 6.850.894,1 |
+| 3035 | 4.187.741,0 | 3.242.931,2 |
+
+Remember: the same object, four number pairs. Without the system, numbers cannot be interpreted.
+
+The point Osnabrück Cathedral (52.2799° N, 8.0472° E). Run in the container with pyproj. always_xy forces the order longitude, latitude.
+
+
+### Web Mercator inflates areas
+
+|  | Area factor |
+|---|---|
+| 0° | 1 |
+| 10° | 1.03 |
+| 20° | 1.13 |
+| 30° | 1.33 |
+| 40° | 1.7 |
+| 50° | 2.42 |
+| 60° | 4 |
+| 70° | 8.55 |
+
+- **× 1,33**: at 30° latitude
+- **× 2,67**: at Osnabrück, 52.3° N
+- **× 8,55**: at 70° latitude
+
+Geographic latitude on the x axis, area factor 1 / cos² of the latitude on the y axis.
+
+The area factor of Web Mercator is 1 / cos² of the latitude. At Osnabrück (52.3° N) it is 2.67, at 60° N 4, at 70° N 8.55. The same holds for distances with the factor 1 / cos. That is why the area of field 1 in EPSG:3857 comes out as 36.06 ha instead of 13.5 ha.
+
+
+### Area of field 1 in different systems
+
+| Reference system | Area | Assessment |
+|---|---|---|
+| EPSG:25832 (UTM 32N) | 13.500 ha | Grid area, entirely sufficient for fields |
+| EPSG:3035 (LAEA) | 13.509 ha | equal-area, reference |
+| Geodetic (GRS80) | 13.509 ha | Calculation on the ellipsoid |
+| EPSG:3857 (Web Mercator) | 36.06 ha | wrong, factor 2.67 |
+| EPSG:4326 (degrees) | 1.8 · 10⁻⁵ degrees² | meaningless |
+
+For fields UTM is enough. For Europe or subsidy applications across several zones EPSG:3035 is suitable.
+
+Values from exercise 2. UTM and equal-area area differ by less than 0.1 percent.
+
+
+### Axis order: longitude or latitude first?
+
+```python
+from pyproj import Geod
+richtig = (8.05, 52.28)   # Länge, Breite
+falsch  = (52.28, 8.05)   # vertauscht
+geod = Geod(ellps="WGS84")
+_, _, d = geod.inv(*richtig, *falsch)
+print(round(d / 1000))   # 6331
+```
+
+- **Result**: 6,331 km distance between the points
+- **GeoJSON, Shapely**: x, y = longitude, latitude
+- **GPS display**: often latitude, longitude
+
+Rule: always set the order explicitly (always_xy=True) and check with a known point.
+
+Swapped coordinates move the point by over 6,000 km. Computed in the container. GeoJSON, Shapely and PROJ with always_xy use longitude, latitude (x, y). The EPSG standard for 4326 and many GPS displays name latitude first.
+
+
+## 2  Vector and raster data
+
+Part 2: two basic models for geodata.
+
+
+### Vector data: point, line, polygon
+
+- **Point**: Soil sample, sensor, barn
+- **Line**: Wheel track, water course, path
+- **Polygon**: Field, protected area, soil
+
+Remember: vector suits objects with clear boundaries. There are also multi variants (MultiPolygon) for objects of several parts.
+
+Vector data describe discrete objects by coordinates. The types follow the Simple Features standard (OGC). Every object has attributes.
+
+
+### Geometry in Python: a field as a Shapely object
+
+- Release
+
+```python
+import geopandas as gpd
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+g = s.geometry.iloc[0]          # Schlag 1
+print(g.geom_type, len(g.exterior.coords))
+print(g.area, g.length)
+print(g.centroid.coords[0])
+print(g.is_valid)
+```
+
+| Expression | Result |
+|---|---|
+| geom_type, coordinates | Polygon, 5 |
+| area (m²) | 135.000 |
+| length (m) | 1.500 |
+| centroid | (435150, 5794225) |
+| is_valid | True |
+
+Unit: area in m² and perimeter in m because the data are in EPSG:25832.
+
+Run with GeoPandas 1.2 and Shapely 2.2. The polygon has five coordinates because the ring is closed (first equals last point).
+
+
+### GeoDataFrame: table with geometry column
+
+| schlag_id | name | crop_2026 | geometry |
+|---|---|---|---|
+| 1 | Field 1 | Winter wheat | POLYGON ((434989 5793993, …)) |
+| 2 | Field 2 | Sugar beet | POLYGON ((435389 5794004, …)) |
+| 3 | Field 3 | Silage maize | POLYGON ((435789 5793997, …)) |
+
+All pandas functions keep working. Spatial ones are added: area, buffer, intersects, to_crs.
+
+Shortened view of the table from hof_hasetal.gpkg. The coordinates are rounded. A GeoDataFrame is a pandas DataFrame with a geometry column and a coordinate system (crs).
+
+
+### Raster data: cells with values
+
+- **Cell size**: e.g. 10 m for Sentinel-2
+- **Origin**: upper left corner in coordinates
+- **NoData**: Value for cells without measurement, e.g. −9999
+- **Bands**: one or more values per cell
+
+A raster is a grid of cells. Georeferencing needs origin (upper left corner), cell size, coordinate system and the NoData value. Examples: satellite image, elevation model, yield map.
+
+
+### Raster from points: yield map with 10 m cells
+
+- **34 × 47 cells**: 1,598 cells, 1,146 with data
+- **28.3 % NoData**: Track spacing 12 m larger than cell 10 m
+- **Ø 3.1 points per cell**: mean yield 83.8 dt/ha
+
+The 3,748 yield points of field 1 were aggregated to a 10 m raster (mean per cell, only points with 20 to 150 dt/ha and at least 1 km/h). 34 × 47 cells, of which 1,146 with data. The white stripes arise because the tracks are 12 m apart, i.e. larger than the cell. In the raster they become NoData cells.
+
+
+### Write and read raster with rasterio
+
+- Release
+
+```python
+import rasterio
+from rasterio.transform import from_origin
+prof = dict(driver="GTiff", height=47, width=34, count=1,
+    dtype="float32", crs="EPSG:25832", nodata=-9999,
+    transform=from_origin(434980, 5794460, 10, 10))
+with rasterio.open("ertrag_10m.tif", "w", **prof) as dst:
+    dst.write(grid, 1)
+with rasterio.open("ertrag_10m.tif") as src:
+    print(src.crs.to_epsg(), src.width, src.height, src.res)
+```
+
+| Property | Value |
+|---|---|
+| CRS | EPSG:25832 |
+| Columns × rows | 34 × 47 |
+| Cell size | 10 × 10 m |
+| Origin (top left) | 434.980 / 5.794.460 |
+| NoData | −9999 |
+
+Georeferencing: from origin and cell size every cell can be assigned to a coordinate.
+
+Run with rasterio. from_origin(west, north, cell width, cell height) sets the upper left corner. The file is only 6.6 KB.
+
+
+### Vector or raster?
+
+| Criterion | Vector | Raster |
+|---|---|---|
+| Model | Objects with boundaries | Grid with cell values |
+| Examples | Field, wheel track, soil sample | Satellite image, elevation model, yield map |
+| Attributes | any number per object | Value per band and cell |
+| Accuracy | by coordinates, continuous | limited by cell size |
+| Storage need | grows with the number of vertices | grows with the number of cells |
+| Typical analysis | Overlay, distance, buffer | Indices, statistics, zonal statistics |
+
+Both models complement each other: field boundaries as vector, satellite image as raster, zonal statistics connects them.
+
+
+### Resolution and cell count: a field of 13.5 ha
+
+| Cell size | Cells per field | Example |
+|---|---|---|
+| 1 m | 135.000 | Drone or elevation model, high resolution |
+| 10 m | 1.350 | Sentinel-2 (visible, near infrared) |
+| 20 m | 337,5 | Sentinel-2 (red-edge bands) |
+| 30 m | 150 | Landsat |
+| 60 m | 37,5 | Sentinel-2 (atmospheric bands) |
+
+Rule of thumb: a field should contain at least a few dozen cells, otherwise edge cells dominate.
+
+Cell count = area / cell area. The values for 20 m and 60 m are computed; a field covers rotated cells only partially.
+
+
+## 3  File formats
+
+Part 3: which format for which purpose?
+
+
+### File formats at a glance
+
+| Format | Type | Assessment |
+|---|---|---|
+| Shapefile | Vector | widespread, but many restrictions (field names 10 characters, several files) |
+| GeoJSON | Vector | simple, always WGS 84, good for web and small data |
+| GeoPackage | Vector and raster | open standard, one file, recommended |
+| GeoTIFF | Raster | Standard for raster data with georeference |
+| Cloud Optimized GeoTIFF (COG) | Raster | Partial access via HTTP, ideal for satellite data |
+
+Exchange with authorities often requires Shapefile or GeoPackage, web applications use GeoJSON.
+
+For new projects GeoPackage is usually the better choice than Shapefile.
+
+
+### Experiment: twelve fields in three formats
+
+|  | File size (KB) |
+|---|---|
+| GeoPackage | 96 |
+| GeoJSON | 4.7 |
+| Shapefile (5 files) | 4.5 |
+
+- **96.0 KB**: GeoPackage, one file
+- **4.7 KB**: GeoJSON, text
+- **4.5 KB**: Shapefile, five files
+
+With twelve objects the fixed SQLite part of the GeoPackage matters; with large data volumes it does not.
+
+Measured in the container: GeoPackage 96.0 KB (SQLite file with minimum size), GeoJSON 4.7 KB (text, WGS 84), Shapefile 4.5 KB (five files). The GeoPackage is larger because SQLite structures and metadata tables are included. With large data the difference becomes relatively smaller; the advantages (indexes, several layers) remain.
+
+
+### Shapefile: one data set, five files
+
+| File | Content | Size |
+|---|---|---|
+| .shp | Geometry | 1,732 bytes |
+| .shx | Index of the geometry | 196 bytes |
+| .dbf | Attributes | 2,278 bytes |
+| .prj | Coordinate system | 403 bytes |
+| .cpg | Character set | 5 bytes |
+
+Field names are shortened: bezeichnung becomes bezeichnun, kultur_2026 becomes kultur_202.
+
+Measured in the container. When copying or sending, one file is often missing. In addition the dBase format shortens field names to 10 characters: bezeichnung becomes bezeichnun, kultur_2026 becomes kultur_202.
+
+
+### GeoJSON: text with longitude first
+
+```json
+{"type": "Feature",
+ "properties": {"schlag_id": 1,
+   "bezeichnung": "Schlag 1",
+   "kultur_2026": "Winterweizen"},
+ "geometry": {"type": "Polygon",
+   "coordinates": [[[8.0514923, 52.2926086],
+                    [8.0510907, 52.2966466], ...]]}}
+```
+
+- **Always WGS 84**: Degrees, not for area computation
+- **Longitude first**: [8.05, 52.29] is Osnabrück
+- **Text format**: readable, good for web, large with many objects
+
+Excerpt from the generated file (coordinates rounded). GeoJSON according to RFC 7946 always uses WGS 84 and the order longitude, latitude. For measurements in metres you must project back.
+
+
+### GeoPackage: one file, several layers
+
+```python
+import pyogrio, geopandas as gpd
+print(pyogrio.list_layers("hof_hasetal.gpkg"))
+# [['schlaege' 'Polygon']]
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+s.to_file("hof.gpkg", layer="gewaesser", driver="GPKG")   # weitere Ebene
+```
+
+- **One file**: no loss of accompanying files
+- **Several layers**: Fields, water, soil together
+- **Open standard**: OGC, read by GIS and Python
+
+Recommendation: GeoPackage as working format, GeoJSON for web, Shapefile only at the request of the other side.
+
+list_layers run in the container. A GeoPackage is a SQLite database. It can contain vector and raster layers as well as attributes, indexes and coordinate system in one file.
+
+
+### Cloud Optimized GeoTIFF (COG)
+
+- **Tiles**: The image is stored in tiles. A section reads only the tiles needed.
+- **Overviews**: Reduced versions (overviews) allow fast zooming.
+- **HTTP range requests**: A program reads only byte ranges from the file on the network without loading it entirely.
+
+This lets you read a field from a satellite scene without loading the whole scene.
+
+Concept slide. Sentinel-2 data in public catalogues are often available as COG. Details in L 8 with STAC.
+
+
+## 4  Typical mistakes and practice
+
+Part 4: error patterns, mini task and tools.
+
+
+### Typical mistakes and their consequences
+
+| Mistake | Consequence in the example | Countermeasure |
+|---|---|---|
+| No CRS in the file | Numbers not interpretable | Check CRS (s.crs), set on import |
+| Area in EPSG:4326 | 1.8 · 10⁻⁵ degrees² instead of 13.5 ha | first to_crs(25832) |
+| Area in EPSG:3857 | 36.06 ha instead of 13.5 ha (× 2.67) | Use UTM or EPSG:3035 |
+| Longitude and latitude swapped | Point 6,331 km off | always_xy=True, control point |
+| Shapefile instead of GeoPackage | Field names shortened to 10 characters | Use GeoPackage |
+| Invalid geometry | Area 0 instead of 50 | Check is_valid, make_valid |
+
+All numbers come from the examples of this lecture.
+
+
+### Invalid geometry: the bow tie
+
+- **Before**: is_valid = False, area = 0.0
+- **After**: MultiPolygon, area = 50.0
+- **Practice**: Self-intersections arise when digitising fields by hand
+
+A polygon whose boundary intersects itself is invalid. is_valid returns False, the area is computed as 0 (the two triangles cancel in sign). make_valid splits it into a MultiPolygon with two triangles and 50 area units. Results from exercise 2.
+
+
+### Mini task: recognise the coordinate system
+
+| Coordinate pair | Which system? | Justification |
+|---|---|---|
+| 8,05 / 52,29 | ? | ? |
+| 435.000 / 5.794.000 | ? | ? |
+| 895.810 / 6.850.894 | ? | ? |
+| 32 435000 / 5794000 | ? | ? |
+
+Task: assign and justify. Tip: magnitude and unit reveal the system.
+
+Groups of two, 5 minutes. Solution: 1 EPSG:4326, degrees, longitude/latitude of Osnabrück. 2 EPSG:25832, metres, easting around 435,000 fits zone 32 in western Germany. 3 EPSG:3857, values around 900,000 and 6.85 million correspond to Web Mercator at Osnabrück. 4 EPSG:25832 with zone number 32 before the easting (common notation in official data).
+
+
+### Toolbox for geodata
+
+| Tool | Purpose | Example |
+|---|---|---|
+| pyproj | Coordinate transformation | Transformer.from_crs(4326, 25832) |
+| Shapely | Geometries and operations | g.buffer(20), g.area |
+| GeoPandas | Tables with geometry | read_file, to_crs, to_file |
+| rasterio | Read and write raster data | rasterio.open(...) |
+| GDAL / ogr2ogr | Conversion via command line | ogr2ogr -t_srs EPSG:4326 out.geojson in.gpkg |
+
+- Exercise 2 uses pyproj, Shapely and GeoPandas.
+
+All tools are freely available and build on GDAL, GEOS and PROJ.
+
+
+### Key sentences
+
+- A geodata set without a coordinate system is only a cloud of numbers.
+- You may display in any system, but compute only in a metric one.
+- GeoPackage is usually the better choice than Shapefile for new projects.
+
+Three sentences to take away.
+
+
+### Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 4: Geodata II
+- Spatial queries, overlay, PostGIS
+- Exercise 2: load geodata, transform, compute areas
+
+**1. What happens if you call .area on a GeoDataFrame in EPSG:4326?**
+
+- 2. Why is UTM unsuitable for large areas across several zones, and what is the alternative?
+- 3. What advantages does a COG offer over an ordinary GeoTIFF?
+
+Transition: with the fundamentals we can now ask spatial questions.
+
+
+### Literature and sources
+
+**Books**
+
+- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
+- Dorman, M.; Graser, A.; Nowosad, J.; Lovelace, R.: Geocomputation with Python (online).
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+
+**Documentation**
+
+- pyproj, Shapely, GeoPandas, rasterio: official documentation.
+- epsg.io and the EPSG registry for coordinate systems.
+- RFC 7946 (GeoJSON), OGC GeoPackage Encoding Standard.

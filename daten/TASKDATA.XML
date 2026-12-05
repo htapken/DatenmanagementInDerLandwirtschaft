@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ISO11783_TaskData VersionMajor="4" VersionMinor="0" ManagementSoftwareManufacturer="Uebungsdaten" ManagementSoftwareVersion="1.0" DataTransferOrigin="1">
+  <CTR A="CTR1" B="Hof Hasetal GbR" />
+  <FRM A="FRM1" B="Hof Hasetal" />
+  <PFD A="PFD1" C="Schlag 1" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29260862" D="8.05149235" />
+        <PNT A="2" C="52.29664664" D="8.05109068" />
+        <PNT A="2" C="52.29648236" D="8.04669999" />
+        <PNT A="2" C="52.29244436" D="8.04710205" />
+        <PNT A="2" C="52.29260862" D="8.05149235" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD2" C="Schlag 2" D="134999" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29257303" D="8.05716774" />
+        <PNT A="2" C="52.29661854" D="8.05715222" />
+        <PNT A="2" C="52.29661211" D="8.05275337" />
+        <PNT A="2" C="52.29256660" D="8.05276929" />
+        <PNT A="2" C="52.29257303" D="8.05716774" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD3" C="Schlag 3" D="134999" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29272414" D="8.06326703" />
+        <PNT A="2" C="52.29675814" D="8.06276919" />
+        <PNT A="2" C="52.29655454" D="8.05838286" />
+        <PNT A="2" C="52.29252057" D="8.05888111" />
+        <PNT A="2" C="52.29272414" D="8.06326703" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD4" C="Schlag 4" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29272915" D="8.06904234" />
+        <PNT A="2" C="52.29677015" D="8.06873034" />
+        <PNT A="2" C="52.29664253" D="8.06433639" />
+        <PNT A="2" C="52.29260154" D="8.06464879" />
+        <PNT A="2" C="52.29272915" D="8.06904234" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD5" C="Schlag 5" D="134999" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29748233" D="8.05099401" />
+        <PNT A="2" C="52.30152111" D="8.05137472" />
+        <PNT A="2" C="52.30167664" D="8.04698269" />
+        <PNT A="2" C="52.29763785" D="8.04660237" />
+        <PNT A="2" C="52.29748233" D="8.05099401" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD6" C="Schlag 6" D="134999" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29774247" D="8.05735929" />
+        <PNT A="2" C="52.30176935" D="8.05672656" />
+        <PNT A="2" C="52.30151065" D="8.05234748" />
+        <PNT A="2" C="52.29748379" D="8.05298060" />
+        <PNT A="2" C="52.29774247" D="8.05735929" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD7" C="Schlag 7" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29773296" D="8.06310733" />
+        <PNT A="2" C="52.30177156" D="8.06272140" />
+        <PNT A="2" C="52.30161374" D="8.05832957" />
+        <PNT A="2" C="52.29757516" D="8.05871590" />
+        <PNT A="2" C="52.29773296" D="8.06310733" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD8" C="Schlag 8" D="134999" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.29778573" D="8.06898591" />
+        <PNT A="2" C="52.30182328" D="8.06857186" />
+        <PNT A="2" C="52.30165397" D="8.06418115" />
+        <PNT A="2" C="52.29761643" D="8.06459560" />
+        <PNT A="2" C="52.29778573" D="8.06898591" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD9" C="Schlag 9" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.30252364" D="8.05090662" />
+        <PNT A="2" C="52.30656373" D="8.05124832" />
+        <PNT A="2" C="52.30670330" D="8.04685436" />
+        <PNT A="2" C="52.30266320" D="8.04651305" />
+        <PNT A="2" C="52.30252364" D="8.05090662" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD10" C="Schlag 10" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.30264375" D="8.05696051" />
+        <PNT A="2" C="52.30668922" D="8.05693170" />
+        <PNT A="2" C="52.30667737" D="8.05253188" />
+        <PNT A="2" C="52.30263189" D="8.05256109" />
+        <PNT A="2" C="52.30264375" D="8.05696051" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD11" C="Schlag 11" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.30267178" D="8.06278006" />
+        <PNT A="2" C="52.30671711" D="8.06284346" />
+        <PNT A="2" C="52.30674293" D="8.05844379" />
+        <PNT A="2" C="52.30269760" D="8.05838079" />
+        <PNT A="2" C="52.30267178" D="8.06278006" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <PFD A="PFD12" C="Schlag 12" D="135000" E="CTR1" F="FRM1">
+    <PLN A="1">
+      <LSG A="1">
+        <PNT A="2" C="52.30285649" D="8.06895707" />
+        <PNT A="2" C="52.30688659" D="8.06838135" />
+        <PNT A="2" C="52.30665122" D="8.06399826" />
+        <PNT A="2" C="52.30262114" D="8.06457437" />
+        <PNT A="2" C="52.30285649" D="8.06895707" />
+      </LSG>
+    </PLN>
+  </PFD>
+  <TSK A="TSK1" B="Duengung Schlag 1" C="CTR1" D="FRM1" E="PFD1" G="4" />
+  <TSK A="TSK2" B="Duengung Schlag 2" C="CTR1" D="FRM1" E="PFD2" G="4" />
+  <TSK A="TSK3" B="Duengung Schlag 3" C="CTR1" D="FRM1" E="PFD3" G="4" />
+  <TSK A="TSK4" B="Duengung Schlag 4" C="CTR1" D="FRM1" E="PFD4" G="4" />
+  <TSK A="TSK5" B="Duengung Schlag 5" C="CTR1" D="FRM1" E="PFD5" G="4" />
+  <TSK A="TSK6" B="Duengung Schlag 6" C="CTR1" D="FRM1" E="PFD6" G="4" />
+  <TSK A="TSK7" B="Duengung Schlag 7" C="CTR1" D="FRM1" E="PFD7" G="4" />
+  <TSK A="TSK8" B="Duengung Schlag 8" C="CTR1" D="FRM1" E="PFD8" G="4" />
+  <TSK A="TSK9" B="Duengung Schlag 9" C="CTR1" D="FRM1" E="PFD9" G="4" />
+  <TSK A="TSK10" B="Duengung Schlag 10" C="CTR1" D="FRM1" E="PFD10" G="4" />
+  <TSK A="TSK11" B="Duengung Schlag 11" C="CTR1" D="FRM1" E="PFD11" G="4" />
+  <TSK A="TSK12" B="Duengung Schlag 12" C="CTR1" D="FRM1" E="PFD12" G="4" />
+</ISO11783_TaskData>

@@ -1,0 +1,12 @@
+---
+title: "AI-Tutor"
+lang: de
+toc: false
+---
+
+Der AI-Tutor beantwortet Fragen zum Kurs und hilft bei den Übungen – **sokratisch, ohne fertige Lösungen**. Er sucht passende Stellen im Skript und in den Aufgabenblättern und gibt sie dem Sprachmodell als Kontext mit. Sie benötigen einen eigenen Anthropic-API-Schlüssel.
+
+```{=html}
+<div id="tutor-root" data-lang="de" data-base=".."></div>
+<script src="../assets/tutor.js"></script>
+```

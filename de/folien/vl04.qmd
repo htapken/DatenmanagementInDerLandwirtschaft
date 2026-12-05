@@ -1,0 +1,759 @@
+---
+title: "Geodaten II, Verarbeitung"
+subtitle: "Vorlesung 4 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Räumliche Beziehungen prüfen**: Schneiden, berühren, enthalten, Abstand: in GeoPandas und in PostGIS.
+- **Geometrien verarbeiten**: Puffer, Verschneidung, Vereinigung und räumlicher Verbund.
+- **PostGIS einsetzen**: Geometriespalten, Raumindex, Nächster-Nachbar-Abfragen und Pläne lesen.
+- **Raster und Vektor verbinden**: Zonalstatistik und Hangneigung, dazu amtliche Geodatenquellen.
+
+::: notes
+Vier Lernziele. Alle Ergebnisse wurden mit GeoPandas 1.2 und PostgreSQL 16 mit PostGIS 3.4 im Container berechnet.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **22 min**: Teil 1: Beziehungen
+- **25 min**: Teil 2: Operationen
+- **25 min**: Teil 3: PostGIS
+- **10 min**: Abschluss
+- **Fragen stellen**: Zuerst die fachliche Frage, dann das passende Prädikat oder die passende Operation.
+- **Gleiche Aufgabe, zwei Werkzeuge**: Jedes Beispiel in GeoPandas und in PostGIS. Beide liefern dieselben Zahlen.
+- **Mitmachen**: Mini-Aufgabe: Schläge in lehmigem Sand finden
+
+::: notes
+Zeitplan. Teil 4 (Raster und amtliche Daten) kommt am Ende und kann bei Zeitnot gekürzt werden.
+:::
+
+
+## Anknüpfung an Vorlesung 3
+
+- **Rückblick VL 3**: Koordinatensysteme, Vektor und Raster, Dateiformate. Flächen rechnet man in einem metrischen System.
+
+**Heute**
+
+Mit sicherem Koordinatensystem räumliche Fragen beantworten und die Antworten in Datenbank und Python berechnen.
+
+- **Ziel**: Übung 3: PostGIS-Abfragen, Verschneidung und Raumindex selbst messen.
+
+::: notes
+Überleitung: Alle Daten liegen in EPSG:25832.
+:::
+
+
+## Fragen, die ein Betrieb räumlich stellt
+
+- **Liegt der Schlag im Schutzgebiet?**: Auflagen, Abstände, Förderbedingungen.
+- **Welcher Boden liegt unter dem Schlag?**: Zonen, Düngebedarf, Bodenanteile.
+- **Wie nah ist das Gewässer?**: Abstandsauflagen für Dünger und Pflanzenschutz.
+- **Wie steil ist der Schlag?**: Erosionsgefahr, Befahrbarkeit, Teilflächen.
+
+Jede dieser Fragen wird zu einem Prädikat oder einer Operation, die wir heute am Hof Hasetal rechnen.
+
+::: notes
+Vier typische Fragen. Jede wird in dieser Vorlesung mit Zahlen beantwortet.
+:::
+
+
+# 1  Räumliche Beziehungen
+
+::: notes
+Teil 1: Prädikate. Sie liefern wahr oder falsch.
+:::
+
+
+## Prädikate: sechs Lagebeziehungen
+
+- **intersects**: wahr, sobald es einen gemeinsamen Punkt gibt
+- **touches**: nur Ränder berühren sich
+- **overlaps**: Flächen überlappen teilweise
+- **within, contains**: vollständig innen oder außen
+
+::: notes
+Sechs Konfigurationen zweier Rechtecke A und B. Unter jedem Bild stehen die Prädikate, die wahr sind (mit Shapely berechnet). Intersects ist die weiteste Beziehung: Es gilt bei Berührung, Überlappung, Enthaltensein und Gleichheit, nur nicht bei disjunkten Geometrien.
+:::
+
+
+## Prädikate in GeoPandas und PostGIS
+
+| Frage | GeoPandas | PostGIS |
+|---|---|---|
+| Gibt es einen gemeinsamen Punkt? | intersects | ST_Intersects |
+| Liegt A vollständig in B? | within | ST_Within |
+| Berühren sich nur die Ränder? | touches | ST_Touches |
+| Überlappen sich die Flächen? | overlaps | ST_Overlaps |
+| Sind sie getrennt? | disjoint | ST_Disjoint |
+
+Prädikate liefern wahr oder falsch, Operationen liefern neue Geometrien.
+
+::: notes
+Die Prädikate sind in beiden Werkzeugen dieselben. PostGIS wendet sie auf Spalten an und kann einen Raumindex nutzen.
+:::
+
+
+## Beispiel: Welche Schläge schneiden den Bach?
+
+- Ausgabe
+
+```python
+import geopandas as gpd
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+bach = gpd.read_file("hof.gpkg", layer="gewaesser")
+treffer = s[s.intersects(bach.geometry.iloc[0])]
+print(treffer["schlag_id"].tolist())   # [1, 2, 7, 8]
+```
+
+| Schlag | schneidet Bach? |
+|---|---|
+| 1 | ja |
+| 2 | ja |
+| 6 | nein (13 m Abstand) |
+| 7 | ja |
+| 8 | ja |
+
+Ergebnis: Vier von zwölf Schlägen schneiden den Bach. Mit einem Puffer von 20 m kommt Schlag 6 hinzu.
+
+::: notes
+Der Haseufer-Bach ist 1.857 m lang und quert die Schläge 1, 2, 7 und 8. Schlag 6 liegt nur 13 m entfernt und wird nicht geschnitten.
+:::
+
+
+## Der Bach und sein 20-m-Puffer
+
+- **4 Schläge**: schneiden den Bach: 1, 2, 7, 8
+- **5 Schläge**: schneiden den 20-m-Puffer: zusätzlich Schlag 6
+- **Puffer 7,55 ha**: Bachlänge 1.857 m × 40 m Breite
+
+::: notes
+Karte der Schläge mit Bach (blau) und 20-m-Puffer. Gelb markiert sind die vier Schläge, die den Bach schneiden. Schlag 6 wird nur vom Puffer berührt (0,01 ha). Der Puffer ist 7,55 ha groß, der Bach 1.857 m lang.
+:::
+
+
+## Berühren ist nicht Überlappen
+
+- Ausgabe
+
+```python
+from shapely.geometry import box
+q1 = box(0, 0, 100, 100)
+q2 = box(100, 0, 200, 100)      # teilt eine Kante
+print(q1.intersects(q2), q1.touches(q2), q1.overlaps(q2))
+print(q1.intersection(q2).geom_type, q1.intersection(q2).area)
+```
+
+| Prädikat | Ergebnis |
+|---|---|
+| intersects | True |
+| touches | True |
+| overlaps | False |
+| Schnitt | Linie, Fläche 0 |
+
+Praxis: Bei Flächenanteilen reine Berührungen mit HAVING SUM(area) > 1 oder einem Flächenfilter ausschließen.
+
+::: notes
+Zwei Quadrate teilen eine Kante. Ausgabe: True True False, dann LineString 0.0. Der Schnitt ist eine Linie ohne Fläche. In PostGIS ergibt SUM(ST_Area(ST_Intersection(...))) für solche Paare 0.
+:::
+
+
+# 2  Geometrien verarbeiten
+
+::: notes
+Teil 2: Puffer, Verschneidung, Vereinigung, Abstand, Verbund.
+:::
+
+
+## Puffer: Gewässerrandstreifen berechnen
+
+- Ausgabe
+
+```python
+buf = bach.buffer(20).iloc[0]
+bufgdf = gpd.GeoDataFrame(geometry=[buf], crs=25832)
+rs = gpd.overlay(s, bufgdf, how="intersection")
+rs["ha"] = (rs.area / 10_000).round(2)
+print(rs[["schlag_id", "ha"]])
+```
+
+| Schlag | ha im Streifen |
+|---|---|
+| 1 | 1,23 |
+| 2 | 0,38 |
+| 6 | 0,01 |
+| 7 | 1,29 |
+| 8 | 1,23 |
+
+Einheit: buffer(20) bedeutet 20 Meter nur in einem metrischen System. In EPSG:4326 wären es 20 Grad.
+
+::: notes
+Fläche der Schläge im 20-m-Randstreifen um den Bach (Übung 3 mit PostGIS liefert dieselben Werte). Puffer arbeitet in den Einheiten des Koordinatensystems, hier Meter.
+:::
+
+
+## Verschneidung: Boden unter dem Schlag
+
+- Ausgabe
+
+```python
+boden = gpd.read_file("boden.gpkg")
+ov = gpd.overlay(s, boden, how="intersection")
+ov["ha"] = ov.area / 10_000
+print(ov[ov.schlag_id == 2][["bodenart", "ha"]])
+```
+
+| bodenart | ha |
+|---|---|
+| Sand | 6,75 |
+| lehmiger Sand | 6,75 |
+
+Ergebnis: Aus einem Schlag werden zwei Teilflächen mit je einer Bodenart. Diese Teilflächen sind die Grundlage für Zonen und Düngung.
+
+::: notes
+overlay schneidet beide Ebenen und übernimmt die Attribute beider Seiten. Schlag 2 liegt auf der Grenze zwischen Sand und lehmigem Sand, die Bodengrenze halbiert ihn.
+:::
+
+
+## Karte: Bodenarten unter den Schlägen
+
+- **Sand**: Schläge 1, 5, 9 vollständig
+- **lehmiger Sand**: Schläge 3, 7, 11 vollständig
+- **Lehm**: Schläge 4, 8, 12 vollständig
+- **Grenzschläge**: 2, 6, 10 je zur Hälfte Sand und lehmiger Sand
+
+::: notes
+Synthetische Bodenkarte (drei senkrechte Streifen) mit den Schlägen. Die Schläge 2, 6 und 10 liegen auf der Grenze zwischen Sand und lehmigem Sand und werden halbiert. Alle anderen Schläge liegen ganz in einer Bodenart.
+:::
+
+
+## Bodenanteile je Schlag
+
+|  | Sand | lehmiger Sand | Lehm |
+|---|---|---|---|
+| S1 | 13.5 | 0 | 0 |
+| S2 | 6.75 | 6.75 | 0 |
+| S3 | 0 | 13.5 | 0 |
+| S4 | 0 | 0 | 13.5 |
+| S5 | 13.5 | 0 | 0 |
+| S6 | 6.75 | 6.75 | 0 |
+| S7 | 0 | 13.5 | 0 |
+| S8 | 0 | 0 | 13.5 |
+| S9 | 13.5 | 0 | 0 |
+| S10 | 6.75 | 6.75 | 0 |
+| S11 | 0 | 13.5 | 0 |
+| S12 | 0 | 0 | 13.5 |
+
+Je Schlag 13,5 ha. Drei Schläge sind gemischt, neun liegen vollständig in einer Bodenart.
+
+::: notes
+Gestapelte Säulen: Fläche je Bodenart und Schlag in ha. Schläge 2, 6 und 10 sind gemischt (6,75 ha Sand und 6,75 ha lehmiger Sand). Werte aus overlay und aus PostGIS identisch (Übung 3).
+:::
+
+
+## Vereinigung: Flächen je Kultur zusammenfassen
+
+- Ausgabe
+
+```python
+dis = s.dissolve(by="kultur_2026",
+                aggfunc={"schlag_id": "count"})
+dis["ha"] = (dis.area / 10_000).round(2)
+print(dis[["schlag_id", "ha"]])
+```
+
+| kultur_2026 | Schläge | ha |
+|---|---|---|
+| Grünland | 3 | 40,5 |
+| Silomais | 3 | 40,5 |
+| Winterweizen | 3 | 40,5 |
+| Zuckerrüben | 3 | 40,5 |
+
+Anwendung: Flächen je Kultur melden, Kulturartenkarten zeichnen, Fruchtfolgen auswerten.
+
+::: notes
+dissolve fasst Schläge gleicher Kultur zu einer Geometrie zusammen. Da die Schläge nicht aneinandergrenzen, entsteht je Kultur ein MultiPolygon aus drei Teilen.
+:::
+
+
+## Abstand zum Bach je Schlag
+
+|  | Abstand (m) |
+|---|---|
+| Schlag 9 | 687 |
+| Schlag 10 | 510 |
+| Schlag 11 | 375 |
+| Schlag 4 | 298 |
+| Schlag 12 | 273 |
+| Schlag 5 | 153 |
+| Schlag 3 | 137 |
+| Schlag 6 | 13 |
+| Schlag 8 | 0 |
+| Schlag 7 | 0 |
+| Schlag 2 | 0 |
+| Schlag 1 | 0 |
+
+- **0 m**: Schläge 1, 2, 7, 8
+- **13 m**: Schlag 6, knapp außerhalb
+- **687 m**: Schlag 9, am weitesten
+
+::: notes
+Abstand der Schläge zum Bach in Metern (distance). Vier Schläge haben Abstand 0, weil der Bach sie quert. Schlag 6 liegt 13 m entfernt, Schlag 9 mit 687 m am weitesten. Übung 3 berechnet dasselbe mit ST_Distance und dem KNN-Operator.
+:::
+
+
+## Kennwerte von Schlag 1: Zentroid, Hülle, Box
+
+| Ausdruck | Bedeutung | Wert für Schlag 1 |
+|---|---|---|
+| centroid | Schwerpunkt der Fläche | (435.150 / 5.794.225) |
+| bounds | Hüllrechteck (minx, miny, maxx, maxy) | 434.989 / 5.793.993 / 435.311 / 5.794.457 |
+| buffer(20).area | Fläche mit 20 m Rand | 16,63 ha |
+| buffer(−15).area | Fläche ohne 15 m Rand | 11,34 ha |
+| convex_hull.area | konvexe Hülle | 13,5 ha (Rechteck) |
+
+Negativer Puffer: ein Schlag ohne Randzone, nützlich für die Bereinigung von Ertragsdaten.
+
+::: notes
+Kennwerte aus GeoPandas, Schlag 1 (13,5 ha). Der negative Puffer entfernt den Randbereich: So werden Randeffekte bei Ertragsdaten ausgeschlossen (Übung 8).
+:::
+
+
+## Räumlicher Verbund: Proben den Schlägen zuordnen
+
+- **43 im Schlag**: 17 außerhalb, rote Kreuze
+- **Je Schlag 1 bis 6**: Schlag 9: 6 Proben, Schlag 12: 1 Probe
+- **sjoin**: left join über within
+
+::: notes
+Sechzig zufällige Beispielpunkte (Seed 7). sjoin mit predicate=within weist jedem Punkt den Schlag zu. 43 Proben liegen in Schlägen, 17 dazwischen. Die Verteilung auf die Schläge ist ungleich: Schlag 9 hat sechs Proben, Schlag 12 nur eine. Alle Zahlen im Container berechnet.
+:::
+
+
+## sjoin: Punkte und Polygone verbinden
+
+- Ausgabe
+
+```python
+j = gpd.sjoin(pts, s[["schlag_id", "geometry"]],
+               how="left", predicate="within")
+print(j["schlag_id"].notna().sum(),
+      j["schlag_id"].isna().sum())     # 43 17
+print(j.groupby("schlag_id").size().to_dict())
+```
+
+| Schlag | Proben |
+|---|---|
+| 1 | 2 |
+| 2 | 5 |
+| 9 | 6 |
+| 12 | 1 |
+| alle 12 zusammen | 43 |
+
+Praxis: Proben ohne Schlag sind ein Qualitätsbefund: falsche Koordinate oder Probe am Rand?
+
+::: notes
+left join behält alle 60 Punkte. Punkte außerhalb aller Schläge erhalten NaN. Ein inner join würde sie verwerfen. Verteilung der 43 Proben auf die Schläge 1 bis 12 (Schlag 12 hat nur eine).
+:::
+
+
+# 3  PostGIS
+
+::: notes
+Teil 3: Räumliche Datenbank mit Raumindex.
+:::
+
+
+## PostGIS: räumliche Erweiterung für PostgreSQL
+
+- **Geometrietypen**: geometry und geography mit Typ und SRID im Schema, zum Beispiel geometry(Polygon, 25832).
+- **Funktionen**: Mehr als 300 Funktionen mit Präfix ST_: ST_Intersects, ST_Buffer, ST_Area, ST_Distance.
+- **Raumindex**: GIST-Index auf Hüllrechtecken macht räumliche Verbunde bei großen Tabellen schnell.
+- Getestet mit PostgreSQL 16 und PostGIS 3.4.
+
+::: notes
+Die Funktionsanzahl ist grob (PostGIS dokumentiert mehrere hundert Funktionen). Die Beispiele laufen im Container mit PostGIS 3.4.2.
+:::
+
+
+## Geometrie im Schema: Fehler werden abgewiesen
+
+| Eingabe | Meldung von PostGIS |
+|---|---|
+| Polygon mit SRID 4326 in Spalte geometry(Polygon, 25832) | Geometry SRID (4326) does not match column SRID (25832) |
+| Punkt in Spalte geometry(Polygon, 25832) | Geometry type (Point) does not match column type (Polygon) |
+| ST_Intersects mit Polygon (25832) und Punkt (4326) | Operation on mixed SRID geometries (Polygon, 25832) != (Point, 4326) |
+
+Typ und SRID gehören ins Schema: Die Datenbank prüft sie bei jedem Insert.
+
+::: notes
+Meldungen im Container ausgeführt. Typ und SRID im Schema schützen vor falschen Geometrien.
+:::
+
+
+## Daten laden: GeoPandas oder ogr2ogr
+
+```sql
+# Python (in Übung 3 genutzt)
+s.rename_geometry("geom").to_postgis(
+    "tmp_schlag", engine, if_exists="replace")
+-- SQL: Geometrie in bestehende Tabelle übernehmen
+ALTER TABLE schlag
+  ADD COLUMN geom geometry(Polygon, 25832);
+UPDATE schlag SET geom = t.geom
+FROM tmp_schlag t
+WHERE t.schlag_id = schlag.schlag_id;
+```
+
+- **to_postgis**: schreibt einen GeoDataFrame in eine Tabelle
+- **UPDATE ... FROM**: übernimmt die Geometrie per Schlüssel
+- **Anschließend**: GIST-Index anlegen
+
+::: notes
+Vorgehen aus Übung 3. Alternativ lädt das Kommandozeilenwerkzeug ogr2ogr aus GDAL Dateien direkt in PostGIS (nicht im Kurs ausgeführt).
+:::
+
+
+## Bodenanteile in SQL
+
+- Ausgabe
+
+```sql
+SELECT s.bezeichnung, b.bodenart,
+  ROUND((SUM(ST_Area(
+    ST_Intersection(s.geom, b.geom))) / 10000)
+    ::numeric, 2) AS ha
+FROM schlag s
+JOIN boden b ON ST_Intersects(s.geom, b.geom)
+GROUP BY s.schlag_id, s.bezeichnung, b.bodenart
+HAVING SUM(ST_Area(
+  ST_Intersection(s.geom, b.geom))) > 1
+ORDER BY s.schlag_id, ha DESC;
+```
+
+| bezeichnung | bodenart | ha |
+|---|---|---|
+| Schlag 2 | Sand | 6,75 |
+| Schlag 2 | lehmiger Sand | 6,75 |
+| Schlag 3 | lehmiger Sand | 13,50 |
+
+Vergleich: Dieselben Zahlen wie bei overlay in GeoPandas (6,75 und 6,75 für Schlag 2).
+
+::: notes
+Ergebnis für die Schläge 2 und 3 (Auszug aus der Gesamtausgabe). HAVING > 1 entfernt reine Berührungen mit Fläche 0.
+:::
+
+
+## Randstreifen in SQL
+
+- Ausgabe
+
+```sql
+WITH streifen AS (
+  SELECT ST_Buffer(ST_Union(geom), 20) AS geom
+  FROM gewaesser
+)
+SELECT s.bezeichnung,
+  ROUND((ST_Area(ST_Intersection(s.geom, st.geom))
+    / 10000)::numeric, 2) AS ha_im_streifen
+FROM schlag s
+JOIN streifen st ON ST_Intersects(s.geom, st.geom)
+ORDER BY s.schlag_id;
+```
+
+| bezeichnung | ha im Streifen |
+|---|---|
+| Schlag 1 | 1,23 |
+| Schlag 2 | 0,38 |
+| Schlag 6 | 0,01 |
+| Schlag 7 | 1,29 |
+| Schlag 8 | 1,23 |
+
+Muster: WITH (Common Table Expression) macht die Abfrage lesbar: erst den Streifen bilden, dann verschneiden.
+
+::: notes
+Erwartet: Schlag 1 1,23 ha, Schlag 2 0,38 ha, Schlag 6 0,01 ha, Schlag 7 1,29 ha, Schlag 8 1,23 ha (aus Übung 3, im Container ausgeführt).
+:::
+
+
+## Nächster Nachbar: Abstand zum Bach mit KNN
+
+- Ausgabe
+
+```sql
+SELECT s.bezeichnung, g.name,
+  ROUND(ST_Distance(s.geom, g.geom)::numeric)
+    AS abstand_m
+FROM schlag s
+CROSS JOIN LATERAL (
+  SELECT name, geom FROM gewaesser
+  ORDER BY geom <-> s.geom LIMIT 1
+) g
+ORDER BY abstand_m, s.schlag_id;
+```
+
+| bezeichnung | abstand_m |
+|---|---|
+| Schlag 1 | 0 |
+| Schlag 2 | 0 |
+| Schlag 6 | 13 |
+| Schlag 3 | 137 |
+| Schlag 9 | 687 |
+
+Vorteil: ORDER BY ... <-> ... LIMIT 1 findet das nächste Objekt ohne alle Paare zu berechnen.
+
+::: notes
+Auszug: Schläge 1, 2, 7, 8 mit 0 m, Schlag 6 mit 13 m, Schlag 3 mit 137 m. Der Operator <-> sortiert nach Abstand und nutzt den GIST-Index.
+:::
+
+
+## GIST-Index: erst die Hüllrechtecke prüfen
+
+- **Zweistufig**: Filter mit Hüllrechteck, dann exakte Prüfung
+- **Baumstruktur**: wenige Vergleiche statt aller Paare
+- **Preis**: Speicher und Aufbau des Index
+
+::: notes
+Der GIST-Index speichert für jedes Objekt das Hüllrechteck in einem Baum. Eine räumliche Abfrage prüft zuerst grob mit den Rechtecken (billig) und nur für die Kandidaten genau mit der Geometrie (teuer). Treffer außerhalb des Rechtecks scheiden sofort aus.
+:::
+
+
+## Raumindex: 500.000 Punkte in einem Schlag
+
+|  | Ausführungszeit (ms) |
+|---|---|
+| mit Index | 23.3 |
+| ohne Index | 1026.7 |
+
+- **25.892**: Punkte in Schlag 1 (von 500.000)
+- **Faktor 44**: schneller mit GIST-Index
+- **33 MB + 20 MB**: Tabelle plus Index
+
+Ohne Index wird jedes Paar geprüft, mit Index nur die Kandidaten im Hüllrechteck.
+
+::: notes
+Test im Container (PostGIS 3.4): 500.000 Zufallspunkte, Zählen der Punkte in Schlag 1 mit ST_Within. Ohne Index 1.027 ms (paralleler sequentieller Scan mit Nested Loop), mit GIST-Index 23,3 ms (Bitmap Index Scan). Faktor etwa 44. Ergebnis 25.892 Punkte. Tabelle 33 MB, Index 20 MB. Die Zeiten hängen von der Hardware ab (frühere Messung: 710 ms gegen 23 ms).
+:::
+
+
+## EXPLAIN: Seq Scan oder Bitmap Index Scan
+
+```text
+-- ohne Index
+Nested Loop (actual rows=8631 loops=3)
+  Rows Removed by Join Filter: 158036
+  -> Parallel Seq Scan on ertragspunkt_test p
+-- mit GIST-Index
+Nested Loop (actual rows=25892 loops=1)
+  -> Bitmap Heap Scan on ertragspunkt_test p
+     -> Bitmap Index Scan on ertragspunkt_test_geom_idx
+          Index Cond: (geom @ s.geom)
+```
+
+- **Rows Removed**: viele verworfene Zeilen: der Index fehlt
+- **Bitmap Index Scan**: Kandidaten über den Index
+- **@**: Operator der Hüllrechtecke
+
+::: notes
+Auszüge aus EXPLAIN (ANALYZE) im Container. Ohne Index werden je Prozess 158.036 Zeilen durch den Join-Filter verworfen. Mit Index liest PostgreSQL nur die Kandidaten.
+:::
+
+
+## GeoPandas oder PostGIS?
+
+| Kriterium | GeoPandas | PostGIS |
+|---|---|---|
+| Datenmenge | bis einige Hunderttausend Objekte im Speicher | Millionen Objekte, Daten bleiben auf der Platte |
+| Arbeitsweise | interaktiv, Notebook, Visualisierung | Abfragen, mehrere Nutzer, Dauerbetrieb |
+| Raumindex | STRtree, automatisch bei sjoin | GIST-Index, manuell angelegt |
+| Stärke | Analyse, Karten, Maschinelles Lernen | Konsistenz, Verbunde, Mehrbenutzerbetrieb |
+
+- Übung 3 nutzt beide Werkzeuge für dieselben Fragen.
+
+::: notes
+Beides ergänzt sich: Vorverarbeitung in der Datenbank, Analyse und Visualisierung in Python.
+:::
+
+
+# 4  Raster und amtliche Daten
+
+::: notes
+Teil 4: Zonalstatistik, Hangneigung, Quellen.
+:::
+
+
+## Zonalstatistik: Höhe je Schlag aus einem Raster
+
+- Ausgabe
+
+```python
+from rasterstats import zonal_stats
+st = zonal_stats("hof_hasetal.gpkg", "dgm10.tif",
+                 layer="schlaege",
+                 stats=["mean", "min", "max"])
+print(st[0])
+```
+
+| Schlag | Mittel m | Min m | Max m |
+|---|---|---|---|
+| 1 | 53,8 | 52,1 | 55,5 |
+| 4 | 61,1 | 59,3 | 63,0 |
+| 7 | 65,8 | 60,3 | 71,5 |
+| 8 | 67,1 | 63,4 | 71,6 |
+| 12 | 68,0 | 66,2 | 71,1 |
+
+Prinzip: Vektor (Schlag) wählt die Zellen aus, Raster liefert die Werte. So entsteht eine Attributspalte je Schlag.
+
+::: notes
+Synthetisches Höhenmodell mit 10-m-Zellen (Ebene mit einer Kuppe). Zonalstatistik fasst die Rasterzellen unter jedem Schlag zusammen und liefert einen Wert je Polygon.
+:::
+
+
+## Das Höhenmodell unter den Schlägen
+
+- **Schlag 1**: niedrigster Schlag, Mittel 53,8 m
+- **Schlag 12**: höchster Schlag, Mittel 68,0 m
+- **Synthetisch**: nur zur Veranschaulichung
+
+::: notes
+Synthetisches Höhenmodell (10-m-Zellen) mit den Schlägen. Die Kuppe liegt im Nordosten, dort ist die Höhe am größten. Die Schläge 7, 8, 11 und 12 liegen an der Kuppe, Schlag 1 am niedrigsten Punkt. Echte Höhenmodelle liefern die Landesvermessungsämter.
+:::
+
+
+## Hangneigung je Schlag
+
+|  | maximale Neigung (%) |
+|---|---|
+| S1 | 0.7 |
+| S2 | 1 |
+| S3 | 1.4 |
+| S4 | 1.2 |
+| S5 | 0.8 |
+| S6 | 2.2 |
+| S7 | 2.8 |
+| S8 | 2.3 |
+| S9 | 0.8 |
+| S10 | 2 |
+| S11 | 2.5 |
+| S12 | 1.5 |
+
+```text
+gy, gx = np.gradient(dem, 10)
+slope = np.hypot(gx, gy) * 100
+```
+
+- **Hinweis**: Hier nur schwach geneigt (maximal 2,8 %). Reale Hänge sind steiler.
+- Maximale Hangneigung je Schlag, aus dem Höhenmodell berechnet.
+
+::: notes
+Hangneigung in Prozent aus dem synthetischen Höhenmodell: numpy.gradient über die 10-m-Zellen, dann Zonalstatistik je Schlag. Die Schläge 7 (2,8 %) und 11 (2,5 %) sind am steilsten. Echte Auswertungen verwenden das Landes-DGM und beachten Auflösung und Glättung.
+:::
+
+
+## Amtliche Geodaten: typische Quellen
+
+| Datenart | Inhalt | Typischer Anbieter |
+|---|---|---|
+| Liegenschaftskataster (ALKIS) | Flurstücke, Eigentum | Landesvermessung |
+| Höhenmodell (DGM) | Geländehöhen im Raster | Landesvermessung |
+| Luftbilder (DOP) | Orthofotos | Landesvermessung |
+| Bodenkarten | Bodenarten, Bodenzahlen | Geologische Dienste, Landesämter |
+| Schutzgebiete, Gewässer | Abgrenzungen, Gewässernetz | Umweltbehörden |
+
+Prüfen Sie je Datensatz: Format, Koordinatensystem, Lizenz, Aktualität (VL 1).
+
+::: notes
+Beispiele ohne Anspruch auf Vollständigkeit. Verfügbarkeit, Format und Lizenz unterscheiden sich je Bundesland und sind vor der Nutzung zu prüfen.
+:::
+
+
+## Typische Fehler und Gegenmaßnahmen
+
+| Fehler | Folge | Gegenmaßnahme |
+|---|---|---|
+| Verschiedene SRIDs | PostGIS: Operation on mixed SRID geometries | ST_Transform oder to_crs vorab |
+| Berührung gilt als Schnitt | Flächenanteil 0 in der Ausgabe | HAVING SUM(area) > 1 |
+| Kein GIST-Index | 1.027 ms statt 23 ms (Faktor 44) | CREATE INDEX ... USING GIST |
+| Puffer in Grad | 20 Grad statt 20 Meter | metrisches System wählen |
+| Ungültige Geometrie | Verschneidung bricht ab oder liefert Fläche 0 | is_valid prüfen, make_valid |
+
+::: notes
+Die Meldungen und Zeiten stammen aus den Beispielen dieser Vorlesung.
+:::
+
+
+## Mini-Aufgabe: Schläge in lehmigem Sand finden
+
+- **Aufgabe 1**: Formulieren Sie die Frage als Prädikat: within, intersects oder Flächenanteil?
+- **Aufgabe 2**: Schreiben Sie die Abfrage in GeoPandas oder SQL.
+- **Aufgabe 3**: Wie prüfen Sie, dass die Schläge 2, 6, 10 nicht dazugehören?
+
+Hinweis: Die Kontrolle über den Flächenanteil ist robuster als within, wenn Ränder Rundungsfehler haben.
+
+::: notes
+Zweiergruppen, 6 Minuten. Lösung: Schläge 3, 7 und 11 liegen mit 13,5 ha zu 100 Prozent in lehmigem Sand (geprüft mit overlay und mit PostGIS). Variante mit within: s[s.within(boden[boden.bodenart == 'lehmiger Sand'].geometry.iloc[0])]. Schläge 2, 6, 10 sind nur zu 50 Prozent enthalten, within liefert False. Kontrolle über den Flächenanteil (6,75 ha).
+:::
+
+
+## Merksätze
+
+Erst in ein gemeinsames metrisches Koordinatensystem bringen, dann verschneiden.
+
+Ohne Raumindex werden Verbunde bei großen Datenmengen unbrauchbar langsam.
+
+Ungültige Geometrien vorher prüfen und reparieren, Berührungen gezielt ausschließen.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 5: Maschinendaten und Standards
+- ISOBUS, ISO-XML, GNSS
+- Übung 3: PostGIS-Abfragen, Verschneidung, Raumindex
+
+**1. Warum liefert ST_Intersection für Schläge, die nur eine Grenze teilen, eine Linie statt einer Fläche?**
+
+- 2. Welche Einheit hat ST_Area bei einer Geometrie in EPSG:25832?
+- 3. Wie bestimmen Sie den Anteil eines Schlags in einem 20-m-Gewässerrandstreifen?
+
+::: notes
+Überleitung: Woher kommen die Positionen? Maschinen liefern sie als Zeitreihen mit GNSS.
+:::
+
+
+## Literatur und Quellen
+
+**Bücher**
+
+- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
+- Dorman, M.; Graser, A.; Nowosad, J.; Lovelace, R.: Geocomputation with Python (online).
+- Obe, R.; Hsu, L.: PostGIS in Action. Manning.
+
+**Dokumentation**
+
+- PostGIS-Handbuch: Funktionsreferenz ST_*, Indizes.
+- GeoPandas: Set operations, spatial joins.
+- rasterstats und rasterio: Zonalstatistik.

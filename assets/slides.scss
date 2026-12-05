@@ -1,0 +1,10 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #0a5c84;
+$link-color: #00b0f0;
+$presentation-font-size-root: 30px;
+$font-family-sans-serif: Arial, Helvetica, sans-serif;
+/*-- scss:rules --*/
+.reveal .slide-number { color: #919191; }
+.reveal table { font-size: .65em; }
+.reveal pre code { font-size: .6em; max-height: 480px; }
+.reveal ul { font-size: .85em; }

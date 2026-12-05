@@ -1,0 +1,615 @@
+---
+title: "Geodaten I, Grundlagen"
+subtitle: "Vorlesung 3 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Koordinatensysteme unterscheiden und transformieren**: Geografisch und projiziert, EPSG-Codes, UTM, Verzerrung.
+- **Flächen und Abstände korrekt berechnen**: Welches System für welche Rechnung, und wie groß sind die Fehler?
+- **Vektor- und Rasterdaten einordnen**: Punkt, Linie, Polygon und Zellgitter mit Zellgröße, Ursprung und NoData.
+- **Dateiformate bewerten**: Shapefile, GeoJSON, GeoPackage, GeoTIFF und COG mit ihren Grenzen.
+
+::: notes
+Vier Lernziele. Alle Zahlen stammen aus den Übungsdaten des Hof Hasetal und wurden nachgerechnet.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **27 min**: Teil 1: Bezugssysteme
+- **25 min**: Teil 2: Vektor und Raster
+- **20 min**: Teil 3: Formate
+- **10 min**: Abschluss
+- **Rechnen mit Koordinaten**: Ein Punkt in vier Systemen, Flächen in vier Systemen, Fehler durch Verwechslungen.
+- **Daten anfassen**: Schläge als Vektor, Erträge als Raster, dieselben Daten in drei Dateiformaten.
+- **Mitmachen**: Mini-Aufgabe: Koordinatenpaare dem richtigen System zuordnen.
+
+::: notes
+Zeitplan. Teil 1 ist das Fundament, Teil 3 lässt sich bei Zeitnot kürzen.
+:::
+
+
+## Anknüpfung an Vorlesung 2
+
+- **Rückblick VL 2**: Die Schlagkartei liegt als normalisierte Datenbank vor. Die Tabelle schlag hat bisher keine Geometrie.
+- **Heute**: Wie beschreibt man die Lage eines Schlags, und was bedeuten Koordinatenzahlen überhaupt?
+- **Ziel**: Koordinaten, Flächen und Dateiformate sicher beherrschen, bevor VL 4 räumliche Abfragen stellt.
+
+::: notes
+Überleitung von VL 2 zu den Geometrien.
+:::
+
+
+## Der Hof Hasetal im Raum
+
+- **12 Schläge, 162 ha**: Je 13,5 ha, leicht gedreht, vier Kulturen
+- **Koordinaten in Metern**: Rechtswert etwa 435.000, Hochwert etwa 5.794.000
+- **Frage**: Woher weiß ein Programm, dass 435.000 Meter und nicht Grad gemeint sind?
+
+::: notes
+Zwölf Schläge in EPSG:25832 (UTM 32N), synthetische Daten. Die Zahlen auf den Achsen sind Meter. Ohne Angabe des Koordinatensystems wäre das nur eine Zahlenwolke.
+:::
+
+
+# 1  Bezugssysteme
+
+::: notes
+Teil 1: Geoid, Ellipsoid, Datum, Projektion, EPSG, UTM.
+:::
+
+
+## Die Erde ist keine Ebene: Geoid, Ellipsoid, Datum
+
+- **Geoid**: Fläche gleicher Schwerkraft, etwa der Meeresspiegel. Unregelmäßig und nur numerisch beschreibbar.
+- **Ellipsoid**: Mathematisches Modell der Erde als abgeplattete Kugel, zum Beispiel GRS80 oder WGS 84.
+
+**Datum**
+
+Lage und Orientierung des Ellipsoids zur Erde. ETRS89 ist an die eurasische Platte gebunden, WGS 84 ist global.
+
+ETRS89 und WGS 84 unterscheiden sich in Deutschland heute im Meterbereich, weil sich die Platte bewegt.
+
+::: notes
+Vereinfachte Darstellung. Für GPS-Auswertungen im Betrieb ist der Unterschied zwischen WGS 84 und ETRS89 meist vernachlässigbar, für Vermessung nicht.
+:::
+
+
+## Geografisch oder projiziert?
+
+| Merkmal | Geografisch (Kugelkoordinaten) | Projiziert (Kartenkoordinaten) |
+|---|---|---|
+| Einheit | Grad | Meter |
+| Beispiel | 52,2799° N, 8,0472° E | 434.999 m Ost, 5.792.598 m Nord |
+| Flächen, Abstände | nicht direkt berechenbar | direkt berechenbar, mit Verzerrung |
+| Typische Verwendung | GPS, GeoJSON, Web-APIs | amtliche Daten, Messungen, Auswertung |
+| EPSG-Code | 4326 | 25832, 3035, 3857 |
+
+- Rechnen in Grad ist eine der häufigsten Fehlerquellen bei Geodaten.
+
+::: notes
+Faustregel: Anzeigen und Austausch in Grad, Rechnen in Metern.
+:::
+
+
+## Projektionen: Verzerrung ist unvermeidlich
+
+- **Winkeltreu**: Formen bleiben lokal erhalten, Flächen nicht. Beispiele: Web-Mercator, UTM.
+- **Flächentreu**: Flächen stimmen, Formen verzerren. Beispiel: LAEA Europe (EPSG:3035), geeignet für Flächenstatistik.
+- **Längentreu**: Nur auf bestimmten Linien. Für Betriebe selten relevant.
+
+Jede Projektion ist ein Kompromiss. Man wählt die, deren Verzerrung für die Aufgabe unkritisch ist.
+
+::: notes
+Eine Kugeloberfläche lässt sich nicht verzerrungsfrei in die Ebene abbilden. UTM ist ein transversaler Mercator mit Maßstabsfaktor 0,9996 am Zentralmeridian.
+:::
+
+
+## Wichtige Koordinatensysteme (EPSG)
+
+| EPSG | Name | Einheit | Verwendung |
+|---|---|---|---|
+| 4326 | WGS 84 | Grad | GPS, GeoJSON, Web-APIs |
+| 25832 | ETRS89 / UTM Zone 32N | m | amtliche Daten in Westdeutschland |
+| 25833 | ETRS89 / UTM Zone 33N | m | amtliche Daten in Ostdeutschland |
+| 3035 | ETRS89-extended / LAEA Europe | m | flächentreue Auswertungen in Europa |
+| 3857 | Web-Mercator | m | Kartenkacheln, nicht für Messungen |
+
+Regel: Flächen und Abstände nie in EPSG:4326 und nie in EPSG:3857 berechnen.
+
+::: notes
+EPSG-Codes sind die eindeutigen Kurznamen der Systeme.
+:::
+
+
+## UTM: Zonen und Zentralmeridiane
+
+- **Zone 32**: 6° bis 12° E, Zentralmeridian 9° E: Osnabrück, Köln, Hamburg, München
+- **Zone 33**: 12° bis 18° E: Berlin, Dresden
+- **Achtung**: Manche Daten tragen die Zonenkennung im Rechtswert: 32435000 statt 435000.
+
+::: notes
+UTM teilt die Erde in 6° breite Streifen. Deutschland liegt überwiegend in den Zonen 32 und 33. Osnabrück (8,05° E) liegt in Zone 32, Berlin (13,4° E) in Zone 33. Im Zentralmeridian beträgt der Maßstabsfaktor 0,9996. In amtlichen Daten steht manchmal die Zonenkennung vor dem Rechtswert (32 435000).
+:::
+
+
+## Ein Punkt in vier Koordinatensystemen
+
+- Ausgabe
+
+```python
+from pyproj import Transformer
+for epsg in (4326, 25832, 3857, 3035):
+    t = Transformer.from_crs(4326, epsg, always_xy=True)
+    print(epsg, t.transform(8.0472, 52.2799))
+```
+
+| EPSG | x / Länge | y / Breite |
+|---|---|---|
+| 4326 | 8,0472 | 52,2799 |
+| 25832 | 434.999,2 | 5.792.597,8 |
+| 3857 | 895.810,2 | 6.850.894,1 |
+| 3035 | 4.187.741,0 | 3.242.931,2 |
+
+Merke: Dasselbe Objekt, vier Zahlenpaare. Ohne Angabe des Systems sind Zahlen nicht interpretierbar.
+
+::: notes
+Der Punkt Dom Osnabrück (52,2799° N, 8,0472° E). Im Container mit pyproj ausgeführt. always_xy erzwingt die Reihenfolge Länge, Breite.
+:::
+
+
+## Web-Mercator bläht Flächen auf
+
+|  | Flächenfaktor |
+|---|---|
+| 0° | 1 |
+| 10° | 1.03 |
+| 20° | 1.13 |
+| 30° | 1.33 |
+| 40° | 1.7 |
+| 50° | 2.42 |
+| 60° | 4 |
+| 70° | 8.55 |
+
+- **× 1,33**: bei 30° Breite
+- **× 2,67**: bei Osnabrück, 52,3° N
+- **× 8,55**: bei 70° Breite
+
+Geografische Breite auf der x-Achse, Flächenfaktor 1 / cos² der Breite auf der y-Achse.
+
+::: notes
+Der Flächenfaktor von Web-Mercator beträgt 1 / cos² der Breite. Bei Osnabrück (52,3° N) ist er 2,67, bei 60° N 4, bei 70° N 8,55. Dasselbe gilt für Abstände mit dem Faktor 1 / cos. Deshalb liefert die Fläche von Schlag 1 in EPSG:3857 36,06 ha statt 13,5 ha.
+:::
+
+
+## Fläche von Schlag 1 in verschiedenen Systemen
+
+| Bezugssystem | Fläche | Bewertung |
+|---|---|---|
+| EPSG:25832 (UTM 32N) | 13,500 ha | Gitterfläche, für Schläge völlig ausreichend |
+| EPSG:3035 (LAEA) | 13,509 ha | flächentreu, Referenz |
+| Geodätisch (GRS80) | 13,509 ha | Rechnung auf dem Ellipsoid |
+| EPSG:3857 (Web-Mercator) | 36,06 ha | falsch, Faktor 2,67 |
+| EPSG:4326 (Grad) | 1,8 · 10⁻⁵ Grad² | bedeutungslos |
+
+Für Schläge reicht UTM. Für Europa oder Förderanträge über mehrere Zonen eignet sich EPSG:3035.
+
+::: notes
+Werte aus Übung 2. UTM und flächentreue Fläche weichen um weniger als 0,1 Prozent ab.
+:::
+
+
+## Achsenreihenfolge: Länge oder Breite zuerst?
+
+```python
+from pyproj import Geod
+richtig = (8.05, 52.28)   # Länge, Breite
+falsch  = (52.28, 8.05)   # vertauscht
+geod = Geod(ellps="WGS84")
+_, _, d = geod.inv(*richtig, *falsch)
+print(round(d / 1000))   # 6331
+```
+
+- **Ergebnis**: 6.331 km Abstand zwischen den Punkten
+- **GeoJSON, Shapely**: x, y = Länge, Breite
+- **GPS-Anzeige**: oft Breite, Länge
+
+Regel: Reihenfolge immer explizit festlegen (always_xy=True) und mit einem bekannten Punkt prüfen.
+
+::: notes
+Vertauschte Koordinaten verschieben den Punkt um über 6.000 km. Im Container berechnet. GeoJSON, Shapely und PROJ mit always_xy nutzen Länge, Breite (x, y). Der EPSG-Standard für 4326 und viele GPS-Anzeigen nennen Breite zuerst.
+:::
+
+
+# 2  Vektor- und Rasterdaten
+
+::: notes
+Teil 2: Zwei Grundmodelle für Geodaten.
+:::
+
+
+## Vektordaten: Punkt, Linie, Polygon
+
+- **Punkt**: Bodenprobe, Sensor, Stall
+- **Linie**: Fahrspur, Gewässer, Weg
+- **Polygon**: Schlag, Schutzgebiet, Boden
+
+Merke: Vektor eignet sich für Objekte mit klaren Grenzen. Es gibt auch Multi-Varianten (MultiPolygon) für Objekte aus mehreren Teilen.
+
+::: notes
+Vektordaten beschreiben diskrete Objekte durch Koordinaten. Die Typen folgen dem Simple-Features-Standard (OGC). Jedes Objekt hat Attribute.
+:::
+
+
+## Geometrie in Python: ein Schlag als Shapely-Objekt
+
+- Ausgabe
+
+```python
+import geopandas as gpd
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+g = s.geometry.iloc[0]          # Schlag 1
+print(g.geom_type, len(g.exterior.coords))
+print(g.area, g.length)
+print(g.centroid.coords[0])
+print(g.is_valid)
+```
+
+| Ausdruck | Ergebnis |
+|---|---|
+| geom_type, Koordinaten | Polygon, 5 |
+| area (m²) | 135.000 |
+| length (m) | 1.500 |
+| centroid | (435150, 5794225) |
+| is_valid | True |
+
+Einheit: Fläche in m² und Umfang in m, weil die Daten in EPSG:25832 vorliegen.
+
+::: notes
+Ausgeführt mit GeoPandas 1.2 und Shapely 2.2. Das Polygon hat fünf Koordinaten, weil der Ring geschlossen ist (erster gleich letzter Punkt).
+:::
+
+
+## GeoDataFrame: Tabelle mit Geometriespalte
+
+| schlag_id | bezeichnung | kultur_2026 | geometry |
+|---|---|---|---|
+| 1 | Schlag 1 | Winterweizen | POLYGON ((434989 5793993, …)) |
+| 2 | Schlag 2 | Zuckerrüben | POLYGON ((435389 5794004, …)) |
+| 3 | Schlag 3 | Silomais | POLYGON ((435789 5793997, …)) |
+
+Alle pandas-Funktionen funktionieren weiter. Dazu kommen räumliche: area, buffer, intersects, to_crs.
+
+::: notes
+Gekürzte Darstellung der Tabelle aus hof_hasetal.gpkg. Die Koordinaten sind gerundet. Ein GeoDataFrame ist ein pandas DataFrame mit Geometriespalte und Koordinatensystem (crs).
+:::
+
+
+## Rasterdaten: Zellen mit Werten
+
+- **Zellgröße**: z. B. 10 m bei Sentinel-2
+- **Ursprung**: obere linke Ecke in Koordinaten
+- **NoData**: Wert für Zellen ohne Messung, z. B. −9999
+- **Bänder**: ein oder mehrere Werte je Zelle
+
+::: notes
+Ein Raster ist ein Gitter aus Zellen. Zur Georeferenzierung gehören Ursprung (obere linke Ecke), Zellgröße, Koordinatensystem und der NoData-Wert. Beispiele: Satellitenbild, Höhenmodell, Ertragskarte.
+:::
+
+
+## Raster aus Punkten: Ertragskarte mit 10-m-Zellen
+
+- **34 × 47 Zellen**: 1.598 Zellen, 1.146 mit Daten
+- **28,3 % NoData**: Spurabstand 12 m größer als Zelle 10 m
+- **Ø 3,1 Punkte je Zelle**: mittlerer Ertrag 83,8 dt/ha
+
+::: notes
+Die 3.748 Ertragspunkte von Schlag 1 wurden auf ein 10-m-Raster aggregiert (Mittel je Zelle, nur Punkte mit 20 bis 150 dt/ha und mindestens 1 km/h). 34 × 47 Zellen, davon 1.146 mit Daten. Die weißen Streifen entstehen, weil die Fahrspuren 12 m auseinanderliegen, also größer als die Zelle. Im Raster werden daraus NoData-Zellen.
+:::
+
+
+## Raster schreiben und lesen mit rasterio
+
+- Ausgabe
+
+```python
+import rasterio
+from rasterio.transform import from_origin
+prof = dict(driver="GTiff", height=47, width=34, count=1,
+    dtype="float32", crs="EPSG:25832", nodata=-9999,
+    transform=from_origin(434980, 5794460, 10, 10))
+with rasterio.open("ertrag_10m.tif", "w", **prof) as dst:
+    dst.write(grid, 1)
+with rasterio.open("ertrag_10m.tif") as src:
+    print(src.crs.to_epsg(), src.width, src.height, src.res)
+```
+
+| Eigenschaft | Wert |
+|---|---|
+| CRS | EPSG:25832 |
+| Spalten × Zeilen | 34 × 47 |
+| Zellgröße | 10 × 10 m |
+| Ursprung (oben links) | 434.980 / 5.794.460 |
+| NoData | −9999 |
+
+Georeferenzierung: Aus Ursprung und Zellgröße lässt sich jede Zelle einer Koordinate zuordnen.
+
+::: notes
+Ausgeführt mit rasterio. from_origin(west, nord, Zellbreite, Zellhöhe) legt die obere linke Ecke fest. Die Datei ist nur 6,6 KB groß.
+:::
+
+
+## Vektor oder Raster?
+
+| Kriterium | Vektor | Raster |
+|---|---|---|
+| Modell | Objekte mit Grenzen | Gitter mit Zellwerten |
+| Beispiele | Schlag, Fahrspur, Bodenprobe | Satellitenbild, Höhenmodell, Ertragskarte |
+| Attribute | beliebig viele je Objekt | Wert je Band und Zelle |
+| Genauigkeit | durch Koordinaten, stufenlos | begrenzt durch Zellgröße |
+| Speicherbedarf | wächst mit der Zahl der Stützpunkte | wächst mit der Zahl der Zellen |
+| Typische Analyse | Verschneidung, Abstand, Puffer | Indizes, Statistik, Zonalstatistik |
+
+::: notes
+Beide Modelle ergänzen sich: Schlaggrenzen als Vektor, Satellitenbild als Raster, Zonalstatistik verbindet sie.
+:::
+
+
+## Auflösung und Zellzahl: ein Schlag mit 13,5 ha
+
+| Zellgröße | Zellen je Schlag | Beispiel |
+|---|---|---|
+| 1 m | 135.000 | Drohne oder Höhenmodell, hochaufgelöst |
+| 10 m | 1.350 | Sentinel-2 (sichtbar, Nahinfrarot) |
+| 20 m | 337,5 | Sentinel-2 (Rote-Kante-Bänder) |
+| 30 m | 150 | Landsat |
+| 60 m | 37,5 | Sentinel-2 (Atmosphärenbänder) |
+
+Faustregel: Ein Schlag sollte mindestens einige Dutzend Zellen enthalten, sonst dominieren Randzellen.
+
+::: notes
+Zellzahl = Fläche / Zellfläche. Die Werte für 20 m und 60 m sind rechnerisch, ein Schlag deckt gedrehte Zellen nur teilweise ab.
+:::
+
+
+# 3  Dateiformate
+
+::: notes
+Teil 3: Welches Format für welchen Zweck?
+:::
+
+
+## Dateiformate im Überblick
+
+| Format | Typ | Bewertung |
+|---|---|---|
+| Shapefile | Vektor | weit verbreitet, aber viele Einschränkungen (Feldnamen 10 Zeichen, mehrere Dateien) |
+| GeoJSON | Vektor | einfach, immer WGS 84, gut für Web und kleine Daten |
+| GeoPackage | Vektor und Raster | offener Standard, eine Datei, empfohlen |
+| GeoTIFF | Raster | Standard für Rasterdaten mit Georeferenz |
+| Cloud Optimized GeoTIFF (COG) | Raster | Teilzugriff über HTTP, ideal für Satellitendaten |
+
+Austausch mit Behörden erfordert oft Shapefile oder GeoPackage, Web-Anwendungen nutzen GeoJSON.
+
+::: notes
+Für neue Projekte ist GeoPackage meist die bessere Wahl als Shapefile.
+:::
+
+
+## Experiment: zwölf Schläge in drei Formaten
+
+|  | Dateigröße (KB) |
+|---|---|
+| GeoPackage | 96 |
+| GeoJSON | 4.7 |
+| Shapefile (5 Dateien) | 4.5 |
+
+- **96,0 KB**: GeoPackage, eine Datei
+- **4,7 KB**: GeoJSON, Text
+- **4,5 KB**: Shapefile, fünf Dateien
+
+Bei zwölf Objekten fällt der feste SQLite-Anteil des GeoPackage ins Gewicht, bei großen Datenmengen nicht.
+
+::: notes
+Gemessen im Container: GeoPackage 96,0 KB (SQLite-Datei mit Mindestgröße), GeoJSON 4,7 KB (Text, WGS 84), Shapefile 4,5 KB (fünf Dateien). Das GeoPackage ist größer, weil SQLite-Strukturen und Metadatentabellen enthalten sind. Bei großen Daten wird der Unterschied relativ kleiner, die Vorteile (Indizes, mehrere Ebenen) bleiben.
+:::
+
+
+## Shapefile: ein Datensatz, fünf Dateien
+
+| Datei | Inhalt | Größe |
+|---|---|---|
+| .shp | Geometrie | 1.732 Byte |
+| .shx | Index der Geometrie | 196 Byte |
+| .dbf | Attribute | 2.278 Byte |
+| .prj | Koordinatensystem | 403 Byte |
+| .cpg | Zeichensatz | 5 Byte |
+
+Feldnamen werden gekürzt: bezeichnung wird zu bezeichnun, kultur_2026 zu kultur_202.
+
+::: notes
+Gemessen im Container. Beim Kopieren oder Versenden fehlt oft eine Datei. Zusätzlich kürzt das dBase-Format Feldnamen auf 10 Zeichen: aus bezeichnung wird bezeichnun, aus kultur_2026 wird kultur_202.
+:::
+
+
+## GeoJSON: Text mit Länge zuerst
+
+```json
+{"type": "Feature",
+ "properties": {"schlag_id": 1,
+   "bezeichnung": "Schlag 1",
+   "kultur_2026": "Winterweizen"},
+ "geometry": {"type": "Polygon",
+   "coordinates": [[[8.0514923, 52.2926086],
+                    [8.0510907, 52.2966466], ...]]}}
+```
+
+- **Immer WGS 84**: Grad, nicht für Flächenberechnung
+- **Länge zuerst**: [8,05, 52,29] ist Osnabrück
+- **Textformat**: lesbar, gut für Web, groß bei vielen Objekten
+
+::: notes
+Auszug aus der erzeugten Datei (Koordinaten gerundet). GeoJSON nach RFC 7946 nutzt immer WGS 84 und die Reihenfolge Länge, Breite. Für Messungen in Metern muss man zurückprojizieren.
+:::
+
+
+## GeoPackage: eine Datei, mehrere Ebenen
+
+```python
+import pyogrio, geopandas as gpd
+print(pyogrio.list_layers("hof_hasetal.gpkg"))
+# [['schlaege' 'Polygon']]
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+s.to_file("hof.gpkg", layer="gewaesser", driver="GPKG")   # weitere Ebene
+```
+
+- **Eine Datei**: kein Verlust von Begleitdateien
+- **Mehrere Ebenen**: Schläge, Gewässer, Boden gemeinsam
+- **Offener Standard**: OGC, von GIS und Python gelesen
+
+Empfehlung: GeoPackage als Arbeitsformat, GeoJSON für Web, Shapefile nur auf Wunsch der Gegenseite.
+
+::: notes
+list_layers im Container ausgeführt. Ein GeoPackage ist eine SQLite-Datenbank. Es kann Vektor- und Rasterebenen sowie Attribute, Indizes und Koordinatensystem in einer Datei enthalten.
+:::
+
+
+## Cloud Optimized GeoTIFF (COG)
+
+- **Kacheln**: Das Bild ist in Kacheln gespeichert. Ein Ausschnitt liest nur die benötigten Kacheln.
+- **Übersichten**: Verkleinerte Fassungen (Overviews) erlauben schnelles Zoomen.
+- **HTTP-Bereichsabfragen**: Ein Programm liest nur Byte-Bereiche aus der Datei im Netz, ohne sie ganz zu laden.
+
+Damit lässt sich ein Schlag aus einer Satellitenszene lesen, ohne die ganze Szene zu laden.
+
+::: notes
+Konzeptfolie. Sentinel-2-Daten liegen in öffentlichen Katalogen oft als COG vor. Details in VL 8 mit STAC.
+:::
+
+
+# 4  Typische Fehler und Praxis
+
+::: notes
+Teil 4: Fehlerbilder, Mini-Aufgabe und Werkzeuge.
+:::
+
+
+## Typische Fehler und ihre Folgen
+
+| Fehler | Folge im Beispiel | Gegenmaßnahme |
+|---|---|---|
+| Kein CRS in der Datei | Zahlen nicht interpretierbar | CRS prüfen (s.crs), bei Import setzen |
+| Fläche in EPSG:4326 | 1,8 · 10⁻⁵ Grad² statt 13,5 ha | zuerst to_crs(25832) |
+| Fläche in EPSG:3857 | 36,06 ha statt 13,5 ha (× 2,67) | UTM oder EPSG:3035 verwenden |
+| Länge und Breite vertauscht | Punkt 6.331 km daneben | always_xy=True, Kontrollpunkt |
+| Shapefile statt GeoPackage | Feldnamen auf 10 Zeichen gekürzt | GeoPackage nutzen |
+| Ungültige Geometrie | Fläche 0 statt 50 | is_valid prüfen, make_valid |
+
+::: notes
+Alle Zahlen stammen aus den Beispielen dieser Vorlesung.
+:::
+
+
+## Ungültige Geometrie: der Schmetterling
+
+- **Vorher**: is_valid = False, area = 0,0
+- **Nachher**: MultiPolygon, area = 50,0
+- **Praxis**: Selbstüberschneidungen entstehen beim digitalen Einzeichnen von Schlägen
+
+::: notes
+Ein Polygon, dessen Rand sich selbst schneidet, ist ungültig. is_valid liefert False, die Fläche wird als 0 berechnet (die beiden Dreiecke heben sich im Vorzeichen auf). make_valid zerlegt es in ein MultiPolygon mit zwei Dreiecken und 50 Flächeneinheiten. Ergebnisse aus Übung 2.
+:::
+
+
+## Mini-Aufgabe: Koordinatensystem erkennen
+
+| Koordinatenpaar | Welches System? | Begründung |
+|---|---|---|
+| 8,05 / 52,29 | ? | ? |
+| 435.000 / 5.794.000 | ? | ? |
+| 895.810 / 6.850.894 | ? | ? |
+| 32 435000 / 5794000 | ? | ? |
+
+Aufgabe: Ordnen Sie zu und begründen Sie. Tipp: Größenordnung und Einheit verraten das System.
+
+::: notes
+Zweiergruppen, 5 Minuten. Lösung: 1 EPSG:4326, Grad, Länge/Breite von Osnabrück. 2 EPSG:25832, Meter, Rechtswert um 435.000 passt zu Zone 32 in Westdeutschland. 3 EPSG:3857, Werte um 900.000 und 6,85 Mio. entsprechen Web-Mercator bei Osnabrück. 4 EPSG:25832 mit Zonenkennung 32 vor dem Rechtswert (verbreitete Schreibweise in amtlichen Daten).
+:::
+
+
+## Werkzeugkasten für Geodaten
+
+| Werkzeug | Zweck | Beispiel |
+|---|---|---|
+| pyproj | Koordinatentransformation | Transformer.from_crs(4326, 25832) |
+| Shapely | Geometrien und Operationen | g.buffer(20), g.area |
+| GeoPandas | Tabellen mit Geometrie | read_file, to_crs, to_file |
+| rasterio | Rasterdaten lesen und schreiben | rasterio.open(...) |
+| GDAL / ogr2ogr | Konvertierung per Kommandozeile | ogr2ogr -t_srs EPSG:4326 out.geojson in.gpkg |
+
+- Die Übung 2 nutzt pyproj, Shapely und GeoPandas.
+
+::: notes
+Alle Werkzeuge sind frei verfügbar und bauen auf GDAL, GEOS und PROJ auf.
+:::
+
+
+## Merksätze
+
+- Ein Geodatensatz ohne Koordinatensystem ist nur eine Zahlenwolke.
+- Anzeigen darf man in jedem System, rechnen nur in einem metrischen.
+- GeoPackage ist für neue Projekte meist die bessere Wahl als Shapefile.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 4: Geodaten II
+- Räumliche Abfragen, Verschneidung, PostGIS
+- Übung 2: Geodaten laden, transformieren, Flächen berechnen
+
+**1. Was passiert, wenn man .area auf einem GeoDataFrame in EPSG:4326 aufruft?**
+
+- 2. Warum ist UTM für große Gebiete über mehrere Zonen ungeeignet, und welche Alternative gibt es?
+- 3. Welche Vorteile bietet ein COG gegenüber einem normalen GeoTIFF?
+
+::: notes
+Überleitung: Mit den Grundlagen können wir jetzt räumliche Fragen stellen.
+:::
+
+
+## Literatur und Quellen
+
+**Bücher**
+
+- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
+- Dorman, M.; Graser, A.; Nowosad, J.; Lovelace, R.: Geocomputation with Python (online).
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+
+**Dokumentation**
+
+- pyproj, Shapely, GeoPandas, rasterio: offizielle Dokumentationen.
+- epsg.io und die EPSG-Registry für Koordinatensysteme.
+- RFC 7946 (GeoJSON), OGC GeoPackage Encoding Standard.

@@ -1,0 +1,385 @@
+---
+title: "Datenqualität und Vorverarbeitung"
+subtitle: "Lecture 10 · Prof. Dr. Heiko Tapken"
+lang: en
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Learning objectives
+
+- **Check quality dimensions**: Completeness, accuracy, consistency, timeliness, uniqueness and validity on a data set.
+- **Recognise typical errors**: Combine harvester data: standstill, edge, outliers, delay, faulty measurements.
+- **Implement cleaning as a process**: Rules as code, log, raw data stay unchanged.
+- **Harmonise heterogeneous data**: Units, time, space, terms, missing values.
+
+::: notes
+Four goals.
+:::
+
+
+## Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **22 min**: Part 1: Recognise quality
+- **30 min**: Part 2: Clean
+- **20 min**: Part 3: Missing values, harmonisation
+- **10 min**: Wrap-up
+- **Computing on the yield data set**: All numbers come from the yield data set of field 1 (3,748 points, synthetic) and were computed with pandas.
+- **Rules instead of manual work**: Every cleaning step is a documented rule in code. Nothing is deleted by hand.
+- **Join in**: Mini task: apply the IQR rule to ten values.
+
+::: notes
+Part 2 is the core and contains the results from exercise 8.
+:::
+
+
+## Link to lecture 9
+
+- **Recap L 9**: Time series and zones from satellite data: there too, quality decides.
+- **Today**: Agricultural data are error-prone. Whoever analyses unchecked data makes wrong decisions with high confidence.
+- **Goal**: Exercise 8: clean yield data and create a yield map.
+
+::: notes
+Transition from L 9 to L 10.
+:::
+
+
+# 1  Recognise quality
+
+::: notes
+Part 1: dimensions and findings.
+:::
+
+
+## Six quality dimensions on the yield data set
+
+| Dimension | Check | Finding in the data set |
+|---|---|---|
+| Completeness | missing values | 0 NaN in 3,748 rows |
+| Uniqueness | duplicate timestamps | 0 duplicates, time monotonic: yes |
+| Validity | Value range 0 to 200 dt/ha | 40 zero values, 30 values above 200 |
+| Consistency | Speed plausible | 62 points with v < 1 km/h |
+| Accuracy | Edge effect | 609 points (16 %) near the field boundary, yield lower |
+| Timeliness | Time reference | Harvest 5 August 2026, one-off |
+
+::: notes
+Findings computed in the container with pandas (data set of field 1).
+:::
+
+
+## Typical errors in combine harvester data
+
+**Delay**
+
+Time passes between cutting and measurement. At 10 s and 6 km/h that is 16.7 m, about 5.6 measuring points: position and yield do not match.
+
+- **Edge and turns**: Partial cut, partial width, turns: the yield at the edge is lower, often with errors.
+- **Standstill and jumps**: Driving speed near zero, GNSS jumps, duplicates through overlap.
+- **Calibration**: Missing moisture or throughput calibration shifts all values.
+
+Every error has a different countermeasure: filter, shift, calibration.
+
+::: notes
+Delay calculation: 6 km/h = 1.67 m/s, times 10 s = 16.7 m, divided by 3 m spacing of the points = 5.6 points.
+:::
+
+
+# 2  Clean
+
+::: notes
+Part 2: rules, counting, effect.
+:::
+
+
+## Cleaning as a pipeline of rules
+
+- **Raw data**: keep unchanged
+- **Standstill**: remove v < 1 km/h
+- **Edge zone**: remove below 15 m to the boundary
+- **Value range**: 0 to 200 dt/ha
+- **Outlier**: 3 × interquartile range
+- **Result**: cleaned data set and log
+
+The order influences how many points each rule removes, not the end result of all rules together (for these filters).
+
+::: notes
+Order and rules are decisions. Every stage is counted.
+:::
+
+
+## Rules in pandas
+
+```text
+m = e[e.geschw_kmh >= 1.0]                    # Stillstand
+m = m[m.rand_m >= 15]                          # Rand
+m = m[m.ertrag_dt_ha.between(0, 200)]          # Bereich
+q1, q3 = m.ertrag_dt_ha.quantile([.25, .75])
+iqr = q3 - q1
+clean = m[m.ertrag_dt_ha.between(
+    q1 - 3 * iqr, q3 + 3 * iqr)]               # Ausreißer
+```
+
+- **Order**: from coarse to fine
+- **IQR**: robust against extreme values
+- **Edge distance**: with exterior.distance(Point)
+
+::: notes
+The edge distance is computed with the field geometry (EPSG:25832, metres). For these data the IQR rule gives the limits 47.4 and 129.3 dt/ha.
+:::
+
+
+## How many points does each rule remove?
+
+|  | remaining points |
+|---|---|
+| Raw | 3748 |
+| without standstill | 3686 |
+| without edge | 3083 |
+| in range | 3056 |
+| without outliers | 3022 |
+
+- **−62**: Standstill removed (v < 1 km/h)
+- **−603**: Edge zone removed (< 15 m)
+- **−27**: Value range 0 to 200 dt/ha
+- **−34**: Outliers (3 × IQR)
+
+The numbers depend on the order: the edge filter removes many points that would also be outliers later.
+
+::: notes
+Remaining points after each rule (sequential): raw data: 3,748, standstill removed (v < 1 km/h): 3,686, edge zone removed (< 15 m): 3,083, value range 0 to 200 dt/ha: 3,056, outliers (3 × IQR): 3,022. In the end 3022 of 3748 points, 19.4 percent removed.
+:::
+
+
+## Yield map before and after cleaning
+
+- **Raw**: Mean 85.0 dt/ha
+- **Cleaned**: Mean 88.5 dt/ha
+- **Edge**: 609 points, Ø 64.1 dt/ha
+
+::: notes
+Points of field 1, colour by yield (40 to 120 dt/ha). Left raw with red edges (edge effect) and single faulty values, right cleaned. The mean rises from 85.0 to 88.5 dt/ha, the median from 87.3 to 88.8 dt/ha.
+:::
+
+
+## Outlier rules compared
+
+| Rule | Raw data (3,748 points) | Remark |
+|---|---|---|
+| z-score above 3 | 76 points | Mean and spread are themselves influenced by outliers |
+| 3 × IQR (raw) | 78 points | more robust, uses quartiles |
+| Value range 0 to 200 | 30 points | justified by domain knowledge, does not catch zero values |
+| Quantile limits | freely selectable | e.g. 1 % and 99 % |
+
+Statistical rules complement but do not replace the domain check.
+
+::: notes
+Outlier rules applied to raw data. The value range does not catch the zero values, the IQR does.
+:::
+
+
+## Edge effect: edge versus interior
+
+| Area | Points | Mean yield |
+|---|---|---|
+| Edge (below 15 m) | 609 | 64.1 dt/ha |
+| Interior (from 15 m) | 3139 | 89.1 dt/ha |
+| Share of edge points | 16.2 % | – |
+
+An edge buffer of 15 m corresponds roughly to the working width: negative buffering of the field boundary (L 4).
+
+::: notes
+The edge zone yields clearly lower values because the full cutting width is not captured when cutting partially. The errors are built into the data set (synthetic).
+:::
+
+
+## Quality report as result of the cleaning
+
+```text
+bericht = {
+  "n_roh": 3748,
+  "n_bereinigt": 3022,
+  "entfernt_pct": 19.4,
+  "mittel_roh": 85.0,
+  "mittel_bereinigt": 88.5
+}
+```
+
+- **Documentation**: what, why, how much
+- **Reproducible**: same rules, same result
+- **Raw data**: stay unchanged
+- Rule: every cleaning is an intervention and must be documented.
+
+::: notes
+A small report belongs to every cleaning: what was removed with what result? Output from the container.
+:::
+
+
+# 3  Missing values and harmonisation
+
+::: notes
+Part 3: gaps, units, time, space, terms.
+:::
+
+
+## Missing values: three strategies, three means
+
+|  | Mean soil moisture |
+|---|---|
+| Ignore gaps | 0.218 |
+| interpolate | 0.22 |
+| replace with 0 | 0.196 |
+
+- **0,218**: without gaps: mean of the available values
+- **0,220**: interpolated: plausible for a short gap
+- **0,196**: with zeros: completely wrong
+
+Never replace missing measured values with zeros. Mark gaps and state their effect.
+
+::: notes
+Field 2 sensor from exercise 5: 60 of 600 values are missing (outage). Mean moisture: available values only 0.218, linearly interpolated 0.220, gaps filled with zero 0.196. Filling with zero is a serious error.
+:::
+
+
+## Harmonisation: units, time, space, terms
+
+| Dimension | Example | Procedure |
+|---|---|---|
+| Units | 85 dt/ha = 8.5 t/ha = 8,500 kg/ha | one unit, carried in the column name |
+| Time | 10:00:01Z (UTC) = 12:00:01 local time (CEST) | store in UTC, zone explicit |
+| Space | EPSG:4326 versus EPSG:25832 | one CRS, log the source CRS |
+| Terms | WW, winter wheat, wheat (winter) | Code list or vocabulary (L 11) |
+
+Without harmonisation data sets cannot be linked even if each is correct.
+
+::: notes
+The examples were shown in lectures 1 to 4.
+:::
+
+
+## Check rules as code with pandera
+
+- Release
+
+```python
+import pandera.pandas as pa
+schema = pa.DataFrameSchema({
+  "zeit": pa.Column(nullable=False),
+  "ertrag_dt_ha": pa.Column(float,
+      pa.Check.in_range(0, 200)),
+  "geschw_kmh": pa.Column(float,
+      pa.Check.in_range(1, 20))})
+schema.validate(df, lazy=True)
+```
+
+| Column | Violations |
+|---|---|
+| ertrag_dt_ha | 30 |
+| speed_kmh | 62 |
+
+Principle: quality is a process: run rules at every import, store a report.
+
+::: notes
+Run on the raw data set with lazy=True (collect all violations). Finding: {'ertrag_dt_ha': 30, 'geschw_kmh': 62}. Check rules as code can be run and logged at every import.
+:::
+
+
+# 4  Quality as a process
+
+::: notes
+Part 4: reproducibility, mistakes, mini task.
+:::
+
+
+## Quality as a process
+
+- **Raw data stay**: The original is never overwritten. Cleaning happens in a separate stage.
+- **Rules as code**: Script instead of manual work: repeatable, verifiable, versionable.
+- **Report**: Number of removals per rule, key figures before and after cleaning.
+- **Feedback**: Fix error sources at the machine and in the sensor instead of just filtering.
+- Filtering treats the symptom, calibrating the cause.
+
+::: notes
+Quality arises at the source: calibration, maintenance, training.
+:::
+
+
+## Typical mistakes in cleaning
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| Zero values treated as measured value | Mean 85.0 instead of 88.5 dt/ha | Value range and IQR |
+| Fill gaps with 0 | Mean 0.196 instead of 0.218 | Keep NaN, interpolate |
+| Edge effect ignored | 609 edge points with low values | negative buffer |
+| Cleaning by hand | not repeatable | Rules in code |
+| Original overwritten | no verification | Secure raw data |
+
+::: notes
+All numbers come from the examples of this lecture.
+:::
+
+
+## Mini task: apply the IQR rule by hand
+
+- **Scenario**: Yield values in dt/ha: 82, 85, 88, 90, 91, 92, 94, 95, 97, 160.
+- **Task 1**: Determine Q1 and Q3 (median of the lower and upper half) and the IQR.
+- **Task 2**: Which limits does the rule 3 × IQR give, which values fall out?
+- **Task 3**: And with the rule 1.5 × IQR?
+
+::: notes
+Groups of two, 5 minutes. Solution: lower half 82, 85, 88, 90, 91: Q1 = 88. Upper half 92, 94, 95, 97, 160: Q3 = 95. IQR = 7. 3 × IQR: limits 88 − 21 = 67 and 95 + 21 = 116, only 160 falls out. 1.5 × IQR: 77.5 and 105.5, again only 160. With small samples several quantile methods are possible.
+:::
+
+
+## Key sentences
+
+Quality is not a property of the data but of their fitness for a purpose.
+
+- Every cleaning is an intervention and must be documented.
+- Raw data are kept; cleaning happens in a separate stage.
+
+::: notes
+Three sentences to take away.
+:::
+
+
+## Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 11: Integration and interoperability
+- Metadata, FAIR, OGC, APIs
+- Exercise 8: clean yield data
+
+**1. Why can a statistical outlier be a real measured value, and how do you distinguish it from an error?**
+
+- 2. What consequences does a delay of 10 s at 6 km/h driving speed have for the yield map?
+- 3. How would you monitor the quality of a soil moisture sensor over several months?
+
+
+## Literature and sources
+
+**Literature**
+
+- Wang, R.; Strong, D.: Beyond Accuracy: What Data Quality Means to Data Consumers.
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+- DAMA: dimensions of data quality.
+
+**Documentation**
+
+- pandas and pandera: documentation.
+- Exercise 8 with model solution.
+- Specialist literature on yield map cleaning.

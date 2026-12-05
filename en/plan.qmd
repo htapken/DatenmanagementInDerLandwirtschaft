@@ -1,0 +1,25 @@
+---
+title: "Schedule"
+lang: en
+---
+
+The teaching period has **14 weeks**. Every week there are **90 minutes of lecture** and a separate **90-minute exercise session**. Exercises run week by week (released in week x, due in week x+1, discussed in the exercise session of the following week) and are handed in by **groups of two**.
+
+**Workload (5 ECTS = 150 h):** lectures 21 h · follow-up 21 h · exercises 60 h (21 h sessions + 39 h own work) · exam preparation 48 h.
+
+| Week | Lecture | Exercise session (90 min) | Release / due |
+|---|---|---|---|
+| 1 | [L1: Einführung](skript/vl01.qmd) | Form groups, set up environment | – |
+| 2 | [L2: Data modelling and databases](skript/vl02.qmd) | Review ; support for current exercise | Out Ex1 |
+| 3 | [L3: Geodaten I, Grundlagen](skript/vl03.qmd) | Review Ex1; support for current exercise | Out Ex2; Due Ex1 |
+| 4 | [L4: Geodaten II, Verarbeitung](skript/vl04.qmd) | Review Ex2; support for current exercise | Out Ex3; Due Ex2 |
+| 5 | [L5: Machine data and standards](skript/vl05.qmd) | Review Ex3; support for current exercise | Out Ex4; Due Ex3 |
+| 6 | [L6: Sensor data and IoT](skript/vl06.qmd) | Review Ex4; support for current exercise | Out Ex5; Due Ex4 |
+| 7 | [L7: Weather and climate data](skript/vl07.qmd) | Review Ex5; support for current exercise | Out Ex6; Due Ex5 |
+| 8 | [L8: Satellite data I](skript/vl08.qmd) | Review and questions (no new release) | Due Ex6 |
+| 9 | [L9: Satellitendaten II, Drohnen und Foundation Models](skript/vl09.qmd) | Review ; support for current exercise | Out Ex7 |
+| 10 | [L10: Datenqualität und Vorverarbeitung](skript/vl10.qmd) | Review Ex7; support for current exercise | Out Ex8; Due Ex7 |
+| 11 | [L11: Integration and interoperability](skript/vl11.qmd) | Review Ex8; support for current exercise | Out Ex9; Due Ex8 |
+| 12 | [L12: Analyse, maschinelles Lernen und LLMs](skript/vl12.qmd) | Review and questions (no new release) | Due Ex9 |
+| 13 | [L13: Datenarchitekturen und digitale Zwillinge](skript/vl13.qmd) | Review ; support for current exercise | Out Ex10 |
+| 14 | [L14: Recht, Datensouveränität, Ethik und Zusammenfassung](skript/vl14.qmd) | Review Ex10; support for current exercise | Due Ex10 |

@@ -1,0 +1,416 @@
+---
+title: "Vorlesung 14: Recht, Datensouveränität, Ethik und Zusammenfassung"
+lang: de
+---
+
+::: {.callout-tip appearance="minimal"}
+[Folien (Reveal.js)](../folien/vl14.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl14.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Lernziele der Vorlesung
+
+- **Rechtsquellen für Agrardaten benennen**: DSGVO, Data Act, Fachrecht, GAP-Monitoring, KI-Verordnung.
+- **Rechte und Pflichten bei Maschinendaten einordnen**: Nutzer, Dateninhaber, Dritte nach dem EU Data Act.
+- **Personenbezug erkennen**: Wann sind Betriebsdaten personenbezogene Daten, und was folgt daraus?
+- **Datensouveränität, Ethik und Gesamtbild**: Verträge, Plattformen, Abhängigkeit, der Weg der Daten und Prüfungsleitfragen.
+
+Vier Ziele.
+
+
+### Ablauf dieser Vorlesung (90 Minuten)
+
+- **6 min**: Einstieg
+- **28 min**: Teil 1: Rechtsrahmen
+- **18 min**: Teil 2: Datensouveränität
+- **8 min**: Teil 3: Ethik, Fälle
+- **20 min**: Teil 4: Zusammenfassung
+- **10 min**: Abschluss
+- **Überblick statt Rechtsberatung**: Die Vorlesung ordnet ein. Konkrete Fälle gehören zu Fachleuten (Rechtsanwälte, Verbände).
+- **Fälle und Fragen**: Szenarien aus der Praxis, an denen Rechte und Pflichten durchgespielt werden.
+- **Mitmachen**: Mini-Aufgabe: Darf ich diese Daten weitergeben? Entscheidungsfragen anwenden.
+
+Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung. Vor Semesterbeginn aktualisieren.
+
+
+### Anknüpfung an Vorlesung 13
+
+- **Rückblick VL 13**: Datenarchitekturen und digitale Zwillinge: Pipeline, Betrieb, Modell am Schlag.
+- **Heute**: Wem gehören Maschinendaten, wer darf sie nutzen, was muss ein Betrieb dokumentieren?
+- **Ziel**: Prüfungsvorbereitung: Datenmanagement mit Recht und Ethik verbinden.
+
+Überleitung von VL 13 zu VL 14.
+
+
+## 1  Rechtsrahmen
+
+Teil 1: Welche Regeln gelten für Agrardaten? Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung. Vor Semesterbeginn aktualisieren.
+
+
+### Rechtsrahmen im Überblick
+
+| Regelwerk | Gegenstand | Relevanz für Agrardaten |
+|---|---|---|
+| DSGVO | Schutz personenbezogener Daten | Betriebsdaten können Landwirten zuordenbar sein |
+| EU Data Act (VO 2023/2854) | Zugang zu Daten vernetzter Produkte | Nutzer von Landmaschinen erhalten Zugang zu den erzeugten Daten |
+| Data Governance Act | Datenvermittlung, Datenaltruismus | Rahmen für Datenräume und Vermittlungsdienste |
+| Fachrecht | Aufzeichnungspflichten | Dokumentation von Düngung und Pflanzenschutz |
+| EU-Agrarförderung (GAP) | Antragsverfahren, Kontrolle | Flächenmonitoring mit Satellitendaten |
+| KI-Verordnung (VO 2024/1689) | Anforderungen an KI-Systeme | Modelle in Beratung und Maschinensteuerung |
+
+Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung. Vor Semesterbeginn aktualisieren.
+
+
+### DSGVO: drei Kernbegriffe
+
+**Personenbezug**
+
+Informationen über eine identifizierte oder identifizierbare natürliche Person. Landwirt, Fahrer, Eigentümer zählen dazu.
+
+**Rechtsgrundlage**
+
+Verarbeitung braucht eine Grundlage, zum Beispiel Einwilligung, Vertrag oder rechtliche Verpflichtung (Art. 6).
+
+- **Betroffenenrechte**: Auskunft, Berichtigung, Löschung, Datenübertragbarkeit. Zweckbindung und Datenminimierung gelten immer.
+
+Nicht jedes Agrardatum ist personenbezogen, aber viele werden es durch Verknüpfung.
+
+Die Rechtsgrundlagen sind in Art. 6 DSGVO geregelt, die Betroffenenrechte in Art. 15 bis 22.
+
+
+### Personenbezug: Beispiele aus dem Betrieb
+
+| Datenfeld | Personenbezogen? | Begründung |
+|---|---|---|
+| Wetterstation am Feldrand | nein | keine Zuordnung zu einer Person |
+| Schlaggeometrie mit Eigentümer oder Betrieb | ja | Flächen lassen sich einer Person zuordnen |
+| Maschinenposition mit Fahrer-Kennung | ja | Standort und Fahrverhalten einer Person |
+| Ertragskarte ohne Betriebsangabe | kommt darauf an | Verknüpfung mit anderen Daten kann identifizieren |
+| Bodenfeuchte-Sensor ohne Ortsangabe | in der Regel nein | kein Bezug zu einer Person |
+
+- Im Zweifel: Personenbezug unterstellen und Rechtsgrundlage klären.
+
+Einschätzung am Beispiel. Maßgeblich ist, ob eine Person mit vernünftigem Aufwand identifizierbar ist.
+
+
+### Datenminimierung: Detail reduzieren
+
+| Stufe | Umfang | Aussage |
+|---|---|---|
+| Rohdaten | 3.748 Punkte, mit Zeit und Position | Fahrverhalten und Wendezeiten erkennbar |
+| 10-m-Raster aggregiert | 1.146 Zellen mit Daten (34 × 47 Zellen) | Ertragsmuster, kein Fahrverhalten |
+| Schlagmittelwert | 1 Wert | nur noch Gesamtertrag |
+
+Datenminimierung: nur so viel Detail weitergeben, wie der Zweck braucht.
+
+Zahlen aus dem Ertragsdatensatz von Schlag 1 (VL 3). Aggregation verringert den Personenbezug, hebt ihn aber nicht automatisch auf, wenn der Betrieb erkennbar bleibt.
+
+
+### EU Data Act: Rollen
+
+- **Nutzer**: Wer ein vernetztes Produkt besitzt, mietet oder least, etwa Landwirt oder Lohnunternehmer.
+- **Dateninhaber**: Wer die Daten kontrolliert, meist der Hersteller. Muss Zugang gewähren.
+- **Dritter**: Wen der Nutzer bestimmt, zum Beispiel Berater oder Software-Anbieter. Erhält Zugang auf Wunsch des Nutzers.
+
+Der Data Act gilt seit dem 12. September 2025 (Verordnung (EU) 2023/2854).
+
+Für Produkte, die ab dem 12. September 2026 in Verkehr gebracht werden, soll der Zugang bereits im Produktdesign vorgesehen sein.
+
+
+### Data Act: so verläuft ein Zugangsverlangen
+
+- **Nutzer verlangt Zugang**: Zu den bei der Nutzung erzeugten Daten des vernetzten Produkts.
+- **Dateninhaber stellt bereit**: Leicht zugänglich, kostenfrei für den Nutzer, in passendem Format.
+- **Weitergabe an Dritte**: Auf Verlangen des Nutzers an einen Dritten, zu fairen und nichtdiskriminierenden Bedingungen.
+- **Grenzen**: Geschäftsgeheimnisse, Sicherheit, abgeleitete Daten aus proprietären Algorithmen.
+
+Vereinfachte Darstellung der Rechte in Kapitel II und III des Data Act. Details und Ausnahmen im Gesetzestext. Keine Rechtsberatung.
+
+
+### Stand der Gesetzgebung: Digital Omnibus
+
+**Data Act**
+
+Die Kommission hat am 19.11.2025 ein Digital-Omnibus-Paket vorgeschlagen, das unter anderem den Data Act ändern würde. Nach den gesichteten Quellen ist es noch im Gesetzgebungsverfahren.
+
+**KI-Verordnung**
+
+Der Digital Omnibus on AI wurde als Verordnung (EU) 2026/1744 beschlossen. Pflichten für Hochrisiko-KI gelten später: Systeme nach Anhang III ab 2.12.2027, in Produkte eingebettete ab 2.8.2028.
+
+**Konsequenz**
+
+Rechtslage ändert sich schnell. Prüfen Sie Fristen und Änderungen vor Semesterbeginn und vor jedem Betriebseinsatz.
+
+Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung. Vor Semesterbeginn aktualisieren.
+
+Quellen der Recherche: Fachpublikationen zu Data Act und Digital Omnibus (u. a. McCann FitzGerald, Bird & Bird) und Berichte zur KI-Verordnung. Auch die DSGVO-Änderungen des Omnibus sind noch im Verfahren. Vor Semesterbeginn erneut prüfen.
+
+
+### Fachrecht: Dokumentationspflichten
+
+| Bereich | Pflicht | Folge für die Datenhaltung |
+|---|---|---|
+| Pflanzenschutz | Aufzeichnung jeder Anwendung | Mittel, Menge, Fläche, Datum; Aufbewahrung mindestens drei Jahre |
+| Düngung | Düngeplanung und Aufzeichnungen | Nährstoffmengen je Schlag, Fristen aus der Düngeverordnung |
+| Förderung (GAP) | Antrag, Flächennachweis, Kontrolle | Schlaggeometrie, Kultur, Nachweise |
+
+Dokumentation ist Pflicht und Chance: Strukturierte Daten (VL 2, 10) erleichtern beides.
+
+Beispiele aus dem Fachrecht. Fristen und Details je Regelwerk und Bundesland prüfen.
+
+
+### GAP-Flächenmonitoring mit Satellitendaten
+
+- **Prinzip**: Förderanträge werden zunehmend mit Satellitendaten (Sentinel) überprüft, statt nur durch Vor-Ort-Kontrollen.
+- **Folgen für Betriebe**: Kulturangaben und Nutzungen müssen mit dem Satellitenbild plausibel sein. Abweichungen führen zu Rückfragen.
+- **Datenseite**: Schlaggeometrien, Zeitreihen (VL 9) und Nachweise gehören zusammen: Qualität (VL 10) zahlt sich aus.
+- Das Monitoring verbindet VL 8, 9 und 10 mit dem Förderrecht.
+
+Die Details unterscheiden sich je Bundesland. Der Vorgang ist im Wandel.
+
+
+### KI-Verordnung im Überblick
+
+| Risikostufe | Beispiel | Folge |
+|---|---|---|
+| Verboten | bestimmte manipulative oder diskriminierende Praktiken | gilt seit 2.2.2025 |
+| Hochrisiko | u. a. KI in kritischer Infrastruktur oder in regulierten Produkten | Pflichten für Anbieter, Termine 2027 und 2028 |
+| Transparenzpflichten | Chatbots, Deepfakes kennzeichnen | stufenweise anwendbar |
+| Minimales Risiko | einfache Ertragsprognose-Modelle | keine besonderen Pflichten |
+
+Für die meisten Auswertungen im Betrieb gilt: Transparenz und Dokumentation sind sinnvoll, auch ohne Pflicht.
+
+Vereinfachte Darstellung nach Verordnung (EU) 2024/1689 in der durch den Digital Omnibus geänderten Fassung. Einordnung konkreter Systeme im Einzelfall prüfen.
+
+
+## 2  Datensouveränität
+
+Teil 2: Verträge, Plattformen, Abhängigkeit.
+
+
+### Datenhoheit: vier Fragen vor jeder Weitergabe
+
+- **Wer darf zugreifen?**: Personen, Rollen, Dritte, Unterauftragnehmer.
+- **Wofür dürfen die Daten genutzt werden?**: Zweckbindung, Weitergabe, Entwicklung eigener Produkte.
+- **Wie lange und wo?**: Speicherdauer, Land, Löschung.
+- **Wie komme ich wieder heraus?**: Export, Kündigung, Datenrückgabe ohne Verlust.
+
+Diese vier Fragen wurden in VL 5 eingeführt und werden hier juristisch eingeordnet.
+
+
+### Verhaltenskodex zum Datenaustausch
+
+**Idee**
+
+Der europäische Verhaltenskodex (EU Code of Conduct on Agricultural Data Sharing by Contractual Agreement, 2018) beschreibt Grundsätze für Verträge über Agrardaten.
+
+- **Grundsätze**: Transparenz, Zweckbindung, Mitwirkung des Landwirts, Datenportabilität, keine einseitigen Lock-in-Klauseln.
+- **Bedeutung**: Freiwillig, aber ein Maßstab für faire Vertragsgestaltung. Der Data Act ergänzt ihn mit verbindlichen Rechten.
+
+Kodex und Gesetz greifen ineinander: Der Kodex gibt Maßstäbe, das Gesetz Rechte.
+
+Die Aussagen sind verkürzt. Maßgeblich ist der Text des Kodex.
+
+
+### Vertragscheckliste für Datennutzung
+
+| Frage | Warum wichtig | Prüfen im Vertrag |
+|---|---|---|
+| Welche Daten sind erfasst? | unklare Reichweite | Datenkatalog, Beispiele |
+| Wer darf was nutzen? | Zweckbindung | Nutzungszwecke, Weitergabe |
+| Wie wird anonymisiert? | Personenbezug | Verfahren, Rückverfolgbarkeit |
+| Wie kann ich kündigen und exportieren? | Abhängigkeit | Exportformat, Fristen, Löschung |
+| Welches Recht gilt, welche Haftung? | Durchsetzbarkeit | Gerichtsstand, Haftungsbegrenzung |
+
+Allgemeine Checkliste, ersetzt keine rechtliche Prüfung. Der Data Act schützt Kleinbetriebe zusätzlich vor einseitig auferlegten unfairen Datenklauseln.
+
+
+### Fall: Lohnunternehmer mit drei Auftraggebern
+
+**Sachverhalt**
+
+Ein Lohnunternehmer fährt mit einer vernetzten Maschine für drei Betriebe. Die Maschine sendet Daten an den Hersteller.
+
+- **Frage 1**: Wer ist Nutzer der Maschine? Wer hat ein Interesse an den Flächendaten?
+- **Frage 2**: Welche Daten sind personenbezogen, welche nicht?
+- **Frage 3**: Was sollten Lohnunternehmer und Auftraggeber vertraglich regeln?
+
+Möglicher Ansatz: Nutzer der Maschine im Sinne des Data Act ist, wer sie besitzt, mietet oder least, hier der Lohnunternehmer. Auftraggeber haben ein berechtigtes Interesse an den Daten ihrer Flächen: vertraglich regeln, wer Zugang und Auswertung erhält. Flächen mit Betrieb sind personenbezogen, Wetterdaten nicht. Trennung der Daten je Auftraggeber, Zweckbindung, Löschung nach Auftragsende. Keine Rechtsberatung.
+
+
+## 3  Ethik und Verantwortung
+
+Teil 3: Folgen, Abhängigkeit, Nachhaltigkeit.
+
+
+### Ethische Fragen im Datenmanagement
+
+- **Nutzen und Risiken**: Wer profitiert von Datenauswertungen, wer trägt Risiken? Beispiele: Preisverhandlungen, Versicherung, Pacht.
+- **Transparenz**: Woher kommt eine Empfehlung, wie sicher ist sie? Modelle erklären, Unsicherheit angeben (VL 12).
+- **Abhängigkeit**: Lock-in und Marktmacht von Plattformen. Wer kontrolliert Schnittstellen und Standards?
+
+**Nachhaltigkeit**
+
+Daten für Umwelt- und Klimaziele gegen Datenschutz und Betriebsgeheimnis abwägen. Energieverbrauch großer Modelle.
+
+- Ethik beginnt dort, wo das Recht keine Antwort gibt.
+
+Diese Fragen sind Diskussionsanlass. Konkrete Positionen sind nicht festgelegt.
+
+
+### Mini-Aufgabe: Darf ich diese Daten weitergeben?
+
+**Szenario**
+
+Ein Landwirt will die Ertragsdaten von Schlag 1 (3.748 Punkte, mit Zeit und Position) an eine Forschungsgruppe geben.
+
+- **Aufgabe 1**: Sind die Daten personenbezogen? Begründen Sie.
+- **Aufgabe 2**: Welche Maßnahme der Datenminimierung kommt in Frage?
+- **Aufgabe 3**: Welche vier Fragen aus der Datenhoheit stellen Sie der Forschungsgruppe?
+
+Zweiergruppen, 8 Minuten. Mögliche Lösung: Ja, wenn der Betrieb erkennbar ist (Schlag, Betrieb, Eigentümer), ebenso Fahrverhalten. Maßnahme: Aggregation auf ein 10-m-Raster (1.146 Zellen), Betriebsnamen entfernen, Zeitstempel verallgemeinern. Vier Fragen: Wer greift zu, wofür, wie lange und wo, wie kommt der Betrieb wieder heraus. Vertrag mit Zweckbindung. Keine Rechtsberatung.
+
+
+### Typische Fehler bei Recht und Datenhoheit
+
+| Fehler | Folge | Besser |
+|---|---|---|
+| Personenbezug nicht geprüft | Verstoß gegen die DSGVO | Schlüsselfragen: Betrieb, Fahrer, Eigentümer erkennbar? |
+| Vertrag ohne Exportrecht | Abhängigkeit | Export, Kündigung, Löschung regeln |
+| Aggregation als Anonymisierung gehalten | Re-Identifizierung möglich | Risiko bewerten, Betrieb nicht erkennbar halten |
+| Rechtsstand nicht aktualisiert | veraltete Annahmen | Fristen und Änderungen regelmäßig prüfen |
+| Dokumentationspflichten ignoriert | Förderkürzung, Bußgeld | strukturierte Daten, Fristen |
+
+Die Fehler stammen aus typischen Praxisfällen.
+
+
+## 4  Zusammenfassung und Prüfung
+
+Teil 4: Der Weg der Daten, Kennzahlen, Prüfung.
+
+
+### Der Weg der Daten: acht Stufen
+
+| Stufe | Kernfrage | Vorlesungen | Merkpunkt |
+|---|---|---|---|
+| Modellieren | Wie strukturiere ich Daten? | 2 | Stammdaten normalisieren, Constraints |
+| Verorten | Wo, in welchem System? | 3, 4 | Metrisch rechnen, Raumindex |
+| Erfassen | Woher kommen die Daten? | 5–9 | Zeit, Ort, Fix-Qualität, Wolken |
+| Prüfen | Kann ich ihnen trauen? | 10 | Regeln im Code, Bericht |
+| Verbinden | Wie passen sie zusammen? | 11 | Metadaten, Schnittstellen |
+| Auswerten | Was folgt daraus? | 12 | Validierung nach Standort |
+| Betreiben | Läuft das dauerhaft? | 13 | idempotent, reproduzierbar |
+| Verantworten | Wer darf was? | 14 | Personenbezug, Datenhoheit |
+
+Der rote Faden des Moduls in einer Tabelle. Dient als Wiederholungsgrundlage.
+
+
+### Der Hof Hasetal in Zahlen
+
+| Größe | Wert | Vorlesung |
+|---|---|---|
+| Schläge, Fläche | 12 Schläge, 162 ha (je 13,5 ha) | 2, 3 |
+| Fläche in Web-Mercator | 36,06 ha statt 13,5 ha (Faktor 2,67) | 3 |
+| Schläge am Bach | 4 Schläge schneiden ihn, 1.857 m Länge | 4 |
+| Düngung Schlag 3 | Soll 120, Protokoll 120,4, Kartei 119,88 kg N/ha | 5, 2 |
+| Ertragsdaten Schlag 1 | 3.748 Punkte → 3.022 nach Bereinigung (−19 %) | 10 |
+| Index-Messung | Faktor 44 mit Raumindex, Faktor 300 mit B-Baum | 2, 4 |
+| Modellgüte (synthetisch) | R² nach Schlag deutlich unter zufälliger Validierung | 12 |
+
+Kennzahlen aus den Beispielen der Vorlesungen. Zahlen sind synthetisch erzeugt und im Container nachgerechnet.
+
+
+### Leitfragen zur Prüfungsvorbereitung
+
+- **Quelle und Format**: Welche Quelle, welches Format, welches Koordinatensystem?
+- **Fehler**: Welche Fehlerarten sind zu erwarten, wie wird die Qualität geprüft?
+- **Pipeline**: Wie ist die Verarbeitung reproduzierbar und idempotent?
+- **Verantwortung**: Wer ist rechtlich berechtigt, wer trägt welche Folgen?
+
+Aus diesen vier Fragen lässt sich jede Aufgabe zu einem neuen Anwendungsfall ableiten.
+
+Die Fragen stammen aus VL 15 des Skripts und gelten für jeden neuen Datensatz.
+
+
+### Typische Aufgaben und Verweise
+
+| Aufgabe | Verweis |
+|---|---|
+| Datenmodell für Betrieb, Schlag, Maßnahme entwerfen und SQL schreiben | VL 2, Übung 1 |
+| Flächenanteil im Gewässerrandstreifen bestimmen | VL 4, Übung 3 |
+| ISO-XML lesen, Protokoll auf Plausibilität prüfen | VL 5, Übung 4 |
+| Temperatursumme und Wasserbilanz berechnen | VL 7, Übung 6 |
+| Ertragsdaten bereinigen und dokumentieren | VL 10, Übung 8 |
+| Modell validieren, Datenleck erkennen | VL 12 |
+| Einen Datenaustausch rechtlich einordnen | VL 14 |
+
+Beispielhafte Aufgabentypen als Orientierung. Die Prüfungsform legt das Modulhandbuch fest.
+
+
+### Übersicht: zehn Übungsaufgaben
+
+| Nr. | Aufgabe | zu VL | Ausgabe | Abgabe |
+|---|---|---|---|---|
+| 1 | Datenmodell in PostgreSQL und SQL-Abfragen | 2 | Woche 2 | Woche 3 |
+| 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 | Woche 4 |
+| 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 | Woche 5 |
+| 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 | Woche 6 |
+| 5 | MQTT-Sensorstrom in Zeitreihen-Tabelle | 6 | Woche 6 | Woche 7 |
+| 6 | Wetterdaten, Temperatursumme, Wasserbilanz | 7 | Woche 7 | Woche 8 |
+| 7 | Sentinel-2 über STAC, NDVI-Zeitreihe | 8, 9 | Woche 9 | Woche 10 |
+| 8 | Ertragsdaten bereinigen, Ertragskarte | 10 | Woche 10 | Woche 11 |
+| 9 | REST-API, OGC-Dienst, Metadaten | 11 | Woche 11 | Woche 12 |
+| 10 | Mini-Projekt: Pipeline mit Modell | 12, 13 | Woche 13 | Woche 14 |
+
+Übungsübersicht des Moduls. Alle zehn Übungen liegen mit getesteten Musterlösungen vor. Ausgabe in Woche x, Abgabe in Woche x+1, Bearbeitung in Zweiergruppen, wöchentlicher Übungstermin von 90 Minuten.
+
+
+### Kurzquiz zum Abschluss
+
+- **Frage 1**: Warum berechnet man Flächen nie in EPSG:4326 oder EPSG:3857?
+- **Frage 2**: Was bedeutet idempotent bei einer Pipeline?
+- **Frage 3**: Warum ist zufällige Kreuzvalidierung bei Schlagdaten zu optimistisch?
+- **Frage 4**: Welche vier Fragen stellen Sie vor einer Datenweitergabe?
+
+Zwei bis drei Minuten, mündlich. Antworten: 1 Grad bzw. Web-Mercator verzerren Flächen (Faktor 2,67 bei Osnabrück). 2 Zweimal ausgeführt ergibt dasselbe Ergebnis, Neustart nach Abbruch ist gefahrlos. 3 Zeilen desselben Schlags liegen in Training und Test, das Modell kennt den Standort. 4 Wer greift zu, wofür, wie lange und wo, wie komme ich wieder heraus.
+
+
+### Merksätze
+
+Daten sind rechtlich nicht einfach Eigentum, es gibt Rechte auf Zugang, Nutzung und Schutz.
+
+- Wer Agrardaten verarbeitet, prüft zuerst, ob sie personenbezogen sind.
+- Vertragsklauseln zur Datennutzung sind Teil der Betriebsstrategie.
+
+Drei Sätze zum Mitnehmen.
+
+
+### Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Danach**
+
+- Prüfung und Praxis
+- Prüfungsvorbereitung
+- Abgabe Übung 10: Mini-Projekt
+
+**1. Ein Lohnunternehmer fährt mit einer vernetzten Maschine auf Flächen mehrerer Auftraggeber. Wer ist Nutzer, wer Dateninhaber, welche Daten sind personenbezogen?**
+
+- 2. Welche Informationen braucht ein Landwirt, bevor er einer Beratungsfirma Zugriff auf Maschinendaten gibt?
+- 3. Warum sind Datennutzungsverträge bei Plattformen oft asymmetrisch, und was kann ein Verband tun?
+
+
+### Literatur und Quellen
+
+**Rechtstexte**
+
+- Verordnung (EU) 2023/2854 (Data Act).
+- Verordnung (EU) 2016/679 (DSGVO).
+- EU Code of Conduct on Agricultural Data Sharing by Contractual Agreement.
+
+**Weitere Quellen**
+
+- Verordnung (EU) 2024/1689 (KI-Verordnung) und Verordnung (EU) 2026/1744.
+- Verbände und Beratung: Rechtsfragen im Einzelfall klären.
+- Fachpublikationen zum Digital Omnibus.

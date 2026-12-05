@@ -1,0 +1,25 @@
+---
+title: "Ablaufplan"
+lang: de
+---
+
+Die Vorlesungszeit umfasst **14 Wochen**. Jede Woche gibt es **90 Minuten Vorlesung** und einen davon getrennten **90-minütigen Übungstermin**. Die Übungen werden wochenweise bearbeitet (Ausgabe in Woche x, Abgabe in Woche x+1, Besprechung im Übungstermin der Folgewoche) und in **Zweiergruppen** abgegeben.
+
+**Arbeitsaufwand (5 ECTS = 150 h):** Vorlesung 21 h · Nachbereitung 21 h · Übungen 60 h (21 h Übungstermine + 39 h Bearbeitung) · Prüfungsvorbereitung 48 h.
+
+| Woche | Vorlesung | Übungstermin (90 min) | Ausgabe / Abgabe |
+|---|---|---|---|
+| 1 | [VL 1: Einführung](skript/vl01.qmd) | Gruppenbildung, Umgebung einrichten | – |
+| 2 | [VL 2: Datenmodellierung und Datenbanken](skript/vl02.qmd) | Besprechung ; Betreuung der laufenden Übung | Ausgabe Ü1 |
+| 3 | [VL 3: Geodaten I, Grundlagen](skript/vl03.qmd) | Besprechung Ü1; Betreuung der laufenden Übung | Ausgabe Ü2; Abgabe Ü1 |
+| 4 | [VL 4: Geodaten II, Verarbeitung](skript/vl04.qmd) | Besprechung Ü2; Betreuung der laufenden Übung | Ausgabe Ü3; Abgabe Ü2 |
+| 5 | [VL 5: Maschinendaten und Standards](skript/vl05.qmd) | Besprechung Ü3; Betreuung der laufenden Übung | Ausgabe Ü4; Abgabe Ü3 |
+| 6 | [VL 6: Sensordaten und IoT](skript/vl06.qmd) | Besprechung Ü4; Betreuung der laufenden Übung | Ausgabe Ü5; Abgabe Ü4 |
+| 7 | [VL 7: Wetter- und Klimadaten](skript/vl07.qmd) | Besprechung Ü5; Betreuung der laufenden Übung | Ausgabe Ü6; Abgabe Ü5 |
+| 8 | [VL 8: Satellitendaten I](skript/vl08.qmd) | Besprechung und Fragen (keine Neuausgabe) | Abgabe Ü6 |
+| 9 | [VL 9: Satellitendaten II, Drohnen und Foundation Models](skript/vl09.qmd) | Besprechung ; Betreuung der laufenden Übung | Ausgabe Ü7 |
+| 10 | [VL 10: Datenqualität und Vorverarbeitung](skript/vl10.qmd) | Besprechung Ü7; Betreuung der laufenden Übung | Ausgabe Ü8; Abgabe Ü7 |
+| 11 | [VL 11: Integration und Interoperabilität](skript/vl11.qmd) | Besprechung Ü8; Betreuung der laufenden Übung | Ausgabe Ü9; Abgabe Ü8 |
+| 12 | [VL 12: Analyse, maschinelles Lernen und LLMs](skript/vl12.qmd) | Besprechung und Fragen (keine Neuausgabe) | Abgabe Ü9 |
+| 13 | [VL 13: Datenarchitekturen und digitale Zwillinge](skript/vl13.qmd) | Besprechung ; Betreuung der laufenden Übung | Ausgabe Ü10 |
+| 14 | [VL 14: Recht, Datensouveränität, Ethik und Zusammenfassung](skript/vl14.qmd) | Besprechung Ü10; Betreuung der laufenden Übung | Abgabe Ü10 |

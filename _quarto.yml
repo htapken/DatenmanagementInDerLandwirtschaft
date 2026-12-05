@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/tutor-index-*.json
+  pre-render: python3 scripts/build_index.py
+  render:
+    - index.qmd
+    - de/**/*.qmd
+    - en/**/*.qmd
+
+website:
+  title: "Datenmanagement in der Landwirtschaft"
+  site-url: https://htapken.github.io/DatenmanagementInDerLandwirtschaft
+  repo-url: https://github.com/htapken/DatenmanagementInDerLandwirtschaft
+  page-footer:
+    left: "© Prof. Dr. Heiko Tapken, Hochschule Osnabrück · CC BY-SA 4.0 · alle Daten synthetisch / all data synthetic"
+  navbar:
+    background: primary
+    left:
+      - text: "Deutsch"
+        menu:
+          - { text: "Start", href: de/index.qmd }
+          - { text: "Ablaufplan", href: de/plan.qmd }
+          - { text: "Skript", href: de/skript/index.qmd }
+          - { text: "Folien", href: de/folien/index.qmd }
+          - { text: "Übungen", href: de/uebungen/index.qmd }
+          - { text: "AI-Tutor", href: de/tutor.qmd }
+      - text: "English"
+        menu:
+          - { text: "Home", href: en/index.qmd }
+          - { text: "Schedule", href: en/plan.qmd }
+          - { text: "Lecture notes", href: en/skript/index.qmd }
+          - { text: "Slides", href: en/folien/index.qmd }
+          - { text: "Exercises", href: en/uebungen/index.qmd }
+          - { text: "AI tutor", href: en/tutor.qmd }
+  search:
+    location: navbar
+    type: overlay
+
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    number-sections: false
+    link-external-newwindow: true

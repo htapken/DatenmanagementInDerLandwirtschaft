@@ -1,0 +1,24 @@
+---
+title: "Slides"
+lang: en
+format: html
+---
+
+Each slide deck is available as a web presentation (Reveal.js, key `S` = speaker notes, `?` = help) and as a PowerPoint file in the university template. Complex diagrams and cards of the original PowerPoint decks are simplified to tables or text in this version.
+
+| | HTML | PPTX |
+|---|---|---|
+| Lecture 1: Einführung | [HTML](vl01.html) | [PPTX](vl01.pptx) |
+| Lecture 2: Data modelling and databases | [HTML](vl02.html) | [PPTX](vl02.pptx) |
+| Lecture 3: Geodaten I, Grundlagen | [HTML](vl03.html) | [PPTX](vl03.pptx) |
+| Lecture 4: Geodaten II, Verarbeitung | [HTML](vl04.html) | [PPTX](vl04.pptx) |
+| Lecture 5: Machine data and standards | [HTML](vl05.html) | [PPTX](vl05.pptx) |
+| Lecture 6: Sensor data and IoT | [HTML](vl06.html) | [PPTX](vl06.pptx) |
+| Lecture 7: Weather and climate data | [HTML](vl07.html) | [PPTX](vl07.pptx) |
+| Lecture 8: Satellite data I | [HTML](vl08.html) | [PPTX](vl08.pptx) |
+| Lecture 9: Satellitendaten II, Drohnen und Foundation Models | [HTML](vl09.html) | [PPTX](vl09.pptx) |
+| Lecture 10: Datenqualität und Vorverarbeitung | [HTML](vl10.html) | [PPTX](vl10.pptx) |
+| Lecture 11: Integration and interoperability | [HTML](vl11.html) | [PPTX](vl11.pptx) |
+| Lecture 12: Analyse, maschinelles Lernen und LLMs | [HTML](vl12.html) | [PPTX](vl12.pptx) |
+| Lecture 13: Datenarchitekturen und digitale Zwillinge | [HTML](vl13.html) | [PPTX](vl13.pptx) |
+| Lecture 14: Recht, Datensouveränität, Ethik und Zusammenfassung | [HTML](vl14.html) | [PPTX](vl14.pptx) |

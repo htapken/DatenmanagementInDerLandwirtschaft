@@ -1,0 +1,393 @@
+---
+title: "Datenqualität und Vorverarbeitung"
+subtitle: "Vorlesung 10 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Qualitätsdimensionen prüfen**: Vollständigkeit, Genauigkeit, Konsistenz, Aktualität, Eindeutigkeit und Validität an einem Datensatz.
+- **Typische Fehler erkennen**: Mähdrescherdaten: Stillstand, Rand, Ausreißer, Verzögerung, Fehlmessungen.
+- **Bereinigung als Prozess umsetzen**: Regeln als Code, Protokoll, Rohdaten bleiben unverändert.
+- **Heterogene Daten harmonisieren**: Einheiten, Zeit, Raum, Begriffe, fehlende Werte.
+
+::: notes
+Vier Ziele.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **22 min**: Teil 1: Qualität erkennen
+- **30 min**: Teil 2: Bereinigen
+- **20 min**: Teil 3: Fehlende Werte, Harmonisierung
+- **10 min**: Abschluss
+
+**Rechnen am Ertragsdatensatz**
+
+Alle Zahlen stammen aus dem Ertragsdatensatz von Schlag 1 (3.748 Punkte, synthetisch) und wurden mit pandas berechnet.
+
+- **Regeln statt Handarbeit**: Jede Bereinigung ist eine dokumentierte Regel im Code. Nichts wird von Hand gelöscht.
+- **Mitmachen**: Mini-Aufgabe: IQR-Regel auf zehn Werte anwenden.
+
+::: notes
+Teil 2 ist der Kern und enthält die Ergebnisse aus Übung 8.
+:::
+
+
+## Anknüpfung an Vorlesung 9
+
+- **Rückblick VL 9**: Zeitreihen und Zonen aus Satellitendaten: Auch dort entscheidet die Qualität.
+
+**Heute**
+
+Agrardaten sind fehlerbehaftet. Wer auf ungeprüften Daten auswertet, trifft falsche Entscheidungen mit hoher Sicherheit.
+
+- **Ziel**: Übung 8: Ertragsdaten bereinigen und Ertragskarte erzeugen.
+
+::: notes
+Überleitung von VL 9 zu VL 10.
+:::
+
+
+# 1  Qualität erkennen
+
+::: notes
+Teil 1: Dimensionen und Befunde.
+:::
+
+
+## Sechs Qualitätsdimensionen am Ertragsdatensatz
+
+| Dimension | Prüfung | Befund im Datensatz |
+|---|---|---|
+| Vollständigkeit | fehlende Werte | 0 NaN in 3.748 Zeilen |
+| Eindeutigkeit | doppelte Zeitstempel | 0 Dubletten, Zeit monoton: ja |
+| Validität | Wertebereich 0 bis 200 dt/ha | 40 Nullwerte, 30 Werte über 200 |
+| Konsistenz | Geschwindigkeit plausibel | 62 Punkte mit v < 1 km/h |
+| Genauigkeit | Randeffekt | 609 Punkte (16 %) nahe der Schlaggrenze, Ertrag niedriger |
+| Aktualität | Zeitbezug | Ernte 5. August 2026, einmalig |
+
+::: notes
+Befunde im Container mit pandas berechnet (Datensatz von Schlag 1).
+:::
+
+
+## Typische Fehler bei Mähdrescherdaten
+
+**Verzögerung**
+
+Zwischen Schnitt und Messung vergeht Zeit. Bei 10 s und 6 km/h sind das 16,7 m, etwa 5,6 Messpunkte: Position und Ertrag passen nicht zusammen.
+
+- **Rand und Wenden**: Anschneiden, Teilbreite, Wenden: Der Ertrag am Rand ist niedriger, oft mit Fehlern.
+- **Stillstand und Sprünge**: Fahrgeschwindigkeit nahe null, GNSS-Sprünge, Dubletten durch Überlappung.
+- **Kalibrierung**: Fehlende Feuchte- oder Durchsatzkalibrierung verschiebt alle Werte.
+
+Jeder Fehler hat eine andere Gegenmaßnahme: Filter, Verschiebung, Kalibrierung.
+
+::: notes
+Rechnung Verzögerung: 6 km/h = 1,67 m/s, mal 10 s = 16,7 m, geteilt durch 3 m Abstand der Punkte = 5,6 Punkte.
+:::
+
+
+# 2  Bereinigen
+
+::: notes
+Teil 2: Regeln, Zählung, Wirkung.
+:::
+
+
+## Bereinigung als Pipeline aus Regeln
+
+- **Rohdaten**: unverändert aufbewahren
+- **Stillstand**: v < 1 km/h entfernen
+- **Randbereich**: unter 15 m zur Grenze entfernen
+- **Wertebereich**: 0 bis 200 dt/ha
+- **Ausreißer**: 3 × Interquartilsabstand
+- **Ergebnis**: bereinigter Datensatz und Protokoll
+
+Die Reihenfolge beeinflusst, wie viele Punkte jede Regel entfernt, nicht das Endergebnis aller Regeln zusammen (bei diesen Filtern).
+
+::: notes
+Reihenfolge und Regeln sind Entscheidungen. Jede Stufe wird gezählt.
+:::
+
+
+## Regeln in pandas
+
+```text
+m = e[e.geschw_kmh >= 1.0]                    # Stillstand
+m = m[m.rand_m >= 15]                          # Rand
+m = m[m.ertrag_dt_ha.between(0, 200)]          # Bereich
+q1, q3 = m.ertrag_dt_ha.quantile([.25, .75])
+iqr = q3 - q1
+clean = m[m.ertrag_dt_ha.between(
+    q1 - 3 * iqr, q3 + 3 * iqr)]               # Ausreißer
+```
+
+- **Reihenfolge**: von grob nach fein
+- **IQR**: robust gegenüber Extremwerten
+- **Randdistanz**: mit exterior.distance(Point)
+
+::: notes
+Die Randdistanz wird mit der Schlaggeometrie berechnet (EPSG:25832, Meter). Für diese Daten ergibt die IQR-Regel die Grenzen 47,4 und 129,3 dt/ha.
+:::
+
+
+## Wie viele Punkte entfernt jede Regel?
+
+|  | verbleibende Punkte |
+|---|---|
+| Roh | 3748 |
+| ohne Stillstand | 3686 |
+| ohne Rand | 3083 |
+| im Bereich | 3056 |
+| ohne Ausreißer | 3022 |
+
+- **−62**: Stillstand entfernt (v < 1 km/h)
+- **−603**: Randbereich entfernt (< 15 m)
+- **−27**: Wertebereich 0 bis 200 dt/ha
+- **−34**: Ausreißer (3 × IQR)
+
+Die Zahlen hängen von der Reihenfolge ab: Der Randfilter entfernt viele Punkte, die später auch Ausreißer wären.
+
+::: notes
+Verbleibende Punkte nach jeder Regel (sequentiell): Rohdaten: 3.748, Stillstand entfernt (v < 1 km/h): 3.686, Randbereich entfernt (< 15 m): 3.083, Wertebereich 0 bis 200 dt/ha: 3.056, Ausreißer (3 × IQR): 3.022. Am Ende 3022 von 3748 Punkten, 19.4 Prozent entfernt.
+:::
+
+
+## Ertragskarte vor und nach der Bereinigung
+
+- **Roh**: Mittel 85,0 dt/ha
+- **Bereinigt**: Mittel 88,5 dt/ha
+- **Rand**: 609 Punkte, Ø 64,1 dt/ha
+
+::: notes
+Punkte von Schlag 1, Farbe nach Ertrag (40 bis 120 dt/ha). Links roh mit roten Rändern (Randeffekt) und einzelnen Fehlwerten, rechts bereinigt. Der Mittelwert steigt von 85,0 auf 88,5 dt/ha, der Median von 87,3 auf 88,8 dt/ha.
+:::
+
+
+## Ausreißerregeln im Vergleich
+
+| Regel | Rohdaten (3.748 Punkte) | Bemerkung |
+|---|---|---|
+| z-Score über 3 | 76 Punkte | Mittelwert und Streuung selbst von Ausreißern beeinflusst |
+| 3 × IQR (roh) | 78 Punkte | robuster, nutzt Quartile |
+| Wertebereich 0 bis 200 | 30 Punkte | fachlich begründet, fängt Nullwerte nicht |
+| Quantilgrenzen | frei wählbar | z. B. 1 % und 99 % |
+
+Statistische Regeln ergänzen, ersetzen aber nicht die fachliche Prüfung.
+
+::: notes
+Ausreißerregeln auf Rohdaten angewendet. Der Wertebereich fängt die Nullwerte nicht, der IQR schon.
+:::
+
+
+## Randeffekt: Rand gegen Innenbereich
+
+| Bereich | Punkte | Mittlerer Ertrag |
+|---|---|---|
+| Rand (unter 15 m) | 609 | 64,1 dt/ha |
+| Innen (ab 15 m) | 3139 | 89,1 dt/ha |
+| Anteil Randpunkte | 16.2 % | – |
+
+Ein Randpuffer von 15 m entspricht etwa der Arbeitsbreite: negative Pufferung der Schlaggrenze (VL 4).
+
+::: notes
+Der Randbereich liefert deutlich niedrigere Werte, weil beim Anschneiden nicht die volle Schnittbreite erfasst wird. Die Fehler sind im Datensatz eingebaut (synthetisch).
+:::
+
+
+## Qualitätsbericht als Ergebnis der Bereinigung
+
+```text
+bericht = {
+  "n_roh": 3748,
+  "n_bereinigt": 3022,
+  "entfernt_pct": 19.4,
+  "mittel_roh": 85.0,
+  "mittel_bereinigt": 88.5
+}
+```
+
+- **Dokumentation**: was, warum, wie viel
+- **Reproduzierbar**: gleiche Regeln, gleiches Ergebnis
+- **Rohdaten**: bleiben unverändert
+- Regel: Jede Bereinigung ist ein Eingriff und gehört dokumentiert.
+
+::: notes
+Ein kleiner Bericht gehört zu jeder Bereinigung: Was wurde mit welchem Ergebnis entfernt? Ausgabe aus dem Container.
+:::
+
+
+# 3  Fehlende Werte und Harmonisierung
+
+::: notes
+Teil 3: Lücken, Einheiten, Zeit, Raum, Begriffe.
+:::
+
+
+## Fehlende Werte: drei Strategien, drei Mittelwerte
+
+|  | Mittelwert Bodenfeuchte |
+|---|---|
+| Lücken ignorieren | 0.218 |
+| interpolieren | 0.22 |
+| durch 0 ersetzen | 0.196 |
+
+- **0,218**: ohne Lücken: Mittel der vorhandenen Werte
+- **0,220**: interpoliert: plausibel bei kurzer Lücke
+- **0,196**: mit Nullen: völlig falsch
+
+Fehlende Messwerte nie durch Nullen ersetzen. Lücken markieren und ihre Wirkung angeben.
+
+::: notes
+Schlag-2-Sensor aus Übung 5: 60 von 600 Werten fehlen (Ausfall). Mittelwert der Feuchte: nur vorhandene Werte 0,218, linear interpoliert 0,220, Lücken als Null gefüllt 0,196. Null füllen ist ein schwerer Fehler.
+:::
+
+
+## Harmonisierung: Einheiten, Zeit, Raum, Begriffe
+
+| Dimension | Beispiel | Vorgehen |
+|---|---|---|
+| Einheiten | 85 dt/ha = 8,5 t/ha = 8.500 kg/ha | eine Einheit, im Spaltennamen führen |
+| Zeit | 10:00:01Z (UTC) = 12:00:01 Ortszeit (MESZ) | in UTC speichern, Zone explizit |
+| Raum | EPSG:4326 gegen EPSG:25832 | ein CRS, Quell-CRS protokollieren |
+| Begriffe | WW, Winterweizen, Weizen (Winter) | Codeliste oder Vokabular (VL 11) |
+
+Ohne Harmonisierung sind Datensätze nicht verknüpfbar, auch wenn sie einzeln stimmen.
+
+::: notes
+Die Beispiele wurden in den Vorlesungen 1 bis 4 gezeigt.
+:::
+
+
+## Regeln als Code prüfen mit pandera
+
+- Ausgabe
+
+```python
+import pandera.pandas as pa
+schema = pa.DataFrameSchema({
+  "zeit": pa.Column(nullable=False),
+  "ertrag_dt_ha": pa.Column(float,
+      pa.Check.in_range(0, 200)),
+  "geschw_kmh": pa.Column(float,
+      pa.Check.in_range(1, 20))})
+schema.validate(df, lazy=True)
+```
+
+| Spalte | Verstöße |
+|---|---|
+| ertrag_dt_ha | 30 |
+| geschw_kmh | 62 |
+
+Prinzip: Qualität ist ein Prozess: Regeln bei jedem Import ausführen, Bericht ablegen.
+
+::: notes
+Ausgeführt auf dem Rohdatensatz mit lazy=True (alle Verstöße sammeln). Befund: {'ertrag_dt_ha': 30, 'geschw_kmh': 62}. Prüfregeln als Code lassen sich bei jedem Import ausführen und protokollieren.
+:::
+
+
+# 4  Qualität als Prozess
+
+::: notes
+Teil 4: Reproduzierbarkeit, Fehler, Mini-Aufgabe.
+:::
+
+
+## Qualität als Prozess
+
+- **Rohdaten bleiben**: Das Original wird nie überschrieben. Bereinigt wird in einer eigenen Stufe.
+- **Regeln als Code**: Skript statt Handarbeit: wiederholbar, prüfbar, versionierbar.
+- **Bericht**: Zahl der Entfernungen je Regel, Kennzahlen vor und nach der Bereinigung.
+- **Rückmeldung**: Fehlerquellen an der Maschine und im Sensor beheben, statt nur zu filtern.
+- Filtern behandelt das Symptom, Kalibrieren die Ursache.
+
+::: notes
+Qualität entsteht an der Quelle: Kalibrierung, Wartung, Schulung.
+:::
+
+
+## Typische Fehler bei der Bereinigung
+
+| Fehler | Folge | Besser |
+|---|---|---|
+| Nullwerte als Messwert behandelt | Mittel 85,0 statt 88,5 dt/ha | Wertebereich und IQR |
+| Lücken mit 0 füllen | Mittelwert 0,196 statt 0,218 | NaN erhalten, interpolieren |
+| Randeffekt ignoriert | 609 Randpunkte mit niedrigen Werten | negativer Puffer |
+| Bereinigung von Hand | nicht wiederholbar | Regeln im Code |
+| Original überschrieben | keine Nachprüfung | Rohdaten sichern |
+
+::: notes
+Alle Zahlen stammen aus den Beispielen dieser Vorlesung.
+:::
+
+
+## Mini-Aufgabe: IQR-Regel von Hand anwenden
+
+- **Szenario**: Ertragswerte in dt/ha: 82, 85, 88, 90, 91, 92, 94, 95, 97, 160.
+- **Aufgabe 1**: Bestimmen Sie Q1 und Q3 (Median der unteren und oberen Hälfte) und den IQR.
+- **Aufgabe 2**: Welche Grenzen ergibt die Regel 3 × IQR, welche Werte fallen heraus?
+- **Aufgabe 3**: Und mit der Regel 1,5 × IQR?
+
+::: notes
+Zweiergruppen, 5 Minuten. Lösung: untere Hälfte 82, 85, 88, 90, 91: Q1 = 88. Obere Hälfte 92, 94, 95, 97, 160: Q3 = 95. IQR = 7. 3 × IQR: Grenzen 88 − 21 = 67 und 95 + 21 = 116, nur 160 fällt heraus. 1,5 × IQR: 77,5 und 105,5, wieder nur 160. Bei kleinen Stichproben mehrere Quantilmethoden möglich.
+:::
+
+
+## Merksätze
+
+Qualität ist keine Eigenschaft der Daten, sondern ihrer Eignung für einen Zweck.
+
+- Jede Bereinigung ist ein Eingriff und gehört dokumentiert.
+- Rohdaten bleiben erhalten, bereinigt wird in einer eigenen Stufe.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 11: Integration und Interoperabilität
+- Metadaten, FAIR, OGC, APIs
+- Übung 8: Ertragsdaten bereinigen
+
+**1. Warum kann ein statistischer Ausreißer ein echter Messwert sein, und wie unterscheidet man ihn von einem Fehler?**
+
+- 2. Welche Folgen hat eine Verzögerung von 10 s bei 6 km/h Fahrgeschwindigkeit für die Ertragskarte?
+- 3. Wie würden Sie die Qualität eines Bodenfeuchtesensors über mehrere Monate überwachen?
+
+
+## Literatur und Quellen
+
+**Literatur**
+
+- Wang, R.; Strong, D.: Beyond Accuracy: What Data Quality Means to Data Consumers.
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+- DAMA: Dimensionen der Datenqualität.
+
+**Dokumentation**
+
+- pandas und pandera: Dokumentation.
+- Übung 8 mit Musterlösung.
+- Fachliteratur zur Ertragskartenbereinigung.

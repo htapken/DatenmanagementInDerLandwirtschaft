@@ -1,0 +1,519 @@
+---
+title: "Lecture 9: Satellitendaten II, Drohnen und Foundation Models"
+lang: en
+---
+
+::: {.callout-tip appearance="minimal"}
+[Slides (Reveal.js)](../folien/vl09.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl09.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Learning objectives
+
+- **Build time series from scenes**: Valid observations, gaps, outliers, smoothing and their consequences.
+- **Read phenology**: Maximum, start and end of the growing season from the smoothed curve.
+- **Derive management zones**: Clustering multi-year patterns and checking stability.
+- **Classify drones, satellites and foundation models**: Resolution, cost, data volume, law, analysis and embeddings.
+
+Four goals.
+
+
+### Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **24 min**: Part 1: Time series
+- **20 min**: Part 2: Zones
+- **18 min**: Part 3: Drones
+- **10 min**: Part 4: Foundation models
+- **10 min**: Wrap-up
+
+**Time series and zones**
+
+Single scenes become curves, curves become zones. All numbers come from generated series; the methods are real.
+
+**Synthetic data**
+
+The crop curves, clouds and zones are invented and computed in the container. Reference values are therefore known.
+
+- **Join in**: Mini task: compute the ground resolution of a drone image.
+
+Part 3 and part 4 can be shortened if time is short.
+
+
+### Link to lecture 8
+
+- **Recap L 8**: A scene gives one moment: NDVI, cloud mask, offset and STAC access.
+- **Today**: Only the time series shows development: growth, maximum, ripening, cuts.
+- **Goal**: Exercise 7: NDVI time series for a field from Sentinel-2.
+
+Transition from L 8 to L 9.
+
+
+## 1  Time series from scenes
+
+Part 1: from single values to the curve.
+
+
+### Time series from scenes: the table behind it
+
+| schlag | date | ndvi | valid |
+|---|---|---|---|
+| Field 1 | 2026-04-05 | 0,31 | 0,98 |
+| Field 1 | 2026-04-10 | 0,36 | 0,94 |
+| Field 1 | 2026-04-15 | – | 0.05 (cloud) |
+| Field 1 | 2026-04-20 | 0,52 | 0,91 |
+
+Rows with valid below 0.8 are not used for the time series (cloud, shadow).
+
+One row per scene and field: mean over valid pixels and share of valid pixels. Example values for illustration.
+
+
+### Winter wheat: observations and smoothed curve
+
+|  | Observation (clear) | true curve | smoothed |
+|---|---|---|---|
+| 01.03. | 0.219 | 0.202 | 0.209 |
+| 06.03. | 0.183 | 0.204 | 0.198 |
+| 11.03. | 0.201 | 0.207 | 0.197 |
+| 16.03. |  | 0.212 | 0.204 |
+| 21.03. | 0.219 | 0.221 | 0.221 |
+| 26.03. | 0.237 | 0.235 | 0.245 |
+| 31.03. |  | 0.259 | 0.28 |
+| 05.04. |  | 0.295 | 0.334 |
+| 10.04. | 0.375 | 0.349 | 0.387 |
+| 15.04. | 0.447 | 0.419 | 0.391 |
+| 20.04. |  | 0.5 | 0.405 |
+| 25.04. | 0.351 | 0.581 | 0.457 |
+| 30.04. | 0.617 | 0.651 | 0.549 |
+| 05.05. |  | 0.705 | 0.666 |
+| 10.05. | 0.738 | 0.741 | 0.743 |
+| 15.05. | 0.767 | 0.765 | 0.762 |
+| 20.05. |  | 0.779 | 0.778 |
+| 25.05. |  | 0.786 | 0.785 |
+| 30.05. | 0.791 | 0.79 | 0.788 |
+| 04.06. |  | 0.789 | 0.794 |
+| 09.06. |  | 0.785 | 0.79 |
+| 14.06. | 0.786 | 0.773 | 0.769 |
+| 19.06. |  | 0.748 | 0.727 |
+| 24.06. |  | 0.705 | 0.672 |
+| 29.06. |  | 0.636 | 0.604 |
+| 04.07. | 0.544 | 0.544 | 0.527 |
+| 09.07. | 0.439 | 0.448 | 0.446 |
+| 14.07. | 0.359 | 0.369 | 0.375 |
+| 19.07. |  | 0.316 | 0.332 |
+| 24.07. |  | 0.284 | 0.297 |
+| 29.07. | 0.266 | 0.267 | 0.201 |
+| 03.08. |  | 0.259 | 0.123 |
+| 08.08. | -0.035 | 0.254 | 0.114 |
+| 13.08. | 0.263 | 0.252 | 0.167 |
+| 18.08. | 0.279 | 0.251 | 0.251 |
+| 23.08. |  | 0.251 | 0.288 |
+| 28.08. |  | 0.25 | 0.257 |
+| 02.09. |  | 0.25 | 0.244 |
+| 07.09. | 0.233 | 0.25 | 0.238 |
+| 12.09. |  | 0.25 | 0.236 |
+| 17.09. |  | 0.25 | 0.24 |
+| 22.09. |  | 0.25 | 0.245 |
+| 27.09. | 0.248 | 0.25 | 0.247 |
+
+Gaps arise from clouds, single outliers from thin clouds that the mask does not detect.
+
+Synthetic winter wheat time series, 5-day grid March to September. Of 43 overpasses 22 are clear, 21 cloudy (45 percent gaps). Some clear values are too low because of thin clouds (outliers). The smoothed curve (Savitzky-Golay) follows the true curve.
+
+
+### Four crops over the year (synthetic)
+
+|  | Winter wheat | Sugar beet | Silage maize | Grassland |
+|---|---|---|---|---|
+| 01.03. | 0.209 | 0.147 | 0.147 | 0.745 |
+| 08.03. | 0.196 | 0.133 | 0.129 | 0.797 |
+| 15.03. | 0.202 | 0.134 | 0.027 | 0.807 |
+| 22.03. | 0.225 | 0.152 | 0.002 | 0.789 |
+| 29.03. | 0.264 | 0.17 | 0.068 | 0.766 |
+| 05.04. | 0.334 | 0.173 | 0.123 | 0.761 |
+| 12.04. | 0.394 | 0.159 | 0.121 | 0.771 |
+| 19.04. | 0.399 | 0.158 | 0.121 | 0.786 |
+| 26.04. | 0.472 | 0.17 | 0.035 | 0.796 |
+| 03.05. | 0.62 | 0.174 | 0.009 | 0.781 |
+| 10.05. | 0.743 | 0.179 | 0.084 | 0.746 |
+| 17.05. | 0.77 | 0.213 | 0.165 | 0.706 |
+| 24.05. | 0.784 | 0.274 | 0.159 | 0.667 |
+| 31.05. | 0.79 | 0.352 | 0.166 | 0.658 |
+| 07.06. | 0.794 | 0.449 | 0.189 | 0.694 |
+| 14.06. | 0.769 | 0.541 | 0.243 | 0.721 |
+| 21.06. | 0.707 | 0.609 | 0.329 | 0.694 |
+| 28.06. | 0.618 | 0.664 | 0.436 | 0.636 |
+| 05.07. | 0.511 | 0.725 | 0.531 | 0.627 |
+| 12.07. | 0.402 | 0.765 | 0.612 | 0.665 |
+| 19.07. | 0.332 | 0.777 | 0.673 | 0.72 |
+| 26.07. | 0.266 | 0.776 | 0.717 | 0.733 |
+| 02.08. | 0.133 | 0.786 | 0.752 | 0.668 |
+| 09.08. | 0.12 | 0.793 | 0.782 | 0.56 |
+| 16.08. | 0.219 | 0.793 | 0.798 | 0.529 |
+| 23.08. | 0.288 | 0.783 | 0.788 | 0.59 |
+| 30.08. | 0.252 | 0.764 | 0.766 | 0.668 |
+| 06.09. | 0.238 | 0.744 | 0.703 | 0.723 |
+| 13.09. | 0.237 | 0.731 | 0.567 | 0.759 |
+| 20.09. | 0.243 | 0.723 | 0.368 | 0.778 |
+| 27.09. | 0.247 | 0.716 | 0.209 | 0.795 |
+
+- The course distinguishes crops better than a single image.
+
+Smoothed synthetic curves. Winter wheat rises in spring, maximum in May to June, ripening until July. Silage maize starts late, maximum in high summer. Sugar beet in between. Grassland shows dips after each cut (mid-May, end of June, mid-August).
+
+
+### Errors in time series: clouds, outliers, gaps
+
+| Problem | Cause | Countermeasure |
+|---|---|---|
+| Gaps | Clouds, cloud shadows | check valid share, interpolate or composite |
+| Single values too low | thin clouds, haze | Median filter, but mind cuts in grassland |
+| Values too high | Mixed pixels at the field edge | Exclude edge pixels |
+| Date errors | Acquisition time unequal to processing time | Use the acquisition date |
+
+Smoothing is modelling, not correction: it invents nothing, but it decides on details.
+
+The measures change the data: document method and parameters.
+
+
+### Clean, interpolate, smooth
+
+```python
+import pandas as pd
+from scipy.signal import savgol_filter
+med = s.rolling(3, center=True, min_periods=1).median()
+s[(s - med).abs() > 0.15] = float("nan")      # Ausreißer
+daily = s.reindex(tage).interpolate("time")    # Tagesraster
+mean7 = daily.rolling(7, center=True, min_periods=1).mean()
+sg = savgol_filter(daily.values, 31, 3)         # Savitzky-Golay
+```
+
+- **Median filter**: removes single low values
+- **Interpolation**: fills gaps, invents information
+- **Smoothing**: dampens noise, changes details
+
+Processing steps: remove outliers by median comparison, interpolate to a daily grid, then smooth with moving average or Savitzky-Golay. Run in this script with the synthetic series.
+
+
+### Which smoothing comes closest to the truth?
+
+| Crop | only interpolated | outliers removed | moving average | Savitzky-Golay |
+|---|---|---|---|---|
+| Winter wheat | 0,058 | 0,058 | 0,054 | 0,047 |
+| Sugar beet | 0,013 | 0,013 | 0,012 | 0,011 |
+| Silage maize | 0,087 | 0,087 | 0,083 | 0,080 |
+| Grassland | 0,050 | 0,064 | 0,064 | 0,064 |
+
+A smaller value is better. In grassland sharp dips (cuts) are real signals, not outliers.
+
+Error (RMSE) against the known true curve, synthetic series. Savitzky-Golay is best for all crops. For grassland the outlier rule worsens the result (0.050 to 0.064) because real cuts count as outliers. With real data the truth is unknown, which is why test cases with simulated gaps make sense.
+
+
+### Phenology indicators from the smoothed curve
+
+| Crop | Maximum | Date of the maximum | NDVI ≥ 0.5 from | NDVI < 0.5 from |
+|---|---|---|---|---|
+| Winter wheat | 0,79 | 05.06. | 28.04. | 06.07. |
+| Sugar beet | 0,79 | 12.08. | 11.06. | not reached |
+| Silage maize | 0,80 | 17.08. | 03.07. | 16.09. |
+
+Deviations between fields or years are hints, not a diagnosis.
+
+Read from the synthetic curves, without grassland (where cutting dates count). The thresholds are example values. Sugar beet does not fall below 0.5 until September.
+
+
+### Composites and radar as a complement
+
+**Composite**
+
+From several acquisitions of a time window (for example 10 days) the maximum value is formed per pixel. This reduces cloud remnants.
+
+- **Radar (Sentinel-1)**: Cloud-independent time series. Measures structure and moisture, not chlorophyll.
+- **Fusion**: Combine optical and radar data as well as weather data to fill gaps.
+
+Depending on the question: optics for vitality, radar for structure and gaps.
+
+Composites blur rapid changes, for example after a cut on grassland.
+
+
+## 2  Management zones
+
+Part 2: patterns within a field.
+
+
+### Why zones?
+
+- **Variability within the field**: Soil, water storage and relief create patterns that repeat year after year.
+- **Use**: Site-specific sowing, fertilising, sampling. Fewer inputs on weak zones.
+- **Method**: Clustering of NDVI patterns from several dates and years, for example with k-means.
+
+Zones must be checked agronomically before application maps are made from them.
+
+The pattern arises from several years so that random influences of one year average out.
+
+
+### Zone formation with k-means
+
+```python
+import numpy as np
+from sklearn.cluster import KMeans
+# je Pixel ein Vektor aus NDVI-Werten mehrerer Jahre
+X = np.stack([ndvi_2024, ndvi_2025, ndvi_2026],
+              axis=-1).reshape(-1, 3)
+ok = np.isfinite(X).all(axis=1)
+labels = np.full(len(X), -1)
+labels[ok] = KMeans(n_clusters=3, n_init=10,
+                    random_state=0).fit_predict(X[ok])
+```
+
+- **Features**: several dates, several years
+- **k = 3**: Set and check the number of zones
+- **Result**: Zone per pixel, map
+
+Example code. Pixels with missing values are excluded. The number of zones (k) is a decision that must be checked, for example with soil and yield data.
+
+
+### Zones from one year versus three years
+
+- **1 year**: ARI 0.26: pattern noisy
+- **3 years**: ARI 0.55: clearly more stable
+- **ARI 1**: perfect agreement
+
+Synthetic field (45 × 30 cells) with three known zones. On the left the truth, in the middle the clustering from one year, on the right from three years. Agreement with the truth (adjusted Rand index): 0.26 for one year, 0.55 for three years.
+
+
+### Stability of zones: one year versus three
+
+|  | Adjusted Rand index |
+|---|---|
+| 1 year | 0.26 |
+| 3 years | 0.55 |
+
+- **0,26**: Agreement with 1 year
+- **0,55**: Agreement with 3 years
+- **k = 3**: Number of zones in the example
+
+Several years and dates stabilise the zones. Then: check agronomically.
+
+Adjusted Rand index between clustering and known truth: 0.26 for one year, 0.55 for three years. Multi-year features average out random noise. Synthetic data with known zones.
+
+
+### Check zones before using them
+
+- **Soil**: Do the zones fit the soil map (L 4)?
+- **Yield**: Do the yields of the zones differ (L 10)?
+- **Observation**: Scoring, soil samples, experience of the farmer.
+- **Effort**: Is site-specific management worthwhile?
+- A cluster is a zone only if it makes agronomic sense.
+
+Clustering always finds groups, even in random data. The check decides.
+
+
+## 3  Drones
+
+Part 3: UAV data compared with satellites.
+
+
+### Satellite versus drone
+
+| Feature | Satellite (Sentinel-2) | Drone |
+|---|---|---|
+| Resolution | 10 m | a few cm |
+| Coverage | area-wide, regular | single fields, on demand |
+| Cost per acquisition | low | Staff, equipment, flight |
+| Acquisition time | fixed by the overpass | freely selectable |
+| Legal matters | no special requirements | Operating rules for drones, data protection |
+| Amount of data | low | high (orthomosaic: several GB) |
+
+Both complement each other: satellite for the overview, drone for details and targeted questions.
+
+
+### Compute ground resolution (GSD)
+
+| Size | Value in the example |
+|---|---|
+| Pixel size of the sensor | 4 µm |
+| Focal length | 8 mm |
+| Flight altitude | 100 m |
+| GSD = pixel size × altitude / focal length | 5.0 cm per pixel |
+| Image footprint (4000 × 3000 pixels) | 200 m × 150 m |
+
+Half the altitude: half the GSD, but also half the edge length and a quarter of the area per image.
+
+Example values, not the data of a specific device. Ground resolution improves with decreasing altitude, coverage per image decreases.
+
+
+### Pixel count of a 13.5 ha field per resolution
+
+| Ground resolution | Pixels per band | Source |
+|---|---|---|
+| 2 cm | 337.500.000 | Drone, high resolution |
+| 5 cm | 54.000.000 | Drone |
+| 10 cm | 13.500.000 | Drone, high altitude |
+| 1 m | 135.000 | Elevation model |
+| 10 m | 1.350 | Sentinel-2 |
+
+- With resolution, computing effort and data volume grow quadratically.
+
+Number of pixels = area / pixel area, for one band. An orthomosaic at 2 cm has over 300 million pixels per band.
+
+
+### Drone workflow: from flight to analysis
+
+- **Flight planning**: Altitude, overlap, area. Example: about 96 images for 13.5 ha at 80 % and 70 % overlap
+- **Capture**: Images with position, optionally reference panel
+- **Photogrammetry**: Orthomosaic and surface model, for example with OpenDroneMap
+- **Georeferencing**: Ground control points or RTK
+- **Analysis**: Indices, zonal statistics, crop height
+
+Effort and accuracy depend on overlap, referencing and weather (light).
+
+The number of images is an approximation from image footprint and overlap.
+
+
+### Example from RGB images: excess green index
+
+| Area | R | G | B | ExG = 2G − R − B |
+|---|---|---|---|---|
+| Crop | 60 | 130 | 40 | 160 |
+| Weeds | 70 | 120 | 50 | 120 |
+| Soil | 140 | 120 | 100 | 0 |
+
+RGB cameras suffice for emergence and weed mapping, multispectral for vitality.
+
+Excess green index from three example values per area (pixel values 0 to 255, invented). ExG separates green plants from soil without near infrared. Distinguishing crop from weeds additionally requires shape and texture.
+
+
+### Law and data protection for drones
+
+- **Farm**: For operating drones, EU registration and operating rules apply. Check details before use.
+- **Data protection**: Images may show persons or neighbouring land. Images of persons are subject to the GDPR.
+- **Data sovereignty**: Who owns the images? Regulate contracted flights by contract (L 14).
+- No legal advice. Check concrete rules before the flight.
+
+The exact classification by operating category and weight is not covered in detail in L 14.
+
+
+## 4  Foundation models for Earth observation
+
+Part 4: pretrained models on satellite data.
+
+
+### Foundation models: the idea
+
+- **Pretrain**: A large model learns general patterns from millions of satellite scenes without labels.
+- **Embeddings**: For each scene or pixel a vector (embedding) arises that describes properties of the surface.
+- **Few labels**: With few examples a simple model (classifier) can be trained on the embeddings.
+- Fewer labelled data, but more computing and checking effort.
+
+Foundation models do not replace data quality (L 10); they change how features arise (L 12).
+
+
+### Examples (research status 11 Nov 2026)
+
+| Model | Developer | Feature |
+|---|---|---|
+| Prithvi-EO-2.0 | NASA, IBM, Forschungszentrum Jülich (2024) | open, pretrained on Sentinel-2/Landsat (HLS), time series |
+| TerraMind | IBM, ESA | multimodal (different data sources), open |
+| Clay | Clay Foundation | open weights, Sentinel-2 and other sensors |
+| AlphaEarth Foundations | Google DeepMind (2025) | annual embeddings as a data set, closed model |
+| OlmoEarth | Ai2 (2025) | open model and platform |
+
+The choice includes sensor compatibility, licence, tools and compute needs, not only accuracy.
+
+Examples from current publications. The field develops quickly: check models, licences and figures before each course run.
+
+
+### Using embeddings: sketch
+
+```python
+# Beispielskizze, nicht ausgeführt
+emb = lade_einbettungen(schlaege, jahr=2025)   # (n, 64)
+from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=1000)
+clf.fit(emb[train], kultur[train])               # wenige Labels
+print(clf.score(emb[test], kultur[test]))        # nach Schlag validieren
+```
+
+- **Embedding**: compact vector per pixel or scene
+- **Classifier**: simple model with few labels
+- **Validation**: by field or region, not random
+
+Sketch of the procedure: load embeddings, train a simple classifier, validate by field or region (L 12). Function name and format are placeholders. Not run in the course.
+
+
+### Opportunities and risks
+
+| Opportunity | Risk | Countermeasure |
+|---|---|---|
+| fewer labelled data needed | Results hard to trace | Explainability, simple baseline |
+| Transferability to new regions | Bias by region and crop | Validation by region |
+| quick start | Compute effort, licence terms | Check licence and effort beforehand |
+| good results in benchmarks | Agriculture: time sensitivity, interpretability | test with local data |
+
+New method, old rule: baseline, validation by location, state uncertainty.
+
+A study on embeddings in agricultural tasks (Ma et al., 2025) urges caution because time reference, transferability and interpretability matter in agriculture. Every new method should be tested against a simple baseline.
+
+
+### Typical mistakes with time series and drones
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| Single scene instead of time series | Chance finding | Time series with date |
+| Zones from one year | ARI 0.26 instead of 0.55 | use several years |
+| Interpolation without stating the extent | Invented information | State the share of valid observations |
+| Drone images without reference | Position error | Ground control points or RTK |
+| GSD confused with altitude | wrong pixel count | Formula GSD = p·h/f |
+
+The numbers come from the examples of this lecture.
+
+
+### Mini task: ground resolution of a drone image
+
+- **Scenario**: Pixel size 3 µm, focal length 6 mm, altitude 80 m, image 5000 × 3500 pixels.
+- **Task 1**: Compute the GSD.
+- **Task 2**: How large is the image footprint on the ground?
+- **Task 3**: How many pixels does a 13.5 ha field have at this GSD?
+
+Groups of two, 5 minutes. Solution: GSD = 3e-6 × 80 / 6e-3 = 0.04 m = 4 cm. Footprint 5000 × 0.04 = 200 m and 3500 × 0.04 = 140 m. Pixels: 135,000 m² / 0.0016 m² = 84.4 million per band.
+
+
+### Key sentences
+
+- The time series is the information, not the single scene.
+- Smoothing is modelling: document method and parameters.
+- High resolution does not replace quality assurance.
+
+Three sentences to take away.
+
+
+### Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 10: Data quality
+- Error sources, cleaning, harmonisation
+- Exercise 7 and exercise 8: clean yield data
+
+**1. Why are zones determined from only one year often unstable?**
+
+- 2. In which situations is a drone worthwhile despite the cost compared with Sentinel-2?
+- 3. What is lost if you interpolate a time series linearly and then smooth it?
+
+
+### Literature and sources
+
+**Literature**
+
+- Gorelick, N. et al.: Google Earth Engine (methods for time series).
+- Jonsson, P.; Eklundh, L.: TIMESAT (phenology from time series).
+- Documentation: OpenDroneMap.
+
+**Documentation**
+
+- scipy.signal.savgol_filter, scikit-learn KMeans.
+- Exercise 7 with model solution.
+- Foundation models: Prithvi-EO-2.0, TerraMind, Clay, AlphaEarth.

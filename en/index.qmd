@@ -1,0 +1,15 @@
+---
+title: "Data Management in Agriculture"
+lang: en
+toc: false
+---
+
+Module in the 4th semester of **Agricultural Systems Technology**, Osnabrück University of Applied Sciences (5 ECTS, 150 h). From farm, geo, machine, sensor, weather and satellite data through data quality and integration to analytics, architectures and law. The running example is the **fictitious Hof Hasetal** (12 fields of 13.5 ha); all data are synthetic. Python and Java skills are assumed.
+
+Prof. Dr. Heiko Tapken
+
+- [Schedule](plan.qmd): 14 weeks, lecture + exercise session
+- [Lecture notes](skript/index.qmd): 14 lectures
+- [Slides](folien/index.qmd): web and PowerPoint
+- [Exercises](uebungen/index.qmd): 10 sheets for groups of two
+- [AI tutor](tutor.qmd): ask questions, understand the exercises

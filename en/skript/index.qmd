@@ -1,0 +1,19 @@
+---
+title: "Lecture notes"
+lang: en
+---
+
+1. [Lecture 1: Einführung](vl01.qmd)
+2. [Lecture 2: Data modelling and databases](vl02.qmd)
+3. [Lecture 3: Geodaten I, Grundlagen](vl03.qmd)
+4. [Lecture 4: Geodaten II, Verarbeitung](vl04.qmd)
+5. [Lecture 5: Machine data and standards](vl05.qmd)
+6. [Lecture 6: Sensor data and IoT](vl06.qmd)
+7. [Lecture 7: Weather and climate data](vl07.qmd)
+8. [Lecture 8: Satellite data I](vl08.qmd)
+9. [Lecture 9: Satellitendaten II, Drohnen und Foundation Models](vl09.qmd)
+10. [Lecture 10: Datenqualität und Vorverarbeitung](vl10.qmd)
+11. [Lecture 11: Integration and interoperability](vl11.qmd)
+12. [Lecture 12: Analyse, maschinelles Lernen und LLMs](vl12.qmd)
+13. [Lecture 13: Datenarchitekturen und digitale Zwillinge](vl13.qmd)
+14. [Lecture 14: Recht, Datensouveränität, Ethik und Zusammenfassung](vl14.qmd)

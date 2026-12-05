@@ -1,0 +1,540 @@
+---
+title: "Maschinendaten und Standards"
+subtitle: "Vorlesung 5 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Datenerfassung an der Maschine erklären**: CAN-Bus, ISOBUS (ISO 11783), Task Controller und Terminal.
+- **Positionsgenauigkeit einordnen**: GNSS-Verfahren, Qualitätsindikatoren und ihre Folgen für Überlappung und Dokumentation.
+- **ISO-XML lesen und auswerten**: TASKDATA.XML parsen, Schläge als Geometrie, Maschinenprotokoll georeferenzieren.
+- **Austauschwege bewerten**: USB-Stick, Hersteller-Cloud, Datenplattform: Vorteile, Abhängigkeiten, Datenhoheit.
+
+::: notes
+Vier Ziele, alle mit den Übungsdaten des Hof Hasetal.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **22 min**: Teil 1: Maschine, GNSS
+- **25 min**: Teil 2: ISO-XML
+- **25 min**: Teil 3: Auswertung
+- **10 min**: Teil 4: Austausch
+- **Standards verstehen**: Von der Maschine zur Datei: ISOBUS und ISO-XML an einem echten Dateiauszug.
+- **Protokoll auswerten**: Düngerstreuer auf Schlag 3: Spuren, Mengen, Abweichungen. Alle Zahlen aus Übung 4.
+- **Mitmachen**: Mini-Aufgabe: Überlappung bei verschiedener GNSS-Genauigkeit berechnen.
+
+::: notes
+Teil 4 ist kurz und lässt sich bei Zeitnot in Teil 3 ziehen.
+:::
+
+
+## Anknüpfung an Vorlesung 4
+
+- **Rückblick VL 4**: Positionen und Koordinaten sind jetzt bekannt. Räumliche Abfragen lösen Fragen an Schläge und Böden.
+- **Heute**: Woher kommen Positionen und Mengen im Betrieb? Maschinen liefern sie als Zeitreihe mit GNSS-Position.
+- **Ziel**: Übung 4: ISO-XML parsen und ein Maschinenprotokoll auswerten.
+
+::: notes
+Überleitung von VL 4 zu VL 5.
+:::
+
+
+# 1  Die Maschine als Datenquelle
+
+::: notes
+Teil 1: CAN-Bus, ISOBUS, GNSS.
+:::
+
+
+## Datenerfassung: der Weg im Fahrzeug
+
+- **Sensoren**: Drehzahl, Durchfluss, Ertragsmessung, Arbeitsbreite
+- **CAN-Bus**: Datenleitung im Fahrzeug, Nachrichten mit Kennung
+- **Terminal und Task Controller**: Steuerung, Dokumentation, Sollwerte
+- **Speicher**: USB-Stick, interner Speicher, Telemetrie
+- **Betriebssoftware**: Auswertung, Schlagkartei, Nachweis
+
+Die Stationen links sind im Fahrzeug, die rechten im Büro. Dazwischen liegt der Datenaustausch.
+
+::: notes
+Der Weg der Daten im Fahrzeug. Jede Stufe kann Fehler und Verzögerungen einführen.
+:::
+
+
+## CAN-Bus, ISOBUS und Task Controller
+
+- **CAN-Bus**: Serieller Datenbus im Fahrzeug. Nachrichten tragen eine Kennung statt einer Zieladresse.
+
+**ISOBUS (ISO 11783)**
+
+Standard für die Kommunikation zwischen Traktor, Anbaugerät und Terminal auf Basis von CAN. Ziel: Geräte verschiedener Hersteller arbeiten zusammen.
+
+- **Task Controller**: Setzt Aufträge um und dokumentiert Prozessdaten wie Ausbringmenge, Position und Zeit.
+
+ISOBUS vereinheitlicht die Fahrzeugkommunikation, ISO-XML den Datenaustausch mit dem Büro.
+
+::: notes
+ISOBUS nutzt eine Übertragungsrate von 250 kbit/s auf Basis von CAN. Die Details stehen in ISO 11783. Das Terminal zeigt Bedienoberflächen verschiedener Geräte.
+:::
+
+
+## GNSS: Verfahren und Genauigkeit
+
+| Verfahren | Typische Genauigkeit | Einsatz |
+|---|---|---|
+| Standalone-GNSS | einige Meter | grobe Dokumentation |
+| DGNSS, SBAS | etwa 0,3 bis 1 m | Kartierung, Parallelfahren |
+| RTK | etwa 2 bis 3 cm | Spurführung, Sägerät, Hacke |
+
+- Die Genauigkeit begrenzt die Aussagekraft jeder räumlichen Auswertung.
+
+::: notes
+Richtwerte, abhängig von Empfänger, Korrekturdienst und Umgebung. GNSS steht für GPS, Galileo, GLONASS und BeiDou.
+:::
+
+
+## NMEA-Satz: Qualitätsindikator der Position
+
+| Fix-Wert im GGA-Satz | Bedeutung |
+|---|---|
+| 0 | ungültig, keine Position |
+| 1 | GPS-Fix (Standalone) |
+| 2 | differentielle Korrektur (DGPS) |
+| 4 | RTK fixiert (Zentimetergenauigkeit) |
+| 5 | RTK float (Dezimetergenauigkeit) |
+
+Zusätzlich liefert der Satz Satellitenzahl und HDOP als Maß für die Satellitengeometrie.
+
+::: notes
+Das Qualitätsfeld des GGA-Satzes ist Teil des NMEA-0183-Standards. Es gehört in jede Qualitätsprüfung der Position.
+:::
+
+
+## NMEA-Satz parsen und prüfen
+
+- Ausgabe
+
+```python
+import functools, operator
+s = "$GPGGA,100001.00,5217.5565,N,00803.0894,E,4,12,0.8,...*7D"
+body, check = s[1:].split("*")
+x = functools.reduce(operator.xor, map(ord, body))
+ok = f"{x:02X}" == check
+f = body.split(",")
+lat = int(f[2][:2]) + float(f[2][2:]) / 60
+lon = int(f[4][:3]) + float(f[4][3:]) / 60
+print(ok, round(lat, 6), round(lon, 6), f[6], f[7], f[8])
+```
+
+| Feld | Wert |
+|---|---|
+| Prüfsumme | gültig (7D) |
+| Breite | 52,292608° N |
+| Länge | 8,05149° E |
+| Fix | 4 (RTK fixiert) |
+| Satelliten, HDOP | 12, 0,8 |
+
+Grad und Minuten: NMEA liefert ddmm.mmmm, die Umrechnung in Dezimalgrad ist Pflicht.
+
+::: notes
+Konstruierter Beispielsatz (Position wie Schlag 1). Die Prüfsumme ist das XOR aller Zeichen zwischen $ und *. Ausgabe im Container: True 52.292608 8.05149 4 12 0.8.
+:::
+
+
+## Beispiel: Überlappung durch Positionsfehler
+
+|  | Anteil der Arbeitsbreite (%) |
+|---|---|
+| RTK 2,5 cm | 0.1 |
+| 30 cm | 1.25 |
+| 1 m | 4.17 |
+| 2 m | 8.33 |
+
+- **e / b**: Anteil = Spurversatz geteilt durch Arbeitsbreite
+- **24 m**: Arbeitsbreite im Beispiel
+- **8,3 %**: bei 2 m Versatz: jede zwölfte Fläche doppelt oder gar nicht
+
+Genauigkeit bestimmt, ob teilflächenspezifische Maßnahmen überhaupt sinnvoll sind.
+
+::: notes
+Bei 24 m Arbeitsbreite führt ein Spurversatz e zu Überlappung oder Lücke von e / 24 m Breite. RTK mit 2,5 cm: 0,1 Prozent, 30 cm: 1,25 Prozent, 1 m: 4,17 Prozent, 2 m: 8,33 Prozent. Überlappung bedeutet Doppeldüngung, Lücke Unterversorgung.
+:::
+
+
+# 2  ISO-XML: Austauschformat für Aufträge
+
+::: notes
+Teil 2: Struktur, Elemente, Parsing.
+:::
+
+
+## ISO-XML: was ist das?
+
+- **Standard**: Teil 10 der ISO 11783: Datenaustausch zwischen Büro-Software und Terminal.
+
+**Datenpaket**
+
+TASKDATA.XML mit Stammdaten, Schlägen und Aufträgen, dazu optional binäre Zeitprotokolle (TLG) mit den Messpunkten.
+
+- **Richtung**: Hin: Auftrag mit Sollwerten ins Terminal. Zurück: Dokumentation der Ausführung.
+- ISO-XML ist der kleinste gemeinsame Nenner zwischen Herstellern.
+
+::: notes
+Die Datei ist XML und damit mit Standardwerkzeugen lesbar. Die Zeitprotokolle sind binär und werden über Beschreibungen in der XML-Datei interpretiert.
+:::
+
+
+## Wichtige Elemente der TASKDATA.XML
+
+| Element | Bedeutung | Wichtige Attribute |
+|---|---|---|
+| CTR | Kunde (Customer) | A: ID, B: Name |
+| FRM | Betrieb (Farm) | A: ID, B: Name |
+| PFD | Schlag (Partfield) mit Polygon | A: ID, C: Bezeichnung, D: Fläche in m² |
+| TSK | Auftrag (Task) | A: ID, B: Bezeichnung, E: Schlagreferenz, G: Status |
+| PNT | Punkt einer Linie | C: Breite, D: Länge in Grad |
+| TLG, DVC | Zeitprotokoll, Gerät | verweisen auf Prozessdaten (DDI) |
+
+DDI = Data Dictionary Identifier: eine Kennzahl für standardisierte Prozessgrößen.
+
+::: notes
+Die Attributnamen sind einbuchstabig. Die Bedeutung steht in der Norm. Quelle der Tabelle: ISO 11783-10, vereinfacht.
+:::
+
+
+## Auszug aus einer TASKDATA.XML
+
+```xml
+<ISO11783_TaskData VersionMajor="4" VersionMinor="0" ...>
+  <CTR A="CTR1" B="Hof Hasetal GbR" />
+  <FRM A="FRM1" B="Hof Hasetal" />
+  <PFD A="PFD1" C="Schlag 1" D="135000"
+       E="CTR1" F="FRM1">
+    <PLN A="1"><LSG A="1">
+      <PNT A="2" C="52.29260862" D="8.05149235" />
+      <PNT A="2" C="52.29664664" D="8.05109068" />
+      ...
+  <TSK A="TSK1" B="Duengung Schlag 1" C="CTR1"
+       D="FRM1" E="PFD1" G="4" />
+```
+
+- **PFD**: Schlag mit Fläche und Polygon
+- **PNT**: Breite in C, Länge in D
+- **TSK**: Auftrag, E verweist auf PFD
+
+::: notes
+Auszug aus der erzeugten Übungsdatei (synthetisch). Der Schlag steht als Linienzug (LSG) aus Punkten (PNT). Die Fläche D ist ganzzahlig in Quadratmetern, der Auftrag TSK verweist per E auf den Schlag.
+:::
+
+
+## TASKDATA.XML mit Python einlesen
+
+- Ausgabe
+
+```python
+import xml.etree.ElementTree as ET
+from collections import Counter
+root = ET.parse("TASKDATA.XML").getroot()
+print(Counter(ch.tag for ch in root))
+print(len(list(root.iter("PNT"))))
+```
+
+| Element | Anzahl |
+|---|---|
+| PFD (Schläge) | 12 |
+| TSK (Aufträge) | 12 |
+| CTR, FRM | 1, 1 |
+| PNT (Punkte) | 60 |
+
+Merke: Zuerst zählen und prüfen, dann auswerten. Eine fehlende Schlaggeometrie fällt sonst erst spät auf.
+
+::: notes
+Im Container ausgeführt. Die Datei enthält 12 Schläge, 12 Aufträge, einen Kunden und einen Betrieb. Jeder Schlag hat fünf Punkte (geschlossener Ring), zusammen 60.
+:::
+
+
+## Schläge aus ISO-XML als GeoDataFrame
+
+```python
+from shapely.geometry import Polygon
+import geopandas as gpd
+zeilen = []
+for pfd in root.findall("PFD"):
+    pts = [(float(p.get("D")), float(p.get("C")))
+           for p in pfd.iter("PNT")]        # (Länge, Breite)
+    zeilen.append({"pfd_id": pfd.get("A"),
+        "flaeche_m2_xml": int(pfd.get("D")),
+        "geometry": Polygon(pts)})
+felder = gpd.GeoDataFrame(zeilen, crs=4326).to_crs(25832)
+```
+
+- **Reihenfolge**: Polygon erwartet (x, y) = (Länge, Breite)
+- **CRS**: ISO-XML liefert WGS 84 (EPSG:4326)
+- **Fläche**: max. 1 m² Abweichung zur Datei
+
+::: notes
+Die Reihenfolge (Länge, Breite) ist die Falle: C ist die Breite, D die Länge. Die Flächenangabe der Datei weicht um höchstens 1 m² von der Geometriefläche ab (Rundung), ausgeführt in Übung 4.
+:::
+
+
+## Typische Probleme beim ISO-XML-Austausch
+
+| Problem | Folge | Gegenmaßnahme |
+|---|---|---|
+| Herstellerspezifische Erweiterungen | Daten gehen beim Import verloren | Rohdatei archivieren, Importprotokoll prüfen |
+| Unterschiedliche Versionen der Norm | Elemente fehlen oder heißen anders | Version (VersionMajor) auswerten |
+| Fehlende Zeitstempel | keine zeitliche Zuordnung | Plausibilitätsprüfung beim Import |
+| Unterschiedliche Einheiten | falsche Mengen | Einheit je Prozessgröße (DDI) prüfen |
+| Unvollständige Protokolle | Terminalabsturz, Lücken | Vollständigkeit gegen Auftrag prüfen |
+
+::: notes
+Die Liste stammt aus typischen Erfahrungen mit herstellerübergreifenden Daten.
+:::
+
+
+# 3  Maschinenprotokoll auswerten
+
+::: notes
+Teil 3: Düngerstreuer auf Schlag 3, Zahlen aus Übung 4.
+:::
+
+
+## Protokoll laden und georeferenzieren
+
+- Ausgabe
+
+```python
+import pandas as pd, geopandas as gpd
+p = pd.read_csv("protokoll_schlag3.csv",
+                parse_dates=["zeit"])
+g = gpd.GeoDataFrame(p,
+    geometry=gpd.points_from_xy(p.lon, p.lat),
+    crs=4326).to_crs(25832)
+print(len(g), g.zeit.iloc[0], g.zeit.iloc[-1])
+```
+
+| Spalte | Beispiel |
+|---|---|
+| zeit | 2026-05-12 08:00:01,8 UTC |
+| lat, lon | 52,2948° / 8,0586° |
+| geschw_kmh | 10,4 |
+| menge_kg_ha | 122,5 |
+
+- Reihenfolge: points_from_xy erwartet erst Länge (x), dann Breite (y).
+
+::: notes
+Das Protokoll (synthetisch) hat 1.129 Zeilen, 66,4 KB als CSV. Es enthält Zeit (UTC), Breite, Länge, Geschwindigkeit und Menge in kg N/ha. Die Position wird nach EPSG:25832 projiziert, damit Abstände in Metern entstehen.
+:::
+
+
+## Plausibilitätsprüfung des Protokolls
+
+| Prüfung | Ergebnis | Bewertung |
+|---|---|---|
+| Punkte im Schlag | 100 % (1.129 von 1.129) | in Ordnung |
+| Dauer | 33,8 min | plausibel für 13,5 ha |
+| Fahrspuren (Sprünge über 10 m) | 14 Spuren, 13 Wenden | plausibel bei 24 m Breite |
+| Strecke ohne Wenden | 5.575 m | entspricht 0,991 Abdeckung |
+| Geschwindigkeit aus Weg und Zeit | 10,0 km/h (protokolliert Ø 10,1) | stimmt überein |
+| Abdeckung (Strecke × 24 m / Fläche) | 0,991 | keine Lücken erkennbar |
+
+::: notes
+Ergebnisse aus Übung 4. Eine Abdeckung nahe 1 bedeutet, dass die Fahrspuren die Fläche fast lückenlos füllen.
+:::
+
+
+## Spurkarte: Ausbringmenge auf Schlag 3
+
+- **14 Spuren**: 13 Wenden, 5.575 m Strecke
+- **Streuung**: Standardabweichung 8,2 kg N/ha
+- **Zufällig**: keine Muster in den Synthesedaten
+
+::: notes
+Jeder Punkt ist ein Protokollpunkt, eingefärbt nach Menge (kg N/ha). 1.129 Punkte entlang von 14 Spuren à 24 m. Die Streuung der Menge ist in den Synthesedaten zufällig, bei echten Daten würde man Muster entlang der Spuren, an Wenden und bei Geschwindigkeitswechseln suchen.
+:::
+
+
+## Verteilung der Ausbringmenge
+
+|  | Anzahl Punkte |
+|---|---|
+| 96–102 | 11 |
+| 102–108 | 62 |
+| 108–114 | 166 |
+| 114–120 | 296 |
+| 120–126 | 315 |
+| 126–132 | 191 |
+| 132–138 | 71 |
+| 138–144 | 13 |
+
+- **120,4**: Mittelwert in kg N/ha (Soll 120)
+- **8,2**: Standardabweichung
+- **14,3 %**: Punkte mit mehr als 10 % Abweichung
+- Der Mittelwert trifft das Soll, einzelne Punkte streuen deutlich.
+
+::: notes
+Histogramm der 1.129 Mengenwerte in 6er-Klassen. Mittelwert 120,4, Standardabweichung 8,2, Minimum 91,3, Maximum 148,5. Vier Werte liegen außerhalb der dargestellten Klassen (unter 96 oder ab 144). Soll 120 kg N/ha.
+:::
+
+
+## Mittlere Menge je Fahrspur
+
+|  | Mittel je Spur (kg N/ha) |
+|---|---|
+| 1 | 123.4 |
+| 2 | 121.3 |
+| 3 | 120.7 |
+| 4 | 119 |
+| 5 | 120.4 |
+| 6 | 119.7 |
+| 7 | 122.2 |
+| 8 | 121.2 |
+| 9 | 120.8 |
+| 10 | 119.7 |
+| 11 | 120.6 |
+| 12 | 117.7 |
+| 13 | 119.8 |
+| 14 | 121 |
+
+Spurnummer auf der x-Achse. Spuren 1 und 14 sind kurz (38 und 12 Punkte), ihre Mittel sind weniger belastbar.
+
+::: notes
+Mittelwerte je Spur (14 Spuren, erste und letzte Spur sind kurz, 38 und 12 Punkte). Spurmittel zwischen 117,7 und 123,4 kg N/ha, keine systematische Drift. Bei echten Daten würde man hier Trends oder Sprünge zwischen Spuren prüfen, zum Beispiel durch Wechsel von Füllständen.
+:::
+
+
+## Soll, Ist und Kartei im Vergleich
+
+- **Soll**: 120 kg N/ha laut Auftrag (Schlag 3, Silomais).
+- **Ist (Protokoll)**: Mittel 120,4 kg N/ha, gesamt etwa 1.625 kg N bei 13,5 ha, 14,3 % der Punkte weichen über 10 % ab.
+- **Kartei (Übung 1)**: 444 kg KAS 27 je ha entsprechen 119,88 kg N/ha.
+- **Frage**: Welcher Wert gilt für den Nachweis, und wie wird die Abweichung dokumentiert?
+
+Drei Quellen, drei Zahlen, eine Dokumentation: Die Datenhoheit endet nicht mit dem Export.
+
+::: notes
+Das Beispiel knüpft an VL 1 an (Fallbeispiel Düngung). Die Abweichungen sind klein, der Nachweis braucht dennoch eine definierte Referenz.
+:::
+
+
+# 4  Austausch und Datenhoheit
+
+::: notes
+Teil 4: Wege von der Maschine in die Betriebssoftware.
+:::
+
+
+## Austauschwege im Vergleich
+
+| Weg | Vorteil | Nachteil |
+|---|---|---|
+| USB-Stick (ISO-XML) | herstellerübergreifend, einfach | manuell, Medienbruch, Verlust von Dateien |
+| Hersteller-Cloud mit API | automatisch, vollständig | Abhängigkeit vom Hersteller |
+| Datenplattform (z. B. agrirouter) | herstellerübergreifend, Datenhoheit beim Landwirt | setzt Unterstützung beider Seiten voraus |
+| Offene Rahmenwerke (z. B. AgGateway ADAPT) | gemeinsames Datenmodell | Implementierungsaufwand |
+
+Siehe auch das Datenflussdiagramm aus VL 1: Je mehr Wege, desto mehr Brüche.
+
+::: notes
+Vier Wege. Welche passt, hängt von Maschinenpark, Betriebssoftware und Vertrauen in den Anbieter ab.
+:::
+
+
+## Datenhoheit: vier Fragen vor dem Export
+
+- **Wer darf zugreifen?**: Zugriffsrechte je Person, Berater und Partner.
+- **Wohin gehen die Daten?**: Land, Anbieter, Unterauftragnehmer.
+- **Wofür dürfen sie genutzt werden?**: Zweckbindung im Vertrag.
+- **Wie komme ich wieder heraus?**: Export, Kündigung, Löschung.
+
+::: notes
+Die rechtliche Vertiefung folgt in VL 14. Wichtig: Die vier Fragen vor jedem Export und jeder Plattformnutzung stellen.
+:::
+
+
+## Typische Fehler im Umgang mit Maschinendaten
+
+| Fehler | Folge | Gegenmaßnahme |
+|---|---|---|
+| Breite und Länge vertauscht | Schlag an falscher Stelle der Erde | (Länge, Breite) und Kontrollpunkt |
+| Fix-Qualität ignoriert | ungenaue Positionen im Datensatz | Filter auf RTK fixiert |
+| Wenden in der Strecke | Geschwindigkeit zu hoch berechnet | Sprünge über 10 m ausschließen |
+| Menge in kg Produkt statt kg N | falsche Nährstoffbilanz | N-Gehalt aus Betriebsmittel (VL 2) |
+| Rohdatei nicht archiviert | keine Nachprüfung möglich | Original ablegen, Auswertung als Skript |
+
+::: notes
+Die Fehler stammen aus den Übungen und typischen Praxisfällen.
+:::
+
+
+## Mini-Aufgabe: Überlappung berechnen
+
+- **Szenario**: Ein Düngerstreuer mit 24 m Arbeitsbreite fährt mit einem Spurversatz von 1,5 m.
+- **Aufgabe 1**: Wie viel Prozent der Arbeitsbreite sind Überlappung oder Lücke?
+- **Aufgabe 2**: Auf 13,5 ha: Wie viele Hektar sind betroffen?
+- **Aufgabe 3**: Warum reicht ein Fix-Wert 1 (Standalone) dafür nicht?
+
+::: notes
+Zweiergruppen, 5 Minuten. Lösung: 1,5 / 24 = 6,25 Prozent. Auf 13,5 ha sind das 0,84 Hektar (13,5 × 0,0625 = 0,84375). Standalone-GNSS hat Fehler im Meterbereich, das entspricht einem Spurversatz über 4 Prozent (1 m) bis 8 Prozent (2 m) und liegt über der Toleranz für eine genaue Düngung.
+:::
+
+
+## Merksätze
+
+- Ein Standard hilft nur, wenn beide Seiten ihn gleich interpretieren.
+
+Maschinendaten sind Zeitreihen mit Position: Zeitstempel, Fix-Qualität und Koordinatensystem sind die erste Prüfung.
+
+Die Genauigkeit der Position begrenzt die Aussagekraft jeder räumlichen Auswertung.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 6: Sensordaten und IoT
+- MQTT, LoRaWAN, Zeitreihen
+- Übung 4: ISO-XML und Maschinenprotokoll
+
+**1. Warum ist ein RTK-Signal für teilflächenspezifische Aussaat wichtiger als für Ertragskartierung?**
+
+- 2. Welche Informationen fehlen in einer reinen Positions-CSV, um eine Ausbringmenge in kg/ha zu berechnen?
+- 3. Welche Vor- und Nachteile hat ein herstellerübergreifender Datenaustausch für einen Lohnunternehmer?
+
+
+## Literatur und Quellen
+
+**Normen und Standards**
+
+- ISO 11783 (ISOBUS), insbesondere Teil 10 (ISO-XML).
+- NMEA 0183, Dokumentation der GGA-Nachricht.
+- Dokumentationen von agrirouter und AgGateway ADAPT.
+
+**Werkzeuge und Übung**
+
+- Python: xml.etree.ElementTree, GeoPandas, pandas.
+- Übung 4 mit Musterlösung.
+- Hersteller- und Plattformdokumentationen zu Schnittstellen.

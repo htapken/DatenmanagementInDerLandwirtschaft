@@ -1,0 +1,374 @@
+---
+title: "Vorlesung 8: Satellitendaten I"
+lang: de
+---
+
+::: {.callout-tip appearance="minimal"}
+[Folien (Reveal.js)](../folien/vl08.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl08.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Lernziele der Vorlesung
+
+- **Missionen einordnen**: Sentinel-2, Landsat und Sentinel-1: Auflösung, Wiederholrate, Eignung.
+- **Vegetationsindizes berechnen**: NDVI aus Rot und Nahinfrarot, Skalierung und Offset beachten.
+- **Szenen über STAC finden**: Katalogabfrage, Assets, Cloud Optimized GeoTIFF.
+- **Wolken berücksichtigen**: Szenenklassifikation, Wolkenmaske, gültige Pixel.
+
+Vier Ziele. Das Satellitenbild der Vorlesung ist synthetisch.
+
+
+### Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **22 min**: Teil 1: Grundlagen
+- **25 min**: Teil 2: Indizes
+- **15 min**: Teil 3: Zugriff
+- **20 min**: Teil 4: Wolken, Abschluss
+- **Physik und Rechnen**: Spektrale Signaturen, Bänder, NDVI mit Zahlenbeispielen.
+
+**Synthetische Szene**
+
+Ein erzeugtes Satellitenbild des Hof Hasetal mit Wolke. Die Methoden gelten für echte Szenen, die Werte sind erfunden.
+
+- **Mitmachen**: Mini-Aufgabe: NDVI mit und ohne Offset berechnen.
+
+Teil 3 (STAC) ist Beispielcode, im Testsystem ohne Netzzugriff nicht ausgeführt.
+
+
+### Anknüpfung an Vorlesung 7
+
+- **Rückblick VL 7**: Wetterdaten liefern die Witterung am Schlag, Temperatursumme und Wasserbilanz.
+- **Heute**: Satelliten sehen den Bestand selbst: flächendeckend, regelmäßig, ohne dass jemand auf den Schlag fährt.
+- **Ziel**: Übung 7: Sentinel-2-Szenen über STAC abrufen und eine NDVI-Zeitreihe erstellen.
+
+Überleitung von VL 7 zu VL 8.
+
+
+## 1  Grundlagen der Fernerkundung
+
+Teil 1: Spektralsignaturen, Missionen, Bänder, Verarbeitungsstufen.
+
+
+### Warum Vegetation im Nahinfrarot hell ist
+
+- **Vegetation**: Rot niedrig, NIR hoch
+- **Offener Boden**: flacher Anstieg, mittlere Werte
+- **Wasser**: überall niedrig, NIR nahezu null
+
+Schematische Spektralkurven (keine Messungen). Chlorophyll absorbiert rotes Licht, die Zellstruktur reflektiert Nahinfrarot. Der Kontrast zwischen Rot (B4) und NIR (B8) ist die Grundlage der Vegetationsindizes. Boden steigt flach an, Wasser ist im NIR dunkel.
+
+
+### Missionen im Überblick
+
+| Mission | Sensor | Auflösung | Wiederholrate | Besonderheit |
+|---|---|---|---|---|
+| Sentinel-2 | optisch, 13 Bänder | 10 / 20 / 60 m | etwa 5 Tage | frei, Rote-Kante-Bänder, Standard für Agrar |
+| Landsat 8 / 9 | optisch, thermisch | 30 m (thermisch gröber) | 16 Tage je Satellit | Archiv seit 1972 (Landsat-Programm) |
+| Sentinel-1 | Radar (C-Band) | etwa 10 m | etwa 6 bis 12 Tage | wolkenunabhängig, misst Struktur und Feuchte |
+
+Für die meisten Agrarfragen ist Sentinel-2 die erste Wahl, bei Dauerbewölkung ergänzt Sentinel-1.
+
+Richtwerte. Aktuelle Konstellationen und Details in der ESA-Dokumentation prüfen.
+
+
+### Sentinel-2: Bänder und Auflösungen (Auswahl)
+
+| Band | Name | Wellenlänge (Mitte) | Auflösung | Typische Nutzung |
+|---|---|---|---|---|
+| B2 | Blau | 490 nm | 10 m | Boden, Atmosphärenkorrektur |
+| B3 | Grün | 560 nm | 10 m | Grünreflexion, Wasser |
+| B4 | Rot | 665 nm | 10 m | Chlorophyllabsorption, NDVI |
+| B5, B6, B7 | Rote Kante | 705, 740, 783 nm | 20 m | Stickstoffstatus, NDRE |
+| B8 | Nahinfrarot | 842 nm | 10 m | Biomasse, NDVI |
+| B11, B12 | SWIR | 1610, 2190 nm | 20 m | Feuchte, Boden |
+
+Auswahl der wichtigsten Bänder für die Landwirtschaft. Sentinel-2 hat insgesamt 13 Bänder mit 10, 20 und 60 m Auflösung.
+
+
+### Verarbeitungsstufen und Skalierung
+
+| Stufe | Inhalt | Nutzung |
+|---|---|---|
+| L1C | Reflexion an der Atmosphärenobergrenze | nicht für Zeitreihen |
+| L2A | atmosphärenkorrigierte Bodenreflexion, mit Szenenklassifikation (SCL) | Standard für Auswertungen |
+| Skalierung | Pixelwerte als ganze Zahlen, Reflexion = (DN − Offset) / 10.000 | Offset in den Metadaten prüfen |
+
+Ohne Offset-Korrektur sind Reflexionswerte verfälscht und Zeitreihen unvergleichbar.
+
+Seit Processing Baseline 04.00 (ab 2022) gilt bei Sentinel-2 L2A ein Offset von 1000. Die genauen Werte stehen in den Metadaten des Katalogs.
+
+
+## 2  Vegetationsindizes
+
+Teil 2: NDVI und Verwandte, mit Zahlenbeispielen.
+
+
+### Wichtige Indizes
+
+| Index | Formel | Eignung |
+|---|---|---|
+| NDVI | (NIR − Rot) / (NIR + Rot) | Biomasse, Vitalität, sättigt bei dichtem Bestand |
+| NDRE | (NIR − Rote Kante) / (NIR + Rote Kante) | Stickstoffstatus in späteren Stadien |
+| NDWI | (Grün − NIR) / (Grün + NIR) | Wasserflächen |
+| EVI | 2,5 · (NIR − Rot) / (NIR + 6 · Rot − 7,5 · Blau + 1) | dichte Bestände, weniger Sättigung |
+
+Indizes sind Kontrastmaße: Sie messen Reflexionsverhältnisse, nicht direkt Ertrag oder Nährstoffe.
+
+Bei Sentinel-2: Rot = B4, NIR = B8, Rote Kante = B5 bis B7, Grün = B3, Blau = B2.
+
+
+### NDVI: Rechenbeispiel mit Offset
+
+| Schritt | mit Offset (korrekt) | ohne Offset (Fehler) |
+|---|---|---|
+| DN Rot / NIR | 1500 / 5500 | 1500 / 5500 |
+| Reflexion Rot | (1500 − 1000) / 10.000 = 0,05 | 1500 / 10.000 = 0,15 |
+| Reflexion NIR | (5500 − 1000) / 10.000 = 0,45 | 5500 / 10.000 = 0,55 |
+| NDVI | 0,80 | 0,57 |
+
+Ohne Offset wäre der NDVI 0,57 statt 0,80: Ein Bestand wirkt viel dünner.
+
+Aus den Beispiel-DN-Werten berechnet. Der Skalierungsfaktor kürzt sich im NDVI heraus, der Offset nicht.
+
+
+### NDVI-Karte des Hofs (synthetisch)
+
+- **Grünland**: NDVI etwa 0,83
+- **Winterweizen**: NDVI etwa 0,79
+- **Zuckerrüben**: NDVI etwa 0,42
+- **Silomais**: NDVI etwa 0,32
+
+Synthetische klare Szene mit 10-m-Pixeln. Die Schlagmittel entsprechen den Kulturen: Grünland 0,83, Winterweizen 0,79, Zuckerrüben 0,42, Silomais 0,32 (Mittel je Kultur). Zuckerrüben und Mais sind im Juni noch jung, daher niedriger.
+
+
+### NDVI je Schlag: Mittelwerte der klaren Szene
+
+|  | mittlerer NDVI |
+|---|---|
+| S1 | 0.82 |
+| S2 | 0.42 |
+| S3 | 0.34 |
+| S4 | 0.83 |
+| S5 | 0.77 |
+| S6 | 0.44 |
+| S7 | 0.31 |
+| S8 | 0.83 |
+| S9 | 0.78 |
+| S10 | 0.42 |
+| S11 | 0.32 |
+| S12 | 0.82 |
+
+Schläge 1, 5, 9: Winterweizen; 2, 6, 10: Zuckerrüben; 3, 7, 11: Silomais; 4, 8, 12: Grünland.
+
+Mittlerer NDVI je Schlag aus der synthetischen klaren Szene (Zonalstatistik mit geometry_mask). Die Kultur bestimmt das Niveau, die Variation innerhalb der Schläge ist klein. Zuckerrüben und Silomais sind im Juni noch jung.
+
+
+### Grenzen des NDVI
+
+- **Sättigung**: Bei dichtem Bestand ändert sich der NDVI kaum noch, obwohl die Biomasse weiter steigt.
+- **Boden und Atmosphäre**: Hintergrund und Dunst verfälschen den Wert. Korrigierte Indizes (EVI) und L2A helfen.
+
+**Interpretation**
+
+Der NDVI misst Reflexion, nicht Ertrag oder Stickstoff. Ohne Bodenproben und Beobachtung bleibt die Deutung unsicher.
+
+- Indizes sind Hinweise, keine Diagnose.
+
+Für Stickstoff in späteren Stadien eignen sich Rote-Kante-Indizes besser (NDRE).
+
+
+## 3  Zugriff über STAC
+
+Teil 3: Szenen suchen und Ausschnitte lesen.
+
+
+### STAC: einheitliche Schnittstelle
+
+- **Katalog**: JSON-Schnittstelle zur Suche nach Szenen: Ort, Zeit, Wolkenbedeckung.
+- **Item und Assets**: Jede Szene ist ein Item mit Assets je Band (zum Beispiel red, nir, scl) als Links auf Dateien.
+- **Cloud Optimized GeoTIFF**: Assets sind oft COG: Man liest nur den Ausschnitt eines Schlags, nicht die ganze Szene.
+
+Beispielkataloge: Copernicus Data Space Ecosystem und Earth Search (AWS).
+
+Ein STAC-Katalog beschreibt Daten, die Dateien liegen meist in einem Objektspeicher. So lassen sich Szenen automatisiert finden und lesen.
+
+
+### Szenen suchen und NDVI für einen Schlag berechnen
+
+```python
+from pystac_client import Client
+import rasterio
+from rasterio.mask import mask
+cat = Client.open("https://earth-search.aws.element84.com/v1")
+items = cat.search(collections=["sentinel-2-l2a"],
+    bbox=bbox, datetime="2026-04-01/2026-07-31",
+    query={"eo:cloud_cover": {"lt": 30}}).item_collection()
+def lese(href, geom):
+    with rasterio.open(href) as src:
+        g = geom.to_crs(src.crs).geometry
+        arr, _ = mask(src, g, crop=True, filled=False)
+    return arr[0].astype("float32")
+ndvi = (nir - rot) / (nir + rot)
+```
+
+- **Suche**: Ort, Zeitraum, Wolkenbedeckung
+- **Ausschnitt**: mask schneidet den Schlag aus
+- **Offset**: Skalierung und Offset aus den Metadaten
+
+Beispielcode, im Kurs nicht gegen den Live-Katalog ausgeführt. Er zeigt den Ablauf: suchen, Band lesen, mit der Schlaggeometrie ausschneiden, NDVI bilden. Katalogadresse und Feldnamen vor der Nutzung prüfen.
+
+
+### Item eines STAC-Katalogs (vereinfacht)
+
+```json
+{"id": "S2B_32ULC_20260615_0_L2A",
+ "properties": {
+   "datetime": "2026-06-15T10:36:41Z",
+   "eo:cloud_cover": 12.4},
+ "assets": {
+   "red": {"href": "https://.../B04.tif"},
+   "nir": {"href": "https://.../B08.tif"},
+   "scl": {"href": "https://.../SCL.tif"}}}
+```
+
+- **properties**: Zeit, Wolkenbedeckung, Kennung
+- **assets**: Links auf die Bänder als Dateien
+- **scl**: Szenenklassifikation für die Maske
+
+Konstruiertes Beispiel zur Veranschaulichung (Kennung, Zeit und Wolkenbedeckung sind erfunden, die Links gekürzt). Echte Items enthalten viele weitere Felder.
+
+
+## 4  Wolken und Qualität
+
+Teil 4: Szenenklassifikation, Wolkenmaske, Übung.
+
+
+### Szenenklassifikation (SCL) in L2A
+
+| Klasse | Bedeutung | Behandlung |
+|---|---|---|
+| 3 | Wolkenschatten | ausschließen |
+| 4 | Vegetation | behalten |
+| 5 | nicht bewachsen | behalten |
+| 6 | Wasser | je nach Fragestellung |
+| 8, 9 | Wolken (mittlere, hohe Wahrscheinlichkeit) | ausschließen |
+| 10 | dünne Zirren | ausschließen |
+
+Auswahl der wichtigsten SCL-Klassen. Die Klassifikation ist ein Schätzverfahren und fehlerbehaftet.
+
+
+### Wolke im Bild: NDVI ohne und mit Maske
+
+- **Ohne Maske**: Wolkenpixel drücken den Mittelwert
+- **Mit Maske**: nur gültige Pixel gehen ein
+- **Gültiger Anteil**: je Schlag mitführen
+
+Eine synthetische Wolke über den Schlägen im Osten verfälscht den NDVI (Wolken reflektieren in Rot und NIR ähnlich stark, der NDVI geht gegen null). Mit der Wolkenmaske werden die betroffenen Pixel ausgeschlossen. Rechts die maskierte Szene auf der nächsten Folie.
+
+
+### Maskierte Szene: nur gültige Pixel
+
+- **Weiß**: maskierte Pixel
+- **Pflicht**: Anteil gültiger Pixel protokollieren
+- **Schwelle**: z. B. mindestens 80 % für die Zeitreihe
+
+Dieselbe Szene mit Wolkenmaske. Weiß sind ausgeschlossene Pixel. Der Anteil gültiger Pixel je Schlag gehört zu jedem Ergebnis: Ein Mittelwert aus wenigen Pixeln ist wenig belastbar.
+
+
+### Wirkung der Maske auf die Schlagmittel
+
+| Schlag | Kultur | NDVI roh | NDVI maskiert | wahr | gültig |
+|---|---|---|---|---|---|
+| 6 | Zuckerrüben | 0,33 | 0,44 | 0,44 | 75 % |
+| 7 | Silomais | 0,06 | 0,28 | 0,31 | 18 % |
+| 8 | Grünland | 0,81 | 0,83 | 0,83 | 98 % |
+
+Die Maske bringt den Wert nahe an die Wahrheit zurück, aber nur, wenn genug gültige Pixel bleiben.
+
+Nur Schläge, die von der Wolke betroffen sind. „wahr“ ist der NDVI der Szene ohne Wolke (nur im synthetischen Beispiel bekannt). Bei Schlägen ganz unter der Wolke fehlt der maskierte Wert.
+
+
+### Wahrscheinlichkeit einer klaren Beobachtung
+
+|  | Wahrscheinlichkeit mindestens einer klaren Aufnahme |
+|---|---|
+| 5 Tage | 40 |
+| 10 Tage | 64 |
+| 15 Tage | 78.4 |
+| 20 Tage | 87 |
+| 25 Tage | 92.2 |
+| 30 Tage | 95.3 |
+
+- **40 %**: innerhalb eines Überflugs (5 Tage)
+- **78 %**: innerhalb von 15 Tagen
+- **95 %**: innerhalb von 30 Tagen
+
+Beispielrechnung mit angenommenen 60 % Wolkenanteil je Überflug. Real sind Wolken über Tage korreliert.
+
+Annahme: 60 Prozent der Überflüge sind bewölkt (Beispielwert). Die Wahrscheinlichkeit, in einem Zeitfenster mit k Überflügen mindestens eine klare Aufnahme zu haben, ist 1 − 0,6^k. Bei k = 1 sind es 40 Prozent, bei k = 6 (30 Tage) etwa 95 Prozent. Annahme unabhängiger Überflüge, real sind Wolken korreliert.
+
+
+### Typische Fehler bei Satellitendaten
+
+| Fehler | Folge im Beispiel | Besser |
+|---|---|---|
+| Offset nicht beachtet | NDVI 0,57 statt 0,80 | Metadaten auswerten |
+| Keine Wolkenmaske | Wolkenpixel drücken den Schlagmittelwert | SCL maskieren |
+| Anteil gültiger Pixel fehlt | Mittelwert aus wenigen Pixeln | Anteil protokollieren |
+| L1C statt L2A | Atmosphäre nicht korrigiert | L2A verwenden |
+| NDVI als Ertrag gedeutet | Fehlentscheidung | Messgröße und Zweck prüfen |
+
+Die Zahlen stammen aus den Beispielen dieser Vorlesung.
+
+
+### Mini-Aufgabe: NDVI mit und ohne Offset
+
+- **Szenario**: DN-Werte eines Pixels: Rot 2000, NIR 4000. Skalierung 10.000, Offset 1000.
+- **Aufgabe 1**: Berechnen Sie Reflexion und NDVI mit Offset.
+- **Aufgabe 2**: Berechnen Sie den NDVI ohne Offset. Wie groß ist der Fehler?
+- **Aufgabe 3**: Warum kürzt sich der Skalierungsfaktor, der Offset aber nicht?
+
+Zweiergruppen, 5 Minuten. Lösung: Mit Offset Rot 0,10, NIR 0,30, NDVI = 0,20 / 0,40 = 0,50. Ohne Offset Rot 0,20, NIR 0,40, NDVI = 0,20 / 0,60 = 0,33. Fehler 0,17. Der Faktor 10.000 steht in Zähler und Nenner und kürzt sich, der Offset wird subtrahiert und verändert das Verhältnis.
+
+
+### Merksätze
+
+- Ohne Wolkenmaske ist jeder NDVI-Verlauf nur ein Wolkenverlauf.
+
+NDVI sättigt bei dichtem Bestand, für den Stickstoffstatus helfen Rote-Kante-Indizes besser.
+
+Zu jedem Ergebnis gehört das Aufnahmedatum und der Anteil gültiger Pixel.
+
+Drei Sätze zum Mitnehmen.
+
+
+### Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 9: Satellitendaten II und Drohnen
+- Zeitreihen, Zonen, UAV
+- Übung 7: Sentinel-2 über STAC, NDVI-Zeitreihe
+
+**1. Warum ist Sentinel-1 für Regionen mit häufiger Bewölkung interessant, obwohl es keinen NDVI liefert?**
+
+- 2. Welchen Einfluss hat die 10-m-Auflösung auf die Auswertung eines 0,5 ha großen Schlags?
+- 3. Warum wählt man beim Suchen einen Wolkenbedeckungsfilter und prüft trotzdem die Wolkenmaske je Schlag?
+
+
+### Literatur und Quellen
+
+**Literatur**
+
+- ESA: Sentinel-2 User Handbook.
+- STAC-Spezifikation (stacspec.org).
+- Copernicus Data Space Ecosystem: Dokumentation.
+
+**Dokumentation**
+
+- rasterio und pystac-client: Dokumentation.
+- Übung 7 mit Musterlösung.
+- Sentinel-2 L2A Product Specification.

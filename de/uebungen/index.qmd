@@ -1,0 +1,19 @@
+---
+title: "Übungen"
+lang: de
+---
+
+[Allgemeine Hinweise](hinweise.qmd) · Daten: [`daten/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten) · Umgebung: [`umgebung/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung) (Docker Compose)
+
+| Nr. | Thema | zu VL | Ausgabe (Woche) | Abgabe (Woche) |
+|---|---|---|---|---|
+| 1 | [Datenmodell, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 |
+| 2 | [Geodaten, CRS, Flächen](uebung-02.qmd) | 3 | 3 | 4 |
+| 3 | [PostGIS, Verschneidung, Raumindex](uebung-03.qmd) | 4 | 4 | 5 |
+| 4 | [ISO-XML, Maschinendaten](uebung-04.qmd) | 5 | 5 | 6 |
+| 5 | [MQTT, Zeitreihen](uebung-05.qmd) | 6 | 6 | 7 |
+| 6 | [Wetter, Temperatursumme, Wasserbilanz](uebung-06.qmd) | 7 | 7 | 8 |
+| 7 | [Sentinel-2, NDVI-Zeitreihe](uebung-07.qmd) | 8, 9 | 9 | 10 |
+| 8 | [Ertragsdaten bereinigen](uebung-08.qmd) | 10 | 10 | 11 |
+| 9 | [REST-API, OGC, Metadaten](uebung-09.qmd) | 11 | 11 | 12 |
+| 10 | [Mini-Projekt: Pipeline mit Modell](uebung-10.qmd) | 12, 13 | 13 | 14 |

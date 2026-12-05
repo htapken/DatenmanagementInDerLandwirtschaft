@@ -1,0 +1,17 @@
+jupyterlab
+pandas
+numpy
+matplotlib
+geopandas
+shapely
+pyproj
+rasterio
+scipy
+scikit-learn
+pandera
+pyarrow
+paho-mqtt
+psycopg[binary]
+sqlalchemy
+fastapi
+httpx

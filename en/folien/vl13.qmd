@@ -1,0 +1,507 @@
+---
+title: "Datenarchitekturen und digitale Zwillinge"
+subtitle: "Lecture 13 · Prof. Dr. Heiko Tapken"
+lang: en
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Learning objectives
+
+- **Name building blocks of an architecture**: Capture, transmission, storage, processing, provision, governance.
+- **Weigh edge, cloud and hybrid approaches**: Latency, connectivity, computing power, maintenance.
+- **Design and run a multi-stage pipeline**: Bronze, silver, gold, idempotent and traceable.
+- **Ensure reproducibility, classify twins**: Containers, versioning, monitoring, backup, digital twins.
+
+::: notes
+Four goals.
+:::
+
+
+## Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **22 min**: Part 1: Architecture, medallion
+- **24 min**: Part 2: Pipeline live
+- **14 min**: Part 3: Operation
+- **12 min**: Part 4: Digital twins
+- **10 min**: Wrap-up
+- **Architecture hands-on**: A real pipeline for the yield data set: it was run twice in the container; the logs are on the slides.
+- **Simple before complex**: Cron or make often suffice. Orchestration tools pay off only with many dependencies.
+- **Join in**: Mini task: compute the data volume of machine telemetry.
+
+::: notes
+Part 2 shows real logs of a pipeline.
+:::
+
+
+## Link to lecture 12
+
+- **Recap L 12**: Train and validate models: features, baseline, data leakage.
+- **Today**: Single scripts suffice for an exercise, not for a farm that processes new data every season.
+- **Goal**: Exercise 10 is released today: mini project, a pipeline for weather, satellite and fields.
+
+::: notes
+Transition from L 12 to L 13.
+:::
+
+
+# 1  Building blocks and decisions
+
+::: notes
+Part 1: architecture layers, FMIS, edge and cloud.
+:::
+
+
+## Layers of a data architecture
+
+| Layer | Task | Examples |
+|---|---|---|
+| Capture | Data arise | Machine, sensor, satellite, weather service |
+| Transfer | Data reach the storage | MQTT, REST, file import, platforms |
+| Storage | Data are stored | Object storage, PostgreSQL/PostGIS, time-series DB |
+| Processing | Data are checked and reshaped | Python pipelines, SQL, orchestration |
+| Provision | Data are used | API, map, dashboard, FMIS |
+| Governance | Rules, rights, documentation | Access rights, logs, data catalogue |
+
+::: notes
+Every layer of the architecture was covered in one of the earlier lectures.
+:::
+
+
+## Farm management information systems (FMIS)
+
+**What they offer**
+
+Field record, planning, documentation, analysis from one source. Ready-made workflows for documentation duties.
+
+- **Where they limit**: Closed data models, restricted export, dependence on the provider.
+- **Questions for every FMIS**: Which data can I export, in which format, via which interface? How do I get out?
+
+An FMIS does not replace a data strategy: data sovereignty remains the farm's task.
+
+::: notes
+See L 11 (interfaces) and L 14 (data sovereignty). The answers to the three questions belong before the purchase.
+:::
+
+
+## Edge, cloud, hybrid
+
+| Criterion | Edge (on the device, on the farm) | Cloud |
+|---|---|---|
+| Latency | very low | higher |
+| Connectivity | also without network | needs network |
+| Computing power | limited | scalable |
+| Maintenance | on site | at the provider |
+| Typical use | Section control, real-time regulation | Satellite analysis, training, archive |
+
+Rule of thumb: control loops to the edge, analysis and archive to the cloud.
+
+::: notes
+In rural areas network coverage is often the decisive factor. Hybrid solutions buffer on the farm and transmit when connected.
+:::
+
+
+## Data volume of machine telemetry
+
+| Scenario | Calculation | Data volume per day |
+|---|---|---|
+| 1 Hz, 20 channels | 1 × 20 × 4 bytes × 3600 s × 8 h | 2.3 MB |
+| 10 Hz, 20 channels | 10 × 20 × 4 bytes × 3600 s × 8 h | 23.0 MB |
+
+Even small data volumes add up: 23 MB per day is about 2.3 GB per machine in a season of 100 days.
+
+::: notes
+Raw values without timestamp and protocol overhead, 4 bytes per value (floating point). With timestamp and position the volume grows. Example values.
+:::
+
+
+## Multi-stage data storage (medallion pattern)
+
+| Stage | Content | Rule | Example (pipeline) |
+|---|---|---|---|
+| Bronze | Raw data, unchanged | append only, never overwrite | ertrag_2026_schlag1.csv, 227 KB |
+| Silver | cleaned, harmonised | Check rules run, log | Parquet, 68 KB, 3,608 rows |
+| Gold | prepared for the application | Features, maps, reports | Feature table, 4.4 KB, 1 row |
+
+Every stage is reproducible from the previous one: bronze → silver → gold.
+
+::: notes
+File sizes from the run of the example pipeline in the container.
+:::
+
+
+# 2  Pipeline: live logs
+
+::: notes
+Part 2: a real pipeline, run twice.
+:::
+
+
+## The pipeline: three stages
+
+- **Bronze**: Copy raw file, check hash, never overwrite
+- **Silver**: Remove standstill, value range, outliers, save as Parquet, write report
+- **Gold**: Compute features per field and year
+
+The pipeline was run in the container. The edge filter from L 10 is not included here (hence 3,608 instead of 3,022 points).
+
+::: notes
+Each stage checks before writing whether the result is already up to date: this makes the pipeline idempotent.
+:::
+
+
+## Structure of the pipeline (excerpt)
+
+```python
+def bronze(jahr):
+    ziel = BASE / "bronze" / f"ertrag_{jahr}_schlag1.csv"
+    if ziel.exists() and sha(ziel) == sha(QUELLE):
+        return ziel, "übersprungen"
+    shutil.copy(QUELLE, ziel)
+    return ziel, "geschrieben"
+def pipeline(jahr):
+    r, a = bronze(jahr)
+    s, b = silber(r, jahr)
+    g, c = gold(s, jahr)
+```
+
+- **Hash**: detects changed source files
+- **Status**: written or skipped
+- **Return**: Path for the next stage
+
+::: notes
+Each stage returns the path of the output and the status. Idempotency: with the same hash or a newer output file it is skipped.
+:::
+
+
+## Log: first run
+
+- Release
+
+```text
+bronze  geschrieben  data/bronze/ertrag_2026_schlag1.csv
+silber  geschrieben  data/silber/ertrag_2026_schlag1.parquet
+gold    geschrieben  data/gold/merkmale_2026.parquet
+fertig in 0.06 s
+```
+
+| Stage | File | Size |
+|---|---|---|
+| Bronze | CSV | 232,326 bytes |
+| Silver | Parquet | 69,437 bytes |
+| Gold | Parquet | 4,463 bytes |
+
+- Report of the silver stage: 3,748 raw rows, 3,608 after cleaning.
+
+::: notes
+Output from the container. All three stages were executed.
+:::
+
+
+## Log: second run (idempotent)
+
+```text
+bronze  übersprungen data/bronze/ertrag_2026_schlag1.csv
+silber  übersprungen data/silber/ertrag_2026_schlag1.parquet
+gold    übersprungen data/gold/merkmale_2026.parquet
+fertig in 0.00 s
+```
+
+- **Idempotent**: same input, same result
+- **Restart**: after abort without duplicates
+- **Fast**: only changed stages run
+
+Rule: every step is idempotent: run twice it gives the same result.
+
+::: notes
+The second run with the same inputs changes nothing and takes practically zero seconds. This lets you restart a pipeline safely after an abort.
+:::
+
+
+## Result of the gold stage
+
+| schlag | year | n | ertrag_mittel | ertrag_median | ertrag_std |
+|---|---|---|---|---|---|
+| 1 | 2026 | 3.608 | 84,3 | 87,3 | 13,8 |
+
+The gold stage stores only what the application needs and refers to the sources.
+
+::: notes
+Feature table from the run. Without edge filter the mean (84.3) lies below the median (87.3): a hint of remaining edge points. With the edge filter from L 10 it would be 88.5 dt/ha.
+:::
+
+
+## Orchestration: when is what enough?
+
+| Tool | Strength | When sensible |
+|---|---|---|
+| Functions, make | simple, versionable | small projects, few steps |
+| cron | Schedule | daily or weekly runs |
+| Airflow, Dagster, Prefect | Retry on errors, dependencies, logs | many steps and data sources |
+
+Start with functions and cron. Add tools when the need is clear.
+
+::: notes
+Orchestration tools solve dependencies, retry and monitoring. The effort pays off only with many dependencies.
+:::
+
+
+# 3  Operation and reproducibility
+
+::: notes
+Part 3: containers, versions, monitoring, backup.
+:::
+
+
+## Dockerfile for the pipeline (example)
+
+```sql
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "pipeline.py", "2026"]
+```
+
+- **Base image**: fixed Python version
+- **requirements.txt**: fixed package versions
+- **CMD**: Start command of the pipeline
+
+::: notes
+Example Dockerfile, not run in the course. The container encapsulates software and dependencies: the pipeline runs the same everywhere.
+:::
+
+
+## Reproducibility: four building blocks
+
+- **Code in Git**: Every change traceable, every run assignable to a version.
+- **Fix the environment**: requirements.txt or pyproject.toml with fixed versions, container.
+- **Version the data**: Log the hash of the raw data and the retrieval date (L 11).
+- **Document parameters**: Thresholds and base temperatures in the code or in a configuration file.
+- What is not reproducible is not a result but a coincidence.
+
+::: notes
+The goal: a colleague, or you yourself in a year, run the pipeline and get the same result.
+:::
+
+
+## Monitoring: what to measure
+
+| Indicator | Question | Example |
+|---|---|---|
+| Timeliness | When did the last data arrive? | Last measurement older than 1 hour: alarm |
+| Volume | How many rows per run? | 3,748 raw rows, detect deviation |
+| Error rate | How many rows are rejected? | 2 of 1,800 messages (exercise 5) |
+| Runtime | How long does the run take? | 0.06 s, watch for increase |
+
+Whoever measures nothing notices outages only when someone misses a result.
+
+::: notes
+Examples from the exercises and the example pipeline.
+:::
+
+
+## Backup and retention
+
+- **3-2-1 rule**: Three copies, on two different media, one of them at another location.
+- **Raw data first**: Bronze is the source of truth. Silver and gold can be regenerated from it.
+- **Deadlines**: Observe retention and deletion periods from law and subsidies (L 14).
+- A backup counts only once restoring has been tested.
+
+::: notes
+Check cloud costs and storage locations before deciding.
+:::
+
+
+# 4  Digital twins
+
+::: notes
+Part 4: a model that lives with measured data.
+:::
+
+
+## Digital twin: the idea
+
+**Definition**
+
+A digital twin represents a real system (field, machine, herd, farm) as a model that is updated with ongoing measured data.
+
+- **Use**: Recognise the state, play through scenarios, prepare decisions without experimenting on the real system.
+- **Prerequisites**: Data model, sensors, quality, interfaces, pipeline: everything this module has covered.
+- A twin is only as good as its data and its model.
+
+::: notes
+Open questions: how accurate must the model be, who maintains it, who may use it (L 14)?
+:::
+
+
+## Building blocks of a field twin
+
+| Building block | Task | Lecture |
+|---|---|---|
+| Data model | Field, crop, actions | L 2 |
+| Geometry | Field boundaries, soil, elevation | L 3, 4 |
+| Sensors | Soil moisture, weather at the field | L 6, 7 |
+| Satellites | Vitality, time series | L 8, 9 |
+| Quality | Check rules, report | L 10 |
+| Interfaces | Access, metadata | L 11 |
+| Model | Forecast, scenario | L 12 |
+| Pipeline | Operation, reproducibility | L 13 |
+
+::: notes
+Every building block was covered in the module: the twin puts them together.
+:::
+
+
+## Flow of a twin
+
+- **Measure**: Weather, soil moisture, satellite
+- **Estimate the state**: Update the model of the soil water balance
+- **Compute a scenario**: What if irrigation?
+- **Decide**: Plan and justify an action
+- **Document**: Intervention, effect, deviation
+
+The model on the next slide is deliberately simple: a bucket for the soil water.
+
+::: notes
+The cycle from L 1 (measure, decide, execute, document) is modelled in the twin.
+:::
+
+
+## Example: soil water twin
+
+|  | without irrigation | with irrigation (scenario) |
+|---|---|---|
+| 01.04. | 118.6 | 118.6 |
+| 08.04. | 113.4 | 113.4 |
+| 15.04. | 105.6 | 105.6 |
+| 22.04. | 110.1 | 110.1 |
+| 29.04. | 104.3 | 104.3 |
+| 06.05. | 112.5 | 112.5 |
+| 13.05. | 95.2 | 95.2 |
+| 20.05. | 77.3 | 77.3 |
+| 27.05. | 71.1 | 71.1 |
+| 03.06. | 79.2 | 79.2 |
+| 10.06. | 71.2 | 71.2 |
+| 17.06. | 66.8 | 66.8 |
+| 24.06. | 46.4 | 71.4 |
+| 01.07. | 37.1 | 62.1 |
+| 08.07. | 14.9 | 64.9 |
+| 15.07. | 0 | 68.1 |
+| 22.07. | 0 | 50.7 |
+| 29.07. | 0 | 67.8 |
+
+- **37 days**: below the stress threshold (48 mm), without irrigation
+- **0 days**: with 100 mm irrigation
+- **48 mm**: Stress threshold: 40 % of 120 mm
+
+The scenario shows when irrigation works: the twin answers what-if questions.
+
+::: notes
+Simple bucket model (storage 120 mm usable water, crop coefficient 0.9, stress below 40 percent) with the synthetic weather series from L 7 (April to July, precipitation 213 mm, ET0 407 mm). Without irrigation the storage is below the stress threshold on 37 days, first on 24.06.. With at most four irrigation applications of 25 mm (100 mm total) it is 0 days. Random series, not a measurement.
+:::
+
+
+## The bucket model in six lines
+
+```text
+s = CAP                                  # voller Speicher
+for r, e in zip(regen, et0):
+    s = min(CAP, max(0.0, s + r - KC * e))   # Bilanz
+    if beregnen and s < SCHWELLE and n_gaben < 4:
+        s += 25                              # Gabe
+        n_gaben += 1
+```
+
+- **Inflow**: Precipitation
+- **Outflow**: Kc × ET0, storage limited to 120 mm
+- **Intervention**: Application of 25 mm when falling below
+
+Limit: a simple model explains but does not forecast yields. The goal determines the model complexity.
+
+::: notes
+Simplified example model: inflow through precipitation, outflow through evaporation, limited storage. It takes no depth, no root development and no surface runoff into account. Real twins use crop growth models.
+:::
+
+
+## Typical mistakes in the set-up
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| Overwriting raw data | no verification | Bronze append only |
+| Pipeline not idempotent | Duplicates after restart | Check hash or timestamp |
+| No fixed package versions | Result changes unnoticed | requirements.txt, container |
+| No monitoring | Outages noticed late | Measure timeliness and volume |
+| Orchestration too early | Complexity without benefit | start with functions and cron |
+
+::: notes
+The mistakes come from exercises and typical projects.
+:::
+
+
+## Mini task: data volume of telemetry
+
+- **Scenario**: A machine sends 5 Hz, 30 channels, 4 bytes each, 10 hours a day.
+- **Task 1**: How many MB arise per day?
+- **Task 2**: How many GB in a season of 80 days?
+- **Task 3**: What changes if only changes are transmitted?
+
+::: notes
+Groups of two, 5 minutes. Solution: 5 × 30 × 4 bytes × 3600 s × 10 h = 21,600,000 bytes = 21.6 MB per day. In 80 days 1,728 MB = 1.7 GB. When only changes are transmitted the volume falls strongly depending on the dynamics of the channels; the timestamps must then be sent along.
+:::
+
+
+## Key sentences
+
+- Never overwrite raw data.
+- What is not reproducible is not a result but a coincidence.
+
+The best architecture is the simplest one that meets the requirements.
+
+::: notes
+Three sentences to take away.
+:::
+
+
+## Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 14: Law, data sovereignty and ethics
+- GDPR, Data Act, data sovereignty
+- Submission of exercise 10: mini project pipeline
+
+**1. Which parts of section control belong at the edge, which in the cloud?**
+
+- 2. Why is idempotency important in pipelines when a run aborts in the middle of a step?
+- 3. What belongs in the version log of an analysis so that it is repeatable after a year?
+
+
+## Literature and sources
+
+**Literature**
+
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+- Reis, J.; Housley, M.: Fundamentals of Data Engineering. O'Reilly.
+- Merkel, D. (2014): Docker: lightweight Linux containers.
+
+**Documentation**
+
+- Documentation: Docker, pandas, Parquet.
+- Exercise 10 with model solution.
+- Airflow, Dagster, Prefect: documentation.

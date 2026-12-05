@@ -1,0 +1,19 @@
+---
+title: "Skript"
+lang: de
+---
+
+1. [Vorlesung 1: Einführung](vl01.qmd)
+2. [Vorlesung 2: Datenmodellierung und Datenbanken](vl02.qmd)
+3. [Vorlesung 3: Geodaten I, Grundlagen](vl03.qmd)
+4. [Vorlesung 4: Geodaten II, Verarbeitung](vl04.qmd)
+5. [Vorlesung 5: Maschinendaten und Standards](vl05.qmd)
+6. [Vorlesung 6: Sensordaten und IoT](vl06.qmd)
+7. [Vorlesung 7: Wetter- und Klimadaten](vl07.qmd)
+8. [Vorlesung 8: Satellitendaten I](vl08.qmd)
+9. [Vorlesung 9: Satellitendaten II, Drohnen und Foundation Models](vl09.qmd)
+10. [Vorlesung 10: Datenqualität und Vorverarbeitung](vl10.qmd)
+11. [Vorlesung 11: Integration und Interoperabilität](vl11.qmd)
+12. [Vorlesung 12: Analyse, maschinelles Lernen und LLMs](vl12.qmd)
+13. [Vorlesung 13: Datenarchitekturen und digitale Zwillinge](vl13.qmd)
+14. [Vorlesung 14: Recht, Datensouveränität, Ethik und Zusammenfassung](vl14.qmd)

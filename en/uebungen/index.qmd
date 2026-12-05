@@ -1,0 +1,19 @@
+---
+title: "Exercises"
+lang: en
+---
+
+[General notes](hinweise.qmd) · Data: [`daten/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten) · Environment: [`umgebung/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung) (Docker Compose)
+
+| No. | Topic | Lecture | Release (week) | Due (week) |
+|---|---|---|---|---|
+| 1 | [Data model, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 |
+| 2 | [Geodata, CRS, areas](uebung-02.qmd) | 3 | 3 | 4 |
+| 3 | [PostGIS, overlay, spatial index](uebung-03.qmd) | 4 | 4 | 5 |
+| 4 | [ISO-XML, machine data](uebung-04.qmd) | 5 | 5 | 6 |
+| 5 | [MQTT, time series](uebung-05.qmd) | 6 | 6 | 7 |
+| 6 | [Weather, growing degree days, water balance](uebung-06.qmd) | 7 | 7 | 8 |
+| 7 | [Sentinel-2, NDVI time series](uebung-07.qmd) | 8, 9 | 9 | 10 |
+| 8 | [Cleaning yield data](uebung-08.qmd) | 10 | 10 | 11 |
+| 9 | [REST API, OGC, metadata](uebung-09.qmd) | 11 | 11 | 12 |
+| 10 | [Mini project: pipeline with model](uebung-10.qmd) | 12, 13 | 13 | 14 |

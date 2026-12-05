@@ -1,0 +1,508 @@
+---
+title: "Datenarchitekturen und digitale Zwillinge"
+subtitle: "Vorlesung 13 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Bausteine einer Architektur benennen**: Erfassung, Übertragung, Speicherung, Verarbeitung, Bereitstellung, Governance.
+- **Edge, Cloud und hybride Ansätze abwägen**: Latenz, Konnektivität, Rechenleistung, Wartung.
+- **Eine mehrstufige Pipeline entwerfen und ausführen**: Bronze, Silber, Gold, idempotent und nachvollziehbar.
+- **Reproduzierbarkeit sichern, Zwillinge einordnen**: Container, Versionierung, Überwachung, Sicherung, digitale Zwillinge.
+
+::: notes
+Vier Ziele.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **22 min**: Teil 1: Architektur, Medaillon
+- **24 min**: Teil 2: Pipeline live
+- **14 min**: Teil 3: Betrieb
+- **12 min**: Teil 4: Digitale Zwillinge
+- **10 min**: Abschluss
+
+**Architektur zum Anfassen**
+
+Eine echte Pipeline für den Ertragsdatensatz: Sie wurde im Container zweimal ausgeführt, die Protokolle stehen auf den Folien.
+
+- **Einfach vor komplex**: Cron oder make genügen oft. Orchestrierungswerkzeuge lohnen sich erst bei vielen Abhängigkeiten.
+- **Mitmachen**: Mini-Aufgabe: Datenvolumen von Maschinentelemetrie berechnen.
+
+::: notes
+Teil 2 zeigt echte Protokolle einer Pipeline.
+:::
+
+
+## Anknüpfung an Vorlesung 12
+
+- **Rückblick VL 12**: Modelle trainieren und validieren: Merkmale, Basis, Datenlecks.
+- **Heute**: Einzelne Skripte reichen für eine Übung, nicht für einen Betrieb, der jede Saison neue Daten verarbeitet.
+- **Ziel**: Übung 10 wird heute ausgegeben: Mini-Projekt, eine Pipeline für Wetter, Satellit und Schläge.
+
+::: notes
+Überleitung von VL 12 zu VL 13.
+:::
+
+
+# 1  Bausteine und Entscheidungen
+
+::: notes
+Teil 1: Architekturschichten, FMIS, Edge und Cloud.
+:::
+
+
+## Schichten einer Datenarchitektur
+
+| Schicht | Aufgabe | Beispiele |
+|---|---|---|
+| Erfassung | Daten entstehen | Maschine, Sensor, Satellit, Wetterdienst |
+| Übertragung | Daten gelangen zum Speicher | MQTT, REST, Dateiimport, Plattformen |
+| Speicherung | Daten werden abgelegt | Objektspeicher, PostgreSQL/PostGIS, Zeitreihen-DB |
+| Verarbeitung | Daten werden geprüft und umgeformt | Python-Pipelines, SQL, Orchestrierung |
+| Bereitstellung | Daten werden genutzt | API, Karte, Dashboard, FMIS |
+| Governance | Regeln, Rechte, Dokumentation | Zugriffsrechte, Protokolle, Datenkatalog |
+
+::: notes
+Jede Schicht der Architektur wurde in einer der früheren Vorlesungen behandelt.
+:::
+
+
+## Farm-Management-Informationssysteme (FMIS)
+
+- **Was sie leisten**: Schlagkartei, Planung, Dokumentation, Auswertung aus einer Hand. Fertige Abläufe für Dokumentationspflichten.
+- **Wo sie begrenzen**: Geschlossene Datenmodelle, eingeschränkter Export, Abhängigkeit vom Anbieter.
+- **Fragen an jedes FMIS**: Welche Daten kann ich exportieren, in welchem Format, über welche Schnittstelle? Wie komme ich heraus?
+
+Ein FMIS ersetzt keine Datenstrategie: Datenhoheit bleibt Aufgabe des Betriebs.
+
+::: notes
+Siehe VL 11 (Schnittstellen) und VL 14 (Datenhoheit). Die Antworten auf die drei Fragen gehören vor den Kauf.
+:::
+
+
+## Edge, Cloud, hybrid
+
+| Kriterium | Edge (am Gerät, am Hof) | Cloud |
+|---|---|---|
+| Latenz | sehr gering | höher |
+| Konnektivität | auch ohne Netz | benötigt Netz |
+| Rechenleistung | begrenzt | skalierbar |
+| Wartung | vor Ort | beim Anbieter |
+| Typischer Einsatz | Teilbreitenschaltung, Echtzeit-Regelung | Satellitenauswertung, Training, Archiv |
+
+Faustregel: Regelschleifen an den Rand, Auswertung und Archiv in die Cloud.
+
+::: notes
+Im ländlichen Raum ist die Netzabdeckung oft die entscheidende Größe. Hybride Lösungen puffern am Hof und übertragen bei Verbindung.
+:::
+
+
+## Datenvolumen von Maschinentelemetrie
+
+| Szenario | Rechnung | Datenmenge je Tag |
+|---|---|---|
+| 1 Hz, 20 Kanäle | 1 × 20 × 4 Byte × 3600 s × 8 h | 2,3 MB |
+| 10 Hz, 20 Kanäle | 10 × 20 × 4 Byte × 3600 s × 8 h | 23,0 MB |
+
+Auch kleine Datenmengen summieren sich: 23 MB je Tag sind in einer Saison von 100 Tagen rund 2,3 GB je Maschine.
+
+::: notes
+Rohwerte ohne Zeitstempel und Protokoll-Overhead, 4 Byte je Wert (Fließkommazahl). Mit Zeitstempel und Position wächst die Menge. Beispielwerte.
+:::
+
+
+## Mehrstufige Datenhaltung (Medaillon-Muster)
+
+| Stufe | Inhalt | Regel | Beispiel (Pipeline) |
+|---|---|---|---|
+| Bronze | Rohdaten, unverändert | nur anfügen, nie überschreiben | ertrag_2026_schlag1.csv, 227 KB |
+| Silber | bereinigt, harmonisiert | Prüfregeln ausgeführt, Protokoll | Parquet, 68 KB, 3.608 Zeilen |
+| Gold | aufbereitet für die Anwendung | Features, Karten, Berichte | Merkmalstabelle, 4,4 KB, 1 Zeile |
+
+Jede Stufe ist reproduzierbar aus der vorherigen: Bronze → Silber → Gold.
+
+::: notes
+Dateigrößen aus dem Lauf der Beispiel-Pipeline im Container.
+:::
+
+
+# 2  Pipeline: Live-Protokolle
+
+::: notes
+Teil 2: Eine echte Pipeline, zweimal ausgeführt.
+:::
+
+
+## Die Pipeline: drei Stufen
+
+- **Bronze**: Rohdatei kopieren, Hash prüfen, nie überschreiben
+- **Silber**: Stillstand, Wertebereich, Ausreißer entfernen, als Parquet speichern, Bericht schreiben
+- **Gold**: Merkmale je Schlag und Jahr berechnen
+
+Die Pipeline wurde im Container ausgeführt. Der Randfilter aus VL 10 ist hier nicht enthalten (daher 3.608 statt 3.022 Punkte).
+
+::: notes
+Jede Stufe prüft vor dem Schreiben, ob das Ergebnis schon aktuell ist: Das macht die Pipeline idempotent.
+:::
+
+
+## Struktur der Pipeline (Auszug)
+
+```python
+def bronze(jahr):
+    ziel = BASE / "bronze" / f"ertrag_{jahr}_schlag1.csv"
+    if ziel.exists() and sha(ziel) == sha(QUELLE):
+        return ziel, "übersprungen"
+    shutil.copy(QUELLE, ziel)
+    return ziel, "geschrieben"
+def pipeline(jahr):
+    r, a = bronze(jahr)
+    s, b = silber(r, jahr)
+    g, c = gold(s, jahr)
+```
+
+- **Hash**: erkennt veränderte Quelldateien
+- **Status**: geschrieben oder übersprungen
+- **Rückgabe**: Pfad für die nächste Stufe
+
+::: notes
+Jede Stufe liefert den Pfad der Ausgabe und den Status zurück. Idempotenz: Bei gleichem Hash oder neuerer Ausgabedatei wird übersprungen.
+:::
+
+
+## Protokoll: erster Lauf
+
+- Ausgabe
+
+```text
+bronze  geschrieben  data/bronze/ertrag_2026_schlag1.csv
+silber  geschrieben  data/silber/ertrag_2026_schlag1.parquet
+gold    geschrieben  data/gold/merkmale_2026.parquet
+fertig in 0.06 s
+```
+
+| Stufe | Datei | Größe |
+|---|---|---|
+| Bronze | CSV | 232.326 Byte |
+| Silber | Parquet | 69.437 Byte |
+| Gold | Parquet | 4.463 Byte |
+
+- Bericht der Silber-Stufe: 3.748 Rohzeilen, 3.608 nach der Bereinigung.
+
+::: notes
+Ausgabe aus dem Container. Alle drei Stufen wurden ausgeführt.
+:::
+
+
+## Protokoll: zweiter Lauf (idempotent)
+
+```text
+bronze  übersprungen data/bronze/ertrag_2026_schlag1.csv
+silber  übersprungen data/silber/ertrag_2026_schlag1.parquet
+gold    übersprungen data/gold/merkmale_2026.parquet
+fertig in 0.00 s
+```
+
+- **Idempotent**: gleiche Eingabe, gleiches Ergebnis
+- **Neustart**: nach Abbruch ohne Doppelungen
+- **Schnell**: nur geänderte Stufen laufen
+
+Regel: Jeder Schritt ist idempotent: zweimal ausgeführt ergibt dasselbe Ergebnis.
+
+::: notes
+Der zweite Lauf mit denselben Eingaben ändert nichts und dauert praktisch null Sekunden. So lässt sich eine Pipeline nach einem Abbruch gefahrlos erneut starten.
+:::
+
+
+## Ergebnis der Gold-Stufe
+
+| schlag | jahr | n | ertrag_mittel | ertrag_median | ertrag_std |
+|---|---|---|---|---|---|
+| 1 | 2026 | 3.608 | 84,3 | 87,3 | 13,8 |
+
+Die Gold-Stufe speichert nur, was die Anwendung braucht, und verweist auf die Quellen.
+
+::: notes
+Merkmalstabelle aus dem Lauf. Ohne Randfilter liegt der Mittelwert (84,3) unter dem Median (87,3): ein Hinweis auf verbleibende Randpunkte. Mit dem Randfilter aus VL 10 ergäbe sich 88,5 dt/ha.
+:::
+
+
+## Orchestrierung: wann reicht was?
+
+| Werkzeug | Stärke | Wann sinnvoll |
+|---|---|---|
+| Funktionen, make | einfach, versionierbar | kleine Projekte, wenige Schritte |
+| cron | Zeitplan | tägliche oder wöchentliche Läufe |
+| Airflow, Dagster, Prefect | Wiederholung bei Fehlern, Abhängigkeiten, Protokolle | viele Schritte und Datenquellen |
+
+Mit Funktionen und cron beginnen. Werkzeuge ergänzen, wenn der Bedarf klar ist.
+
+::: notes
+Orchestrierungswerkzeuge lösen Abhängigkeiten, Wiederholung und Überwachung. Der Aufwand lohnt sich erst bei vielen Abhängigkeiten.
+:::
+
+
+# 3  Betrieb und Reproduzierbarkeit
+
+::: notes
+Teil 3: Container, Versionen, Überwachung, Sicherung.
+:::
+
+
+## Dockerfile für die Pipeline (Beispiel)
+
+```sql
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "pipeline.py", "2026"]
+```
+
+- **Basisimage**: feste Python-Version
+- **requirements.txt**: feste Paketversionen
+- **CMD**: Startbefehl der Pipeline
+
+::: notes
+Beispiel-Dockerfile, im Kurs nicht ausgeführt. Der Container kapselt Software und Abhängigkeiten: Die Pipeline läuft überall gleich.
+:::
+
+
+## Reproduzierbarkeit: vier Bausteine
+
+- **Code in Git**: Jede Änderung nachvollziehbar, jeder Lauf einer Version zuordenbar.
+- **Umgebung festlegen**: requirements.txt oder pyproject.toml mit festen Versionen, Container.
+- **Daten versionieren**: Hash der Rohdaten und Abrufdatum protokollieren (VL 11).
+- **Parameter dokumentieren**: Schwellen und Basistemperaturen im Code oder in einer Konfigurationsdatei.
+- Was nicht reproduzierbar ist, ist kein Ergebnis, sondern ein Zufall.
+
+::: notes
+Das Ziel: Ein Kollege oder Sie selbst in einem Jahr führen die Pipeline aus und erhalten dasselbe Ergebnis.
+:::
+
+
+## Überwachung: was man messen sollte
+
+| Kennzahl | Frage | Beispiel |
+|---|---|---|
+| Aktualität | Wann kamen die letzten Daten? | Letzte Messung älter als 1 Stunde: Alarm |
+| Volumen | Wie viele Zeilen je Lauf? | 3.748 Rohzeilen, Abweichung erkennen |
+| Fehlerquote | Wie viele Zeilen werden abgelehnt? | 2 von 1.800 Nachrichten (Übung 5) |
+| Laufzeit | Wie lange dauert der Lauf? | 0,06 s, Anstieg beobachten |
+
+Wer nichts misst, merkt Ausfälle erst, wenn jemand ein Ergebnis vermisst.
+
+::: notes
+Beispiele aus den Übungen und der Beispiel-Pipeline.
+:::
+
+
+## Sicherung und Aufbewahrung
+
+- **3-2-1-Regel**: Drei Kopien, auf zwei verschiedenen Medien, eine davon an einem anderen Ort.
+- **Rohdaten zuerst**: Bronze ist die Quelle der Wahrheit. Silber und Gold lassen sich daraus neu erzeugen.
+- **Fristen**: Aufbewahrungs- und Löschfristen aus Recht und Förderung beachten (VL 14).
+- Eine Sicherung gilt erst, wenn die Wiederherstellung getestet wurde.
+
+::: notes
+Cloud-Kosten und Speicherorte vor der Entscheidung prüfen.
+:::
+
+
+# 4  Digitale Zwillinge
+
+::: notes
+Teil 4: Ein Modell, das mit Messdaten lebt.
+:::
+
+
+## Digitaler Zwilling: Idee
+
+**Definition**
+
+Ein digitaler Zwilling bildet ein reales System (Schlag, Maschine, Herde, Betrieb) als Modell ab, das mit laufenden Messdaten aktualisiert wird.
+
+- **Nutzen**: Zustand erkennen, Szenarien durchspielen, Entscheidungen vorbereiten, ohne am realen System zu probieren.
+- **Voraussetzungen**: Datenmodell, Sensoren, Qualität, Schnittstellen, Pipeline: alles, was dieses Modul behandelt hat.
+- Ein Zwilling ist so gut wie seine Daten und sein Modell.
+
+::: notes
+Offene Fragen: Wie genau muss das Modell sein, wer pflegt es, wer darf es nutzen (VL 14)?
+:::
+
+
+## Bausteine eines Schlag-Zwillings
+
+| Baustein | Aufgabe | Vorlesung |
+|---|---|---|
+| Datenmodell | Schlag, Kultur, Maßnahmen | VL 2 |
+| Geometrie | Schlaggrenzen, Boden, Höhe | VL 3, 4 |
+| Sensoren | Bodenfeuchte, Wetter am Schlag | VL 6, 7 |
+| Satelliten | Vitalität, Zeitreihe | VL 8, 9 |
+| Qualität | Prüfregeln, Bericht | VL 10 |
+| Schnittstellen | Zugriff, Metadaten | VL 11 |
+| Modell | Prognose, Szenario | VL 12 |
+| Pipeline | Betrieb, Reproduzierbarkeit | VL 13 |
+
+::: notes
+Jeder Baustein wurde im Modul behandelt: Der Zwilling setzt sie zusammen.
+:::
+
+
+## Ablauf eines Zwillings
+
+- **Messen**: Wetter, Bodenfeuchte, Satellit
+- **Zustand schätzen**: Modell der Bodenwasserbilanz aktualisieren
+- **Szenario rechnen**: Was wäre mit Beregnung?
+- **Entscheiden**: Maßnahme planen, begründen
+- **Dokumentieren**: Eingriff, Wirkung, Abweichung
+
+Das Modell der nächsten Folie ist bewusst einfach: ein Eimer für das Bodenwasser.
+
+::: notes
+Der Kreislauf aus VL 1 (Messen, Entscheiden, Ausführen, Dokumentieren) wird im Zwilling modelliert.
+:::
+
+
+## Beispiel: Bodenwasser-Zwilling
+
+|  | ohne Beregnung | mit Beregnung (Szenario) |
+|---|---|---|
+| 01.04. | 118.6 | 118.6 |
+| 08.04. | 113.4 | 113.4 |
+| 15.04. | 105.6 | 105.6 |
+| 22.04. | 110.1 | 110.1 |
+| 29.04. | 104.3 | 104.3 |
+| 06.05. | 112.5 | 112.5 |
+| 13.05. | 95.2 | 95.2 |
+| 20.05. | 77.3 | 77.3 |
+| 27.05. | 71.1 | 71.1 |
+| 03.06. | 79.2 | 79.2 |
+| 10.06. | 71.2 | 71.2 |
+| 17.06. | 66.8 | 66.8 |
+| 24.06. | 46.4 | 71.4 |
+| 01.07. | 37.1 | 62.1 |
+| 08.07. | 14.9 | 64.9 |
+| 15.07. | 0 | 68.1 |
+| 22.07. | 0 | 50.7 |
+| 29.07. | 0 | 67.8 |
+
+- **37 Tage**: unter der Stressgrenze (48 mm), ohne Beregnung
+- **0 Tage**: mit 100 mm Beregnung
+- **48 mm**: Stressgrenze: 40 % von 120 mm
+
+Das Szenario zeigt, wann Beregnung wirkt: Der Zwilling beantwortet Was-wäre-wenn-Fragen.
+
+::: notes
+Einfaches Eimermodell (Speicher 120 mm nutzbares Wasser, Kulturkoeffizient 0.9, Stress unter 40 Prozent) mit der synthetischen Wetterreihe aus VL 7 (April bis Juli, Niederschlag 213 mm, ET0 407 mm). Ohne Beregnung liegt der Speicher an 37 Tagen unter der Stressgrenze, erstmals am 24.06.. Mit höchstens vier Beregnungsgaben à 25 mm (100 mm gesamt) sind es 0 Tage. Zufallsreihe, keine Messung.
+:::
+
+
+## Das Eimermodell in sechs Zeilen
+
+```text
+s = CAP                                  # voller Speicher
+for r, e in zip(regen, et0):
+    s = min(CAP, max(0.0, s + r - KC * e))   # Bilanz
+    if beregnen and s < SCHWELLE and n_gaben < 4:
+        s += 25                              # Gabe
+        n_gaben += 1
+```
+
+- **Zufluss**: Niederschlag
+- **Abfluss**: Kc × ET0, Speicher begrenzt auf 120 mm
+- **Eingriff**: Gabe von 25 mm bei Unterschreiten
+
+Grenze: Ein einfaches Modell erklärt, aber es prognostiziert keine Erträge. Das Ziel bestimmt die Modellkomplexität.
+
+::: notes
+Vereinfachtes Beispielmodell: Zufluss durch Niederschlag, Abfluss durch Verdunstung, Speicher begrenzt. Es berücksichtigt keine Tiefe, keine Wurzelentwicklung und keinen Oberflächenabfluss. Echte Zwillinge nutzen Pflanzenwachstumsmodelle.
+:::
+
+
+## Typische Fehler beim Aufbau
+
+| Fehler | Folge | Besser |
+|---|---|---|
+| Rohdaten überschreiben | keine Nachprüfung | Bronze nur anfügen |
+| Pipeline nicht idempotent | Dubletten nach Neustart | Hash oder Zeitstempel prüfen |
+| Keine festen Paketversionen | Ergebnis ändert sich unbemerkt | requirements.txt, Container |
+| Keine Überwachung | Ausfälle fallen spät auf | Aktualität und Volumen messen |
+| Zu früh Orchestrierung | Komplexität ohne Nutzen | mit Funktionen und cron beginnen |
+
+::: notes
+Die Fehler stammen aus Übungen und typischen Projekten.
+:::
+
+
+## Mini-Aufgabe: Datenvolumen von Telemetrie
+
+- **Szenario**: Eine Maschine sendet 5 Hz, 30 Kanäle, je 4 Byte, 10 Stunden am Tag.
+- **Aufgabe 1**: Wie viel MB entstehen am Tag?
+- **Aufgabe 2**: Wie viel GB in einer Saison von 80 Tagen?
+- **Aufgabe 3**: Was ändert sich, wenn nur Änderungen übertragen werden?
+
+::: notes
+Zweiergruppen, 5 Minuten. Lösung: 5 × 30 × 4 Byte × 3600 s × 10 h = 21.600.000 Byte = 21,6 MB je Tag. In 80 Tagen 1.728 MB = 1,7 GB. Bei Übertragung nur der Änderungen sinkt die Menge je nach Dynamik der Kanäle stark, die Zeitstempel müssen dann mitgeschickt werden.
+:::
+
+
+## Merksätze
+
+- Rohdaten nie überschreiben.
+- Was nicht reproduzierbar ist, ist kein Ergebnis, sondern ein Zufall.
+
+Die beste Architektur ist die einfachste, die die Anforderungen erfüllt.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 14: Recht, Datensouveränität und Ethik
+- DSGVO, Data Act, Datenhoheit
+- Abgabe Übung 10: Mini-Projekt Pipeline
+
+**1. Welche Teile der Teilbreitenschaltung gehören an den Rand, welche in die Cloud?**
+
+- 2. Warum ist Idempotenz bei Pipelines wichtig, wenn ein Lauf mitten im Schritt abbricht?
+- 3. Was gehört in das Versionsprotokoll einer Auswertung, damit sie nach einem Jahr wiederholbar ist?
+
+
+## Literatur und Quellen
+
+**Literatur**
+
+- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
+- Reis, J.; Housley, M.: Fundamentals of Data Engineering. O'Reilly.
+- Merkel, D. (2014): Docker: lightweight Linux containers.
+
+**Dokumentation**
+
+- Dokumentation: Docker, pandas, Parquet.
+- Übung 10 mit Musterlösung.
+- Airflow, Dagster, Prefect: Dokumentation.

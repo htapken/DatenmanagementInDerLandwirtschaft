@@ -1,0 +1,24 @@
+---
+title: "Folien"
+lang: de
+format: html
+---
+
+Jeder Foliensatz liegt als Web-Präsentation (Reveal.js, Taste `S` = Sprechernotizen, `?` = Hilfe) und als PowerPoint-Datei im Hochschul-Template vor. Komplexe Diagramme und Karten der Original-PowerPoint-Sätze sind in dieser Fassung als Tabellen oder Text vereinfacht.
+
+| | HTML | PPTX |
+|---|---|---|
+| Vorlesung 1: Einführung | [HTML](vl01.html) | [PPTX](vl01.pptx) |
+| Vorlesung 2: Datenmodellierung und Datenbanken | [HTML](vl02.html) | [PPTX](vl02.pptx) |
+| Vorlesung 3: Geodaten I, Grundlagen | [HTML](vl03.html) | [PPTX](vl03.pptx) |
+| Vorlesung 4: Geodaten II, Verarbeitung | [HTML](vl04.html) | [PPTX](vl04.pptx) |
+| Vorlesung 5: Maschinendaten und Standards | [HTML](vl05.html) | [PPTX](vl05.pptx) |
+| Vorlesung 6: Sensordaten und IoT | [HTML](vl06.html) | [PPTX](vl06.pptx) |
+| Vorlesung 7: Wetter- und Klimadaten | [HTML](vl07.html) | [PPTX](vl07.pptx) |
+| Vorlesung 8: Satellitendaten I | [HTML](vl08.html) | [PPTX](vl08.pptx) |
+| Vorlesung 9: Satellitendaten II, Drohnen und Foundation Models | [HTML](vl09.html) | [PPTX](vl09.pptx) |
+| Vorlesung 10: Datenqualität und Vorverarbeitung | [HTML](vl10.html) | [PPTX](vl10.pptx) |
+| Vorlesung 11: Integration und Interoperabilität | [HTML](vl11.html) | [PPTX](vl11.pptx) |
+| Vorlesung 12: Analyse, maschinelles Lernen und LLMs | [HTML](vl12.html) | [PPTX](vl12.pptx) |
+| Vorlesung 13: Datenarchitekturen und digitale Zwillinge | [HTML](vl13.html) | [PPTX](vl13.pptx) |
+| Vorlesung 14: Recht, Datensouveränität, Ethik und Zusammenfassung | [HTML](vl14.html) | [PPTX](vl14.pptx) |

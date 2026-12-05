@@ -1,0 +1,407 @@
+---
+title: "Lecture 14: Recht, Datensouveränität, Ethik und Zusammenfassung"
+lang: en
+---
+
+::: {.callout-tip appearance="minimal"}
+[Slides (Reveal.js)](../folien/vl14.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl14.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Learning objectives
+
+- **Name legal sources for agricultural data**: GDPR, Data Act, sector-specific law, CAP monitoring, AI Act.
+- **Classify rights and duties for machine data**: Users, data holders, third parties under the EU Data Act.
+- **Recognise personal reference**: When are farm data personal data, and what follows?
+- **Data sovereignty, ethics and the big picture**: Contracts, platforms, dependence, the path of the data and guiding exam questions.
+
+Four goals.
+
+
+### Structure of this lecture (90 minutes)
+
+- **6 min**: Introduction
+- **28 min**: Part 1: Legal framework
+- **18 min**: Part 2: Data sovereignty
+- **8 min**: Part 3: Ethics, cases
+- **20 min**: Part 4: Summary
+- **10 min**: Wrap-up
+- **Overview, not legal advice**: The lecture gives orientation. Concrete cases belong to specialists (lawyers, associations).
+- **Cases and questions**: Practical scenarios used to play through rights and duties.
+- **Join in**: Mini task: may I pass on these data? Apply the decision questions.
+
+Legal status 11.11.2026 after research in specialist publications. Not legal advice. Update before the start of the semester.
+
+
+### Link to lecture 13
+
+- **Recap L 13**: Data architectures and digital twins: pipeline, operation, model at the field.
+- **Today**: Who owns machine data, who may use it, what must a farm document?
+- **Goal**: Exam preparation: connect data management with law and ethics.
+
+Transition from L 13 to L 14.
+
+
+## 1  Legal framework
+
+Part 1: Which rules apply to agricultural data? Legal status 11.11.2026 after research in specialist publications. Not legal advice. Update before the start of the semester.
+
+
+### Legal framework at a glance
+
+| Regulation | Subject | Relevance for agricultural data |
+|---|---|---|
+| GDPR | Protection of personal data | Farm data can be attributable to farmers |
+| EU Data Act (Reg. 2023/2854) | Access to data of connected products | Users of agricultural machinery get access to the data generated |
+| Data Governance Act | Data intermediation, data altruism | Framework for data spaces and intermediation services |
+| Sector-specific law | Record-keeping duties | Documentation of fertilisation and plant protection |
+| EU agricultural subsidies (CAP) | Application procedure, control | Area monitoring with satellite data |
+| AI Act (Reg. 2024/1689) | Requirements for AI systems | Models in advisory services and machine control |
+
+Legal status 11.11.2026 after research in specialist publications. Not legal advice. Update before the start of the semester.
+
+
+### GDPR: three core concepts
+
+- **Personal reference**: Information about an identified or identifiable natural person. Farmer, driver and owner count.
+- **Legal basis**: Processing needs a basis, for example consent, contract or legal obligation (Art. 6).
+- **Data subject rights**: Access, rectification, erasure, data portability. Purpose limitation and data minimisation always apply.
+
+Not every agricultural data item is personal, but many become so through linkage.
+
+The legal bases are regulated in Art. 6 GDPR, the data subject rights in Art. 15 to 22.
+
+
+### Personal reference: examples from the farm
+
+| Data field | Personal? | Justification |
+|---|---|---|
+| Weather station at the field edge | no | no attribution to a person |
+| Field geometry with owner or farm | yes | Fields can be attributed to a person |
+| Machine position with driver ID | yes | Location and driving behaviour of a person |
+| Yield map without farm details | it depends | Linkage with other data can identify |
+| Soil moisture sensor without location | usually no | no reference to a person |
+
+- When in doubt: assume personal reference and clarify the legal basis.
+
+Assessment by example. What matters is whether a person is identifiable with reasonable effort.
+
+
+### Data minimisation: reduce detail
+
+| Stage | Scope | Statement |
+|---|---|---|
+| Raw data | 3,748 points, with time and position | Driving behaviour and turning times recognisable |
+| aggregated to 10 m grid | 1,146 cells with data (34 × 47 cells) | Yield patterns, no driving behaviour |
+| Field mean | 1 value | only total yield remains |
+
+Data minimisation: pass on only as much detail as the purpose needs.
+
+Numbers from the yield data set of field 1 (L 3). Aggregation reduces personal reference but does not automatically remove it if the farm remains recognisable.
+
+
+### EU Data Act: roles
+
+- **User**: Whoever owns, rents or leases a connected product, such as a farmer or contractor.
+- **Data holder**: Whoever controls the data, usually the manufacturer. Must grant access.
+- **Third party**: Whom the user designates, for example an adviser or software provider. Receives access at the user's request.
+
+The Data Act has applied since 12 September 2025 (Regulation (EU) 2023/2854).
+
+For products placed on the market from 12 September 2026, access is to be provided for in the product design.
+
+
+### Data Act: how an access request proceeds
+
+- **User requests access**: To the data of the connected product generated during use.
+- **Data holder provides**: Easily accessible, free of charge for the user, in a suitable format.
+- **Passing on to third parties**: At the user's request to a third party, on fair and non-discriminatory terms.
+- **Limits**: Trade secrets, security, data derived from proprietary algorithms.
+
+Simplified presentation of the rights in Chapters II and III of the Data Act. Details and exceptions in the legal text. Not legal advice.
+
+
+### State of legislation: Digital Omnibus
+
+**Data Act**
+
+On 19.11.2025 the Commission proposed a Digital Omnibus package that would, among other things, amend the Data Act. According to the sources reviewed it is still in the legislative procedure.
+
+**AI Act**
+
+The Digital Omnibus on AI was adopted as Regulation (EU) 2026/1744. Obligations for high-risk AI apply later: systems under Annex III from 2.12.2027, those embedded in products from 2.8.2028.
+
+**Consequence**
+
+The legal situation changes quickly. Check deadlines and amendments before the start of the semester and before every operational use.
+
+Legal status 11.11.2026 after research in specialist publications. Not legal advice. Update before the start of the semester.
+
+Sources of the research: specialist publications on the Data Act and Digital Omnibus (including McCann FitzGerald, Bird & Bird) and reports on the AI Act. The Omnibus changes to the GDPR are also still in procedure. Check again before the start of the semester.
+
+
+### Sector-specific law: documentation duties
+
+| Area | Duty | Consequence for data storage |
+|---|---|---|
+| Plant protection | Record of every application | Product, quantity, area, date; retention at least three years |
+| Fertilising | Fertiliser planning and records | Nutrient amounts per field, deadlines from the Fertiliser Ordinance |
+| Subsidies (CAP) | Application, proof of area, control | Field geometry, crop, evidence |
+
+Documentation is a duty and an opportunity: structured data (L 2, 10) makes both easier.
+
+Examples from sector-specific law. Check deadlines and details per set of rules and federal state.
+
+
+### CAP area monitoring with satellite data
+
+**Principle**
+
+Subsidy applications are increasingly checked with satellite data (Sentinel) instead of only by on-site inspections.
+
+- **Consequences for farms**: Crop declarations and land uses must be plausible against the satellite image. Deviations lead to queries.
+- **Data side**: Field geometries, time series (L 9) and evidence belong together: quality (L 10) pays off.
+- The monitoring connects L 8, 9 and 10 with subsidy law.
+
+The details differ by federal state. The procedure is changing.
+
+
+### AI Act at a glance
+
+| Risk level | Example | Consequence |
+|---|---|---|
+| Prohibited | certain manipulative or discriminatory practices | applies since 2.2.2025 |
+| High risk | including AI in critical infrastructure or in regulated products | Obligations for providers, deadlines 2027 and 2028 |
+| Transparency duties | Label chatbots, deepfakes | applicable in stages |
+| Minimal risk | simple yield forecast models | no particular obligations |
+
+For most analyses on the farm: transparency and documentation make sense even without an obligation.
+
+Simplified presentation under Regulation (EU) 2024/1689 as amended by the Digital Omnibus. Check the classification of concrete systems case by case.
+
+
+## 2  Data sovereignty
+
+Part 2: contracts, platforms, dependence.
+
+
+### Data sovereignty: four questions before any transfer
+
+- **Who may access?**: Persons, roles, third parties, subcontractors.
+- **What may the data be used for?**: Purpose limitation, passing on, development of own products.
+- **How long and where?**: Retention period, country, deletion.
+- **How do I get out again?**: Export, termination, return of data without loss.
+
+These four questions were introduced in L 5 and are classified legally here.
+
+
+### Code of conduct on data sharing
+
+**Idea**
+
+The European code of conduct (EU Code of Conduct on Agricultural Data Sharing by Contractual Agreement, 2018) describes principles for contracts on agricultural data.
+
+- **Principles**: Transparency, purpose limitation, farmer involvement, data portability, no one-sided lock-in clauses.
+- **Meaning**: Voluntary, but a benchmark for fair contract design. The Data Act complements it with binding rights.
+
+Code and law interlock: the code gives benchmarks, the law gives rights.
+
+The statements are abridged. The text of the code is authoritative.
+
+
+### Contract checklist for data use
+
+| Question | Why it matters | Check in the contract |
+|---|---|---|
+| Which data are covered? | unclear scope | Data catalogue, examples |
+| Who may use what? | Purpose limitation | Purposes of use, passing on |
+| How is anonymisation done? | Personal reference | Method, traceability |
+| How can I terminate and export? | Dependence | Export format, deadlines, deletion |
+| Which law applies, which liability? | Enforceability | Jurisdiction, limitation of liability |
+
+General checklist, does not replace legal review. The Data Act additionally protects small businesses from unfair data clauses imposed unilaterally.
+
+
+### Case: contractor with three clients
+
+- **Facts**: A contractor drives a connected machine for three farms. The machine sends data to the manufacturer.
+- **Question 1**: Who is the user of the machine? Who has an interest in the field data?
+- **Question 2**: Which data are personal, which are not?
+- **Question 3**: What should the contractor and clients regulate by contract?
+
+Possible approach: the user of the machine under the Data Act is whoever owns, rents or leases it, here the contractor. Clients have a legitimate interest in the data of their fields: regulate by contract who gets access and analysis. Fields with the farm are personal, weather data are not. Separate the data per client, purpose limitation, deletion after the end of the job. Not legal advice.
+
+
+## 3  Ethics and responsibility
+
+Part 3: consequences, dependence, sustainability.
+
+
+### Ethical questions in data management
+
+- **Benefits and risks**: Who profits from data analyses, who bears the risks? Examples: price negotiations, insurance, leases.
+- **Transparency**: Where does a recommendation come from, how reliable is it? Explain models, state uncertainty (L 12).
+- **Dependence**: Lock-in and market power of platforms. Who controls interfaces and standards?
+
+**Sustainability**
+
+Weigh data for environmental and climate goals against data protection and trade secrets. Energy use of large models.
+
+- Ethics begins where the law gives no answer.
+
+These questions are a starting point for discussion. No fixed positions are set.
+
+
+### Mini task: may I pass on these data?
+
+- **Scenario**: A farmer wants to give the yield data of field 1 (3,748 points, with time and position) to a research group.
+- **Task 1**: Are the data personal? Justify.
+- **Task 2**: Which data minimisation measure comes into question?
+- **Task 3**: Which four questions from data sovereignty do you ask the research group?
+
+Groups of two, 8 minutes. Possible solution: yes, if the farm is recognisable (field, farm, owner), likewise driving behaviour. Measure: aggregation to a 10 m grid (1,146 cells), remove farm names, generalise timestamps. Four questions: who accesses, for what, how long and where, how does the farm get out again. Contract with purpose limitation. Not legal advice.
+
+
+### Typical mistakes in law and data sovereignty
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| Personal reference not checked | Violation of the GDPR | Key questions: farm, driver, owner recognisable? |
+| Contract without export right | Dependence | Regulate export, termination, deletion |
+| Aggregation taken as anonymisation | Re-identification possible | Assess the risk, keep the farm unrecognisable |
+| Legal status not updated | outdated assumptions | Check deadlines and amendments regularly |
+| Documentation duties ignored | Subsidy cuts, fines | structured data, deadlines |
+
+The mistakes come from typical practical cases.
+
+
+## 4  Summary and exam
+
+Part 4: the path of the data, key figures, exam.
+
+
+### The path of the data: eight stages
+
+| Stage | Key question | Lectures | Key point |
+|---|---|---|---|
+| Model | How do I structure data? | 2 | Normalise master data, constraints |
+| Locate | Where, in which system? | 3, 4 | Compute metrically, spatial index |
+| Capture | Where does the data come from? | 5–9 | Time, place, fix quality, clouds |
+| Check | Can I trust them? | 10 | Rules in code, report |
+| Connect | How do they fit together? | 11 | Metadata, interfaces |
+| Analyse | What follows from this? | 12 | Validation by location |
+| Operate | Does it run permanently? | 13 | idempotent, reproducible |
+| Take responsibility | Who may do what? | 14 | Personal reference, data sovereignty |
+
+The common thread of the module in one table. Serves as a basis for revision.
+
+
+### Hof Hasetal in numbers
+
+| Size | Value | Lecture |
+|---|---|---|
+| Fields, area | 12 fields, 162 ha (13.5 ha each) | 2, 3 |
+| Area in Web Mercator | 36.06 ha instead of 13.5 ha (factor 2.67) | 3 |
+| Fields at the stream | 4 fields intersect it, 1,857 m length | 4 |
+| Fertilisation field 3 | Target 120, log 120.4, record 119.88 kg N/ha | 5, 2 |
+| Yield data field 1 | 3,748 points → 3,022 after cleaning (−19 %) | 10 |
+| Index measurement | Factor 44 with spatial index, factor 300 with B-tree | 2, 4 |
+| Model quality (synthetic) | R² by field clearly below random validation | 12 |
+
+Key figures from the examples of the lectures. Numbers are synthetic and recomputed in the container.
+
+
+### Guiding questions for exam preparation
+
+- **Source and format**: Which source, which format, which coordinate system?
+- **Mistake**: Which kinds of errors are to be expected, how is quality checked?
+- **Pipeline**: How is the processing reproducible and idempotent?
+- **Responsibility**: Who is legally entitled, who bears which consequences?
+
+From these four questions every task can be derived for a new use case.
+
+The questions come from L 15 of the lecture notes and apply to every new data set.
+
+
+### Typical tasks and references
+
+| Task | Reference |
+|---|---|
+| Design a data model for farm, field, action and write SQL | L 2, Exercise 1 |
+| Determine the area share in the riparian buffer strip | L 4, Exercise 3 |
+| Read ISO-XML, check a log for plausibility | L 5, Exercise 4 |
+| Compute growing degree days and water balance | L 7, Exercise 6 |
+| Clean and document yield data | L 10, Exercise 8 |
+| Validate a model, detect data leakage | L 12 |
+| Classify a data exchange legally | L 14 |
+
+Example task types as orientation. The form of examination is set by the module handbook.
+
+
+### Overview: ten exercises
+
+| No. | Task | for L | Release | Submission |
+|---|---|---|---|---|
+| 1 | Data model in PostgreSQL and SQL queries | 2 | Week 2 | Week 3 |
+| 2 | Load geodata, transform, compute areas | 3 | Week 3 | Week 4 |
+| 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 | Week 5 |
+| 4 | Evaluate ISO-XML and machine log | 5 | Week 5 | Week 6 |
+| 5 | MQTT sensor stream into a time-series table | 6 | Week 6 | Week 7 |
+| 6 | Weather data, growing degree days, water balance | 7 | Week 7 | Week 8 |
+| 7 | Sentinel-2 via STAC, NDVI time series | 8, 9 | Week 9 | Week 10 |
+| 8 | Clean yield data, yield map | 10 | Week 10 | Week 11 |
+| 9 | REST API, OGC service, metadata | 11 | Week 11 | Week 12 |
+| 10 | Mini project: pipeline with model | 12, 13 | Week 13 | Week 14 |
+
+Exercise overview of the module. All ten exercises are available with tested model solutions. Release in week x, submission in week x+1, work in groups of two, weekly exercise session of 90 minutes.
+
+
+### Short quiz to finish
+
+- **Question 1**: Why are areas never computed in EPSG:4326 or EPSG:3857?
+- **Question 2**: What does idempotent mean for a pipeline?
+- **Question 3**: Why is random cross-validation too optimistic for field data?
+- **Question 4**: Which four questions do you ask before passing on data?
+
+Two to three minutes, oral. Answers: 1 Degrees and Web Mercator distort areas (factor 2.67 at Osnabrück). 2 Run twice it gives the same result, restart after an abort is safe. 3 Rows of the same field are in training and test, the model knows the location. 4 Who accesses, for what, how long and where, how do I get out again.
+
+
+### Key sentences
+
+Legally, data are not simply property; there are rights to access, use and protection.
+
+- Whoever processes agricultural data first checks whether they are personal.
+- Contract clauses on data use are part of farm strategy.
+
+Three sentences to take away.
+
+
+### Review questions and outlook
+
+- Food for thought
+
+**Next**
+
+- Exam and practice
+- Exam preparation
+- Submission of exercise 10: mini project
+
+**1. A contractor drives a connected machine on the fields of several clients. Who is the user, who the data holder, which data are personal?**
+
+- 2. What information does a farmer need before giving an advisory firm access to machine data?
+- 3. Why are data use contracts with platforms often asymmetric, and what can an association do?
+
+
+### Literature and sources
+
+**Legal texts**
+
+- Regulation (EU) 2023/2854 (Data Act).
+- Regulation (EU) 2016/679 (GDPR).
+- EU Code of Conduct on Agricultural Data Sharing by Contractual Agreement.
+
+**Further sources**
+
+- Regulation (EU) 2024/1689 (AI Act) and Regulation (EU) 2026/1744.
+- Associations and advisers: clarify legal questions case by case.
+- Specialist publications on the Digital Omnibus.

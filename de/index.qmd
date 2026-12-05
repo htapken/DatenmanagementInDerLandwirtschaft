@@ -1,0 +1,15 @@
+---
+title: "Datenmanagement in der Landwirtschaft"
+lang: de
+toc: false
+---
+
+Modul im 4. Semester **Agrarsystemtechnologien**, Hochschule Osnabrück (5 ECTS, 150 h). Von Betriebs-, Geo-, Maschinen-, Sensor-, Wetter- und Satellitendaten über Datenqualität und Integration bis zu Analyse, Architekturen und Recht. Leitbeispiel ist der **fiktive Hof Hasetal** (12 Schläge à 13,5 ha); alle Daten sind synthetisch. Vorausgesetzt werden Python- und Java-Kenntnisse.
+
+Prof. Dr. Heiko Tapken
+
+- [Ablaufplan](plan.qmd): 14 Wochen, Vorlesung + Übungstermin
+- [Skript](skript/index.qmd): 14 Vorlesungen
+- [Folien](folien/index.qmd): Web und PowerPoint
+- [Übungen](uebungen/index.qmd): 10 Aufgabenblätter für Zweiergruppen
+- [AI-Tutor](tutor.qmd): Fragen stellen, Übungen verstehen

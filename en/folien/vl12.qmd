@@ -1,0 +1,493 @@
+---
+title: "Analyse, maschinelles Lernen und LLMs"
+subtitle: "Lecture 12 · Prof. Dr. Heiko Tapken"
+lang: en
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Learning objectives
+
+- **Form features from raw data**: Condense weather, satellite and soil into agronomically meaningful indicators.
+- **Train and evaluate a model**: Regression model, RMSE, R² and bias.
+- **Choose validation correctly**: Grouped cross-validation, data leakage and recognising overfitting.
+- **Name limits and classify LLMs**: Explainability, transferability, uncertainty, image analysis and LLM agents.
+
+::: notes
+Four goals.
+:::
+
+
+## Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **15 min**: Part 1: Question, features
+- **30 min**: Part 2: Model, validation
+- **12 min**: Part 3: Images, limits
+- **15 min**: Part 4: LLMs and agents
+- **10 min**: Wrap-up
+
+**A running example**
+
+Yield forecast for 12 fields over 10 years (120 rows, synthetically generated). All key figures computed in the container with scikit-learn.
+
+- **Validation in focus**: The same model, four kinds of validation, very different quality. That is the core message.
+- **Join in**: Mini task: compute RMSE and bias by hand.
+
+::: notes
+Part 2 contains the most important numbers.
+:::
+
+
+## Link to lecture 11
+
+- **Recap L 11**: Link data: interfaces, metadata, common terms.
+
+**Today**
+
+Once the data are integrated and checked, models can be trained. Agricultural data are tricky for this: dependencies, small samples, overfitting.
+
+- **Goal**: Exercise 10 (from week 13): mini project pipeline with a simple model.
+
+::: notes
+Transition from L 11 to L 12.
+:::
+
+
+# 1  Question and features
+
+::: notes
+Part 1: what should the model achieve, and with what?
+:::
+
+
+## Typical tasks in agriculture
+
+| Task | Type | Input data | Release |
+|---|---|---|---|
+| Yield forecast | Regression | NDVI time series, weather, soil | Yield per field in dt/ha |
+| Crop type classification | Classification | Sentinel-1/-2 time series | Crop per pixel or field |
+| Weed detection | Image classification, segmentation | Drone or camera images | Map or spray command |
+| Anomaly detection | unsupervised | Sensor or machine data | Warning |
+
+Before choosing a model: which decision should it improve, and how good is the simplest alternative?
+
+::: notes
+The question determines method and validation. Today: regression using the example of yield forecasting.
+:::
+
+
+## Feature engineering: justified features
+
+| Feature | Source | Agronomic reason |
+|---|---|---|
+| ndvi_max | Satellite (L 8, 9) | Maximum of vegetation development, biomass |
+| gdd | Weather (L 7) | Growing degree days, development stage |
+| kwb | Weather (L 7) | climatic water balance, drought stress |
+| bodenpunkte | Soil map (L 4) | Site quality |
+
+Good features are explainable: you can justify why they influence yield.
+
+::: notes
+Features from the example data set. Further examples: timing of the NDVI maximum, NDVI sum, slope.
+:::
+
+
+## The example data set (excerpt)
+
+| schlag | year | ndvi_max | gdd | kwb | bodenpunkte | yield dt/ha |
+|---|---|---|---|---|---|---|
+| 1 | 2016 | 0,569 | 866 | -74 | 61 | 82,7 |
+| 1 | 2017 | 0,630 | 933 | -43 | 61 | 86,4 |
+| 1 | 2018 | 0,564 | 859 | -93 | 61 | 83,9 |
+| 1 | 2019 | 0,521 | 891 | -94 | 61 | 78,9 |
+| 1 | 2020 | 0,548 | 959 | -38 | 61 | 83,5 |
+
+- Important: the rows of one field are not independent of each other.
+
+::: notes
+Synthetically generated: 12 fields times 10 years = 120 rows. Yield lies between 51.1 and 105.6 dt/ha, mean 77.9. Each field has a fixed site effect.
+:::
+
+
+# 2  Model and validation
+
+::: notes
+Part 2: training, key figures, cross-validation, data leakage.
+:::
+
+
+## Key figures: RMSE, bias, R² in a worked example
+
+|  | observed | predicted | Mistake | Error² |
+|---|---|---|---|---|
+| 1 | 80 | 82 | +2 | 4 |
+| 2 | 85 | 83 | -2 | 4 |
+| 3 | 90 | 93 | +3 | 9 |
+| 4 | 95 | 91 | -4 | 16 |
+| 5 | 100 | 104 | +4 | 16 |
+
+- RMSE 3.13 dt/ha, bias 0.6 dt/ha, R² 0.80 (recalculated).
+
+::: notes
+Five example values. RMSE = square root of the mean of squared errors = 3.13 dt/ha. Bias = mean error = 0.6 dt/ha. R² = 1 − sum of squared errors / total variance = 0.80.
+:::
+
+
+## Random forest with grouped cross-validation
+
+```python
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.metrics import mean_squared_error, r2_score
+X = df[["ndvi_max", "gdd", "kwb", "bodenpunkte"]]
+model = RandomForestRegressor(n_estimators=300,
+                              min_samples_leaf=3, random_state=0)
+pred = cross_val_predict(model, X, df.ertrag,
+                         cv=GroupKFold(n_splits=5), groups=df.schlag)
+rmse = mean_squared_error(df.ertrag, pred) ** 0.5
+print(rmse, r2_score(df.ertrag, pred))
+```
+
+- **GroupKFold**: a field is never in both training and test
+- **RMSE**: 7.47 dt/ha
+- **R²**: 0,34
+
+::: notes
+Run in the container. With grouping by field: RMSE 7.47 dt/ha, R² 0.34. The same model with random folds gives RMSE 6.26 and R² 0.54.
+:::
+
+
+## Same model, three validations
+
+|  | R² |
+|---|---|
+| random folds | 0.54 |
+| by year | 0.57 |
+| by field | 0.344 |
+
+- **0,54**: random: too optimistic
+- **0,57**: by year: new years, known fields
+- **0,34**: by field: new fields
+
+The stricter the validation, the more honest the quality. The question is: for which case should the model hold?
+
+::: notes
+Coefficient of determination R² of the same random forest per validation type: random folds 0.54, grouped by year 0.57, grouped by field 0.34. Random splitting distributes rows of the same field to training and test: the model knows the site effect and looks better than it would be for new fields. Synthetic data with a fixed field effect.
+:::
+
+
+## Prediction versus observation
+
+- **Closeness to the line**: good prediction
+- **Scatter**: RMSE 7.5 dt/ha
+- **Systematics**: Check deviations by field
+
+::: notes
+Each point is a field-year (120 points). The dashed line is the perfect prediction. R² = 0.34, RMSE = 7.5 dt/ha with validation by field. Synthetic data.
+:::
+
+
+## Comparison with simple baselines
+
+| Model | RMSE dt/ha | Remark |
+|---|---|---|
+| Mean of all yields | 9,23 | simplest benchmark |
+| Previous year's yield of the same field | 9,72 | uses the site, fluctuates with the year |
+| Linear regression (validated by field) | 7,08 | simple model with the same features |
+| Random forest (validated by field) | 7,47 | more complex model |
+
+Every model is judged against a simple baseline: mean, previous year, linear regression.
+
+::: notes
+Smaller RMSE = better. A complex model only makes sense if it clearly beats the simple baseline.
+:::
+
+
+## Overfitting: training versus validation
+
+|  | Training | Validation |
+|---|---|---|
+| Leaves ≥ 1 | 0.937 | 0.334 |
+| Leaves ≥ 10 | 0.595 | 0.296 |
+
+- **0,94 / 0,33**: Training / validation, leaves ≥ 1
+- **0,60 / 0,30**: Training / validation, leaves ≥ 10
+- Training alone says nothing about quality on new data.
+
+::: notes
+Random forest with different leaf sizes: min_samples_leaf = 1 reaches R² 0.94 on the training data, validated by field 0.33. With min_samples_leaf = 10: training 0.60, validation 0.30. A large gap between training and validation is a warning sign.
+:::
+
+
+## Data leakage: feature only after harvest
+
+|  | R² (validation by field) |
+|---|---|
+| without leak | 0.344 |
+| with leak | 0.958 |
+
+- **0,34**: honest quality
+- **0,96**: apparent quality through leak
+
+Question before every feature: is it available at forecast time? A result that is too good is suspicious.
+
+::: notes
+If a feature is included that depends on yield and is available only after harvest (here: harvest moisture, synthetically generated from the yield), R² with validation by field rises from 0.34 to 0.96. In use the feature is missing at forecast time and the model fails.
+:::
+
+
+## Which features does the model use?
+
+|  | Drop in R² |
+|---|---|
+| gdd | 0.063 |
+| kwb | 0.155 |
+| ndvi_max | 0.831 |
+| bodenpunkte | 0.16 |
+
+- **ndvi_max**: dominates, correlates with soil and water
+- **kwb, bodenpunkte**: smaller contribution
+- **gdd**: no influence built in, importance low
+
+Explainability makes recommendations traceable and reveals errors in the model.
+
+::: notes
+Permutation importance of the random forest (20 repetitions): how much does R² drop when a feature is randomly shuffled? Synthetic data with known structure: ndvi_max contributes most (it correlates with soil and water balance), kwb and bodenpunkte less, gdd has no influence in the generator. Values: {'ndvi_max': 0.831, 'gdd': 0.063, 'kwb': 0.155, 'bodenpunkte': 0.16}.
+:::
+
+
+# 3  Image data and limits
+
+::: notes
+Part 3: deep learning, explainability, transferability.
+:::
+
+
+## Image data and deep learning
+
+**Convolutional neural networks**
+
+Recognise patterns in images: plants, weeds, damage. Prerequisite: labelled data in sufficient quantity and diversity.
+
+- **Segmentation**: Pixel-accurate assignment, e.g. crop, weeds, soil. Basis for spray maps.
+- **Transfer learning**: Pretrained models reduce the effort: you adapt them with a few examples of your own.
+
+Image data need above all good labelling, diversity and validation by location.
+
+::: notes
+Foundation models for Earth observation (L 9) complement these methods.
+:::
+
+
+## Flow of a model project
+
+- **Question**: Which decision, which forecast time, which baseline?
+- **Data and features**: Quality (L 10), features, availability at forecast time.
+- **Plan validation**: Fix grouping by field, year or region before you train.
+- **Evaluate and document**: Baseline, key figures, uncertainty, limits.
+
+::: notes
+The order: first fix the validation, then compare models. Otherwise the validation is adapted to the desired result.
+:::
+
+
+## Limits: transferability and uncertainty
+
+- **Few years, few locations**: Extreme years are missing in training. The model does not know them.
+- **Transfer**: Models transfer poorly to other regions, varieties or years. Validation by location is a test for this.
+- **State uncertainty**: A result without spread is incomplete. In the example: RMSE 7.5 dt/ha for new fields.
+- **Explainability**: Advisers and farmers accept recommendations they can follow.
+
+A model is only as transferable as the data it learned from.
+
+::: notes
+Every forecast should be published with a statement of uncertainty and limits of application.
+:::
+
+
+# 4  LLMs and agents
+
+::: notes
+Part 4: language models as a tool for data.
+:::
+
+
+## LLMs in data management: opportunities and risks
+
+| Opportunity | Risk | Countermeasure |
+|---|---|---|
+| Queries in natural language | wrong, plausible-sounding answers | Show query and source, check result |
+| Automated pipelines | unintended data change | read access only, log, approval for write access |
+| Advice in everyday language | missing location reference, outdated knowledge | Connection to own data and current sources |
+| Fast data preparation | Disclosure of sensitive farm data | local models or contractual safeguards (L 14) |
+
+A language model phrases, the database computes: numbers come from the query, not from the model.
+
+::: notes
+The measures belong to the use, not to the technology: check, limit, log.
+:::
+
+
+## Text to SQL: question, query, result
+
+- Release
+
+```sql
+Frage: Wie viel Stickstoff wurde 2026 je Schlag gedüngt?
+SELECT m.schlag_id,
+  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
+    AS n_kg_ha
+FROM massnahme m
+JOIN betriebsmittel b USING (mittel_id)
+WHERE m.art = 'Düngung'
+GROUP BY m.schlag_id ORDER BY 1;
+```
+
+| schlag_id | n_kg_ha |
+|---|---|
+| 1 | 121,5 |
+| 2 | 69,0 |
+| 3 | 119,88 |
+| 4 | 81,0 |
+
+Check: field 3: 444 kg CAN 27 × 27 % = 119.88 kg N/ha. An independently recalculated number protects against wrong queries.
+
+::: notes
+Example of a query generated by a language model (here written by hand and run against the exercise database). The result matches exercise 1. Check every generated query against the schema and a known number.
+:::
+
+
+## When the model invents columns
+
+```sql
+SELECT schlag_id, SUM(duenger_menge)
+FROM massnahme GROUP BY 1;
+ERROR:  column "duenger_menge" does not exist
+-- Lesezugriff erzwingen:
+BEGIN READ ONLY;
+DELETE FROM massnahme;
+ERROR:  cannot execute DELETE in a read-only transaction
+```
+
+- **Wrong column**: Database rejects
+- **Read only**: Protection against changes
+- **Roles**: separate database role without write rights
+
+Guardrail: language models get only read access, a log and an approval for every change.
+
+::: notes
+Both error messages produced in the container. An invented column name is rejected by the database. A writing statement fails in a read-only transaction. Better is a database role without write rights.
+:::
+
+
+## Agent with tools: a typical flow
+
+- **Question**: User asks a question in everyday language
+- **Plan**: Model chooses tool: database, weather API, map
+- **Tool**: Query is executed, result comes back
+- **Check**: Rules and human check query and result
+- **Response**: Result with source and uncertainty
+
+The more rights an agent has, the more important limitation and traceability become.
+
+::: notes
+The agent coordinates, the specialist systems compute. Checking and logging are part of the design.
+:::
+
+
+## Data protection and responsibility with LLMs
+
+**Farm data**
+
+Whoever uses a cloud model gives data away. Clarify purpose, storage location and use for training by contract (L 14).
+
+- **Local models**: Data stay on the farm. In return effort for operation and updating.
+- **Responsibility**: Recommendations from models remain decisions of humans. State sources and uncertainty.
+- New tools change nothing about the duties from L 14.
+
+::: notes
+The AI Act (L 14) has transparency duties for certain AI systems.
+:::
+
+
+## Typical mistakes in a model project
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| Random cross-validation with dependent data | R² 0.54 instead of 0.34 | Grouping by field or region |
+| Feature from the future | R² 0.96, useless in use | Check availability at forecast time |
+| No baseline model | Benefit unclear | Mean, previous year, linear regression |
+| Only training quality | 0.94 instead of 0.33 | Validate on unseen data |
+| Model without uncertainty | false confidence | State RMSE and interval |
+
+::: notes
+The numbers come from the examples of this lecture (synthetic data).
+:::
+
+
+## Mini task: RMSE and bias by hand
+
+- **Scenario**: Observed 70, 75, 80 dt/ha. Prediction 72, 70, 85 dt/ha.
+- **Task 1**: Compute the errors and the bias.
+- **Task 2**: Compute the RMSE.
+- **Task 3**: Why can the bias be small although the RMSE is large?
+
+::: notes
+Groups of two, 5 minutes. Solution: errors +2, −5, +5, bias = 0.67 dt/ha. Squares 4, 25, 25, mean 18, RMSE = 4.24 dt/ha. Positive and negative errors cancel in the bias, not in the RMSE.
+:::
+
+
+## Key sentences
+
+- The quality of a model stands and falls with the kind of validation.
+
+A simple model with good features often beats a complex one with raw data.
+
+A model is only as transferable as the data it learned from.
+
+::: notes
+Three sentences to take away.
+:::
+
+
+## Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 13: Data architectures
+- FMIS, edge and cloud, pipelines
+- Submission of exercise 9, release of exercise 10 after L 13
+
+**1. Why does random cross-validation on pixel data of one field give results that are too good?**
+
+- 2. Which features must not be used for a yield forecast at the end of June?
+- 3. How do you judge a model with R² = 0.6 whose error is larger than the difference between two varieties?
+
+
+## Literature and sources
+
+**Literature**
+
+- Hastie, T. et al.: The Elements of Statistical Learning.
+- Géron, A.: Hands-On Machine Learning. O'Reilly.
+- Roberts, D. et al. (2017): Cross-validation strategies for data with temporal, spatial, hierarchical structure.
+
+**Documentation**
+
+- scikit-learn: documentation, GroupKFold.
+- Exercise 10 with model solution.
+- Documentation: permutation importance.

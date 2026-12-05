@@ -1,0 +1,12 @@
+---
+title: "AI tutor"
+lang: en
+toc: false
+---
+
+The AI tutor answers questions about the course and helps with the exercises – **Socratic, without ready-made solutions**. It searches the lecture notes and exercise sheets and passes the best passages to the language model as context. You need your own Anthropic API key.
+
+```{=html}
+<div id="tutor-root" data-lang="en" data-base=".."></div>
+<script src="../assets/tutor.js"></script>
+```

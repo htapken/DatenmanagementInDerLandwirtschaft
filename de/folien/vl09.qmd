@@ -1,0 +1,594 @@
+---
+title: "Satellitendaten II, Drohnen und Foundation Models"
+subtitle: "Vorlesung 9 · Prof. Dr. Heiko Tapken"
+lang: de
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Lernziele der Vorlesung
+
+- **Zeitreihen aus Szenen bilden**: Gültige Beobachtungen, Lücken, Ausreißer, Glättung und ihre Folgen.
+- **Phänologie ablesen**: Maximum, Beginn und Ende der Vegetationsperiode aus der geglätteten Kurve.
+- **Bewirtschaftungszonen ableiten**: Clustering mehrjähriger Muster und Prüfung der Stabilität.
+- **Drohnen, Satelliten und Foundation Models einordnen**: Auflösung, Kosten, Datenmenge, Recht, Auswertung und Einbettungen.
+
+::: notes
+Vier Ziele.
+:::
+
+
+## Ablauf dieser Vorlesung (90 Minuten)
+
+- **8 min**: Einstieg
+- **24 min**: Teil 1: Zeitreihen
+- **20 min**: Teil 2: Zonen
+- **18 min**: Teil 3: Drohnen
+- **10 min**: Teil 4: Foundation Models
+- **10 min**: Abschluss
+
+**Zeitreihen und Zonen**
+
+Aus einzelnen Szenen entstehen Kurven, aus Kurven Zonen. Alle Zahlen stammen aus erzeugten Reihen, die Methoden sind real.
+
+**Synthetische Daten**
+
+Die Kulturkurven, Wolken und Zonen sind erfunden und im Container berechnet. Vergleichswerte sind deshalb bekannt.
+
+- **Mitmachen**: Mini-Aufgabe: Bodenauflösung einer Drohnenaufnahme berechnen.
+
+::: notes
+Teil 3 und Teil 4 können bei Zeitnot gekürzt werden.
+:::
+
+
+## Anknüpfung an Vorlesung 8
+
+- **Rückblick VL 8**: Eine Szene liefert einen Moment: NDVI, Wolkenmaske, Offset und STAC-Zugriff.
+- **Heute**: Erst die Zeitreihe zeigt Entwicklung: Aufwuchs, Maximum, Abreife, Schnitte.
+- **Ziel**: Übung 7: NDVI-Zeitreihe für einen Schlag aus Sentinel-2.
+
+::: notes
+Überleitung von VL 8 zu VL 9.
+:::
+
+
+# 1  Zeitreihen aus Szenen
+
+::: notes
+Teil 1: Von Einzelwerten zur Kurve.
+:::
+
+
+## Zeitreihe aus Szenen: die Tabelle dahinter
+
+| schlag | datum | ndvi | gueltig |
+|---|---|---|---|
+| Schlag 1 | 2026-04-05 | 0,31 | 0,98 |
+| Schlag 1 | 2026-04-10 | 0,36 | 0,94 |
+| Schlag 1 | 2026-04-15 | – | 0,05 (Wolke) |
+| Schlag 1 | 2026-04-20 | 0,52 | 0,91 |
+
+Zeilen mit gueltig unter 0,8 werden für die Zeitreihe nicht verwendet (Wolke, Schatten).
+
+::: notes
+Je Szene und Schlag eine Zeile: Mittelwert über gültige Pixel und Anteil gültiger Pixel. Beispielwerte zur Veranschaulichung.
+:::
+
+
+## Winterweizen: Beobachtungen und geglättete Kurve
+
+|  | Beobachtung (klar) | wahre Kurve | geglättet |
+|---|---|---|---|
+| 01.03. | 0.219 | 0.202 | 0.209 |
+| 06.03. | 0.183 | 0.204 | 0.198 |
+| 11.03. | 0.201 | 0.207 | 0.197 |
+| 16.03. |  | 0.212 | 0.204 |
+| 21.03. | 0.219 | 0.221 | 0.221 |
+| 26.03. | 0.237 | 0.235 | 0.245 |
+| 31.03. |  | 0.259 | 0.28 |
+| 05.04. |  | 0.295 | 0.334 |
+| 10.04. | 0.375 | 0.349 | 0.387 |
+| 15.04. | 0.447 | 0.419 | 0.391 |
+| 20.04. |  | 0.5 | 0.405 |
+| 25.04. | 0.351 | 0.581 | 0.457 |
+| 30.04. | 0.617 | 0.651 | 0.549 |
+| 05.05. |  | 0.705 | 0.666 |
+| 10.05. | 0.738 | 0.741 | 0.743 |
+| 15.05. | 0.767 | 0.765 | 0.762 |
+| 20.05. |  | 0.779 | 0.778 |
+| 25.05. |  | 0.786 | 0.785 |
+| 30.05. | 0.791 | 0.79 | 0.788 |
+| 04.06. |  | 0.789 | 0.794 |
+| 09.06. |  | 0.785 | 0.79 |
+| 14.06. | 0.786 | 0.773 | 0.769 |
+| 19.06. |  | 0.748 | 0.727 |
+| 24.06. |  | 0.705 | 0.672 |
+| 29.06. |  | 0.636 | 0.604 |
+| 04.07. | 0.544 | 0.544 | 0.527 |
+| 09.07. | 0.439 | 0.448 | 0.446 |
+| 14.07. | 0.359 | 0.369 | 0.375 |
+| 19.07. |  | 0.316 | 0.332 |
+| 24.07. |  | 0.284 | 0.297 |
+| 29.07. | 0.266 | 0.267 | 0.201 |
+| 03.08. |  | 0.259 | 0.123 |
+| 08.08. | -0.035 | 0.254 | 0.114 |
+| 13.08. | 0.263 | 0.252 | 0.167 |
+| 18.08. | 0.279 | 0.251 | 0.251 |
+| 23.08. |  | 0.251 | 0.288 |
+| 28.08. |  | 0.25 | 0.257 |
+| 02.09. |  | 0.25 | 0.244 |
+| 07.09. | 0.233 | 0.25 | 0.238 |
+| 12.09. |  | 0.25 | 0.236 |
+| 17.09. |  | 0.25 | 0.24 |
+| 22.09. |  | 0.25 | 0.245 |
+| 27.09. | 0.248 | 0.25 | 0.247 |
+
+Lücken entstehen durch Wolken, einzelne Ausreißer durch dünne Wolken, die die Maske nicht erkennt.
+
+::: notes
+Synthetische Zeitreihe Winterweizen, 5-Tage-Raster März bis September. Von 43 Überflügen sind 22 klar, 21 bewölkt (45 Prozent Lücken). Einige klare Werte sind durch dünne Wolken zu niedrig (Ausreißer). Die geglättete Kurve (Savitzky-Golay) folgt der wahren Kurve.
+:::
+
+
+## Vier Kulturen im Jahresverlauf (synthetisch)
+
+|  | Winterweizen | Zuckerrüben | Silomais | Grünland |
+|---|---|---|---|---|
+| 01.03. | 0.209 | 0.147 | 0.147 | 0.745 |
+| 08.03. | 0.196 | 0.133 | 0.129 | 0.797 |
+| 15.03. | 0.202 | 0.134 | 0.027 | 0.807 |
+| 22.03. | 0.225 | 0.152 | 0.002 | 0.789 |
+| 29.03. | 0.264 | 0.17 | 0.068 | 0.766 |
+| 05.04. | 0.334 | 0.173 | 0.123 | 0.761 |
+| 12.04. | 0.394 | 0.159 | 0.121 | 0.771 |
+| 19.04. | 0.399 | 0.158 | 0.121 | 0.786 |
+| 26.04. | 0.472 | 0.17 | 0.035 | 0.796 |
+| 03.05. | 0.62 | 0.174 | 0.009 | 0.781 |
+| 10.05. | 0.743 | 0.179 | 0.084 | 0.746 |
+| 17.05. | 0.77 | 0.213 | 0.165 | 0.706 |
+| 24.05. | 0.784 | 0.274 | 0.159 | 0.667 |
+| 31.05. | 0.79 | 0.352 | 0.166 | 0.658 |
+| 07.06. | 0.794 | 0.449 | 0.189 | 0.694 |
+| 14.06. | 0.769 | 0.541 | 0.243 | 0.721 |
+| 21.06. | 0.707 | 0.609 | 0.329 | 0.694 |
+| 28.06. | 0.618 | 0.664 | 0.436 | 0.636 |
+| 05.07. | 0.511 | 0.725 | 0.531 | 0.627 |
+| 12.07. | 0.402 | 0.765 | 0.612 | 0.665 |
+| 19.07. | 0.332 | 0.777 | 0.673 | 0.72 |
+| 26.07. | 0.266 | 0.776 | 0.717 | 0.733 |
+| 02.08. | 0.133 | 0.786 | 0.752 | 0.668 |
+| 09.08. | 0.12 | 0.793 | 0.782 | 0.56 |
+| 16.08. | 0.219 | 0.793 | 0.798 | 0.529 |
+| 23.08. | 0.288 | 0.783 | 0.788 | 0.59 |
+| 30.08. | 0.252 | 0.764 | 0.766 | 0.668 |
+| 06.09. | 0.238 | 0.744 | 0.703 | 0.723 |
+| 13.09. | 0.237 | 0.731 | 0.567 | 0.759 |
+| 20.09. | 0.243 | 0.723 | 0.368 | 0.778 |
+| 27.09. | 0.247 | 0.716 | 0.209 | 0.795 |
+
+- Der Verlauf unterscheidet Kulturen besser als ein einzelnes Bild.
+
+::: notes
+Geglättete synthetische Kurven. Winterweizen steigt im Frühjahr, Maximum im Mai bis Juni, Abreife bis Juli. Silomais beginnt spät, Maximum im Hochsommer. Zuckerrüben dazwischen. Grünland zeigt Einbrüche nach jedem Schnitt (Mitte Mai, Ende Juni, Mitte August).
+:::
+
+
+## Fehler in Zeitreihen: Wolken, Ausreißer, Lücken
+
+| Problem | Ursache | Gegenmaßnahme |
+|---|---|---|
+| Lücken | Wolken, Wolkenschatten | gültigen Anteil prüfen, interpolieren oder Komposit |
+| Zu niedrige Einzelwerte | dünne Wolken, Dunst | Median-Filter, aber Schnitte bei Grünland beachten |
+| Zu hohe Werte | Mischpixel am Schlagrand | Randpixel ausschließen |
+| Datumsfehler | Aufnahmezeit ungleich Prozessierungszeit | Aufnahmedatum verwenden |
+
+Glätten ist Modellierung, keine Korrektur: Es erfindet nichts, aber es entscheidet über Details.
+
+::: notes
+Die Maßnahmen verändern die Daten: Verfahren und Parameter dokumentieren.
+:::
+
+
+## Bereinigen, interpolieren, glätten
+
+```python
+import pandas as pd
+from scipy.signal import savgol_filter
+med = s.rolling(3, center=True, min_periods=1).median()
+s[(s - med).abs() > 0.15] = float("nan")      # Ausreißer
+daily = s.reindex(tage).interpolate("time")    # Tagesraster
+mean7 = daily.rolling(7, center=True, min_periods=1).mean()
+sg = savgol_filter(daily.values, 31, 3)         # Savitzky-Golay
+```
+
+- **Median-Filter**: entfernt einzelne tiefe Werte
+- **Interpolation**: füllt Lücken, erfindet Information
+- **Glättung**: dämpft Rauschen, verändert Details
+
+::: notes
+Schritte der Verarbeitung: Ausreißer per Median-Vergleich entfernen, auf ein Tagesraster interpolieren, dann mit gleitendem Mittel oder Savitzky-Golay glätten. Ausgeführt in diesem Skript mit der synthetischen Reihe.
+:::
+
+
+## Welche Glättung kommt der Wahrheit am nächsten?
+
+| Kultur | nur interpoliert | Ausreißer entfernt | gleitendes Mittel | Savitzky-Golay |
+|---|---|---|---|---|
+| Winterweizen | 0,058 | 0,058 | 0,054 | 0,047 |
+| Zuckerrüben | 0,013 | 0,013 | 0,012 | 0,011 |
+| Silomais | 0,087 | 0,087 | 0,083 | 0,080 |
+| Grünland | 0,050 | 0,064 | 0,064 | 0,064 |
+
+Kleinerer Wert ist besser. Bei Grünland sind scharfe Einbrüche (Schnitt) echte Signale, keine Ausreißer.
+
+::: notes
+Fehler (RMSE) zur bekannten wahren Kurve, synthetische Reihen. Savitzky-Golay ist bei allen Kulturen am besten. Bei Grünland verschlechtert die Ausreißerregel das Ergebnis (0,050 auf 0,064), weil echte Schnitte als Ausreißer gelten. Bei echten Daten ist die Wahrheit unbekannt, deshalb sind Testfälle mit simulierten Lücken sinnvoll.
+:::
+
+
+## Phänologie-Kennwerte aus der geglätteten Kurve
+
+| Kultur | Maximum | Datum des Maximums | NDVI ≥ 0,5 ab | NDVI < 0,5 ab |
+|---|---|---|---|---|
+| Winterweizen | 0,79 | 05.06. | 28.04. | 06.07. |
+| Zuckerrüben | 0,79 | 12.08. | 11.06. | nicht erreicht |
+| Silomais | 0,80 | 17.08. | 03.07. | 16.09. |
+
+Abweichungen zwischen Schlägen oder Jahren sind Hinweise, keine Diagnose.
+
+::: notes
+Aus den synthetischen Kurven abgelesen, ohne Grünland (dort zählen Schnitttermine). Die Schwellen sind Beispielwerte. Zuckerrüben fallen bis September nicht unter 0,5.
+:::
+
+
+## Kompositbildung und Radar als Ergänzung
+
+**Komposit**
+
+Aus mehreren Aufnahmen eines Zeitfensters (zum Beispiel 10 Tage) wird je Pixel der Maximalwert gebildet. Das reduziert Wolkenreste.
+
+- **Radar (Sentinel-1)**: Wolkenunabhängige Zeitreihen. Misst Struktur und Feuchte, nicht Chlorophyll.
+- **Fusion**: Optische und Radardaten sowie Wetterdaten verbinden, um Lücken zu füllen.
+
+Je nach Fragestellung: Optik für Vitalität, Radar für Struktur und Lücken.
+
+::: notes
+Komposite verwischen schnelle Änderungen, etwa nach einem Schnitt auf Grünland.
+:::
+
+
+# 2  Bewirtschaftungszonen
+
+::: notes
+Teil 2: Muster innerhalb eines Schlags.
+:::
+
+
+## Warum Zonen?
+
+- **Variabilität im Schlag**: Boden, Wasserspeicher und Relief erzeugen Muster, die sich Jahr für Jahr wiederholen.
+- **Nutzen**: Teilflächenspezifische Aussaat, Düngung, Beprobung. Weniger Betriebsmittel an schwachen Zonen.
+- **Methode**: Clustering von NDVI-Mustern aus mehreren Terminen und Jahren, zum Beispiel mit k-Means.
+
+Zonen müssen agronomisch geprüft werden, bevor Applikationskarten daraus entstehen.
+
+::: notes
+Das Muster entsteht aus mehreren Jahren, damit zufällige Einflüsse eines Jahres herausmitteln.
+:::
+
+
+## Zonenbildung mit k-Means
+
+```python
+import numpy as np
+from sklearn.cluster import KMeans
+# je Pixel ein Vektor aus NDVI-Werten mehrerer Jahre
+X = np.stack([ndvi_2024, ndvi_2025, ndvi_2026],
+              axis=-1).reshape(-1, 3)
+ok = np.isfinite(X).all(axis=1)
+labels = np.full(len(X), -1)
+labels[ok] = KMeans(n_clusters=3, n_init=10,
+                    random_state=0).fit_predict(X[ok])
+```
+
+- **Merkmale**: mehrere Termine, mehrere Jahre
+- **k = 3**: Zahl der Zonen vorgeben und prüfen
+- **Ergebnis**: Zone je Pixel, Karte
+
+::: notes
+Beispielcode. Pixel mit fehlenden Werten werden ausgenommen. Die Zahl der Zonen (k) ist eine Entscheidung, die man prüfen muss, zum Beispiel mit Boden- und Ertragsdaten.
+:::
+
+
+## Zonen aus einem Jahr gegen drei Jahre
+
+- **1 Jahr**: ARI 0,26: Muster rauschig
+- **3 Jahre**: ARI 0,55: deutlich stabiler
+- **ARI 1**: perfekte Übereinstimmung
+
+::: notes
+Synthetischer Schlag (45 × 30 Zellen) mit drei bekannten Zonen. Links die Wahrheit, in der Mitte das Clustering aus einem Jahr, rechts aus drei Jahren. Übereinstimmung mit der Wahrheit (Adjusted Rand Index): 0,26 bei einem Jahr, 0,55 bei drei Jahren.
+:::
+
+
+## Stabilität der Zonen: ein Jahr gegen drei Jahre
+
+|  | Adjusted Rand Index |
+|---|---|
+| 1 Jahr | 0.26 |
+| 3 Jahre | 0.55 |
+
+- **0,26**: Übereinstimmung mit 1 Jahr
+- **0,55**: Übereinstimmung mit 3 Jahren
+- **k = 3**: Zahl der Zonen im Beispiel
+
+Mehrere Jahre und Termine stabilisieren die Zonen. Danach: agronomisch prüfen.
+
+::: notes
+Adjusted Rand Index zwischen Clustering und bekannter Wahrheit: 0,26 bei einem Jahr, 0,55 bei drei Jahren. Mehrjährige Merkmale mitteln zufälliges Rauschen heraus. Synthetische Daten mit bekannten Zonen.
+:::
+
+
+## Zonen prüfen, bevor man sie nutzt
+
+- **Boden**: Passen die Zonen zur Bodenkarte (VL 4)?
+- **Ertrag**: Unterscheiden sich die Erträge der Zonen (VL 10)?
+- **Beobachtung**: Bonitur, Bodenproben, Erfahrung des Landwirts.
+- **Aufwand**: Lohnt sich die Teilflächenbewirtschaftung?
+- Ein Cluster ist erst dann eine Zone, wenn es agronomisch Sinn ergibt.
+
+::: notes
+Clustering findet immer Gruppen, auch in zufälligen Daten. Die Prüfung entscheidet.
+:::
+
+
+# 3  Drohnen
+
+::: notes
+Teil 3: UAV-Daten im Vergleich zu Satelliten.
+:::
+
+
+## Satellit gegen Drohne
+
+| Merkmal | Satellit (Sentinel-2) | Drohne |
+|---|---|---|
+| Auflösung | 10 m | wenige cm |
+| Abdeckung | flächendeckend, regelmäßig | einzelne Schläge, bei Bedarf |
+| Kosten je Aufnahme | gering | Personal, Gerät, Flug |
+| Aufnahmezeitpunkt | festgelegt durch Überflug | frei wählbar |
+| Rechtliches | keine besonderen Auflagen | Betriebsregeln für Drohnen, Datenschutz |
+| Datenmenge | gering | hoch (Orthomosaik: mehrere GB) |
+
+::: notes
+Beide ergänzen sich: Satellit für den Überblick, Drohne für Details und gezielte Fragen.
+:::
+
+
+## Bodenauflösung (GSD) berechnen
+
+| Größe | Wert im Beispiel |
+|---|---|
+| Pixelgröße des Sensors | 4 µm |
+| Brennweite | 8 mm |
+| Flughöhe | 100 m |
+| GSD = Pixelgröße × Höhe / Brennweite | 5,0 cm je Pixel |
+| Bildausschnitt (4000 × 3000 Pixel) | 200 m × 150 m |
+
+Halbe Flughöhe: halbe GSD, aber auch halbe Kantenlänge und ein Viertel der Fläche je Bild.
+
+::: notes
+Beispielwerte, nicht die Daten eines bestimmten Geräts. Die Bodenauflösung steigt mit sinkender Flughöhe, die Abdeckung je Bild sinkt.
+:::
+
+
+## Pixelzahl eines 13,5-ha-Schlags je Auflösung
+
+| Bodenauflösung | Pixel je Band | Quelle |
+|---|---|---|
+| 2 cm | 337.500.000 | Drohne, hochaufgelöst |
+| 5 cm | 54.000.000 | Drohne |
+| 10 cm | 13.500.000 | Drohne, hohe Flughöhe |
+| 1 m | 135.000 | Höhenmodell |
+| 10 m | 1.350 | Sentinel-2 |
+
+- Mit der Auflösung wachsen Rechenaufwand und Datenmenge quadratisch.
+
+::: notes
+Zahl der Pixel = Fläche / Pixelfläche, für einen Band. Ein Orthomosaik mit 2 cm hat über 300 Millionen Pixel je Band.
+:::
+
+
+## Drohnen-Workflow: vom Flug zur Auswertung
+
+- **Flugplanung**: Höhe, Überlappung, Fläche. Beispiel: etwa 96 Bilder für 13,5 ha bei 80 % und 70 % Überlappung
+- **Aufnahme**: Bilder mit Position, optional Referenzpanel
+- **Photogrammetrie**: Orthomosaik und Oberflächenmodell, zum Beispiel mit OpenDroneMap
+- **Georeferenzierung**: Passpunkte oder RTK
+- **Auswertung**: Indizes, Zonalstatistik, Bestandshöhe
+
+Aufwand und Genauigkeit hängen von Überlappung, Referenzierung und Wetter (Licht) ab.
+
+::: notes
+Die Zahl der Bilder ist eine Näherung aus Bildausschnitt und Überlappung.
+:::
+
+
+## Beispiel aus RGB-Bildern: Excess-Green-Index
+
+| Fläche | R | G | B | ExG = 2G − R − B |
+|---|---|---|---|---|
+| Bestand | 60 | 130 | 40 | 160 |
+| Unkraut | 70 | 120 | 50 | 120 |
+| Boden | 140 | 120 | 100 | 0 |
+
+RGB-Kameras genügen für Auflauf und Unkrautkartierung, Multispektral für Vitalität.
+
+::: notes
+Excess-Green-Index aus drei Beispielwerten je Fläche (Pixelwerte 0 bis 255, erfunden). ExG trennt grüne Pflanzen von Boden, ohne Nahinfrarot. Die Unterscheidung zwischen Kultur und Unkraut erfordert zusätzlich Form und Textur.
+:::
+
+
+## Recht und Datenschutz bei Drohnen
+
+- **Betrieb**: Für den Betrieb von Drohnen gelten Registrierungs- und Betriebsregeln der EU. Details vor dem Einsatz prüfen.
+- **Datenschutz**: Aufnahmen können Personen oder Nachbargrundstücke zeigen. Aufnahmen von Personen unterliegen der DSGVO.
+- **Datenhoheit**: Wem gehören die Aufnahmen? Auftragsflüge vertraglich regeln (VL 14).
+- Keine Rechtsberatung. Konkrete Regeln sind vor dem Flug zu prüfen.
+
+::: notes
+Die genaue Einordnung nach Betriebskategorie und Gewicht übernimmt VL 14 nicht im Detail.
+:::
+
+
+# 4  Foundation Models für Erdbeobachtung
+
+::: notes
+Teil 4: Vortrainierte Modelle auf Satellitendaten.
+:::
+
+
+## Foundation Models: die Idee
+
+- **Vortrainieren**: Ein großes Modell lernt aus Millionen Satellitenszenen ohne Beschriftung allgemeine Muster.
+- **Einbettungen**: Für jede Szene oder jeden Pixel entsteht ein Vektor (Embedding), der Eigenschaften der Oberfläche beschreibt.
+- **Wenig Labels**: Mit wenigen Beispielen lässt sich ein einfaches Modell (Klassifikator) auf den Einbettungen trainieren.
+- Weniger beschriftete Daten, dafür mehr Rechen- und Prüfaufwand.
+
+::: notes
+Die Foundation Models ersetzen nicht die Datenqualität (VL 10), sie ändern, wie Merkmale entstehen (VL 12).
+:::
+
+
+## Beispiele (Stand der Recherche 11.11.2026)
+
+| Modell | Entwickler | Merkmal |
+|---|---|---|
+| Prithvi-EO-2.0 | NASA, IBM, Forschungszentrum Jülich (2024) | offen, vortrainiert auf Sentinel-2/Landsat (HLS), Zeitreihen |
+| TerraMind | IBM, ESA | multimodal (verschiedene Datenquellen), offen |
+| Clay | Clay Foundation | offene Gewichte, Sentinel-2 und weitere Sensoren |
+| AlphaEarth Foundations | Google DeepMind (2025) | jährliche Einbettungen als Datensatz, geschlossenes Modell |
+| OlmoEarth | Ai2 (2025) | offenes Modell und Plattform |
+
+Zur Wahl zählen Sensorkompatibilität, Lizenz, Werkzeuge und Rechenbedarf, nicht nur die Genauigkeit.
+
+::: notes
+Beispiele aus aktuellen Veröffentlichungen. Das Feld entwickelt sich schnell: Modelle, Lizenzen und Zahlen vor jeder Lehrveranstaltung prüfen.
+:::
+
+
+## Einbettungen nutzen: Skizze
+
+```python
+# Beispielskizze, nicht ausgeführt
+emb = lade_einbettungen(schlaege, jahr=2025)   # (n, 64)
+from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=1000)
+clf.fit(emb[train], kultur[train])               # wenige Labels
+print(clf.score(emb[test], kultur[test]))        # nach Schlag validieren
+```
+
+- **Einbettung**: kompakter Vektor je Pixel oder Szene
+- **Klassifikator**: einfaches Modell mit wenigen Labels
+- **Validierung**: nach Schlag oder Region, nicht zufällig
+
+::: notes
+Skizze des Vorgehens: Einbettungen laden, einfachen Klassifikator trainieren, nach Schlag oder Region validieren (VL 12). Funktionsname und Format sind Platzhalter. Nicht im Kurs ausgeführt.
+:::
+
+
+## Chancen und Risiken
+
+| Chance | Risiko | Gegenmaßnahme |
+|---|---|---|
+| weniger beschriftete Daten nötig | Ergebnisse schwer nachvollziehbar | Erklärbarkeit, einfache Basis |
+| Übertragbarkeit auf neue Regionen | Bias nach Region und Kultur | Validierung nach Region |
+| schneller Start | Rechenaufwand, Lizenzbedingungen | Lizenz und Aufwand vorab prüfen |
+| gute Ergebnisse in Benchmarks | Landwirtschaft: Zeitempfindlichkeit, Interpretierbarkeit | mit lokalen Daten testen |
+
+Neue Methode, alte Regel: Basis, Validierung nach Standort, Unsicherheit angeben.
+
+::: notes
+Eine Untersuchung zu Einbettungen in landwirtschaftlichen Aufgaben (Ma et al., 2025) mahnt zur Vorsicht, weil Zeitbezug, Übertragbarkeit und Interpretierbarkeit in der Landwirtschaft wichtig sind. Jede neue Methode gehört gegen eine einfache Basis getestet.
+:::
+
+
+## Typische Fehler bei Zeitreihen und Drohnen
+
+| Fehler | Folge | Besser |
+|---|---|---|
+| Einzelne Szene statt Zeitreihe | Zufallsbefund | Zeitreihe mit Datum |
+| Zonen aus einem Jahr | ARI 0,26 statt 0,55 | mehrere Jahre nutzen |
+| Interpolation ohne Maßangabe | Erfundene Information | Anteil gültiger Beobachtungen angeben |
+| Drohnenbilder ohne Referenz | Lagefehler | Passpunkte oder RTK |
+| GSD mit Flughöhe verwechselt | falsche Pixelzahl | Formel GSD = p·h/f |
+
+::: notes
+Die Zahlen stammen aus den Beispielen dieser Vorlesung.
+:::
+
+
+## Mini-Aufgabe: Bodenauflösung einer Drohnenaufnahme
+
+- **Szenario**: Pixelgröße 3 µm, Brennweite 6 mm, Flughöhe 80 m, Bild 5000 × 3500 Pixel.
+- **Aufgabe 1**: Berechnen Sie die GSD.
+- **Aufgabe 2**: Wie groß ist der Bildausschnitt am Boden?
+- **Aufgabe 3**: Wie viele Pixel hat ein Schlag mit 13,5 ha bei dieser GSD?
+
+::: notes
+Zweiergruppen, 5 Minuten. Lösung: GSD = 3e-6 × 80 / 6e-3 = 0,04 m = 4 cm. Bildausschnitt 5000 × 0,04 = 200 m und 3500 × 0,04 = 140 m. Pixel: 135.000 m² / 0,0016 m² = 84,4 Millionen je Band.
+:::
+
+
+## Merksätze
+
+- Die Zeitreihe ist die Information, nicht die Einzelszene.
+- Glätten ist Modellierung: Verfahren und Parameter dokumentieren.
+- Hohe Auflösung ersetzt keine Qualitätssicherung.
+
+::: notes
+Drei Sätze zum Mitnehmen.
+:::
+
+
+## Verständnisfragen und Ausblick
+
+- Zum Nachdenken
+
+**Nächste Vorlesung**
+
+- VL 10: Datenqualität
+- Fehlerquellen, Bereinigung, Harmonisierung
+- Übung 7 und Übung 8: Ertragsdaten bereinigen
+
+**1. Warum sind die ermittelten Zonen aus nur einem Jahr oft instabil?**
+
+- 2. In welchen Situationen lohnt sich eine Drohne trotz der Kosten gegenüber Sentinel-2?
+- 3. Was geht verloren, wenn man eine Zeitreihe linear interpoliert und danach glättet?
+
+
+## Literatur und Quellen
+
+**Literatur**
+
+- Gorelick, N. et al.: Google Earth Engine (Methoden für Zeitreihen).
+- Jonsson, P.; Eklundh, L.: TIMESAT (Phänologie aus Zeitreihen).
+- Dokumentation: OpenDroneMap.
+
+**Dokumentation**
+
+- scipy.signal.savgol_filter, scikit-learn KMeans.
+- Übung 7 mit Musterlösung.
+- Foundation Models: Prithvi-EO-2.0, TerraMind, Clay, AlphaEarth.

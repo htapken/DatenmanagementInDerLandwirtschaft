@@ -1,0 +1,424 @@
+---
+title: "Lecture 11: Integration and interoperability"
+lang: en
+---
+
+::: {.callout-tip appearance="minimal"}
+[Slides (Reveal.js)](../folien/vl11.html){.btn .btn-outline-primary .btn-sm} [PPTX](../folien/vl11.pptx){.btn .btn-outline-primary .btn-sm}
+:::
+
+
+### Learning objectives
+
+- **Apply the FAIR principles**: Check Findable, Accessible, Interoperable, Reusable on a data set.
+- **Describe metadata**: Mandatory fields and standards: ISO 19115, Dublin Core, DCAT.
+- **Design and use interfaces**: REST, OpenAPI, OGC services (WMS, WFS, OGC API Features).
+- **Harmonise data via vocabularies**: Code lists, mapping, integration patterns and data spaces.
+
+Four goals.
+
+
+### Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **22 min**: Part 1: FAIR, metadata
+- **30 min**: Part 2: Interfaces
+- **20 min**: Part 3: Vocabularies, patterns
+- **10 min**: Wrap-up
+- **Practice with examples**: The REST interface is tested in the container (FastAPI). Responses and status codes are on the slides.
+- **Example farm**: All examples use the fields and the yield data set of Hof Hasetal.
+- **Join in**: Mini task: interface design for field data.
+
+Part 2 is the longest and most practical part.
+
+
+### Link to lecture 10
+
+- **Recap L 10**: Ensure quality: rules, cleaning, report. But data remain a silo without description and access.
+- **Today**: Data silos are the rule: every system speaks its own language. Today: description, interfaces, common terms.
+- **Goal**: Exercise 9: provide a REST API or OGC service and capture metadata.
+
+Transition from L 10 to L 11.
+
+
+## 1  FAIR and metadata
+
+Part 1: Findable, Accessible, Interoperable, Reusable.
+
+
+### FAIR principles
+
+| Principle | Meaning | Practical implementation |
+|---|---|---|
+| Findable | Data can be found | unique identifier, metadata, catalogue entry |
+| Accessible | Data can be retrieved | open, standardised protocol (HTTP), access rules clear |
+| Interoperable | Data can be linked | open formats, common vocabularies, references |
+| Reusable | Data can be reused | licence, origin (provenance), quality information |
+
+FAIR describes properties of the description and access, not of the content.
+
+Source: Wilkinson et al. (2016). FAIR does not mean open: protected data can also be described FAIRly.
+
+
+### FAIR check on the yield data set
+
+| Question | Answer for ertrag_schlag1.csv | Assessment |
+|---|---|---|
+| Unique name and identifier? | File name, no persistent identifier | partly |
+| Metadata available? | only column headings, no units, no CRS | no |
+| Retrievable via a standard protocol? | File in the file system | partly |
+| Open format? | CSV, readable with any tool | yes |
+| Licence and origin? | not stated | no |
+
+An open format alone does not make data FAIR: description, licence and identifier are missing.
+
+Own assessment on the example data set. The result shows typical gaps in farm data.
+
+
+### Metadata standards at a glance
+
+| Standard | Application | Typical content |
+|---|---|---|
+| ISO 19115 | Geodata, mandatory in INSPIRE | Title, extent, coordinate system, quality, contact |
+| Dublin Core | general, simple | Title, creator, date, format, rights |
+| DCAT | Data catalogues and portals | Data set, distribution, licence, theme |
+
+For the farm a small, maintained description per data set suffices at first.
+
+Minimum details: title, description, creator, date, spatial and temporal reference, coordinate system, licence, quality, contact.
+
+
+### Metadata for the yield data set (example)
+
+```json
+{
+  "titel": "Ertrag Schlag 1, Winterweizen, 2026",
+  "beschreibung": "Mähdruschdaten, synthetisch",
+  "ersteller": "Hof Hasetal (fiktiv)",
+  "datum": "2026-08-05",
+  "crs": "EPSG:25832",
+  "zeit": "UTC, ISO 8601",
+  "einheiten": {"ertrag": "dt/ha", "geschw": "km/h"},
+  "lizenz": "intern",
+  "qualitaet": "bereinigt, siehe Bericht"
+}
+```
+
+- **Units**: prevent mix-ups (L 10)
+- **CRS and time**: make data linkable
+- **Licence**: regulates use
+
+Simplified example, modelled on common metadata fields (not a standard profile). Units, coordinate system, time reference and licence are decisive.
+
+
+### Provenance: make origin traceable
+
+- **Fingerprint**: A hash of the raw file identifies the version. SHA-256 of the yield file begins with bc89a83953ed9263…
+- **Steps**: Which rules were applied (L 10), in which order, with which software version?
+- **Link**: The result refers to raw data and script: the result can be repeated.
+- Without provenance results cannot be checked.
+
+The hash was computed in the container from the generated CSV file. If one byte changes, the hash changes.
+
+
+## 2  Interfaces
+
+Part 2: REST, OpenAPI, OGC.
+
+
+### REST: resources, methods, status codes
+
+| Call | Meaning | Response in the test |
+|---|---|---|
+| GET /schlaege | List of fields, optional filter | 200, list |
+| GET /schlaege/3 | One field as GeoJSON feature | 200, polygon in EPSG:4326 |
+| GET /schlaege/99 | Unknown field | 404, field not found |
+| GET /schlaege?kultur=Silomais | Filter via parameters | 200, three fields (3, 7, 11) |
+
+Speaking URLs, matching status codes, filters as parameters: these are the basic rules.
+
+Responses from the test with FastAPI and the TestClient in the container.
+
+
+### Interface with FastAPI (excerpt)
+
+```python
+from fastapi import FastAPI, HTTPException
+app = FastAPI(title="Hof Hasetal API", version="1.0")
+@app.get("/schlaege/{schlag_id}")
+def schlag(schlag_id: int):
+    r = S[S.schlag_id == schlag_id]
+    if r.empty:
+        raise HTTPException(404, "Schlag nicht gefunden")
+    return json.loads(r.to_crs(4326).to_json())["features"][0]
+```
+
+- **Path**: {schlag_id} is checked as a number
+- **404**: for an unknown ID
+- **EPSG:4326**: GeoJSON requires WGS 84
+
+The function returns a GeoJSON feature in EPSG:4326. FastAPI automatically generates an OpenAPI description from it. Checked in the container with the TestClient.
+
+
+### Responses of the interface (test in the container)
+
+```text
+GET /schlaege/3        -> 200 application/json
+  properties: {schlag_id: 3, bezeichnung: Schlag 3,
+               kultur_2026: Silomais}
+  geometry: Polygon, erster Punkt [8.06327, 52.29272]
+GET /schlaege/99       -> 404
+  {"detail": "Schlag nicht gefunden"}
+GET /openapi.json      -> 200
+  paths: /schlaege/{schlag_id}, /schlaege
+  info: Hof Hasetal API, Version 1.0
+```
+
+- **Status codes**: 200 success, 404 not found
+- **OpenAPI**: machine-readable description
+- **Geometry**: Longitude first: 8.06 east, 52.29 north
+
+Excerpt from the test run. The OpenAPI description is the basis for documentation, clients and tests.
+
+
+### Rules for good interface design
+
+- **Resources instead of verbs**: /schlaege instead of /holeSchlaege. The method (GET, POST) determines the action.
+- **Versioning**: /v1/schlaege or header: changes do not break old clients.
+- **Explain errors**: Status code plus message. Never empty error pages.
+- **Documentation**: OpenAPI as a contract: examples, error cases, authentication.
+- An interface is a contract with all future users.
+
+Internally too: changes without versioning lead to silent failures of consumers.
+
+
+### Authentication and access
+
+| Method | Principle | Suitability |
+|---|---|---|
+| API key | secret key per user in the header | simple, for service-to-service |
+| OAuth 2.0 | Access via tokens with rights (scopes) | Users allow third parties access, platforms |
+| Mutual TLS | both sides identify themselves with a certificate | Systems with high protection needs |
+
+Data sovereignty also means: who may do what, and can access be revoked? (L 14)
+
+Always over HTTPS. Assign access rights by the principle of least privilege.
+
+
+### OGC services for geodata
+
+| Service | Purpose | Response |
+|---|---|---|
+| WMS | Map as image | PNG, JPEG |
+| WFS | Vector features with attributes | GML, GeoJSON |
+| WCS | Raster data | GeoTIFF |
+| OGC API – Features | modern REST variant of WFS | GeoJSON |
+
+WMS displays, WFS delivers data: whoever wants to process features further needs WFS.
+
+OGC services are the counterpart of REST APIs for geodata and are widely supported by authorities and GIS software.
+
+
+### WFS query: build a GetFeature URL
+
+```python
+import urllib.parse
+q = urllib.parse.urlencode({
+  "service": "WFS", "version": "2.0.0",
+  "request": "GetFeature",
+  "typeNames": "agrar:schlaege",
+  "outputFormat": "application/json",
+  "srsName": "EPSG:25832", "count": 5})
+url = "https://example.org/geoserver/wfs?" + q
+schlaege = gpd.read_file(url)
+```
+
+- **typeNames**: Name of the feature type in the service
+- **srsName**: desired coordinate system
+- **count**: limits the response size
+
+The URL was generated in the container; the address example.org is a placeholder. Typical parameters: service, version, request, feature type, output format, coordinate system and count.
+
+
+### OGC API Features: response structure
+
+```text
+GET /collections/schlaege/items?kultur_2026=Silomais
+{ "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature",
+      "properties": {"schlag_id": 3, ...},
+      "geometry": {"type": "Polygon", ...} },
+    ... ] }
+```
+
+- **FeatureCollection**: List of features
+- **Feature**: Geometry and attributes
+- **Filter**: via query parameters
+
+Structure of a response (simplified). The test API returned 3 fields for silage maize. GeoJSON FeatureCollection with attributes: ['schlag_id', 'bezeichnung', 'kultur_2026'].
+
+
+## 3  Vocabularies and integration patterns
+
+Part 3: common terms and architecture patterns.
+
+
+### Vocabularies and ontologies
+
+- **Code list**: Fixed list of permitted values, for example crop types. Replaces free text with keys.
+- **Thesaurus**: Terms with relations (broader term, synonym), multilingual. Example: AGROVOC of the FAO.
+- **Ontology**: Formal description of terms and rules, machine-readable (RDF, SKOS).
+
+In practice often only a mapping table, but it works: one language instead of many.
+
+Look up concrete terms and identifiers in the respective thesaurus before use.
+
+
+### Mapping to a code list
+
+- Release
+
+```python
+mapping = {"WW": "Winterweizen",
+           "W-Weizen": "Winterweizen",
+           "Weizen (Winter)": "Winterweizen",
+           "ZR": "Zuckerrüben", "Wiese": "Grünland", ...}
+gemappt = ser.map(mapping)
+print(ser.nunique(), gemappt.nunique())
+print(ser[gemappt.isna()].tolist())
+```
+
+| Measured value | Count |
+|---|---|
+| Spellings before | 11 |
+| Values after | 4 |
+| not mapped | Winter-Wheat |
+
+Important: report unmapped values, do not silently discard them.
+
+Twelve entries from several systems are mapped to four crops. Output in the container: 11 different spellings, after the mapping 4 values, not mapped: ['Winter-Weizen']. "Winter-Weizen" is deliberately missing in the mapping.
+
+
+### Exchange formats: size of the same data
+
+|  | File size (KB) |
+|---|---|
+| CSV | 226.9 |
+| CSV (gzip) | 41.5 |
+| Parquet | 45.8 |
+
+- **226.9 KB**: CSV, readable everywhere
+- **41.5 KB**: CSV, gzip
+- **45.8 KB**: Parquet, with types
+
+Exchange: CSV or JSON for readability, Parquet for analyses, GeoPackage or GeoJSON for geodata.
+
+The same yield data set (3,748 rows) as CSV 226.9 KB, gzip-compressed 41.5 KB, Parquet 45.8 KB. Parquet is much smaller than CSV and here about as large as gzip-compressed CSV. Its advantage lies in data types and fast column access; CSV is universally readable.
+
+
+### Integration patterns
+
+| Pattern | Description | Suitable for |
+|---|---|---|
+| Point-to-point | each source directly to each target | few systems |
+| Central database | all data in one schema | small to medium farms |
+| Data lake | store raw data, model later | many heterogeneous sources |
+| Federation, data space | data stay with the owners, access by rules | cross-organisational collaboration |
+
+The more systems, the more important common standards become instead of individual connections.
+
+The choice depends on the number of sources, trust and effort.
+
+
+### Point-to-point grows quadratically
+
+|  | point-to-point | common interface |
+|---|---|---|
+| 3 systems | 3 | 3 |
+| 4 systems | 6 | 4 |
+| 6 systems | 15 | 6 |
+| 8 systems | 28 | 8 |
+| 10 systems | 45 | 10 |
+
+- **15 versus 6**: with 6 systems
+- **45 versus 10**: with 10 systems
+
+A common interface or standard saves effort with every partner.
+
+Number of connections with n systems: point-to-point n(n−1)/2, with a common interface (hub) n. For 6 systems that is 15 versus 6 connections, for 10 systems 45 versus 10.
+
+
+### Agricultural data spaces
+
+- **Idea**: Common rules, interfaces and trust framework so that participants can share data in a controlled way.
+- **Building blocks**: Identities, access rights, terms of use, standardised connectors.
+- **Status**: Initiatives at European and national level are being built up. Check the current status before the lecture.
+
+Data spaces are an answer to the question: how do I share data without giving them away?
+
+Development is fast. Update concrete providers and names before use in teaching.
+
+
+### Typical mistakes in integration
+
+| Mistake | Consequence | Better |
+|---|---|---|
+| No metadata | Data incomprehensible after a year | Description when creating |
+| No unit in the data set | dt/ha confused with t/ha | Unit in the name or in the metadata |
+| Interface without version | Clients break on changes | /v1, change log |
+| Mapping discards the unknown | silent data loss | report unmapped values |
+| Point-to-point proliferates | n(n−1)/2 connections | common interface |
+
+The examples come from the lectures and exercises.
+
+
+### Mini task: interface for field data
+
+- **Scenario**: An adviser is to be allowed to retrieve field data (area, crop, actions).
+- **Task 1**: Design three URLs with method and response.
+- **Task 2**: Which status codes and error messages are needed?
+- **Task 3**: How do you regulate access and version?
+
+Groups of two, 8 minutes. Possible solution: GET /v1/schlaege, GET /v1/schlaege/{id}, GET /v1/schlaege/{id}/massnahmen?von=2026-01-01. Status codes 200, 404 (field unknown), 401 (not logged in), 403 (no permission), 400 (invalid parameter). Access: OAuth 2.0 with right per farm, read-only. Version in the path.
+
+
+### Key sentences
+
+- Without metadata, data are no longer understandable after a year.
+- Open standards lower the effort for every further source.
+
+Mapping to a common vocabulary is manual work, but it pays off.
+
+Three sentences to take away.
+
+
+### Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 12: Analysis and machine learning
+- Features, validation, limits
+- Exercise 9: REST API, OGC service, metadata
+
+**1. Why is a Shapefile without accompanying documentation not enough for "Reusable"?**
+
+- 2. What is the difference between WMS and WFS, and when do you need WFS?
+- 3. What advantages does a code list for crop types offer over free text?
+
+
+### Literature and sources
+
+**Literature and standards**
+
+- Wilkinson, M. et al. (2016): The FAIR Guiding Principles. Scientific Data 3.
+- OGC API – Features (specification).
+- FAO: AGROVOC (thesaurus).
+
+**Tools**
+
+- FastAPI: documentation.
+- Exercise 9 with model solution.
+- OpenAPI specification.

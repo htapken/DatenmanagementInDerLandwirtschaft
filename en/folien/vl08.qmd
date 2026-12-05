@@ -1,0 +1,437 @@
+---
+title: "Satellite data I"
+subtitle: "Lecture 8 · Prof. Dr. Heiko Tapken"
+lang: en
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Learning objectives
+
+- **Classify missions**: Sentinel-2, Landsat and Sentinel-1: resolution, revisit rate, suitability.
+- **Compute vegetation indices**: NDVI from red and near infrared, mind scaling and offset.
+- **Find scenes via STAC**: Catalogue query, assets, Cloud Optimized GeoTIFF.
+- **Account for clouds**: Scene classification, cloud mask, valid pixels.
+
+::: notes
+Four goals. The satellite image of the lecture is synthetic.
+:::
+
+
+## Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **22 min**: Part 1: Fundamentals
+- **25 min**: Part 2: Indices
+- **15 min**: Part 3: Access
+- **20 min**: Part 4: Clouds, wrap-up
+- **Physics and computing**: Spectral signatures, bands, NDVI with numerical examples.
+
+**Synthetic scene**
+
+A generated satellite image of Hof Hasetal with a cloud. The methods apply to real scenes; the values are invented.
+
+- **Join in**: Mini task: compute NDVI with and without offset.
+
+::: notes
+Part 3 (STAC) is example code, not run in the test system without network access.
+:::
+
+
+## Link to lecture 7
+
+- **Recap L 7**: Weather data supply the weather at the field, growing degree days and water balance.
+- **Today**: Satellites see the crop itself: area-wide, regularly, without anyone driving to the field.
+- **Goal**: Exercise 7: retrieve Sentinel-2 scenes via STAC and create an NDVI time series.
+
+::: notes
+Transition from L 7 to L 8.
+:::
+
+
+# 1  Fundamentals of remote sensing
+
+::: notes
+Part 1: spectral signatures, missions, bands, processing levels.
+:::
+
+
+## Why vegetation is bright in the near infrared
+
+- **Vegetation**: Red low, NIR high
+- **Bare soil**: gentle rise, medium values
+- **Water**: low everywhere, NIR almost zero
+
+::: notes
+Schematic spectral curves (not measurements). Chlorophyll absorbs red light, the cell structure reflects near infrared. The contrast between red (B4) and NIR (B8) is the basis of vegetation indices. Soil rises gently, water is dark in the NIR.
+:::
+
+
+## Missions at a glance
+
+| Mission | Sensor | Resolution | Revisit rate | Special feature |
+|---|---|---|---|---|
+| Sentinel-2 | optical, 13 bands | 10 / 20 / 60 m | about 5 days | free, red-edge bands, standard for agriculture |
+| Landsat 8 / 9 | optical, thermal | 30 m (thermal coarser) | 16 days per satellite | Archive since 1972 (Landsat programme) |
+| Sentinel-1 | Radar (C band) | about 10 m | about 6 to 12 days | cloud-independent, measures structure and moisture |
+
+For most agricultural questions Sentinel-2 is the first choice; with permanent cloud cover Sentinel-1 complements it.
+
+::: notes
+Guide values. Check current constellations and details in the ESA documentation.
+:::
+
+
+## Sentinel-2: bands and resolutions (selection)
+
+| Band | Name | Wavelength (centre) | Resolution | Typical use |
+|---|---|---|---|---|
+| B2 | Blue | 490 nm | 10 m | Soil, atmospheric correction |
+| B3 | Green | 560 nm | 10 m | Green reflectance, water |
+| B4 | Red | 665 nm | 10 m | Chlorophyll absorption, NDVI |
+| B5, B6, B7 | Red edge | 705, 740, 783 nm | 20 m | Nitrogen status, NDRE |
+| B8 | Near infrared | 842 nm | 10 m | Biomass, NDVI |
+| B11, B12 | SWIR | 1610, 2190 nm | 20 m | Moisture, soil |
+
+::: notes
+Selection of the most important bands for agriculture. Sentinel-2 has 13 bands in total with 10, 20 and 60 m resolution.
+:::
+
+
+## Processing levels and scaling
+
+| Stage | Content | Use |
+|---|---|---|
+| L1C | Top-of-atmosphere reflectance | not for time series |
+| L2A | atmospherically corrected surface reflectance, with scene classification (SCL) | Standard for analyses |
+| Scaling | Pixel values as integers, reflectance = (DN − offset) / 10,000 | Check the offset in the metadata |
+
+Without offset correction reflectance values are distorted and time series are not comparable.
+
+::: notes
+Since processing baseline 04.00 (from 2022) Sentinel-2 L2A uses an offset of 1000. The exact values are in the catalogue metadata.
+:::
+
+
+# 2  Vegetation indices
+
+::: notes
+Part 2: NDVI and relatives, with numerical examples.
+:::
+
+
+## Important indices
+
+| Index | Formula | Suitability |
+|---|---|---|
+| NDVI | (NIR − Red) / (NIR + Red) | Biomass, vitality, saturates with dense crop |
+| NDRE | (NIR − red edge) / (NIR + red edge) | Nitrogen status in later stages |
+| NDWI | (Green − NIR) / (Green + NIR) | Water bodies |
+| EVI | 2.5 · (NIR − Red) / (NIR + 6 · Red − 7.5 · Blue + 1) | dense crops, less saturation |
+
+Indices are contrast measures: they measure reflectance ratios, not directly yield or nutrients.
+
+::: notes
+For Sentinel-2: red = B4, NIR = B8, red edge = B5 to B7, green = B3, blue = B2.
+:::
+
+
+## NDVI: worked example with offset
+
+| Step | with offset (correct) | without offset (error) |
+|---|---|---|
+| DN red / NIR | 1500 / 5500 | 1500 / 5500 |
+| Reflectance red | (1500 − 1000) / 10.000 = 0,05 | 1500 / 10.000 = 0,15 |
+| Reflectance NIR | (5500 − 1000) / 10.000 = 0,45 | 5500 / 10.000 = 0,55 |
+| NDVI | 0,80 | 0,57 |
+
+Without the offset NDVI would be 0.57 instead of 0.80: a crop looks much thinner.
+
+::: notes
+Computed from the example DN values. The scaling factor cancels in NDVI, the offset does not.
+:::
+
+
+## NDVI map of the farm (synthetic)
+
+- **Grassland**: NDVI about 0.83
+- **Winter wheat**: NDVI about 0.79
+- **Sugar beet**: NDVI about 0.42
+- **Silage maize**: NDVI about 0.32
+
+::: notes
+Synthetic clear scene with 10 m pixels. The field means correspond to the crops: grassland 0.83, winter wheat 0.79, sugar beet 0.42, silage maize 0.32 (mean per crop). Sugar beet and maize are still young in June, hence lower.
+:::
+
+
+## NDVI per field: means of the clear scene
+
+|  | mean NDVI |
+|---|---|
+| S1 | 0.82 |
+| S2 | 0.42 |
+| S3 | 0.34 |
+| S4 | 0.83 |
+| S5 | 0.77 |
+| S6 | 0.44 |
+| S7 | 0.31 |
+| S8 | 0.83 |
+| S9 | 0.78 |
+| S10 | 0.42 |
+| S11 | 0.32 |
+| S12 | 0.82 |
+
+Fields 1, 5, 9: winter wheat; 2, 6, 10: sugar beet; 3, 7, 11: silage maize; 4, 8, 12: grassland.
+
+::: notes
+Mean NDVI per field from the synthetic clear scene (zonal statistics with geometry_mask). The crop determines the level; the variation within fields is small. Sugar beet and silage maize are still young in June.
+:::
+
+
+## Limits of NDVI
+
+- **Saturation**: With dense crop NDVI hardly changes any more although biomass keeps rising.
+- **Soil and atmosphere**: Background and haze distort the value. Corrected indices (EVI) and L2A help.
+
+**Interpretation**
+
+NDVI measures reflectance, not yield or nitrogen. Without soil samples and observation the interpretation remains uncertain.
+
+- Indices are hints, not a diagnosis.
+
+::: notes
+For nitrogen in later stages red-edge indices are better suited (NDRE).
+:::
+
+
+# 3  Access via STAC
+
+::: notes
+Part 3: search scenes and read sections.
+:::
+
+
+## STAC: uniform interface
+
+- **Catalogue**: JSON interface for searching scenes: place, time, cloud cover.
+- **Item and assets**: Each scene is an item with assets per band (for example red, nir, scl) as links to files.
+- **Cloud Optimized GeoTIFF**: Assets are often COG: you read only the section of a field, not the whole scene.
+
+Example catalogues: Copernicus Data Space Ecosystem and Earth Search (AWS).
+
+::: notes
+A STAC catalogue describes data; the files usually lie in object storage. This allows scenes to be found and read automatically.
+:::
+
+
+## Search scenes and compute NDVI for a field
+
+```python
+from pystac_client import Client
+import rasterio
+from rasterio.mask import mask
+cat = Client.open("https://earth-search.aws.element84.com/v1")
+items = cat.search(collections=["sentinel-2-l2a"],
+    bbox=bbox, datetime="2026-04-01/2026-07-31",
+    query={"eo:cloud_cover": {"lt": 30}}).item_collection()
+def lese(href, geom):
+    with rasterio.open(href) as src:
+        g = geom.to_crs(src.crs).geometry
+        arr, _ = mask(src, g, crop=True, filled=False)
+    return arr[0].astype("float32")
+ndvi = (nir - rot) / (nir + rot)
+```
+
+- **Search**: Place, period, cloud cover
+- **Section**: mask cuts out the field
+- **Offset**: Scaling and offset from the metadata
+
+::: notes
+Example code, not run against the live catalogue in the course. It shows the procedure: search, read band, clip with the field geometry, form NDVI. Check catalogue address and field names before use.
+:::
+
+
+## Item of a STAC catalogue (simplified)
+
+```json
+{"id": "S2B_32ULC_20260615_0_L2A",
+ "properties": {
+   "datetime": "2026-06-15T10:36:41Z",
+   "eo:cloud_cover": 12.4},
+ "assets": {
+   "red": {"href": "https://.../B04.tif"},
+   "nir": {"href": "https://.../B08.tif"},
+   "scl": {"href": "https://.../SCL.tif"}}}
+```
+
+- **properties**: Time, cloud cover, identifier
+- **assets**: Links to the bands as files
+- **scl**: Scene classification for the mask
+
+::: notes
+Constructed example for illustration (identifier, time and cloud cover are invented, links shortened). Real items contain many more fields.
+:::
+
+
+# 4  Clouds and quality
+
+::: notes
+Part 4: scene classification, cloud mask, exercise.
+:::
+
+
+## Scene classification (SCL) in L2A
+
+| Class | Meaning | Treatment |
+|---|---|---|
+| 3 | Cloud shadow | exclude |
+| 4 | Vegetation | keep |
+| 5 | not vegetated | keep |
+| 6 | Water | depending on the question |
+| 8, 9 | Clouds (medium, high probability) | exclude |
+| 10 | thin cirrus | exclude |
+
+::: notes
+Selection of the most important SCL classes. The classification is an estimation method and error-prone.
+:::
+
+
+## Cloud in the image: NDVI without and with mask
+
+- **Without mask**: Cloud pixels pull down the mean
+- **With mask**: only valid pixels are used
+- **Valid share**: carry along per field
+
+::: notes
+A synthetic cloud over the fields in the east distorts the NDVI (clouds reflect red and NIR similarly strongly, NDVI goes towards zero). With the cloud mask the affected pixels are excluded. On the right the masked scene on the next slide.
+:::
+
+
+## Masked scene: only valid pixels
+
+- **White**: masked pixels
+- **Duty**: Log the share of valid pixels
+- **Threshold**: e.g. at least 80 % for the time series
+
+::: notes
+The same scene with cloud mask. White are excluded pixels. The share of valid pixels per field belongs to every result: a mean from few pixels is not very reliable.
+:::
+
+
+## Effect of the mask on the field means
+
+| Field | Crop | NDVI raw | NDVI masked | true | valid |
+|---|---|---|---|---|---|
+| 6 | Sugar beet | 0,33 | 0,44 | 0,44 | 75 % |
+| 7 | Silage maize | 0,06 | 0,28 | 0,31 | 18 % |
+| 8 | Grassland | 0,81 | 0,83 | 0,83 | 98 % |
+
+The mask brings the value close to the truth again, but only if enough valid pixels remain.
+
+::: notes
+Only fields affected by the cloud. "True" is the NDVI of the scene without cloud (known only in the synthetic example). For fields entirely under the cloud the masked value is missing.
+:::
+
+
+## Probability of a clear observation
+
+|  | Probability of at least one clear image |
+|---|---|
+| 5 days | 40 |
+| 10 days | 64 |
+| 15 days | 78.4 |
+| 20 days | 87 |
+| 25 days | 92.2 |
+| 30 days | 95.3 |
+
+- **40 %**: within one overpass (5 days)
+- **78 %**: within 15 days
+- **95 %**: within 30 days
+
+Worked example with an assumed 60 % cloud share per overpass. In reality clouds are correlated across days.
+
+::: notes
+Assumption: 60 percent of the overpasses are cloudy (example value). The probability of having at least one clear image in a time window with k overpasses is 1 − 0.6^k. For k = 1 that is 40 percent, for k = 6 (30 days) about 95 percent. Assumption of independent overpasses; in reality clouds are correlated.
+:::
+
+
+## Typical mistakes with satellite data
+
+| Mistake | Consequence in the example | Better |
+|---|---|---|
+| Offset ignored | NDVI 0.57 instead of 0.80 | Evaluate metadata |
+| No cloud mask | Cloud pixels pull down the field mean | Mask SCL |
+| Share of valid pixels missing | Mean from few pixels | Log the share |
+| L1C instead of L2A | Atmosphere not corrected | Use L2A |
+| NDVI interpreted as yield | Wrong decision | Check measured quantity and purpose |
+
+::: notes
+The numbers come from the examples of this lecture.
+:::
+
+
+## Mini task: NDVI with and without offset
+
+- **Scenario**: DN values of a pixel: red 2000, NIR 4000. Scaling 10,000, offset 1000.
+- **Task 1**: Compute reflectance and NDVI with offset.
+- **Task 2**: Compute the NDVI without offset. How large is the error?
+- **Task 3**: Why does the scaling factor cancel but the offset not?
+
+::: notes
+Groups of two, 5 minutes. Solution: with offset red 0.10, NIR 0.30, NDVI = 0.20 / 0.40 = 0.50. Without offset red 0.20, NIR 0.40, NDVI = 0.20 / 0.60 = 0.33. Error 0.17. The factor 10,000 appears in numerator and denominator and cancels; the offset is subtracted and changes the ratio.
+:::
+
+
+## Key sentences
+
+- Without a cloud mask every NDVI curve is only a cloud curve.
+
+NDVI saturates with dense crop; for nitrogen status red-edge indices help better.
+
+Every result needs the acquisition date and the share of valid pixels.
+
+::: notes
+Three sentences to take away.
+:::
+
+
+## Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 9: Satellite data II and drones
+- Time series, zones, UAV
+- Exercise 7: Sentinel-2 via STAC, NDVI time series
+
+**1. Why is Sentinel-1 interesting for regions with frequent cloud cover although it provides no NDVI?**
+
+- 2. What influence does the 10 m resolution have on the analysis of a 0.5 ha field?
+- 3. Why choose a cloud-cover filter when searching and still check the cloud mask per field?
+
+
+## Literature and sources
+
+**Literature**
+
+- ESA: Sentinel-2 User Handbook.
+- STAC specification (stacspec.org).
+- Copernicus Data Space Ecosystem: documentation.
+
+**Documentation**
+
+- rasterio and pystac-client: documentation.
+- Exercise 7 with model solution.
+- Sentinel-2 L2A Product Specification.

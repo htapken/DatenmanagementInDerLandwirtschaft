@@ -1,0 +1,755 @@
+---
+title: "Geodaten II, Verarbeitung"
+subtitle: "Lecture 4 · Prof. Dr. Heiko Tapken"
+lang: en
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    slide-number: true
+    footer: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück"
+    scrollable: true
+    smaller: true
+    toc: false
+    code-line-numbers: false
+  pptx:
+    reference-doc: ../../assets/hs-template.pptx
+    slide-level: 2
+---
+
+
+## Learning objectives
+
+- **Check spatial relationships**: Intersect, touch, contain, distance: in GeoPandas and in PostGIS.
+- **Process geometries**: Buffer, overlay, union and spatial join.
+- **Use PostGIS**: Geometry columns, spatial index, nearest-neighbour queries and reading plans.
+- **Combine raster and vector**: Zonal statistics and slope, plus official geodata sources.
+
+::: notes
+Four learning objectives. All results were computed with GeoPandas 1.2 and PostgreSQL 16 with PostGIS 3.4 in the container.
+:::
+
+
+## Structure of this lecture (90 minutes)
+
+- **8 min**: Introduction
+- **22 min**: Part 1: Relationships
+- **25 min**: Part 2: Operations
+- **25 min**: Part 3: PostGIS
+- **10 min**: Wrap-up
+- **Asking questions**: First the domain question, then the matching predicate or operation.
+- **Same task, two tools**: Each example in GeoPandas and in PostGIS. Both give the same numbers.
+- **Join in**: Mini task: find fields on loamy sand
+
+::: notes
+Timing. Part 4 (raster and official data) comes at the end and can be shortened if time is short.
+:::
+
+
+## Link to lecture 3
+
+- **Recap L 3**: Coordinate systems, vector and raster, file formats. Areas are computed in a metric system.
+- **Today**: With a secure coordinate system, answer spatial questions and compute the answers in database and Python.
+- **Goal**: Exercise 3: measure PostGIS queries, overlay and spatial index yourself.
+
+::: notes
+Transition: all data are in EPSG:25832.
+:::
+
+
+## Spatial questions a farm asks
+
+- **Is the field in a protected area?**: Requirements, distances, subsidy conditions.
+- **Which soil lies under the field?**: Zones, fertiliser demand, soil shares.
+- **How close is the water body?**: Distance requirements for fertiliser and plant protection.
+- **How steep is the field?**: Erosion risk, trafficability, sub-fields.
+
+Each of these questions becomes a predicate or an operation that we compute today on Hof Hasetal.
+
+::: notes
+Four typical questions. Each is answered with numbers in this lecture.
+:::
+
+
+# 1  Spatial relationships
+
+::: notes
+Part 1: predicates. They return true or false.
+:::
+
+
+## Predicates: six spatial relations
+
+- **intersects**: true as soon as there is a common point
+- **touches**: only the boundaries touch
+- **overlaps**: areas overlap partially
+- **within, contains**: completely inside or outside
+
+::: notes
+Six configurations of two rectangles A and B. Under each picture are the predicates that are true (computed with Shapely). Intersects is the widest relation: it holds for touching, overlapping, containment and equality, only not for disjoint geometries.
+:::
+
+
+## Predicates in GeoPandas and PostGIS
+
+| Question | GeoPandas | PostGIS |
+|---|---|---|
+| Is there a common point? | intersects | ST_Intersects |
+| Does A lie completely in B? | within | ST_Within |
+| Do only the boundaries touch? | touches | ST_Touches |
+| Do the areas overlap? | overlaps | ST_Overlaps |
+| Are they separate? | disjoint | ST_Disjoint |
+
+Predicates return true or false, operations return new geometries.
+
+::: notes
+The predicates are the same in both tools. PostGIS applies them to columns and can use a spatial index.
+:::
+
+
+## Example: which fields intersect the stream?
+
+- Release
+
+```python
+import geopandas as gpd
+s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
+bach = gpd.read_file("hof.gpkg", layer="gewaesser")
+treffer = s[s.intersects(bach.geometry.iloc[0])]
+print(treffer["schlag_id"].tolist())   # [1, 2, 7, 8]
+```
+
+| Field | intersects stream? |
+|---|---|
+| 1 | yes |
+| 2 | yes |
+| 6 | no (13 m distance) |
+| 7 | yes |
+| 8 | yes |
+
+Result: four of twelve fields intersect the stream. With a 20 m buffer field 6 is added.
+
+::: notes
+The Haseufer stream is 1,857 m long and crosses fields 1, 2, 7 and 8. Field 6 lies only 13 m away and is not intersected.
+:::
+
+
+## The stream and its 20 m buffer
+
+- **4 fields**: intersect the stream: 1, 2, 7, 8
+- **5 fields**: intersect the 20 m buffer: additionally field 6
+- **Buffer 7.55 ha**: Stream length 1,857 m × 40 m width
+
+::: notes
+Map of the fields with stream (blue) and 20 m buffer. The four fields that intersect the stream are marked yellow. Field 6 is only touched by the buffer (0.01 ha). The buffer is 7.55 ha, the stream 1,857 m long.
+:::
+
+
+## Touching is not overlapping
+
+- Release
+
+```python
+from shapely.geometry import box
+q1 = box(0, 0, 100, 100)
+q2 = box(100, 0, 200, 100)      # teilt eine Kante
+print(q1.intersects(q2), q1.touches(q2), q1.overlaps(q2))
+print(q1.intersection(q2).geom_type, q1.intersection(q2).area)
+```
+
+| Predicate | Result |
+|---|---|
+| intersects | True |
+| touches | True |
+| overlaps | False |
+| Intersection | Line, area 0 |
+
+In practice: for area shares, exclude pure touches with HAVING SUM(area) > 1 or an area filter.
+
+::: notes
+Two squares share an edge. Output: True True False, then LineString 0.0. The intersection is a line without area. In PostGIS SUM(ST_Area(ST_Intersection(...))) gives 0 for such pairs.
+:::
+
+
+# 2  Processing geometries
+
+::: notes
+Part 2: buffer, overlay, union, distance, join.
+:::
+
+
+## Buffer: compute the water-body margin strip
+
+- Release
+
+```python
+buf = bach.buffer(20).iloc[0]
+bufgdf = gpd.GeoDataFrame(geometry=[buf], crs=25832)
+rs = gpd.overlay(s, bufgdf, how="intersection")
+rs["ha"] = (rs.area / 10_000).round(2)
+print(rs[["schlag_id", "ha"]])
+```
+
+| Field | ha in the strip |
+|---|---|
+| 1 | 1,23 |
+| 2 | 0,38 |
+| 6 | 0,01 |
+| 7 | 1,29 |
+| 8 | 1,23 |
+
+Unit: buffer(20) means 20 metres only in a metric system. In EPSG:4326 it would be 20 degrees.
+
+::: notes
+Area of the fields in the 20 m margin strip around the stream (exercise 3 with PostGIS gives the same values). Buffer works in the units of the coordinate system, here metres.
+:::
+
+
+## Overlay: soil under the field
+
+- Release
+
+```python
+boden = gpd.read_file("boden.gpkg")
+ov = gpd.overlay(s, boden, how="intersection")
+ov["ha"] = ov.area / 10_000
+print(ov[ov.schlag_id == 2][["bodenart", "ha"]])
+```
+
+| soil type | ha |
+|---|---|
+| Sand | 6,75 |
+| loamy sand | 6,75 |
+
+Result: one field becomes two sub-areas with one soil type each. These sub-areas are the basis for zones and fertilising.
+
+::: notes
+overlay intersects both layers and takes over the attributes of both sides. Field 2 lies on the boundary between sand and loamy sand; the soil boundary halves it.
+:::
+
+
+## Map: soil types under the fields
+
+- **Sand**: Fields 1, 5, 9 entirely
+- **loamy sand**: Fields 3, 7, 11 entirely
+- **Loam**: Fields 4, 8, 12 entirely
+- **Boundary fields**: 2, 6, 10 half sand and half loamy sand
+
+::: notes
+Synthetic soil map (three vertical strips) with the fields. Fields 2, 6 and 10 lie on the boundary between sand and loamy sand and are halved. All other fields lie entirely in one soil type.
+:::
+
+
+## Soil shares per field
+
+|  | Sand | loamy sand | Loam |
+|---|---|---|---|
+| S1 | 13.5 | 0 | 0 |
+| S2 | 6.75 | 6.75 | 0 |
+| S3 | 0 | 13.5 | 0 |
+| S4 | 0 | 0 | 13.5 |
+| S5 | 13.5 | 0 | 0 |
+| S6 | 6.75 | 6.75 | 0 |
+| S7 | 0 | 13.5 | 0 |
+| S8 | 0 | 0 | 13.5 |
+| S9 | 13.5 | 0 | 0 |
+| S10 | 6.75 | 6.75 | 0 |
+| S11 | 0 | 13.5 | 0 |
+| S12 | 0 | 0 | 13.5 |
+
+13.5 ha per field. Three fields are mixed, nine lie entirely in one soil type.
+
+::: notes
+Stacked columns: area per soil type and field in ha. Fields 2, 6 and 10 are mixed (6.75 ha sand and 6.75 ha loamy sand). Values from overlay and from PostGIS identical (exercise 3).
+:::
+
+
+## Union: combine areas per crop
+
+- Release
+
+```python
+dis = s.dissolve(by="kultur_2026",
+                aggfunc={"schlag_id": "count"})
+dis["ha"] = (dis.area / 10_000).round(2)
+print(dis[["schlag_id", "ha"]])
+```
+
+| crop_2026 | Fields | ha |
+|---|---|---|
+| Grassland | 3 | 40,5 |
+| Silage maize | 3 | 40,5 |
+| Winter wheat | 3 | 40,5 |
+| Sugar beet | 3 | 40,5 |
+
+Use: report areas per crop, draw crop maps, analyse crop rotations.
+
+::: notes
+dissolve merges fields of the same crop into one geometry. Because the fields do not adjoin, each crop yields a MultiPolygon of three parts.
+:::
+
+
+## Distance to the stream per field
+
+|  | Distance (m) |
+|---|---|
+| Field 9 | 687 |
+| Field 10 | 510 |
+| Field 11 | 375 |
+| Field 4 | 298 |
+| Field 12 | 273 |
+| Field 5 | 153 |
+| Field 3 | 137 |
+| Field 6 | 13 |
+| Field 8 | 0 |
+| Field 7 | 0 |
+| Field 2 | 0 |
+| Field 1 | 0 |
+
+- **0 m**: Fields 1, 2, 7, 8
+- **13 m**: Field 6, just outside
+- **687 m**: Field 9, farthest
+
+::: notes
+Distance of the fields to the stream in metres (distance). Four fields have distance 0 because the stream crosses them. Field 6 lies 13 m away, field 9 is farthest at 687 m. Exercise 3 computes the same with ST_Distance and the KNN operator.
+:::
+
+
+## Key figures of field 1: centroid, hull, box
+
+| Expression | Meaning | Value for field 1 |
+|---|---|---|
+| centroid | Centre of gravity of the area | (435.150 / 5.794.225) |
+| bounds | Bounding rectangle (minx, miny, maxx, maxy) | 434.989 / 5.793.993 / 435.311 / 5.794.457 |
+| buffer(20).area | Area with 20 m margin | 16.63 ha |
+| buffer(−15).area | Area without 15 m margin | 11.34 ha |
+| convex_hull.area | convex hull | 13.5 ha (rectangle) |
+
+Negative buffer: a field without margin zone, useful for cleaning yield data.
+
+::: notes
+Key figures from GeoPandas, field 1 (13.5 ha). The negative buffer removes the margin zone: this excludes edge effects in yield data (exercise 8).
+:::
+
+
+## Spatial join: assign samples to fields
+
+- **43 inside a field**: 17 outside, red crosses
+- **1 to 6 per field**: Field 9: 6 samples, field 12: 1 sample
+- **sjoin**: left join via within
+
+::: notes
+Sixty random example points (seed 7). sjoin with predicate=within assigns each point its field. 43 samples lie in fields, 17 in between. The distribution over the fields is uneven: field 9 has six samples, field 12 only one. All numbers computed in the container.
+:::
+
+
+## sjoin: join points and polygons
+
+- Release
+
+```python
+j = gpd.sjoin(pts, s[["schlag_id", "geometry"]],
+               how="left", predicate="within")
+print(j["schlag_id"].notna().sum(),
+      j["schlag_id"].isna().sum())     # 43 17
+print(j.groupby("schlag_id").size().to_dict())
+```
+
+| Field | Samples |
+|---|---|
+| 1 | 2 |
+| 2 | 5 |
+| 9 | 6 |
+| 12 | 1 |
+| all 12 together | 43 |
+
+In practice: samples without a field are a quality finding: wrong coordinate or sample at the edge?
+
+::: notes
+left join keeps all 60 points. Points outside all fields get NaN. An inner join would discard them. Distribution of the 43 samples over fields 1 to 12 (field 12 has only one).
+:::
+
+
+# 3  PostGIS
+
+::: notes
+Part 3: spatial database with spatial index.
+:::
+
+
+## PostGIS: spatial extension for PostgreSQL
+
+- **Geometry types**: geometry and geography with type and SRID in the schema, for example geometry(Polygon, 25832).
+- **Functions**: More than 300 functions with prefix ST_: ST_Intersects, ST_Buffer, ST_Area, ST_Distance.
+- **Spatial index**: A GIST index on bounding boxes makes spatial joins fast on large tables.
+- Tested with PostgreSQL 16 and PostGIS 3.4.
+
+::: notes
+The function count is rough (PostGIS documents several hundred functions). The examples run in the container with PostGIS 3.4.2.
+:::
+
+
+## Geometry in the schema: errors are rejected
+
+| Input | Message from PostGIS |
+|---|---|
+| Polygon with SRID 4326 in column geometry(Polygon, 25832) | Geometry SRID (4326) does not match column SRID (25832) |
+| Point in column geometry(Polygon, 25832) | Geometry type (Point) does not match column type (Polygon) |
+| ST_Intersects with polygon (25832) and point (4326) | Operation on mixed SRID geometries (Polygon, 25832) != (Point, 4326) |
+
+Type and SRID belong in the schema: the database checks them on every insert.
+
+::: notes
+Messages run in the container. Type and SRID in the schema protect against wrong geometries.
+:::
+
+
+## Load data: GeoPandas or ogr2ogr
+
+```sql
+# Python (in Übung 3 genutzt)
+s.rename_geometry("geom").to_postgis(
+    "tmp_schlag", engine, if_exists="replace")
+-- SQL: Geometrie in bestehende Tabelle übernehmen
+ALTER TABLE schlag
+  ADD COLUMN geom geometry(Polygon, 25832);
+UPDATE schlag SET geom = t.geom
+FROM tmp_schlag t
+WHERE t.schlag_id = schlag.schlag_id;
+```
+
+- **to_postgis**: writes a GeoDataFrame into a table
+- **UPDATE ... FROM**: takes over the geometry via the key
+- **Afterwards**: Create a GIST index
+
+::: notes
+Procedure from exercise 3. Alternatively, the command-line tool ogr2ogr from GDAL loads files directly into PostGIS (not run in the course).
+:::
+
+
+## Soil shares in SQL
+
+- Release
+
+```sql
+SELECT s.bezeichnung, b.bodenart,
+  ROUND((SUM(ST_Area(
+    ST_Intersection(s.geom, b.geom))) / 10000)
+    ::numeric, 2) AS ha
+FROM schlag s
+JOIN boden b ON ST_Intersects(s.geom, b.geom)
+GROUP BY s.schlag_id, s.bezeichnung, b.bodenart
+HAVING SUM(ST_Area(
+  ST_Intersection(s.geom, b.geom))) > 1
+ORDER BY s.schlag_id, ha DESC;
+```
+
+| name | soil type | ha |
+|---|---|---|
+| Field 2 | Sand | 6,75 |
+| Field 2 | loamy sand | 6,75 |
+| Field 3 | loamy sand | 13,50 |
+
+Comparison: the same numbers as overlay in GeoPandas (6.75 and 6.75 for field 2).
+
+::: notes
+Result for fields 2 and 3 (excerpt of the full output). HAVING > 1 removes pure touches with area 0.
+:::
+
+
+## Margin strip in SQL
+
+- Release
+
+```sql
+WITH streifen AS (
+  SELECT ST_Buffer(ST_Union(geom), 20) AS geom
+  FROM gewaesser
+)
+SELECT s.bezeichnung,
+  ROUND((ST_Area(ST_Intersection(s.geom, st.geom))
+    / 10000)::numeric, 2) AS ha_im_streifen
+FROM schlag s
+JOIN streifen st ON ST_Intersects(s.geom, st.geom)
+ORDER BY s.schlag_id;
+```
+
+| name | ha in the strip |
+|---|---|
+| Field 1 | 1,23 |
+| Field 2 | 0,38 |
+| Field 6 | 0,01 |
+| Field 7 | 1,29 |
+| Field 8 | 1,23 |
+
+Pattern: WITH (common table expression) makes the query readable: first form the strip, then intersect.
+
+::: notes
+Expected: field 1 1.23 ha, field 2 0.38 ha, field 6 0.01 ha, field 7 1.29 ha, field 8 1.23 ha (from exercise 3, run in the container).
+:::
+
+
+## Nearest neighbour: distance to the stream with KNN
+
+- Release
+
+```sql
+SELECT s.bezeichnung, g.name,
+  ROUND(ST_Distance(s.geom, g.geom)::numeric)
+    AS abstand_m
+FROM schlag s
+CROSS JOIN LATERAL (
+  SELECT name, geom FROM gewaesser
+  ORDER BY geom <-> s.geom LIMIT 1
+) g
+ORDER BY abstand_m, s.schlag_id;
+```
+
+| name | abstand_m |
+|---|---|
+| Field 1 | 0 |
+| Field 2 | 0 |
+| Field 6 | 13 |
+| Field 3 | 137 |
+| Field 9 | 687 |
+
+Advantage: ORDER BY ... <-> ... LIMIT 1 finds the nearest object without computing all pairs.
+
+::: notes
+Excerpt: fields 1, 2, 7, 8 with 0 m, field 6 with 13 m, field 3 with 137 m. The operator <-> sorts by distance and uses the GIST index.
+:::
+
+
+## GIST index: check the bounding boxes first
+
+- **Two-stage**: Filter with bounding box, then exact check
+- **Tree structure**: few comparisons instead of all pairs
+- **Price**: Storage and building of the index
+
+::: notes
+The GIST index stores the bounding box of each object in a tree. A spatial query first checks roughly with the rectangles (cheap) and only for the candidates exactly with the geometry (expensive). Hits outside the rectangle are dropped immediately.
+:::
+
+
+## Spatial index: 500,000 points in one field
+
+|  | Execution time (ms) |
+|---|---|
+| with index | 23.3 |
+| without index | 1026.7 |
+
+- **25.892**: Points in field 1 (of 500,000)
+- **Factor 44**: faster with GIST index
+- **33 MB + 20 MB**: Table plus index
+
+Without an index every pair is checked, with an index only the candidates in the bounding box.
+
+::: notes
+Test in the container (PostGIS 3.4): 500,000 random points, counting the points in field 1 with ST_Within. Without index 1,027 ms (parallel sequential scan with nested loop), with GIST index 23.3 ms (bitmap index scan). Factor about 44. Result 25,892 points. Table 33 MB, index 20 MB. The times depend on the hardware (earlier measurement: 710 ms versus 23 ms).
+:::
+
+
+## EXPLAIN: Seq Scan or Bitmap Index Scan
+
+```text
+-- ohne Index
+Nested Loop (actual rows=8631 loops=3)
+  Rows Removed by Join Filter: 158036
+  -> Parallel Seq Scan on ertragspunkt_test p
+-- mit GIST-Index
+Nested Loop (actual rows=25892 loops=1)
+  -> Bitmap Heap Scan on ertragspunkt_test p
+     -> Bitmap Index Scan on ertragspunkt_test_geom_idx
+          Index Cond: (geom @ s.geom)
+```
+
+- **Rows Removed**: many discarded rows: the index is missing
+- **Bitmap Index Scan**: Candidates via the index
+- **@**: Operator of the bounding boxes
+
+::: notes
+Excerpts from EXPLAIN (ANALYZE) in the container. Without an index 158,036 rows per process are discarded by the join filter. With an index PostgreSQL reads only the candidates.
+:::
+
+
+## GeoPandas or PostGIS?
+
+| Criterion | GeoPandas | PostGIS |
+|---|---|---|
+| Amount of data | up to a few hundred thousand objects in memory | millions of objects, data stay on disk |
+| Way of working | interactive, notebook, visualisation | queries, several users, continuous operation |
+| Spatial index | STRtree, automatic with sjoin | GIST index, created manually |
+| Strength | Analysis, maps, machine learning | Consistency, joins, multi-user operation |
+
+- Exercise 3 uses both tools for the same questions.
+
+::: notes
+The two complement each other: preprocessing in the database, analysis and visualisation in Python.
+:::
+
+
+# 4  Raster and official data
+
+::: notes
+Part 4: zonal statistics, slope, sources.
+:::
+
+
+## Zonal statistics: elevation per field from a raster
+
+- Release
+
+```python
+from rasterstats import zonal_stats
+st = zonal_stats("hof_hasetal.gpkg", "dgm10.tif",
+                 layer="schlaege",
+                 stats=["mean", "min", "max"])
+print(st[0])
+```
+
+| Field | Mean m | Min m | Max m |
+|---|---|---|---|
+| 1 | 53,8 | 52,1 | 55,5 |
+| 4 | 61,1 | 59,3 | 63,0 |
+| 7 | 65,8 | 60,3 | 71,5 |
+| 8 | 67,1 | 63,4 | 71,6 |
+| 12 | 68,0 | 66,2 | 71,1 |
+
+Principle: the vector (field) selects the cells, the raster supplies the values. This yields one attribute column per field.
+
+::: notes
+Synthetic elevation model with 10 m cells (plain with a hill). Zonal statistics summarises the raster cells under each field and returns one value per polygon.
+:::
+
+
+## The elevation model under the fields
+
+- **Field 1**: lowest field, mean 53.8 m
+- **Field 12**: highest field, mean 68.0 m
+- **Synthetic**: for illustration only
+
+::: notes
+Synthetic elevation model (10 m cells) with the fields. The hill lies in the north-east, where the elevation is greatest. Fields 7, 8, 11 and 12 lie at the hill, field 1 at the lowest point. Real elevation models are supplied by the state survey offices.
+:::
+
+
+## Slope per field
+
+|  | maximum slope (%) |
+|---|---|
+| S1 | 0.7 |
+| S2 | 1 |
+| S3 | 1.4 |
+| S4 | 1.2 |
+| S5 | 0.8 |
+| S6 | 2.2 |
+| S7 | 2.8 |
+| S8 | 2.3 |
+| S9 | 0.8 |
+| S10 | 2 |
+| S11 | 2.5 |
+| S12 | 1.5 |
+
+```text
+gy, gx = np.gradient(dem, 10)
+slope = np.hypot(gx, gy) * 100
+```
+
+- **Note**: Only slightly sloping here (maximum 2.8 %). Real slopes are steeper.
+- Maximum slope per field, computed from the elevation model.
+
+::: notes
+Slope in percent from the synthetic elevation model: numpy.gradient over the 10 m cells, then zonal statistics per field. Fields 7 (2.8 %) and 11 (2.5 %) are steepest. Real analyses use the state DEM and take resolution and smoothing into account.
+:::
+
+
+## Official geodata: typical sources
+
+| Data type | Content | Typical provider |
+|---|---|---|
+| Cadastre (ALKIS) | Parcels, ownership | State survey |
+| Elevation model (DEM) | Terrain heights as raster | State survey |
+| Aerial images (DOP) | Orthophotos | State survey |
+| Soil maps | Soil types, soil quality ratings | Geological surveys, state offices |
+| Protected areas, waters | Delineations, water network | Environmental authorities |
+
+For each data set check: format, coordinate system, licence, timeliness (L 1).
+
+::: notes
+Examples without claim to completeness. Availability, format and licence differ by federal state and must be checked before use.
+:::
+
+
+## Typical mistakes and countermeasures
+
+| Mistake | Consequence | Countermeasure |
+|---|---|---|
+| Different SRIDs | PostGIS: Operation on mixed SRID geometries | ST_Transform or to_crs beforehand |
+| Touch counts as intersection | Area share 0 in the output | HAVING SUM(area) > 1 |
+| No GIST index | 1,027 ms instead of 23 ms (factor 44) | CREATE INDEX ... USING GIST |
+| Buffer in degrees | 20 degrees instead of 20 metres | choose a metric system |
+| Invalid geometry | Overlay fails or returns area 0 | Check is_valid, make_valid |
+
+::: notes
+The messages and times come from the examples of this lecture.
+:::
+
+
+## Mini task: find fields on loamy sand
+
+- **Task 1**: Formulate the question as a predicate: within, intersects or area share?
+- **Task 2**: Write the query in GeoPandas or SQL.
+- **Task 3**: How do you check that fields 2, 6, 10 do not belong?
+
+Note: the check via the area share is more robust than within when boundaries have rounding errors.
+
+::: notes
+Groups of two, 6 minutes. Solution: fields 3, 7 and 11 lie with 13.5 ha 100 percent in loamy sand (checked with overlay and with PostGIS). Variant with within: s[s.within(boden[boden.bodenart == 'lehmiger Sand'].geometry.iloc[0])]. Fields 2, 6, 10 are only 50 percent contained, within returns False. Check via the area share (6.75 ha).
+:::
+
+
+## Key sentences
+
+First bring everything into a common metric coordinate system, then overlay.
+
+Without a spatial index joins become unusably slow with large data volumes.
+
+Check and repair invalid geometries beforehand, exclude touches deliberately.
+
+::: notes
+Three sentences to take away.
+:::
+
+
+## Review questions and outlook
+
+- Food for thought
+
+**Next lecture**
+
+- L 5: Machine data and standards
+- ISOBUS, ISO-XML, GNSS
+- Exercise 3: PostGIS queries, overlay, spatial index
+
+**1. Why does ST_Intersection return a line instead of an area for fields that share only a boundary?**
+
+- 2. What unit does ST_Area have for a geometry in EPSG:25832?
+- 3. How do you determine the share of a field in a 20 m water-body margin strip?
+
+::: notes
+Transition: where do the positions come from? Machines supply them as time series with GNSS.
+:::
+
+
+## Literature and sources
+
+**Books**
+
+- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
+- Dorman, M.; Graser, A.; Nowosad, J.; Lovelace, R.: Geocomputation with Python (online).
+- Obe, R.; Hsu, L.: PostGIS in Action. Manning.
+
+**Documentation**
+
+- PostGIS manual: function reference ST_*, indexes.
+- GeoPandas: set operations, spatial joins.
+- rasterstats and rasterio: zonal statistics.
