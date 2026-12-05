@@ -1,6 +1,9 @@
 ---
 title: "Exercise 1: Data model, PostgreSQL, SQL"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Design a farm data model, implement it in PostgreSQL and analyse it with SQL.

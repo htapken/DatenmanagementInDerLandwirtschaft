@@ -1,6 +1,9 @@
 ---
 title: "Skript"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 1. [Vorlesung 1: Einführung](vl01.qmd)

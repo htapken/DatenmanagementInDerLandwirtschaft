@@ -1,6 +1,9 @@
 ---
 title: "Exercise 9: REST API, OGC, metadata"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Provide field data through a versioned, secured interface, offer an endpoint similar to OGC API Features and deliver metadata.

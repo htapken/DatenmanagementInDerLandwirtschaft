@@ -1,6 +1,9 @@
 ---
 title: "Übung 4: ISO-XML, Maschinendaten"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 **Lernziel:** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen.

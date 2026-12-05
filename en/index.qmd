@@ -1,15 +1,170 @@
 ---
 title: "Data Management in Agriculture"
 lang: en
-toc: false
+pagetitle: "Data Management in Agriculture"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Module in the 4th semester of **Agricultural Systems Technology**, Osnabrück University of Applied Sciences (5 ECTS, 150 h). From farm, geo, machine, sensor, weather and satellite data through data quality and integration to analytics, architectures and law. The running example is the **fictitious Hof Hasetal** (12 fields of 13.5 ha); all data are synthetic. Python and Java skills are assumed.
-
-Prof. Dr. Heiko Tapken
-
-- [Schedule](plan.qmd): 14 weeks, lecture + exercise session
-- [Lecture notes](skript/index.qmd): 14 lectures
-- [Slides](folien/index.qmd): web and PowerPoint
-- [Exercises](uebungen/index.qmd): 10 sheets for groups of two
-- [AI tutor](tutor.qmd): ask questions, understand the exercises
+```{=html}
+<style>#title-block-header{display:none}</style>
+<header class="hero"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../de/index.html" style="margin-left:auto">🇩🇪 Deutsch</a></div>
+<p class="eyebrow">Agricultural Systems Technology · 4th semester · 5 ECTS</p>
+<h1>Data Management in Agriculture</h1>
+<p class="lead">Slides, lecture notes and exercises from farm, geo, machine and sensor data through weather and satellites to data quality, analytics, architectures and law – with the running example “Hof Hasetal”. Prof. Dr. Heiko Tapken, Osnabrück University of Applied Sciences.</p>
+<div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Examples: Hof Hasetal (synthetic data)</span><span>📄 Slides · notes · PPTX</span><span>👥 Exercises in groups of two</span><span>🤖 AI tutor</span></div>
+<p><a class="btn hero-btn" href="plan.html">📅 View schedule</a> <a class="btn hero-btn alt" href="tutor.html">🤖 Ask the AI tutor</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="grid">
+<article class="card">
+<div class="ch"><div class="ico">🌾</div><div><div class="kap">Lecture 1 · Week 1</div><h2>Einführung</h2></div></div>
+<p>Classify data sources, Describe the data life cycle, Understand actors and interests</p>
+<div class="tags"><span>44 slides</span><span>Form groups, set up environment</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl01.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl01.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl01.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🗄️</div><div><div class="kap">Lecture 2 · Week 2</div><h2>Data modelling and databases</h2></div></div>
+<p>Represent a situation as an ER model, Turn a model into tables and normalise it, Query data with SQL, Choose a suitable database system</p>
+<div class="tags"><span>36 slides</span><span>Exercise 1: Data model, PostgreSQL, SQL</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl02.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-01.html">Sheet 1</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🗺️</div><div><div class="kap">Lecture 3 · Week 3</div><h2>Geodaten I, Grundlagen</h2></div></div>
+<p>Distinguish and transform coordinate systems, Compute areas and distances correctly, Classify vector and raster data, Evaluate file formats</p>
+<div class="tags"><span>35 slides</span><span>Exercise 2: Geodata, CRS, areas</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl03.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl03.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl03.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-02.html">Sheet 2</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🧭</div><div><div class="kap">Lecture 4 · Week 4</div><h2>Geodaten II, Verarbeitung</h2></div></div>
+<p>Check spatial relationships, Process geometries, Use PostGIS, Combine raster and vector</p>
+<div class="tags"><span>38 slides</span><span>Exercise 3: PostGIS, overlay, spatial index</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl04.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl04.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl04.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-03.html">Sheet 3</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🚜</div><div><div class="kap">Lecture 5 · Week 5</div><h2>Machine data and standards</h2></div></div>
+<p>Explain data capture on the machine, Classify positional accuracy, Read and evaluate ISO-XML, Evaluate exchange routes</p>
+<div class="tags"><span>29 slides</span><span>Exercise 4: ISO-XML, machine data</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl05.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl05.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl05.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-04.html">Sheet 4</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">📡</div><div><div class="kap">Lecture 6 · Week 6</div><h2>Sensor data and IoT</h2></div></div>
+<p>Sketch an IoT architecture, Choose a radio technology, Apply MQTT, Store and check a data stream robustly</p>
+<div class="tags"><span>27 slides</span><span>Exercise 5: MQTT, time series</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl06.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl06.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl06.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-05.html">Sheet 5</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🌦️</div><div><div class="kap">Lecture 7 · Week 7</div><h2>Weather and climate data</h2></div></div>
+<p>Classify weather data sources, Retrieve and prepare data, Compute agrometeorological indicators, Transfer data spatially to the field</p>
+<div class="tags"><span>24 slides</span><span>Exercise 6: Weather, growing degree days, water balance</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl07.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl07.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl07.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-06.html">Sheet 6</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🛰️</div><div><div class="kap">Lecture 8 · Week 8</div><h2>Satellite data I</h2></div></div>
+<p>Classify missions, Compute vegetation indices, Find scenes via STAC, Account for clouds</p>
+<div class="tags"><span>26 slides</span><span>Exercise 7: Sentinel-2, NDVI time series</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl08.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl08.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl08.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🚁</div><div><div class="kap">Lecture 9 · Week 9</div><h2>Satellitendaten II, Drohnen und Foundation Models</h2></div></div>
+<p>Build time series from scenes, Read phenology, Derive management zones, Classify drones, satellites and foundation models</p>
+<div class="tags"><span>32 slides</span><span>Exercise 7: Sentinel-2, NDVI time series</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl09.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl09.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl09.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Sheet 7</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🧹</div><div><div class="kap">Lecture 10 · Week 10</div><h2>Datenqualität und Vorverarbeitung</h2></div></div>
+<p>Check quality dimensions, Recognise typical errors, Implement cleaning as a process, Harmonise heterogeneous data</p>
+<div class="tags"><span>22 slides</span><span>Exercise 8: Cleaning yield data</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl10.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl10.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl10.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-08.html">Sheet 8</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🔌</div><div><div class="kap">Lecture 11 · Week 11</div><h2>Integration and interoperability</h2></div></div>
+<p>Apply the FAIR principles, Describe metadata, Design and use interfaces, Harmonise data via vocabularies</p>
+<div class="tags"><span>28 slides</span><span>Exercise 9: REST API, OGC, metadata</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl11.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl11.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl11.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-09.html">Sheet 9</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🤖</div><div><div class="kap">Lecture 12 · Week 12</div><h2>Analyse, maschinelles Lernen und LLMs</h2></div></div>
+<p>Form features from raw data, Train and evaluate a model, Choose validation correctly, Name limits and classify LLMs</p>
+<div class="tags"><span>28 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl12.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl12.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl12.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🏗️</div><div><div class="kap">Lecture 13 · Week 13</div><h2>Datenarchitekturen und digitale Zwillinge</h2></div></div>
+<p>Name building blocks of an architecture, Weigh edge, cloud and hybrid approaches, Design and run a multi-stage pipeline, Ensure reproducibility, classify twins</p>
+<div class="tags"><span>29 slides</span><span>Exercise 10: Mini project: pipeline with model</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl13.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl13.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl13.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Sheet 10</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">⚖️</div><div><div class="kap">Lecture 14 · Week 14</div><h2>Recht, Datensouveränität, Ethik und Zusammenfassung</h2></div></div>
+<p>Name legal sources for agricultural data, Classify rights and duties for machine data, Recognise personal reference, Data sovereignty, ethics and the big picture</p>
+<div class="tags"><span>30 slides</span><span>Exam preparation</span></div>
+<div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl14.html">▶ Open</a></div>
+<div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl14.html">Read</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl14.pptx">⬇ PPTX</a></div>
+<div class="lbl">Exercise</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
+</article>
+</section>
+<section class="uebs"><h3>Exercise sheets</h3><p class="uhint">Release in week <em>x</em>, due in week <em>x</em>+1, groups of two students. Data and environment: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">General notes</a>.</p>
+<table><thead><tr><th>Sheet</th><th>Topic</th><th>Release → due</th><th></th></tr></thead><tbody>
+<tr><td><strong>Sheet 1</strong></td><td>Data model, PostgreSQL, SQL</td><td>Week 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 2</strong></td><td>Geodata, CRS, areas</td><td>Week 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 3</strong></td><td>PostGIS, overlay, spatial index</td><td>Week 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 4</strong></td><td>ISO-XML, machine data</td><td>Week 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 5</strong></td><td>MQTT, time series</td><td>Week 6 → 7</td><td><a class="btn" href="uebungen/uebung-05.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 6</strong></td><td>Weather, growing degree days, water balance</td><td>Week 7 → 8</td><td><a class="btn" href="uebungen/uebung-06.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 7</strong></td><td>Sentinel-2, NDVI time series</td><td>Week 9 → 10</td><td><a class="btn" href="uebungen/uebung-07.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 8</strong></td><td>Cleaning yield data</td><td>Week 10 → 11</td><td><a class="btn" href="uebungen/uebung-08.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 9</strong></td><td>REST API, OGC, metadata</td><td>Week 11 → 12</td><td><a class="btn" href="uebungen/uebung-09.html">Tasks</a></td></tr>
+<tr><td><strong>Sheet 10</strong></td><td>Mini project: pipeline with model</td><td>Week 13 → 14</td><td><a class="btn" href="uebungen/uebung-10.html">Tasks</a></td></tr>
+</tbody></table></section>
+<section class="howto"><h3>How to use the slides</h3><div class="how"><div><strong>Navigate</strong><p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>F</kbd> fullscreen · <kbd>O</kbd> overview · <kbd>S</kbd> speaker notes</p></div>
+<div><strong>📄 Lecture notes</strong><p>All slides as one long page – for reading, searching (<kbd>Ctrl</kbd>+<kbd>F</kbd>) and printing.</p></div>
+<div><strong>🤖 AI tutor</strong><p>Questions about the course and exercises – Socratic, no ready-made solutions. Your own Anthropic API key is required.</p></div></div></section>
+<section class="feedback"><div><h3>✏️ Found an error? An idea?</h3><p>Feedback on slides and exercises goes in as an issue in the GitHub repository. You need a free GitHub account – please do not enter personal data.</p></div><a class="btn pri" href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/issues/new/choose">✏️ Give feedback</a></section>
+</main>
+```

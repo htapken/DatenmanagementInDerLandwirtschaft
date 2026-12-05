@@ -1,6 +1,9 @@
 ---
 title: "Exercise 2: Geodata, CRS, areas"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Handle coordinate systems confidently and compute areas correctly.

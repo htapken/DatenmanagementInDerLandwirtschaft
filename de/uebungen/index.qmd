@@ -1,6 +1,9 @@
 ---
 title: "Übungen"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 [Allgemeine Hinweise](hinweise.qmd) · Daten: [`daten/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten) · Umgebung: [`umgebung/`](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung) (Docker Compose)

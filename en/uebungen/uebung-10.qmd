@@ -1,6 +1,9 @@
 ---
 title: "Exercise 10: Mini project: pipeline with model"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Build a reproducible, idempotent pipeline that combines weather, satellite and field data into features, validates a yield model and delivers a forecast with a report.

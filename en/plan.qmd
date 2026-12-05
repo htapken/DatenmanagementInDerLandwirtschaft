@@ -1,6 +1,9 @@
 ---
 title: "Schedule"
 lang: en
+format:
+  html:
+    include-before-body: ../assets/topbar-en-d1.html
 ---
 
 The teaching period has **14 weeks**. Every week there are **90 minutes of lecture** and a separate **90-minute exercise session**. Exercises run week by week (released in week x, due in week x+1, discussed in the exercise session of the following week) and are handed in by **groups of two**.

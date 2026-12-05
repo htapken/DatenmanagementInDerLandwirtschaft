@@ -1,9 +1,11 @@
 ---
-title: "Datenmanagement in der Landwirtschaft · Data Management in Agriculture"
-toc: false
+title: "Datenmanagement in der Landwirtschaft"
+format:
+  html:
+    toc: false
+    title-block-style: none
+    include-in-header:
+      text: '<meta http-equiv="refresh" content="0; url=de/index.html">'
 ---
 
-**Hochschule Osnabrück · Prof. Dr. Heiko Tapken**
-
-- 🇩🇪 [Deutsch](de/index.qmd)
-- 🇬🇧 [English](en/index.qmd)
+[Deutsch](de/index.qmd) · [English](en/index.qmd)

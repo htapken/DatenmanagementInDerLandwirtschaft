@@ -1,6 +1,9 @@
 ---
 title: "General notes"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 Agricultural Systems Technology, 4th semester, Osnabrück University of Applied Sciences

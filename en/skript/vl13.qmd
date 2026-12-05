@@ -1,6 +1,9 @@
 ---
 title: "Lecture 13: Datenarchitekturen und digitale Zwillinge"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 ::: {.callout-tip appearance="minimal"}

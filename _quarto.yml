@@ -14,33 +14,16 @@ website:
   site-url: https://htapken.github.io/DatenmanagementInDerLandwirtschaft
   repo-url: https://github.com/htapken/DatenmanagementInDerLandwirtschaft
   page-footer:
-    left: "© Prof. Dr. Heiko Tapken, Hochschule Osnabrück · CC BY-SA 4.0 · alle Daten synthetisch / all data synthetic"
-  navbar:
-    background: primary
-    left:
-      - text: "Deutsch"
-        menu:
-          - { text: "Start", href: de/index.qmd }
-          - { text: "Ablaufplan", href: de/plan.qmd }
-          - { text: "Skript", href: de/skript/index.qmd }
-          - { text: "Folien", href: de/folien/index.qmd }
-          - { text: "Übungen", href: de/uebungen/index.qmd }
-          - { text: "AI-Tutor", href: de/tutor.qmd }
-      - text: "English"
-        menu:
-          - { text: "Home", href: en/index.qmd }
-          - { text: "Schedule", href: en/plan.qmd }
-          - { text: "Lecture notes", href: en/skript/index.qmd }
-          - { text: "Slides", href: en/folien/index.qmd }
-          - { text: "Exercises", href: en/uebungen/index.qmd }
-          - { text: "AI tutor", href: en/tutor.qmd }
-  search:
-    location: navbar
-    type: overlay
+    center: |
+      © 2026 Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI · CC BY 4.0 · alle Daten synthetisch / all data synthetic
+
+      [Problem melden / Report a problem](https://github.com/htapken/DatenmanagementInDerLandwirtschaft/issues/new)
+  search: false
 
 format:
   html:
-    theme: [cosmo, assets/theme.scss]
+    theme: default
+    css: assets/site.css
     toc: true
     toc-depth: 2
     code-copy: true

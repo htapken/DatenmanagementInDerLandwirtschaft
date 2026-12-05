@@ -1,6 +1,9 @@
 ---
 title: "Exercise 7: Sentinel-2, NDVI time series"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Search scenes, compute NDVI per field, mask clouds and produce a smoothed time series with key figures.

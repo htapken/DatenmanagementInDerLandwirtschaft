@@ -1,15 +1,170 @@
 ---
 title: "Datenmanagement in der Landwirtschaft"
 lang: de
-toc: false
+pagetitle: "Datenmanagement in der Landwirtschaft"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Modul im 4. Semester **Agrarsystemtechnologien**, Hochschule Osnabrück (5 ECTS, 150 h). Von Betriebs-, Geo-, Maschinen-, Sensor-, Wetter- und Satellitendaten über Datenqualität und Integration bis zu Analyse, Architekturen und Recht. Leitbeispiel ist der **fiktive Hof Hasetal** (12 Schläge à 13,5 ha); alle Daten sind synthetisch. Vorausgesetzt werden Python- und Java-Kenntnisse.
-
-Prof. Dr. Heiko Tapken
-
-- [Ablaufplan](plan.qmd): 14 Wochen, Vorlesung + Übungstermin
-- [Skript](skript/index.qmd): 14 Vorlesungen
-- [Folien](folien/index.qmd): Web und PowerPoint
-- [Übungen](uebungen/index.qmd): 10 Aufgabenblätter für Zweiergruppen
-- [AI-Tutor](tutor.qmd): Fragen stellen, Übungen verstehen
+```{=html}
+<style>#title-block-header{display:none}</style>
+<header class="hero"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../en/index.html" style="margin-left:auto">🇬🇧 English</a></div>
+<p class="eyebrow">Agrarsystemtechnologien · 4. Semester · 5 ECTS</p>
+<h1>Datenmanagement in der Landwirtschaft</h1>
+<p class="lead">Folien, Lernskripte und Übungen von Betriebs-, Geo-, Maschinen- und Sensordaten über Wetter und Satelliten bis zu Datenqualität, Analyse, Architekturen und Recht – mit durchgängigem Beispiel „Hof Hasetal“. Prof. Dr. Heiko Tapken, Hochschule Osnabrück.</p>
+<div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Beispiele: Hof Hasetal (synthetische Daten)</span><span>📄 Folien · Lernskript · PPTX</span><span>👥 Übungen in Zweiergruppen</span><span>🤖 AI-Tutor</span></div>
+<p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="grid">
+<article class="card">
+<div class="ch"><div class="ico">🌾</div><div><div class="kap">Vorlesung 1 · Woche 1</div><h2>Einführung</h2></div></div>
+<p>Datenquellen einordnen, Datenlebenszyklus beschreiben, Akteure und Interessen verstehen</p>
+<div class="tags"><span>44 Folien</span><span>Gruppenbildung, Umgebung einrichten</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl01.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl01.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl01.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🗄️</div><div><div class="kap">Vorlesung 2 · Woche 2</div><h2>Datenmodellierung und Datenbanken</h2></div></div>
+<p>Einen Sachverhalt als ER-Modell darstellen, Ein Modell in Tabellen überführen und normalisieren, Daten mit SQL abfragen, Das passende Datenbanksystem wählen</p>
+<div class="tags"><span>36 Folien</span><span>Übung 1: Datenmodell, PostgreSQL, SQL</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl02.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-01.html">Blatt 1</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🗺️</div><div><div class="kap">Vorlesung 3 · Woche 3</div><h2>Geodaten I, Grundlagen</h2></div></div>
+<p>Koordinatensysteme unterscheiden und transformieren, Flächen und Abstände korrekt berechnen, Vektor- und Rasterdaten einordnen, Dateiformate bewerten</p>
+<div class="tags"><span>35 Folien</span><span>Übung 2: Geodaten, CRS, Flächen</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl03.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl03.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl03.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-02.html">Blatt 2</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🧭</div><div><div class="kap">Vorlesung 4 · Woche 4</div><h2>Geodaten II, Verarbeitung</h2></div></div>
+<p>Räumliche Beziehungen prüfen, Geometrien verarbeiten, PostGIS einsetzen, Raster und Vektor verbinden</p>
+<div class="tags"><span>38 Folien</span><span>Übung 3: PostGIS, Verschneidung, Raumindex</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl04.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl04.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl04.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-03.html">Blatt 3</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🚜</div><div><div class="kap">Vorlesung 5 · Woche 5</div><h2>Maschinendaten und Standards</h2></div></div>
+<p>Datenerfassung an der Maschine erklären, Positionsgenauigkeit einordnen, ISO-XML lesen und auswerten, Austauschwege bewerten</p>
+<div class="tags"><span>29 Folien</span><span>Übung 4: ISO-XML, Maschinendaten</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl05.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl05.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl05.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-04.html">Blatt 4</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">📡</div><div><div class="kap">Vorlesung 6 · Woche 6</div><h2>Sensordaten und IoT</h2></div></div>
+<p>IoT-Architektur skizzieren, Funktechnik auswählen, MQTT anwenden, Datenstrom robust speichern und prüfen</p>
+<div class="tags"><span>27 Folien</span><span>Übung 5: MQTT, Zeitreihen</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl06.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl06.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl06.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-05.html">Blatt 5</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🌦️</div><div><div class="kap">Vorlesung 7 · Woche 7</div><h2>Wetter- und Klimadaten</h2></div></div>
+<p>Wetterdatenquellen einordnen, Daten abrufen und aufbereiten, Agrarmeteorologische Kenngrößen berechnen, Daten räumlich auf den Schlag übertragen</p>
+<div class="tags"><span>24 Folien</span><span>Übung 6: Wetter, Temperatursumme, Wasserbilanz</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl07.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl07.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl07.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-06.html">Blatt 6</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🛰️</div><div><div class="kap">Vorlesung 8 · Woche 8</div><h2>Satellitendaten I</h2></div></div>
+<p>Missionen einordnen, Vegetationsindizes berechnen, Szenen über STAC finden, Wolken berücksichtigen</p>
+<div class="tags"><span>26 Folien</span><span>Übung 7: Sentinel-2, NDVI-Zeitreihe</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl08.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl08.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl08.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Blatt 7</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🚁</div><div><div class="kap">Vorlesung 9 · Woche 9</div><h2>Satellitendaten II, Drohnen und Foundation Models</h2></div></div>
+<p>Zeitreihen aus Szenen bilden, Phänologie ablesen, Bewirtschaftungszonen ableiten, Drohnen, Satelliten und Foundation Models einordnen</p>
+<div class="tags"><span>32 Folien</span><span>Übung 7: Sentinel-2, NDVI-Zeitreihe</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl09.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl09.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl09.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Blatt 7</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🧹</div><div><div class="kap">Vorlesung 10 · Woche 10</div><h2>Datenqualität und Vorverarbeitung</h2></div></div>
+<p>Qualitätsdimensionen prüfen, Typische Fehler erkennen, Bereinigung als Prozess umsetzen, Heterogene Daten harmonisieren</p>
+<div class="tags"><span>22 Folien</span><span>Übung 8: Ertragsdaten bereinigen</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl10.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl10.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl10.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-08.html">Blatt 8</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🔌</div><div><div class="kap">Vorlesung 11 · Woche 11</div><h2>Integration und Interoperabilität</h2></div></div>
+<p>FAIR-Prinzipien anwenden, Metadaten beschreiben, Schnittstellen entwerfen und nutzen, Daten über Vokabulare harmonisieren</p>
+<div class="tags"><span>28 Folien</span><span>Übung 9: REST-API, OGC, Metadaten</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl11.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl11.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl11.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-09.html">Blatt 9</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🤖</div><div><div class="kap">Vorlesung 12 · Woche 12</div><h2>Analyse, maschinelles Lernen und LLMs</h2></div></div>
+<p>Merkmale aus Rohdaten bilden, Ein Modell trainieren und bewerten, Validierung richtig wählen, Grenzen benennen und LLMs einordnen</p>
+<div class="tags"><span>28 Folien</span><span>Übung 10: Mini-Projekt: Pipeline mit Modell</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl12.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl12.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl12.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Blatt 10</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">🏗️</div><div><div class="kap">Vorlesung 13 · Woche 13</div><h2>Datenarchitekturen und digitale Zwillinge</h2></div></div>
+<p>Bausteine einer Architektur benennen, Edge, Cloud und hybride Ansätze abwägen, Eine mehrstufige Pipeline entwerfen und ausführen, Reproduzierbarkeit sichern, Zwillinge einordnen</p>
+<div class="tags"><span>29 Folien</span><span>Übung 10: Mini-Projekt: Pipeline mit Modell</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl13.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl13.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl13.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Blatt 10</a></div></div>
+</article>
+<article class="card">
+<div class="ch"><div class="ico">⚖️</div><div><div class="kap">Vorlesung 14 · Woche 14</div><h2>Recht, Datensouveränität, Ethik und Zusammenfassung</h2></div></div>
+<p>Rechtsquellen für Agrardaten benennen, Rechte und Pflichten bei Maschinendaten einordnen, Personenbezug erkennen, Datensouveränität, Ethik und Gesamtbild</p>
+<div class="tags"><span>30 Folien</span><span>Prüfungsvorbereitung</span></div>
+<div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl14.html">▶ Öffnen</a></div>
+<div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl14.html">Lesen</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/vl14.pptx">⬇ PPTX</a></div>
+<div class="lbl">Übung</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
+</article>
+</section>
+<section class="uebs"><h3>Übungsblätter</h3><p class="uhint">Ausgabe in Woche <em>x</em>, Abgabe in Woche <em>x</em>+1, Gruppen mit zwei Studierenden. Datenbasis und Umgebung: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">Allgemeine Hinweise</a>.</p>
+<table><thead><tr><th>Blatt</th><th>Thema</th><th>Ausgabe → Abgabe</th><th></th></tr></thead><tbody>
+<tr><td><strong>Blatt 1</strong></td><td>Datenmodell, PostgreSQL, SQL</td><td>Woche 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 2</strong></td><td>Geodaten, CRS, Flächen</td><td>Woche 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 3</strong></td><td>PostGIS, Verschneidung, Raumindex</td><td>Woche 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 4</strong></td><td>ISO-XML, Maschinendaten</td><td>Woche 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 5</strong></td><td>MQTT, Zeitreihen</td><td>Woche 6 → 7</td><td><a class="btn" href="uebungen/uebung-05.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 6</strong></td><td>Wetter, Temperatursumme, Wasserbilanz</td><td>Woche 7 → 8</td><td><a class="btn" href="uebungen/uebung-06.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 7</strong></td><td>Sentinel-2, NDVI-Zeitreihe</td><td>Woche 9 → 10</td><td><a class="btn" href="uebungen/uebung-07.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 8</strong></td><td>Ertragsdaten bereinigen</td><td>Woche 10 → 11</td><td><a class="btn" href="uebungen/uebung-08.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 9</strong></td><td>REST-API, OGC, Metadaten</td><td>Woche 11 → 12</td><td><a class="btn" href="uebungen/uebung-09.html">Aufgaben</a></td></tr>
+<tr><td><strong>Blatt 10</strong></td><td>Mini-Projekt: Pipeline mit Modell</td><td>Woche 13 → 14</td><td><a class="btn" href="uebungen/uebung-10.html">Aufgaben</a></td></tr>
+</tbody></table></section>
+<section class="howto"><h3>So arbeiten Sie mit den Folien</h3><div class="how"><div><strong>Navigieren</strong><p><kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>S</kbd> Sprechernotizen</p></div>
+<div><strong>📄 Lernskript</strong><p>Alle Folien als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken.</p></div>
+<div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Eigener Anthropic-API-Schlüssel nötig.</p></div></div></section>
+<section class="feedback"><div><h3>✏️ Fehler gefunden? Eine Idee?</h3><p>Hinweise zu Folien und Übungen erscheinen als Issue im GitHub-Repository. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen.</p></div><a class="btn pri" href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/issues/new/choose">✏️ Hinweis geben</a></section>
+</main>
+```

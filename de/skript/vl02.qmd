@@ -1,6 +1,9 @@
 ---
 title: "Vorlesung 2: Datenmodellierung und Datenbanken"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 ::: {.callout-tip appearance="minimal"}

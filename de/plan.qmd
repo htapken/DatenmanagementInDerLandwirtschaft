@@ -1,6 +1,9 @@
 ---
 title: "Ablaufplan"
 lang: de
+format:
+  html:
+    include-before-body: ../assets/topbar-de-d1.html
 ---
 
 Die Vorlesungszeit umfasst **14 Wochen**. Jede Woche gibt es **90 Minuten Vorlesung** und einen davon getrennten **90-minütigen Übungstermin**. Die Übungen werden wochenweise bearbeitet (Ausgabe in Woche x, Abgabe in Woche x+1, Besprechung im Übungstermin der Folgewoche) und in **Zweiergruppen** abgegeben.

@@ -1,6 +1,9 @@
 ---
 title: "Vorlesung 12: Analyse, maschinelles Lernen und LLMs"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 ::: {.callout-tip appearance="minimal"}

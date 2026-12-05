@@ -1,6 +1,9 @@
 ---
 title: "Exercise 4: ISO-XML, machine data"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Read task data in ISO-XML format, georeference a machine log and check it for plausibility.

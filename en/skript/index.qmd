@@ -1,6 +1,9 @@
 ---
 title: "Lecture notes"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 1. [Lecture 1: Einführung](vl01.qmd)

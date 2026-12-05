@@ -1,7 +1,9 @@
 ---
 title: "Folien"
 lang: de
-format: html
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 Jeder Foliensatz liegt als Web-Präsentation (Reveal.js, Taste `S` = Sprechernotizen, `?` = Hilfe) und als PowerPoint-Datei im Hochschul-Template vor. Komplexe Diagramme und Karten der Original-PowerPoint-Sätze sind in dieser Fassung als Tabellen oder Text vereinfacht.

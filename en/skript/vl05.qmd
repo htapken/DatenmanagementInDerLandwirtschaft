@@ -1,6 +1,9 @@
 ---
 title: "Lecture 5: Machine data and standards"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 ::: {.callout-tip appearance="minimal"}

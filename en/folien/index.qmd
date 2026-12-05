@@ -1,7 +1,9 @@
 ---
 title: "Slides"
 lang: en
-format: html
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 Each slide deck is available as a web presentation (Reveal.js, key `S` = speaker notes, `?` = help) and as a PowerPoint file in the university template. Complex diagrams and cards of the original PowerPoint decks are simplified to tables or text in this version.

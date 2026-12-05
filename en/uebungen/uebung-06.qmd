@@ -1,6 +1,9 @@
 ---
 title: "Exercise 6: Weather, growing degree days, water balance"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Aggregate weather data and compute agrometeorological indicators from it.

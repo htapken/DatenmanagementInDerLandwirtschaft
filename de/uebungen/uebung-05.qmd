@@ -1,6 +1,9 @@
 ---
 title: "Übung 5: MQTT, Zeitreihen"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 **Lernziel:** Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen.

@@ -1,6 +1,9 @@
 ---
 title: "Vorlesung 13: Datenarchitekturen und digitale Zwillinge"
 lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
 ---
 
 ::: {.callout-tip appearance="minimal"}

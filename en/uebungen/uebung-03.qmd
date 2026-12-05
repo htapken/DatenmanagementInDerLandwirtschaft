@@ -1,6 +1,9 @@
 ---
 title: "Exercise 3: PostGIS, overlay, spatial index"
 lang: en
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
 ---
 
 **Learning goal:** Formulate spatial queries in PostGIS and measure the benefit of a spatial index. The prerequisite is the database from exercise 1.
