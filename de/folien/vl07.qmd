@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl07.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -168,26 +169,7 @@ Teil 2: Temperatursumme, Verdunstung, Wasserbilanz. Synthetische Reihe April bis
 
 ## Temperatursumme: Rechenregel und Verlauf
 
-|  | Temperatursumme (Gradtage) |
-|---|---|
-| 01.04. | 3 |
-| 08.04. | 34 |
-| 15.04. | 67 |
-| 22.04. | 108 |
-| 29.04. | 124 |
-| 06.05. | 157 |
-| 13.05. | 218 |
-| 20.05. | 268 |
-| 27.05. | 346 |
-| 03.06. | 419 |
-| 10.06. | 498 |
-| 17.06. | 599 |
-| 24.06. | 692 |
-| 01.07. | 783 |
-| 08.07. | 882 |
-| 15.07. | 975 |
-| 22.07. | 1063 |
-| 29.07. | 1174 |
+![](../../assets/charts/chart-de-053b916fb2.svg){fig-alt="Temperatursumme (Gradtage)"}
 
 **Rechenregel**
 
@@ -230,26 +212,7 @@ Vereinfachtes Verfahren nach Hargreaves mit Temperaturen und astronomischer Stra
 
 ## Klimatische Wasserbilanz (KWB)
 
-|  | Kumulierte Wasserbilanz (mm) |
-|---|---|
-| 01.04. | -2 |
-| 08.04. | -8 |
-| 15.04. | -17 |
-| 22.04. | -15 |
-| 29.04. | -22 |
-| 06.05. | -16 |
-| 13.05. | -36 |
-| 20.05. | -56 |
-| 27.05. | -64 |
-| 03.06. | -59 |
-| 10.06. | -69 |
-| 17.06. | -77 |
-| 24.06. | -100 |
-| 01.07. | -112 |
-| 08.07. | -137 |
-| 15.07. | -162 |
-| 22.07. | -182 |
-| 29.07. | -192 |
+![](../../assets/charts/chart-de-746235b9ec.svg){fig-alt="Kumulierte Wasserbilanz (mm)"}
 
 - **213 mm**: Niederschlag April bis Juli
 - **407 mm**: Referenzverdunstung ET0

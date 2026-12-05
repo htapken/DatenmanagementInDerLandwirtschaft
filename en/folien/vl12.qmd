@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl12.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -175,11 +176,7 @@ Run in the container. With grouping by field: RMSE 7.47 dt/ha, R² 0.34. The sam
 
 ## Same model, three validations
 
-|  | R² |
-|---|---|
-| random folds | 0.54 |
-| by year | 0.57 |
-| by field | 0.344 |
+![](../../assets/charts/chart-en-56b61bc18f.svg){fig-alt="R²"}
 
 - **0,54**: random: too optimistic
 - **0,57**: by year: new years, known fields
@@ -221,10 +218,7 @@ Smaller RMSE = better. A complex model only makes sense if it clearly beats the 
 
 ## Overfitting: training versus validation
 
-|  | Training | Validation |
-|---|---|---|
-| Leaves ≥ 1 | 0.937 | 0.334 |
-| Leaves ≥ 10 | 0.595 | 0.296 |
+![](../../assets/charts/chart-en-9d07048f40.svg){fig-alt="Training, Validation"}
 
 - **0,94 / 0,33**: Training / validation, leaves ≥ 1
 - **0,60 / 0,30**: Training / validation, leaves ≥ 10
@@ -237,10 +231,7 @@ Random forest with different leaf sizes: min_samples_leaf = 1 reaches R² 0.94 o
 
 ## Data leakage: feature only after harvest
 
-|  | R² (validation by field) |
-|---|---|
-| without leak | 0.344 |
-| with leak | 0.958 |
+![](../../assets/charts/chart-en-9564e84e15.svg){fig-alt="R² (validation by field)"}
 
 - **0,34**: honest quality
 - **0,96**: apparent quality through leak
@@ -254,12 +245,7 @@ If a feature is included that depends on yield and is available only after harve
 
 ## Which features does the model use?
 
-|  | Drop in R² |
-|---|---|
-| gdd | 0.063 |
-| kwb | 0.155 |
-| ndvi_max | 0.831 |
-| bodenpunkte | 0.16 |
+![](../../assets/charts/chart-en-83919f56d1.svg){fig-alt="Drop in R²"}
 
 - **ndvi_max**: dominates, correlates with soil and water
 - **kwb, bodenpunkte**: smaller contribution

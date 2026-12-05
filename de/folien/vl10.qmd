@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl10.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -154,13 +155,7 @@ Die Randdistanz wird mit der Schlaggeometrie berechnet (EPSG:25832, Meter). Für
 
 ## Wie viele Punkte entfernt jede Regel?
 
-|  | verbleibende Punkte |
-|---|---|
-| Roh | 3748 |
-| ohne Stillstand | 3686 |
-| ohne Rand | 3083 |
-| im Bereich | 3056 |
-| ohne Ausreißer | 3022 |
+![](../../assets/charts/chart-de-1d15236664.svg){fig-alt="verbleibende Punkte"}
 
 - **−62**: Stillstand entfernt (v < 1 km/h)
 - **−603**: Randbereich entfernt (< 15 m)
@@ -247,11 +242,7 @@ Teil 3: Lücken, Einheiten, Zeit, Raum, Begriffe.
 
 ## Fehlende Werte: drei Strategien, drei Mittelwerte
 
-|  | Mittelwert Bodenfeuchte |
-|---|---|
-| Lücken ignorieren | 0.218 |
-| interpolieren | 0.22 |
-| durch 0 ersetzen | 0.196 |
+![](../../assets/charts/chart-de-688f736047.svg){fig-alt="Mittelwert Bodenfeuchte"}
 
 - **0,218**: ohne Lücken: Mittel der vorhandenen Werte
 - **0,220**: interpoliert: plausibel bei kurzer Lücke

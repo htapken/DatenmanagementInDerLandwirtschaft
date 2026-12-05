@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl04.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -245,20 +246,7 @@ Synthetic soil map (three vertical strips) with the fields. Fields 2, 6 and 10 l
 
 ## Soil shares per field
 
-|  | Sand | loamy sand | Loam |
-|---|---|---|---|
-| S1 | 13.5 | 0 | 0 |
-| S2 | 6.75 | 6.75 | 0 |
-| S3 | 0 | 13.5 | 0 |
-| S4 | 0 | 0 | 13.5 |
-| S5 | 13.5 | 0 | 0 |
-| S6 | 6.75 | 6.75 | 0 |
-| S7 | 0 | 13.5 | 0 |
-| S8 | 0 | 0 | 13.5 |
-| S9 | 13.5 | 0 | 0 |
-| S10 | 6.75 | 6.75 | 0 |
-| S11 | 0 | 13.5 | 0 |
-| S12 | 0 | 0 | 13.5 |
+![](../../assets/charts/chart-en-1f8d435950.svg){fig-alt="Sand, loamy sand, Loam"}
 
 13.5 ha per field. Three fields are mixed, nine lie entirely in one soil type.
 
@@ -294,20 +282,7 @@ dissolve merges fields of the same crop into one geometry. Because the fields do
 
 ## Distance to the stream per field
 
-|  | Distance (m) |
-|---|---|
-| Field 9 | 687 |
-| Field 10 | 510 |
-| Field 11 | 375 |
-| Field 4 | 298 |
-| Field 12 | 273 |
-| Field 5 | 153 |
-| Field 3 | 137 |
-| Field 6 | 13 |
-| Field 8 | 0 |
-| Field 7 | 0 |
-| Field 2 | 0 |
-| Field 1 | 0 |
+![](../../assets/charts/chart-en-ce3e8dbcc1.svg){fig-alt="Distance (m)"}
 
 - **0 m**: Fields 1, 2, 7, 8
 - **13 m**: Field 6, just outside
@@ -536,10 +511,7 @@ The GIST index stores the bounding box of each object in a tree. A spatial query
 
 ## Spatial index: 500,000 points in one field
 
-|  | Execution time (ms) |
-|---|---|
-| with index | 23.3 |
-| without index | 1026.7 |
+![](../../assets/charts/chart-en-8db7b0d759.svg){fig-alt="Execution time (ms)"}
 
 - **25.892**: Points in field 1 (of 500,000)
 - **Factor 44**: faster with GIST index
@@ -638,20 +610,7 @@ Synthetic elevation model (10 m cells) with the fields. The hill lies in the nor
 
 ## Slope per field
 
-|  | maximum slope (%) |
-|---|---|
-| S1 | 0.7 |
-| S2 | 1 |
-| S3 | 1.4 |
-| S4 | 1.2 |
-| S5 | 0.8 |
-| S6 | 2.2 |
-| S7 | 2.8 |
-| S8 | 2.3 |
-| S9 | 0.8 |
-| S10 | 2 |
-| S11 | 2.5 |
-| S12 | 1.5 |
+![](../../assets/charts/chart-en-160227070c.svg){fig-alt="maximum slope (%)"}
 
 ```text
 gy, gx = np.gradient(dem, 10)

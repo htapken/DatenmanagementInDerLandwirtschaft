@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl08.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -181,20 +182,7 @@ Synthetic clear scene with 10 m pixels. The field means correspond to the crops:
 
 ## NDVI per field: means of the clear scene
 
-|  | mean NDVI |
-|---|---|
-| S1 | 0.82 |
-| S2 | 0.42 |
-| S3 | 0.34 |
-| S4 | 0.83 |
-| S5 | 0.77 |
-| S6 | 0.44 |
-| S7 | 0.31 |
-| S8 | 0.83 |
-| S9 | 0.78 |
-| S10 | 0.42 |
-| S11 | 0.32 |
-| S12 | 0.82 |
+![](../../assets/charts/chart-en-193e89a300.svg){fig-alt="mean NDVI"}
 
 Fields 1, 5, 9: winter wheat; 2, 6, 10: sugar beet; 3, 7, 11: silage maize; 4, 8, 12: grassland.
 
@@ -350,14 +338,7 @@ Only fields affected by the cloud. "True" is the NDVI of the scene without cloud
 
 ## Probability of a clear observation
 
-|  | Probability of at least one clear image |
-|---|---|
-| 5 days | 40 |
-| 10 days | 64 |
-| 15 days | 78.4 |
-| 20 days | 87 |
-| 25 days | 92.2 |
-| 30 days | 95.3 |
+![](../../assets/charts/chart-en-80f18b7005.svg){fig-alt="Probability of at least one clear image"}
 
 - **40 %**: within one overpass (5 days)
 - **78 %**: within 15 days

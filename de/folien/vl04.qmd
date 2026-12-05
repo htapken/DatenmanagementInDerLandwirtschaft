@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl04.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -249,20 +250,7 @@ Synthetische Bodenkarte (drei senkrechte Streifen) mit den Schlägen. Die Schlä
 
 ## Bodenanteile je Schlag
 
-|  | Sand | lehmiger Sand | Lehm |
-|---|---|---|---|
-| S1 | 13.5 | 0 | 0 |
-| S2 | 6.75 | 6.75 | 0 |
-| S3 | 0 | 13.5 | 0 |
-| S4 | 0 | 0 | 13.5 |
-| S5 | 13.5 | 0 | 0 |
-| S6 | 6.75 | 6.75 | 0 |
-| S7 | 0 | 13.5 | 0 |
-| S8 | 0 | 0 | 13.5 |
-| S9 | 13.5 | 0 | 0 |
-| S10 | 6.75 | 6.75 | 0 |
-| S11 | 0 | 13.5 | 0 |
-| S12 | 0 | 0 | 13.5 |
+![](../../assets/charts/chart-de-a70fcc1b34.svg){fig-alt="Sand, lehmiger Sand, Lehm"}
 
 Je Schlag 13,5 ha. Drei Schläge sind gemischt, neun liegen vollständig in einer Bodenart.
 
@@ -298,20 +286,7 @@ dissolve fasst Schläge gleicher Kultur zu einer Geometrie zusammen. Da die Schl
 
 ## Abstand zum Bach je Schlag
 
-|  | Abstand (m) |
-|---|---|
-| Schlag 9 | 687 |
-| Schlag 10 | 510 |
-| Schlag 11 | 375 |
-| Schlag 4 | 298 |
-| Schlag 12 | 273 |
-| Schlag 5 | 153 |
-| Schlag 3 | 137 |
-| Schlag 6 | 13 |
-| Schlag 8 | 0 |
-| Schlag 7 | 0 |
-| Schlag 2 | 0 |
-| Schlag 1 | 0 |
+![](../../assets/charts/chart-de-87d4e9e544.svg){fig-alt="Abstand (m)"}
 
 - **0 m**: Schläge 1, 2, 7, 8
 - **13 m**: Schlag 6, knapp außerhalb
@@ -540,10 +515,7 @@ Der GIST-Index speichert für jedes Objekt das Hüllrechteck in einem Baum. Eine
 
 ## Raumindex: 500.000 Punkte in einem Schlag
 
-|  | Ausführungszeit (ms) |
-|---|---|
-| mit Index | 23.3 |
-| ohne Index | 1026.7 |
+![](../../assets/charts/chart-de-c72fe63204.svg){fig-alt="Ausführungszeit (ms)"}
 
 - **25.892**: Punkte in Schlag 1 (von 500.000)
 - **Faktor 44**: schneller mit GIST-Index
@@ -642,20 +614,7 @@ Synthetisches Höhenmodell (10-m-Zellen) mit den Schlägen. Die Kuppe liegt im N
 
 ## Hangneigung je Schlag
 
-|  | maximale Neigung (%) |
-|---|---|
-| S1 | 0.7 |
-| S2 | 1 |
-| S3 | 1.4 |
-| S4 | 1.2 |
-| S5 | 0.8 |
-| S6 | 2.2 |
-| S7 | 2.8 |
-| S8 | 2.3 |
-| S9 | 0.8 |
-| S10 | 2 |
-| S11 | 2.5 |
-| S12 | 1.5 |
+![](../../assets/charts/chart-de-e20c60f7ad.svg){fig-alt="maximale Neigung (%)"}
 
 ```text
 gy, gx = np.gradient(dem, 10)

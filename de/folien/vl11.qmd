@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl11.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -361,11 +362,7 @@ Zwölf Einträge aus mehreren Systemen werden auf vier Kulturen abgebildet. Ausg
 
 ## Austauschformate: Größe derselben Daten
 
-|  | Dateigröße (KB) |
-|---|---|
-| CSV | 226.9 |
-| CSV (gzip) | 41.5 |
-| Parquet | 45.8 |
+![](../../assets/charts/chart-de-6f735e7720.svg){fig-alt="Dateigröße (KB)"}
 
 - **226,9 KB**: CSV, überall lesbar
 - **41,5 KB**: CSV, gzip
@@ -396,13 +393,7 @@ Die Wahl hängt von Anzahl der Quellen, Vertrauen und Aufwand ab.
 
 ## Punkt-zu-Punkt wächst quadratisch
 
-|  | punkt-zu-punkt | gemeinsame Schnittstelle |
-|---|---|---|
-| 3 Systeme | 3 | 3 |
-| 4 Systeme | 6 | 4 |
-| 6 Systeme | 15 | 6 |
-| 8 Systeme | 28 | 8 |
-| 10 Systeme | 45 | 10 |
+![](../../assets/charts/chart-de-964df77e29.svg){fig-alt="punkt-zu-punkt, gemeinsame Schnittstelle"}
 
 - **15 gegen 6**: bei 6 Systemen
 - **45 gegen 10**: bei 10 Systemen

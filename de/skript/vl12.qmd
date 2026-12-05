@@ -145,11 +145,7 @@ Ausgeführt im Container. Mit Gruppierung nach Schlag: RMSE 7,47 dt/ha, R² 0,34
 
 ### Gleiches Modell, drei Validierungen
 
-|  | R² |
-|---|---|
-| zufällige Folds | 0.54 |
-| nach Jahr | 0.57 |
-| nach Schlag | 0.344 |
+![](../../assets/charts/chart-de-aacc04d0fb.svg){fig-alt="R²"}
 
 - **0,54**: zufällig: zu optimistisch
 - **0,57**: nach Jahr: neue Jahre, bekannte Schläge
@@ -185,10 +181,7 @@ RMSE kleiner = besser. Ein komplexes Modell ist nur dann sinnvoll, wenn es die e
 
 ### Überanpassung: Training gegen Validierung
 
-|  | Training | Validierung |
-|---|---|---|
-| Blätter ≥ 1 | 0.937 | 0.334 |
-| Blätter ≥ 10 | 0.595 | 0.296 |
+![](../../assets/charts/chart-de-e9f234e7d6.svg){fig-alt="Training, Validierung"}
 
 - **0,94 / 0,33**: Training / Validierung, Blätter ≥ 1
 - **0,60 / 0,30**: Training / Validierung, Blätter ≥ 10
@@ -199,10 +192,7 @@ Random Forest mit unterschiedlichen Blättergrößen: min_samples_leaf = 1 errei
 
 ### Datenleck: Merkmal erst nach der Ernte
 
-|  | R² (Validierung nach Schlag) |
-|---|---|
-| ohne Leck | 0.344 |
-| mit Leck | 0.958 |
+![](../../assets/charts/chart-de-8e97363858.svg){fig-alt="R² (Validierung nach Schlag)"}
 
 - **0,34**: ehrliche Güte
 - **0,96**: scheinbare Güte durch Leck
@@ -214,12 +204,7 @@ Wird ein Merkmal aufgenommen, das vom Ertrag abhängt und erst nach der Ernte vo
 
 ### Welche Merkmale nutzt das Modell?
 
-|  | Abfall des R² |
-|---|---|
-| gdd | 0.063 |
-| kwb | 0.155 |
-| ndvi_max | 0.831 |
-| bodenpunkte | 0.16 |
+![](../../assets/charts/chart-de-324d0a1b23.svg){fig-alt="Abfall des R²"}
 
 - **ndvi_max**: dominiert, korreliert mit Boden und Wasser
 - **kwb, bodenpunkte**: geringerer Beitrag

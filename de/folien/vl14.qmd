@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl14.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -418,18 +419,18 @@ Beispielhafte Aufgabentypen als Orientierung. Die Prüfungsform legt das Modulha
 
 ## Übersicht: zehn Übungsaufgaben
 
-| Nr. | Aufgabe | zu VL | Ausgabe | Abgabe |
-|---|---|---|---|---|
-| 1 | Datenmodell in PostgreSQL und SQL-Abfragen | 2 | Woche 2 | Woche 3 |
-| 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 | Woche 4 |
-| 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 | Woche 5 |
-| 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 | Woche 6 |
-| 5 | MQTT-Sensorstrom in Zeitreihen-Tabelle | 6 | Woche 6 | Woche 7 |
-| 6 | Wetterdaten, Temperatursumme, Wasserbilanz | 7 | Woche 7 | Woche 8 |
-| 7 | Sentinel-2 über STAC, NDVI-Zeitreihe | 8, 9 | Woche 9 | Woche 10 |
-| 8 | Ertragsdaten bereinigen, Ertragskarte | 10 | Woche 10 | Woche 11 |
-| 9 | REST-API, OGC-Dienst, Metadaten | 11 | Woche 11 | Woche 12 |
-| 10 | Mini-Projekt: Pipeline mit Modell | 12, 13 | Woche 13 | Woche 14 |
+| Nr. | Aufgabe | zu VL | Ausgabe → Abgabe |
+|---|---|---|---|
+| 1 | Datenmodell in PostgreSQL und SQL-Abfragen | 2 | Woche 2 → Woche 3 |
+| 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 → Woche 4 |
+| 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 → Woche 5 |
+| 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 → Woche 6 |
+| 5 | MQTT-Sensorstrom in Zeitreihen-Tabelle | 6 | Woche 6 → Woche 7 |
+| 6 | Wetterdaten, Temperatursumme, Wasserbilanz | 7 | Woche 7 → Woche 8 |
+| 7 | Sentinel-2 über STAC, NDVI-Zeitreihe | 8, 9 | Woche 9 → Woche 10 |
+| 8 | Ertragsdaten bereinigen, Ertragskarte | 10 | Woche 10 → Woche 11 |
+| 9 | REST-API, OGC-Dienst, Metadaten | 11 | Woche 11 → Woche 12 |
+| 10 | Mini-Projekt: Pipeline mit Modell | 12, 13 | Woche 13 → Woche 14 |
 
 ::: notes
 Übungsübersicht des Moduls. Alle zehn Übungen liegen mit getesteten Musterlösungen vor. Ausgabe in Woche x, Abgabe in Woche x+1, Bearbeitung in Zweiergruppen, wöchentlicher Übungstermin von 90 Minuten.

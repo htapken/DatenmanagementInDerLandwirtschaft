@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl03.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -179,16 +180,7 @@ Der Punkt Dom Osnabrück (52,2799° N, 8,0472° E). Im Container mit pyproj ausg
 
 ## Web-Mercator bläht Flächen auf
 
-|  | Flächenfaktor |
-|---|---|
-| 0° | 1 |
-| 10° | 1.03 |
-| 20° | 1.13 |
-| 30° | 1.33 |
-| 40° | 1.7 |
-| 50° | 2.42 |
-| 60° | 4 |
-| 70° | 8.55 |
+![](../../assets/charts/chart-de-12b4184f4a.svg){fig-alt="Flächenfaktor"}
 
 - **× 1,33**: bei 30° Breite
 - **× 2,67**: bei Osnabrück, 52,3° N
@@ -417,11 +409,7 @@ Für neue Projekte ist GeoPackage meist die bessere Wahl als Shapefile.
 
 ## Experiment: zwölf Schläge in drei Formaten
 
-|  | Dateigröße (KB) |
-|---|---|
-| GeoPackage | 96 |
-| GeoJSON | 4.7 |
-| Shapefile (5 Dateien) | 4.5 |
+![](../../assets/charts/chart-de-9b8f87f8aa.svg){fig-alt="Dateigröße (KB)"}
 
 - **96,0 KB**: GeoPackage, eine Datei
 - **4,7 KB**: GeoJSON, Text

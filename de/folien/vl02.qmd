@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl02.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -348,24 +349,32 @@ Erste Abfrage: Schläge mit der Kultur 2026. Ergebnis im Container ermittelt.
 
 ## JOIN: Tabellen über Schlüssel verbinden
 
-- schlag
-- anbau
-- kultur
+::: {.columns}
+::: {.column width="30%"}
+**schlag**
 
 | schlag_id | bezeichnung |
 |---|---|
 | 1 | Schlag 1 |
 | 2 | Schlag 2 |
+:::
+::: {.column width="36%"}
+**anbau**
 
 | schlag_id | jahr | kultur_id |
 |---|---|---|
 | 1 | 2026 | 1 |
 | 2 | 2026 | 2 |
+:::
+::: {.column width="30%"}
+**kultur**
 
 | kultur_id | name |
 |---|---|
 | 1 | Winterweizen |
 | 2 | Zuckerrüben |
+:::
+:::
 
 ```sql
 FROM schlag s
@@ -373,7 +382,7 @@ JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
 ```
 
-- Ergebnis
+**Ergebnis**
 
 | bezeichnung | jahr | name |
 |---|---|---|
@@ -538,10 +547,7 @@ Im Container getestet. Vor der Transaktion 6 Zeilen, innerhalb 7, nach ROLLBACK 
 
 ## Index: Wirkung auf 2 Millionen Messwerte
 
-|  | Ausführungszeit (ms) |
-|---|---|
-| mit Index | 0.5 |
-| ohne Index | 149.8 |
+![](../../assets/charts/chart-de-2f177f2f2e.svg){fig-alt="Ausführungszeit (ms)"}
 
 - **2.000.000**: Zeilen in der Testtabelle
 - **Faktor 300**: schneller mit Index

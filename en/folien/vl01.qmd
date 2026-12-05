@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl01.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -54,34 +55,20 @@ Timing: 10 min introduction, 25 min part 1, 20 min part 2, 25 min part 3 (exampl
 
 ## Organisation of the module
 
-**14**
-
-- Lectures
-- of 90 minutes each
-
-**14**
-
-- Exercise sessions
-- of 90 minutes each
-
-**10**
-
-- Exercises
-- in groups of two
-
-- **5**: ECTS credits
-
-**150 h**
-
-- Workload
-- per student
+| Key figure | Value |
+|---|---|
+| **Lectures** | 14 of 90 minutes |
+| **Exercise sessions** | 14 of 90 minutes |
+| **Exercises** | 10, in groups of two |
+| **ECTS credits** | 5 |
+| **Workload** | 150 h per student |
 
 | Share of work | Hours (planned) |
 |---|---|
 | Lectures (14 × 90 min) | 21 h |
 | Preparation and follow-up | 21 h |
-| Exercises: 14 exercise sessions (21 h) and work in groups of two (39 h) | 60 h |
-| Examination and preparation | 48 h |
+| Exercises: 14 sessions (21 h) and work in groups of two (39 h) | 60 h |
+| Assessment and preparation | 48 h |
 
 ::: notes
 Workload: 150 h. Each week has one lecture and one exercise session of 90 minutes each, held separately. Exercises make up the largest share with 60 h; they are the core of the module and are done in groups of two.
@@ -90,31 +77,17 @@ Workload: 150 h. Each week has one lecture and one exercise session of 90 minute
 
 ## Exercise routine: weekly, in groups of two
 
-**Release**
+| Phase | When | Content |
+|---|---|---|
+| **Release** | week x | Worksheet and data are available. Start in the exercise session. |
+| **Working** | groups of two | In the session and independently, with support. |
+| **Submission** | week x+1 | One notebook per group, both names and contributions. |
+| **Review** | session x+1 | Sample solution, typical errors, open questions. |
 
-- Week x
-- Exercise sheet and data are available. Start in the exercise session.
-
-**Work**
-
-- Groups of two
-- In the exercise session and independently, with support.
-
-**Submission**
-
-- Week x+1
-- One notebook per group, both names and contributions.
-
-**Discussion**
-
-- Exercise session x+1
-- Model solution, typical mistakes, open questions.
-
-| Rule | Arrangement |
+| Rule | Setting |
 |---|---|
 | Exercise session | weekly 90 minutes, separate from the lecture (14 sessions) |
 | Groups | 2 students, formed in week 1 |
-| Submission | one notebook per group, name the members' contributions |
 
 ::: notes
 Besides the lecture there is an exercise session of 90 minutes every week. An exercise is released in week x and submitted in week x+1; it is discussed in the exercise session of the following week. Groups of two students form in week 1. Each group submits one notebook, and both members name their contributions.
@@ -145,32 +118,18 @@ The exercises follow the lectures. In weeks 8 and 12 there is no new exercise; t
 
 ## Common thread: the path of the data
 
-- Model
-- Locate
-- Capture
-- Check
-- Connect
-- Analyse
-- Operate
-- Take responsibility
-- L 2
-- L 3–4
-- L 5–9
-- L 10
-- L 11
-- L 12
-- L 13
-- L 14
-- How do I structure data?
-- Where is it, in which reference system?
-- Where does the data come from?
-- Can I trust the data?
-- How does the data fit together?
-- What follows from it, how certain is it?
-- Does it run permanently?
-- Who may do what, with what consequences?
+| Step | Lecture | Key question |
+|---|---|---|
+| **Model** | L 2 | How do I structure data? |
+| **Locate** | L 3–4 | Where is it, in which reference system? |
+| **Capture** | L 5–9 | Where does the data come from? |
+| **Check** | L 10 | Can I trust the data? |
+| **Connect** | L 11 | How do the data fit together? |
+| **Analyse** | L 12 | What follows, how certain? |
+| **Operate** | L 13 | Does it run permanently? |
+| **Take responsibility** | L 14 | Who may do what, with what consequences? |
 
-Today (L 1): overview of sources, life cycle and actors. L 14 closes with law, ethics and summary.
+Today (L 1): overview of sources, life cycle and actors.
 
 ::: notes
 The module follows this path. Today we get the overview; details follow in the lectures named.
@@ -215,29 +174,16 @@ A single measured value is not yet information. Only context (sensor, place, tim
 
 ## Digital farming is a data cycle
 
-**Measure**
+| Step | Examples |
+|---|---|
+| **Measure** | sensors, satellites, weather, soil samples |
+| **Decide** | analysis, models, advice |
+| **Execute** | machines, application maps, site-specific control |
+| **Document** | field register, evidence, evaluation |
 
-- Sensors, satellites,
-- weather, soil samples
+Feedback: results improve the next measurement.
 
-**Decide**
-
-- Analysis, models,
-- advice
-
-**Execute**
-
-- Machines, application maps,
-- site-specific control
-
-**Document**
-
-- Field record,
-- evidence, evaluation
-
-- Feedback: results improve the next measurement
-
-Every step produces data that must fit the next step. Value arises only when data are merged, checked and used.
+Every step produces data that must fit the next step. Value only arises when the data are combined, checked and used.
 
 ::: notes
 Every step produces data that must fit the next step. Whoever has a gap breaks the cycle.
@@ -246,29 +192,16 @@ Every step produces data that must fit the next step. Whoever has a gap breaks t
 
 ## From farm to single plant: increasing resolution
 
-**Farm**
+| Level | Typical data | Example |
+|---|---|---|
+| **Farm** | balance sheets, annual values | 1 record per year |
+| **Field** | field register, one crop per year | Hof Hasetal: 12 fields |
+| **Sub-field** | zones, application maps, rasters | Sentinel-2: 100 pixels per ha |
+| **Single plant, single animal** | camera, drone, sensor collar | centimetres to single object |
 
-- Balances, annual values
-- 1 record per year
+**Satellite example:** A Sentinel-2 pixel (10 m × 10 m) covers 100 m², so one hectare has 100 pixels. A 13.5 ha field consists of about 1,350 pixels per spectral band.
 
-**Field**
-
-- Field record, one crop per year
-- Hof Hasetal: 12 fields
-
-**Sub-field**
-
-- Zones, application maps, rasters
-- Sentinel-2: 100 pixels per ha
-
-**Single plant, single animal**
-
-- Camera, drone, sensor collar
-- Centimetres to single object
-
-**Satellite example: a Sentinel-2 pixel (10 m × 10 m) covers 100 m², so one hectare has 100 pixels. A 13.5 ha field consists of about 1,350 pixels per spectral band.**
-
-Consequence: the finer the resolution, the more important coordinate system, positional accuracy and quality checks become (L 3, 5, 10).
+Consequence: the finer the resolution, the more important coordinate system, positioning accuracy and quality checks become (L 3, 5, 10).
 
 ::: notes
 Precision agriculture shifts the view from the field to the sub-field and to the single plant or animal. With each level the data volume and the demand for spatial reference grow. Sentinel-2: 10 m pixels, so 100 pixels per hectare.
@@ -295,35 +228,15 @@ Cycle and format differ greatly. That is why integration later (L 11) takes so m
 
 ## Example winter wheat: data over the year
 
-- Oct
-- Nov
-- Dec
-- Jan
-- Feb
-- Mar
-- Apr
-- May
-- Jun
-- Jul
-- Aug
-- Weather
-- continuous: hourly to daily
-- Satellite (Sentinel-2)
-- about every 5 days, clouds cause gaps
-- Soil sensors
-- every minute
-- Machines
-- Sowing
-- Fertilising
-- Fertilising
-- Crop protection
-- Harvest
-- Farm and authority
-- Planning
-- Application
-- Documentation
+| Source | Rhythm | Examples through the year (Oct–Aug) |
+|---|---|---|
+| **Weather** | hourly to daily | continuous |
+| **Satellite (Sentinel-2)** | about every 5 days | clouds cause gaps |
+| **Soil sensors** | every minute | continuous |
+| **Machines** | per operation | sowing, fertilising (2×), plant protection, harvest |
+| **Farm and authority** | single events | planning, application, documentation |
 
-Field 1 (winter wheat): five sources, five cycles, five formats. Crop protection = plant protection measure.
+Field 1 (winter wheat): five sources, five rhythms, five formats.
 
 ::: notes
 One winter wheat field from October to August. Questions: which source delivers data when? Where do gaps arise?
@@ -472,32 +385,15 @@ This table assigns each stage to the later lectures. It also serves as a revisio
 
 ## Case study fertilising: a data item on a journey
 
-**1  Order**
+| Step | Format | Content |
+|---|---|---|
+| **1 Order** | ISO-XML | Target: 120 kg N/ha on field 3 (silage maize) |
+| **2 Machine** | log | 1,129 points, 24 m working width, 10 km/h on average |
+| **3 Analysis** | Python | mean 120.4 kg N/ha, 14.3 % of points deviate more than 10 % from target, total about 1,625 kg N |
+| **4 Field register** | SQL | 444 kg CAN 27 per ha, i.e. 119.88 kg N/ha |
+| **5 Evidence** | documentation | prove fertilisation, explain deviations |
 
-- ISO-XML
-- Target: 120 kg N/ha on field 3 (silage maize)
-
-**2  Machine**
-
-- Log
-- 1,129 points, 24 m working width, 10 km/h on average
-
-**3  Evaluation**
-
-- Python
-- Ø 120.4 kg N/ha, 14.3 % of points deviate more than 10 % from target, total about 1,625 kg N
-
-**4  Field record**
-
-- SQL
-- 444 kg CAN 27 per ha, which is 119.88 kg N/ha
-
-**5  Evidence**
-
-- Documentation
-- Prove fertilising, explain deviations
-
-Question: target, actual and record differ slightly. Which value counts as evidence, and who decides? Data from exercise 1 and exercise 4 (synthetic).
+Question: target, actual and register differ slightly. Which value counts as evidence, and who decides? Data from exercise 1 and exercise 4 (synthetic).
 
 ::: notes
 Running example from exercises 1 and 4 (synthetic data). Target 120 kg N/ha on field 3. The machine log gives on average 120.4 kg N/ha, the field record 119.88 (444 kg CAN 27 with 27 % N). Question to the students: which number counts for documentation, and why do they differ?
@@ -524,35 +420,14 @@ Examples from practice. Each row is deepened in a later lecture.
 
 ## Data quality: six dimensions
 
-**Completeness**
-
-- Are values or periods missing?
-- Example: sensor outage over the weekend
-
-**Accuracy**
-
-- Does the value match reality?
-- Example: wrong calibration of yield measurement
-
-**Consistency**
-
-- Do records contradict each other?
-- Example: area in the record and from geometry differ
-
-**Timeliness**
-
-- How old is the value?
-- Example: soil map from the 1970s
-
-**Uniqueness**
-
-- Are there duplicates?
-- Example: field in two systems with different IDs
-
-**Validity**
-
-- Does the value conform to format and range?
-- Example: water content of 140 %
+| Dimension | Key question | Example |
+|---|---|---|
+| **Completeness** | Are values or periods missing? | sensor outage over the weekend |
+| **Accuracy** | Does the value match reality? | wrong calibration of the yield monitor |
+| **Consistency** | Do records contradict each other? | area in the register differs from the geometry |
+| **Timeliness** | How old is the value? | soil map from the 1970s |
+| **Uniqueness** | Are there duplicates? | field in two systems with different IDs |
+| **Validity** | Does the value meet format and range? | water content of 140 % |
 
 ::: notes
 Preview of L 10. Quality is not a property of the data but of their fitness for a purpose. One example from the farm for each dimension.
@@ -620,33 +495,14 @@ Section 3: Concrete examples with recalculated numbers from the exercise data. T
 
 ## Example farm "Hof Hasetal"
 
-- **Field 9**: 13.5 ha
-- **Field 10**: 13.5 ha
-- **Field 11**: 13.5 ha
-- **Field 12**: 13.5 ha
-- Crops 2026
-- Winter wheat: 3 fields, 40.5 ha
-- Sugar beet: 3 fields, 40.5 ha
-- **Field 5**: 13.5 ha
-- **Field 6**: 13.5 ha
-- **Field 7**: 13.5 ha
-- **Field 8**: 13.5 ha
-- Silage maize: 3 fields, 40.5 ha
-- Grassland: 3 fields, 40.5 ha
-- 12 fields, 162 ha
-- **Field 1**: 13.5 ha
-- **Field 2**: 13.5 ha
-- **Field 3**: 13.5 ha
-- **Field 4**: 13.5 ha
+| Crop 2026 | Fields | Area |
+|---|---|---|
+| Winter wheat | 1–3 | 40.5 ha |
+| Sugar beet | 4–6 | 40.5 ha |
+| Silage maize | 7–9 | 40.5 ha |
+| Grassland | 10–12 | 40.5 ha |
 
-**Geodata and soil (L 3, 4)**
-
-- Machine logs (L 5)
-- Soil sensors (L 6)
-- Weather and satellite (L 7–9)
-- Yield data (L 10)
-
-- Haseufer stream (blue), schematic
+12 fields of 13.5 ha, 162 ha in total. Farm data: geodata and soil (L 3, 4), machine logs (L 5), soil sensors (L 6), weather and satellite (L 7–9), yield data (L 10).
 
 ::: notes
 Fictitious farm, all data are synthetic. It accompanies all lectures and exercises. The map is schematic; the actual fields are slightly rotated.
@@ -720,20 +576,7 @@ Real excerpt from ertrag_schlag1.csv (synthetic). The first points lie at the fi
 
 ## Example: yield data raw and cleaned
 
-|  | raw | cleaned |
-|---|---|---|
-| 0–20 | 40 | 0 |
-| 20–40 | 2 | 0 |
-| 40–60 | 384 | 0 |
-| 60–80 | 577 | 478 |
-| 80–100 | 2450 | 2312 |
-| 100–120 | 255 | 232 |
-| 120–140 | 2 | 0 |
-| 140–160 | 3 | 0 |
-| 160–180 | 4 | 0 |
-| 180–200 | 1 | 0 |
-| 200–240 | 2 | 0 |
-| from 240 | 28 | 0 |
+![](../../assets/charts/chart-en-9174c73096.svg){fig-alt="raw, cleaned"}
 
 - **3.748 → 3.022**: Points before and after cleaning (−19 %)
 - **85,0 → 88,5**: Mean in dt/ha
@@ -748,58 +591,7 @@ Distribution of the 3,748 yield points of field 1 before and after cleaning (sta
 
 ## Example: three sensors, three error patterns
 
-|  | Field 1 | Field 2 | Field 3 |
-|---|---|---|---|
-| May 1, 00:00 | 0.3023 | 0.2798 | 0.3275 |
-| May 1, 02:00 | 0.2998 | 0.2769 | 0.3316 |
-| May 1, 04:00 | 0.2875 | 0.272 | 0.3316 |
-| May 1, 06:00 | 0.2807 | 0.2771 | 0.3306 |
-| May 1, 08:00 | 0.2919 | 0.2769 | 0.3418 |
-| May 1, 10:00 | 0.2846 | 0.2808 | 0.3432 |
-| May 1, 12:00 | 0.2764 | 0.2816 | 0.3374 |
-| May 1, 14:00 | 0.2628 | 0.2727 | 0.3455 |
-| May 1, 16:00 | 0.2358 | 0.2666 | 0.3473 |
-| May 1, 18:00 | 0.2234 | 0.2717 | 0.3443 |
-| May 1, 20:00 | 0.2108 | 0.2682 | 0.34 |
-| May 1, 22:00 | 0.2066 | 0.2687 | 0.3386 |
-| May 2, 00:00 | 0.2038 | 0.2756 | 0.3355 |
-| May 2, 02:00 | 0.1924 | 0.2676 | 0.3298 |
-| May 2, 04:00 | 0.1936 | 0.2509 | 0.3077 |
-| May 2, 06:00 | 0.1913 | 0.2445 | 0.3078 |
-| May 2, 08:00 | 0.1815 | 0.2429 | 0.3097 |
-| May 2, 10:00 | 0.1702 |  | 0.3176 |
-| May 2, 12:00 | 0.1739 |  | 0.3118 |
-| May 2, 14:00 | 0.1671 |  | 0.3127 |
-| May 2, 16:00 | 0.1636 |  | 0.3085 |
-| May 2, 18:00 | 0.1677 |  | 0.3063 |
-| May 2, 20:00 | 0.1603 | 0.2442 | 0.3183 |
-| May 2, 22:00 | 0.1531 | 0.2427 | 0.3123 |
-| May 3, 00:00 | 0.1512 | 0.237 | 0.3104 |
-| May 3, 02:00 |  | 0.2376 | 0.3217 |
-| May 3, 04:00 | 0.1594 | 0.2412 | 0.3171 |
-| May 3, 06:00 | 0.1521 | 0.2333 | 0.3096 |
-| May 3, 08:00 | 0.1517 | 0.2225 | 0.3093 |
-| May 3, 10:00 | 0.1468 | 0.2198 | 0.3061 |
-| May 3, 12:00 | 0.1338 | 0.2094 | 0.2904 |
-| May 3, 14:00 | 0.1385 | 0.1916 | 0.2865 |
-| May 3, 16:00 | 0.1312 | 0.185 | 0.2741 |
-| May 3, 18:00 | 0.1122 | 0.1808 | 0.2739 |
-| May 3, 20:00 | 0.1287 | 0.1747 | 0.331 |
-| May 3, 22:00 | 0.1182 | 0.1636 | 0.331 |
-| May 4, 00:00 | 0.1128 | 0.1671 | 0.331 |
-| May 4, 02:00 | 0.1151 | 0.1698 | 0.331 |
-| May 4, 04:00 | 0.1105 | 0.1648 | 0.331 |
-| May 4, 06:00 | 0.1044 | 0.1632 | 0.331 |
-| May 4, 08:00 | 0.1001 | 0.1703 | 0.331 |
-| May 4, 10:00 | 0.1012 | 0.1658 | 0.331 |
-| May 4, 12:00 | 0.1113 | 0.1719 | 0.331 |
-| May 4, 14:00 | 0.116 | 0.1667 | 0.331 |
-| May 4, 16:00 | 0.1179 | 0.1628 | 0.331 |
-| May 4, 18:00 | 0.1097 | 0.1633 | 0.331 |
-| May 4, 20:00 | 0.1006 | 0.1661 | 0.331 |
-| May 4, 22:00 | 0.1046 | 0.1573 | 0.331 |
-| May 5, 00:00 | 0.1 | 0.1493 | 0.331 |
-| May 5, 02:00 | 0.1 | 0.1596 | 0.331 |
+![](../../assets/charts/chart-en-b29775b648.svg){fig-alt="Field 1, Field 2, Field 3"}
 
 - **Field 1: outlier**: Value 1.9 on 3 May at 02:00, impossible and rejected
 - **Field 2: outage**: no data 2 May 09:10 to 19:20 (10 h 10 min)
@@ -835,12 +627,7 @@ Five days with example values, base temperature 5 °C (example value, depends on
 
 ## Example: compute NDVI from two bands
 
-|  | NDVI |
-|---|---|
-| Water | -0.33 |
-| bare soil | 0.09 |
-| sparse crop | 0.5 |
-| dense crop | 0.8 |
+![](../../assets/charts/chart-en-c9f47f8897.svg){fig-alt="NDVI"}
 
 | Surface | Red | NIR | NDVI |
 |---|---|---|---|
@@ -946,13 +733,7 @@ Query (b) from exercise 1, tested in the container. Result: field 1 121.5 kg N/h
 
 ## Example: which fields lie by the stream?
 
-|  | Area in the 20 m buffer strip (ha) |
-|---|---|
-| Field 1 | 1.23 |
-| Field 2 | 0.38 |
-| Field 6 | 0.01 |
-| Field 7 | 1.29 |
-| Field 8 | 1.23 |
+![](../../assets/charts/chart-en-1c7973d0fd.svg){fig-alt="Area in the 20 m buffer strip (ha)"}
 
 - Share of the field area
 

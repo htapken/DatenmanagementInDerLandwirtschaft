@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl02.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -345,24 +346,32 @@ First query: fields with the crop 2026. Result determined in the container.
 
 ## JOIN: connect tables via keys
 
-- schlag
-- anbau
-- crop
+::: {.columns}
+::: {.column width="30%"}
+**schlag**
 
 | schlag_id | name |
 |---|---|
-| 1 | Field 1 |
-| 2 | Field 2 |
+| 1 | Schlag 1 |
+| 2 | Schlag 2 |
+:::
+::: {.column width="36%"}
+**anbau**
 
 | schlag_id | year | kultur_id |
 |---|---|---|
 | 1 | 2026 | 1 |
 | 2 | 2026 | 2 |
+:::
+::: {.column width="30%"}
+**kultur**
 
 | kultur_id | name |
 |---|---|
 | 1 | Winter wheat |
 | 2 | Sugar beet |
+:::
+:::
 
 ```sql
 FROM schlag s
@@ -370,12 +379,12 @@ JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
 ```
 
-- Result
+**Result**
 
 | name | year | name |
 |---|---|---|
-| Field 1 | 2026 | Winter wheat |
-| Field 2 | 2026 | Sugar beet |
+| Schlag 1 | 2026 | Winter wheat |
+| Schlag 2 | 2026 | Sugar beet |
 
 The JOIN follows the foreign keys: schlag_id connects schlag and anbau, kultur_id connects anbau and kultur.
 
@@ -535,10 +544,7 @@ Tested in the container. Before the transaction 6 rows, inside 7, after ROLLBACK
 
 ## Index: effect on 2 million measured values
 
-|  | Execution time (ms) |
-|---|---|
-| with index | 0.5 |
-| without index | 149.8 |
+![](../../assets/charts/chart-en-ae63597649.svg){fig-alt="Execution time (ms)"}
 
 - **2.000.000**: Rows in the test table
 - **Factor 300**: faster with index

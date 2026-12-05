@@ -147,16 +147,7 @@ The point Osnabrück Cathedral (52.2799° N, 8.0472° E). Run in the container w
 
 ### Web Mercator inflates areas
 
-|  | Area factor |
-|---|---|
-| 0° | 1 |
-| 10° | 1.03 |
-| 20° | 1.13 |
-| 30° | 1.33 |
-| 40° | 1.7 |
-| 50° | 2.42 |
-| 60° | 4 |
-| 70° | 8.55 |
+![](../../assets/charts/chart-en-2a022fa6f2.svg){fig-alt="Area factor"}
 
 - **× 1,33**: at 30° latitude
 - **× 2,67**: at Osnabrück, 52.3° N
@@ -357,11 +348,7 @@ For new projects GeoPackage is usually the better choice than Shapefile.
 
 ### Experiment: twelve fields in three formats
 
-|  | File size (KB) |
-|---|---|
-| GeoPackage | 96 |
-| GeoJSON | 4.7 |
-| Shapefile (5 files) | 4.5 |
+![](../../assets/charts/chart-en-6da201b822.svg){fig-alt="File size (KB)"}
 
 - **96.0 KB**: GeoPackage, one file
 - **4.7 KB**: GeoJSON, text

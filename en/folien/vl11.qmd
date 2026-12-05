@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl11.html) · [Overview](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -357,11 +358,7 @@ Twelve entries from several systems are mapped to four crops. Output in the cont
 
 ## Exchange formats: size of the same data
 
-|  | File size (KB) |
-|---|---|
-| CSV | 226.9 |
-| CSV (gzip) | 41.5 |
-| Parquet | 45.8 |
+![](../../assets/charts/chart-en-02e8aea714.svg){fig-alt="File size (KB)"}
 
 - **226.9 KB**: CSV, readable everywhere
 - **41.5 KB**: CSV, gzip
@@ -392,13 +389,7 @@ The choice depends on the number of sources, trust and effort.
 
 ## Point-to-point grows quadratically
 
-|  | point-to-point | common interface |
-|---|---|---|
-| 3 systems | 3 | 3 |
-| 4 systems | 6 | 4 |
-| 6 systems | 15 | 6 |
-| 8 systems | 28 | 8 |
-| 10 systems | 45 | 10 |
+![](../../assets/charts/chart-en-72eb78797d.svg){fig-alt="point-to-point, common interface"}
 
 - **15 versus 6**: with 6 systems
 - **45 versus 10**: with 10 systems

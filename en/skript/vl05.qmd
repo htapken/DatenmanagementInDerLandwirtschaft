@@ -140,12 +140,7 @@ Constructed example sentence (position as field 1). The checksum is the XOR of a
 
 ### Example: overlap due to position error
 
-|  | Share of working width (%) |
-|---|---|
-| RTK 2.5 cm | 0.1 |
-| 30 cm | 1.25 |
-| 1 m | 4.17 |
-| 2 m | 8.33 |
+![](../../assets/charts/chart-en-ca31ad99b9.svg){fig-alt="Share of working width (%)"}
 
 - **e / b**: Share = track offset divided by working width
 - **24 m**: Working width in the example
@@ -329,16 +324,7 @@ Each point is a log point, coloured by amount (kg N/ha). 1,129 points along 14 t
 
 ### Distribution of the application rate
 
-|  | Number of points |
-|---|---|
-| 96–102 | 11 |
-| 102–108 | 62 |
-| 108–114 | 166 |
-| 114–120 | 296 |
-| 120–126 | 315 |
-| 126–132 | 191 |
-| 132–138 | 71 |
-| 138–144 | 13 |
+![](../../assets/charts/chart-en-bc6e678b42.svg){fig-alt="Number of points"}
 
 - **120,4**: Mean in kg N/ha (target 120)
 - **8,2**: Standard deviation
@@ -350,22 +336,7 @@ Histogram of the 1,129 amount values in classes of 6. Mean 120.4, standard devia
 
 ### Mean amount per track
 
-|  | Mean per track (kg N/ha) |
-|---|---|
-| 1 | 123.4 |
-| 2 | 121.3 |
-| 3 | 120.7 |
-| 4 | 119 |
-| 5 | 120.4 |
-| 6 | 119.7 |
-| 7 | 122.2 |
-| 8 | 121.2 |
-| 9 | 120.8 |
-| 10 | 119.7 |
-| 11 | 120.6 |
-| 12 | 117.7 |
-| 13 | 119.8 |
-| 14 | 121 |
+![](../../assets/charts/chart-en-8834113bfe.svg){fig-alt="Mean per track (kg N/ha)"}
 
 Track number on the x axis. Tracks 1 and 14 are short (38 and 12 points); their means are less reliable.
 

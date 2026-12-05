@@ -343,18 +343,18 @@ Example task types as orientation. The form of examination is set by the module 
 
 ### Overview: ten exercises
 
-| No. | Task | for L | Release | Submission |
-|---|---|---|---|---|
-| 1 | Data model in PostgreSQL and SQL queries | 2 | Week 2 | Week 3 |
-| 2 | Load geodata, transform, compute areas | 3 | Week 3 | Week 4 |
-| 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 | Week 5 |
-| 4 | Evaluate ISO-XML and machine log | 5 | Week 5 | Week 6 |
-| 5 | MQTT sensor stream into a time-series table | 6 | Week 6 | Week 7 |
-| 6 | Weather data, growing degree days, water balance | 7 | Week 7 | Week 8 |
-| 7 | Sentinel-2 via STAC, NDVI time series | 8, 9 | Week 9 | Week 10 |
-| 8 | Clean yield data, yield map | 10 | Week 10 | Week 11 |
-| 9 | REST API, OGC service, metadata | 11 | Week 11 | Week 12 |
-| 10 | Mini project: pipeline with model | 12, 13 | Week 13 | Week 14 |
+| No. | Task | for L | Release → Submission |
+|---|---|---|---|
+| 1 | Data model in PostgreSQL and SQL queries | 2 | Week 2 → Week 3 |
+| 2 | Load geodata, transform, compute areas | 3 | Week 3 → Week 4 |
+| 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 → Week 5 |
+| 4 | Evaluate ISO-XML and machine log | 5 | Week 5 → Week 6 |
+| 5 | MQTT sensor stream into a time-series table | 6 | Week 6 → Week 7 |
+| 6 | Weather data, growing degree days, water balance | 7 | Week 7 → Week 8 |
+| 7 | Sentinel-2 via STAC, NDVI time series | 8, 9 | Week 9 → Week 10 |
+| 8 | Clean yield data, yield map | 10 | Week 10 → Week 11 |
+| 9 | REST API, OGC service, metadata | 11 | Week 11 → Week 12 |
+| 10 | Mini project: pipeline with model | 12, 13 | Week 13 → Week 14 |
 
 Exercise overview of the module. All ten exercises are available with tested model solutions. Release in week x, submission in week x+1, work in groups of two, weekly exercise session of 90 minutes.
 

@@ -1,0 +1,37 @@
+<script>
+(function(){
+  var LIMIT = 656; // Unterkante des Inhaltsbereichs (Fusszeilenlinie liegt bei y=677)
+  function fit(s){
+    if(!s || s.id==='title-slide' || s.classList.contains('level1') || s.classList.contains('stack')) return;
+    if(!s.classList.contains('level2')) return;
+    var f = 1;
+    function bottom(){
+      var sr = s.getBoundingClientRect(), k = sr.height/720 || 1, b = 0;
+      s.querySelectorAll('*').forEach(function(e){
+        if(e.closest('aside.notes') || e.tagName==='H2' || e.closest('h2')) return;
+        var r = e.getBoundingClientRect();
+        if(r.height>0 && r.bottom>b) b = r.bottom;
+      });
+      return (b - sr.top)/k;
+    }
+    s.style.setProperty('--fit', 1); s.style.fontSize = '';
+    var guard = 0;
+    while(bottom() > LIMIT && f > 0.5 && guard++ < 40){
+      f -= 0.025; s.style.fontSize = f+'em'; s.style.setProperty('--fit', f);
+    }
+  }
+  function all(){ Reveal.getSlides().forEach(function(s){ s.style.display==='none' && 0; }); }
+  function init(){
+    if(!window.Reveal) return;
+    var print = /print-pdf/.test(location.search);
+    Reveal.on('ready', function(e){
+      if(print){ document.querySelectorAll('.reveal .slides section.level2').forEach(fit); }
+      else fit(e.currentSlide);
+    });
+    Reveal.on('slidechanged', function(e){ fit(e.currentSlide); });
+    Reveal.on('pdf-ready', function(){ document.querySelectorAll('.reveal .slides section.level2').forEach(fit); });
+    window.addEventListener('load', function(){ try{ fit(Reveal.getCurrentSlide()); }catch(e){} });
+  }
+  if(window.Reveal && Reveal.isReady && Reveal.isReady()) init(); else document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 0); });
+})();
+</script>

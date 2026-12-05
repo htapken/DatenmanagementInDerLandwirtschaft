@@ -11,7 +11,8 @@ format:
     margin: 0
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl05.html) · [Übersicht](../index.html)"
-    scrollable: true
+    scrollable: false
+    include-after-body: ../../assets/fit.html
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -164,12 +165,7 @@ Konstruierter Beispielsatz (Position wie Schlag 1). Die Prüfsumme ist das XOR a
 
 ## Beispiel: Überlappung durch Positionsfehler
 
-|  | Anteil der Arbeitsbreite (%) |
-|---|---|
-| RTK 2,5 cm | 0.1 |
-| 30 cm | 1.25 |
-| 1 m | 4.17 |
-| 2 m | 8.33 |
+![](../../assets/charts/chart-de-13134ee659.svg){fig-alt="Anteil der Arbeitsbreite (%)"}
 
 - **e / b**: Anteil = Spurversatz geteilt durch Arbeitsbreite
 - **24 m**: Arbeitsbreite im Beispiel
@@ -377,16 +373,7 @@ Jeder Punkt ist ein Protokollpunkt, eingefärbt nach Menge (kg N/ha). 1.129 Punk
 
 ## Verteilung der Ausbringmenge
 
-|  | Anzahl Punkte |
-|---|---|
-| 96–102 | 11 |
-| 102–108 | 62 |
-| 108–114 | 166 |
-| 114–120 | 296 |
-| 120–126 | 315 |
-| 126–132 | 191 |
-| 132–138 | 71 |
-| 138–144 | 13 |
+![](../../assets/charts/chart-de-c3dca75ce1.svg){fig-alt="Anzahl Punkte"}
 
 - **120,4**: Mittelwert in kg N/ha (Soll 120)
 - **8,2**: Standardabweichung
@@ -400,22 +387,7 @@ Histogramm der 1.129 Mengenwerte in 6er-Klassen. Mittelwert 120,4, Standardabwei
 
 ## Mittlere Menge je Fahrspur
 
-|  | Mittel je Spur (kg N/ha) |
-|---|---|
-| 1 | 123.4 |
-| 2 | 121.3 |
-| 3 | 120.7 |
-| 4 | 119 |
-| 5 | 120.4 |
-| 6 | 119.7 |
-| 7 | 122.2 |
-| 8 | 121.2 |
-| 9 | 120.8 |
-| 10 | 119.7 |
-| 11 | 120.6 |
-| 12 | 117.7 |
-| 13 | 119.8 |
-| 14 | 121 |
+![](../../assets/charts/chart-de-57aebb5ef0.svg){fig-alt="Mittel je Spur (kg N/ha)"}
 
 Spurnummer auf der x-Achse. Spuren 1 und 14 sind kurz (38 und 12 Punkte), ihre Mittel sind weniger belastbar.
 

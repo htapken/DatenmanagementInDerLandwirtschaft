@@ -42,6 +42,31 @@ def table_md(rows, lang):
         r = [esc(t(c, lang)).replace('\n', ' ') for c in r] + [''] * (w - len(r))
         out.append('| ' + ' | '.join(r) + ' |')
     return '\n'.join(out)
+
+import hashlib
+def chart_md(it, lang):
+    import matplotlib; matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    cats = [str(t(str(c), lang)) for c in it['cats']]; ser = {t(k, lang): v for k, v in it['ser'].items()}
+    h = hashlib.md5((lang + repr(cats) + repr(ser)).encode()).hexdigest()[:10]
+    fn = f'chart-{lang}-{h}.svg'; path = os.path.join(ROOT, 'assets', 'charts', fn)
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 11})
+        fig, ax = plt.subplots(figsize=(11.5, 4.6)); n = len(cats); x = range(n)
+        cols = ['#1F3864', '#00B0F0', '#C0504D', '#9BBB59', '#8064A2']
+        if n > 14 or len(ser) > 1 and n > 8:
+            for j, (k, v) in enumerate(ser.items()): ax.plot(x, [float('nan') if y is None else y for y in v], label=k, color=cols[j % 5], lw=1.8)
+            step = max(1, n // 10); ax.set_xticks(list(x)[::step]); ax.set_xticklabels(cats[::step], rotation=0)
+        else:
+            w = 0.8 / len(ser)
+            for j, (k, v) in enumerate(ser.items()): ax.bar([i + j * w - 0.4 + w / 2 for i in x], [0 if y is None else y for y in v], w, label=k, color=cols[j % 5])
+            ax.set_xticks(list(x)); ax.set_xticklabels(cats, rotation=0 if n < 8 else 30, ha='center' if n < 8 else 'right')
+        ax.spines[['top', 'right']].set_visible(False); ax.grid(axis='y', alpha=.3)
+        if len(ser) > 1: ax.legend(frameon=False, ncol=min(len(ser), 4))
+        fig.tight_layout(); fig.savefig(path, format='svg'); plt.close(fig)
+    alt = ', '.join(ser.keys())
+    return f'![](../../assets/charts/{fn}){{fig-alt="{alt}"}}'
 def items_md(sl, lang, slides):
     out = []; run = []
     def flush():
@@ -65,9 +90,7 @@ def items_md(sl, lang, slides):
             out.append('```' + guess_lang(ls) + '\n' + '\n'.join(ls) + '\n```')
         elif it['t'] == 'table': out.append(table_md(it['v'], lang))
         elif it['t'] == 'chart':
-            rows = [[''] + list(it['ser'].keys())]
-            for i, c in enumerate(it['cats']): rows.append([str(c)] + [f"{v:g}" if v is not None else '' for v in [s[i] for s in it['ser'].values()]])
-            out.append(table_md(rows, lang))
+            out.append(chart_md(it, lang))
     flush()
     return out
 def vl_meta(i, lang):
@@ -79,6 +102,47 @@ def slug(i): return f'vl{i+1:02d}'
 def write(path, s):
     s = s.replace('**Date**\n\nPosition and orientation of the ellipsoid', '**Datum** (geodetic datum)\n\nPosition and orientation of the ellipsoid')
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write(s)
+
+OVR = {
+ 'Roter Faden': {
+  'de': ["| Schritt | Vorlesung | Leitfrage |", "|---|---|---|"] + [f"| **{a}** | {b} | {c} |" for a,b,c in [("Modellieren","VL 2","Wie strukturiere ich Daten?"),("Verorten","VL 3–4","Wo ist es, in welchem Bezugssystem?"),("Erfassen","VL 5–9","Woher kommen die Daten?"),("Prüfen","VL 10","Kann ich den Daten trauen?"),("Verbinden","VL 11","Wie passen die Daten zusammen?"),("Auswerten","VL 12","Was folgt daraus, wie sicher?"),("Betreiben","VL 13","Läuft das dauerhaft?"),("Verantworten","VL 14","Wer darf was, mit welchen Folgen?")]] + ["", "Heute (VL 1): Überblick über Quellen, Lebenszyklus und Akteure."],
+  'en': ["| Step | Lecture | Key question |", "|---|---|---|"] + [f"| **{a}** | {b} | {c} |" for a,b,c in [("Model","L 2","How do I structure data?"),("Locate","L 3–4","Where is it, in which reference system?"),("Capture","L 5–9","Where does the data come from?"),("Check","L 10","Can I trust the data?"),("Connect","L 11","How do the data fit together?"),("Analyse","L 12","What follows, how certain?"),("Operate","L 13","Does it run permanently?"),("Take responsibility","L 14","Who may do what, with what consequences?")]] + ["", "Today (L 1): overview of sources, life cycle and actors."]},
+ 'Beispiel Winterweizen': {
+  'de': ["| Quelle | Takt | Beispiele im Jahresverlauf (Okt–Aug) |", "|---|---|---|", "| **Wetter** | stündlich bis täglich | laufend |", "| **Satellit (Sentinel-2)** | etwa alle 5 Tage | Wolken verursachen Lücken |", "| **Bodensensoren** | Minutentakt | laufend |", "| **Maschinen** | pro Arbeitsgang | Aussaat, Düngung (2×), PSM, Ernte |", "| **Betrieb und Behörde** | einzelne Ereignisse | Planung, Antrag, Dokumentation |", "", "Schlag 1 (Winterweizen): fünf Quellen, fünf Takte, fünf Formate. PSM = Pflanzenschutzmaßnahme."],
+  'en': ["| Source | Rhythm | Examples through the year (Oct–Aug) |", "|---|---|---|", "| **Weather** | hourly to daily | continuous |", "| **Satellite (Sentinel-2)** | about every 5 days | clouds cause gaps |", "| **Soil sensors** | every minute | continuous |", "| **Machines** | per operation | sowing, fertilising (2×), plant protection, harvest |", "| **Farm and authority** | single events | planning, application, documentation |", "", "Field 1 (winter wheat): five sources, five rhythms, five formats."]},
+ 'Datenqualität: sechs': {
+  'de': ["| Dimension | Leitfrage | Beispiel |", "|---|---|---|"] + [f"| **{a}** | {b} | {c} |" for a,b,c in [("Vollständigkeit","Fehlen Werte oder Zeiträume?","Sensorausfall über das Wochenende"),("Genauigkeit","Stimmt der Wert mit der Wirklichkeit überein?","falsche Kalibrierung der Ertragsmessung"),("Konsistenz","Widersprechen sich Datensätze?","Fläche in Kartei und aus Geometrie weichen ab"),("Aktualität","Wie alt ist der Wert?","Bodenkarte aus den 1970er Jahren"),("Eindeutigkeit","Gibt es Dubletten?","Schlag in zwei Systemen mit verschiedenen IDs"),("Validität","Entspricht der Wert Format und Bereich?","Wassergehalt von 140 %")]],
+  'en': ["| Dimension | Key question | Example |", "|---|---|---|"] + [f"| **{a}** | {b} | {c} |" for a,b,c in [("Completeness","Are values or periods missing?","sensor outage over the weekend"),("Accuracy","Does the value match reality?","wrong calibration of the yield monitor"),("Consistency","Do records contradict each other?","area in the register differs from the geometry"),("Timeliness","How old is the value?","soil map from the 1970s"),("Uniqueness","Are there duplicates?","field in two systems with different IDs"),("Validity","Does the value meet format and range?","water content of 140 %")]]},
+ 'Beispielbetrieb': {
+  'de': ["| Kultur 2026 | Schläge | Fläche |", "|---|---|---|", "| Winterweizen | 1–3 | 40,5 ha |", "| Zuckerrüben | 4–6 | 40,5 ha |", "| Silomais | 7–9 | 40,5 ha |", "| Grünland | 10–12 | 40,5 ha |", "", "12 Schläge à 13,5 ha, zusammen 162 ha. Daten des Hofs: Geodaten und Boden (VL 3, 4), Maschinenprotokolle (VL 5), Bodensensoren (VL 6), Wetter und Satellit (VL 7–9), Ertragsdaten (VL 10)."],
+  'en': ["| Crop 2026 | Fields | Area |", "|---|---|---|", "| Winter wheat | 1–3 | 40.5 ha |", "| Sugar beet | 4–6 | 40.5 ha |", "| Silage maize | 7–9 | 40.5 ha |", "| Grassland | 10–12 | 40.5 ha |", "", "12 fields of 13.5 ha, 162 ha in total. Farm data: geodata and soil (L 3, 4), machine logs (L 5), soil sensors (L 6), weather and satellite (L 7–9), yield data (L 10)."]},
+}
+
+OVR.update({
+ 'Organisation des Moduls': {
+  'de': ["| Kennzahl | Wert |", "|---|---|", "| **Vorlesungen** | 14 à 90 Minuten |", "| **Übungstermine** | 14 à 90 Minuten |", "| **Übungsaufgaben** | 10, in Zweiergruppen |", "| **ECTS-Punkte** | 5 |", "| **Arbeitsaufwand** | 150 h pro Studierendem |", "", "| Arbeitsanteil | Stunden (geplant) |", "|---|---|", "| Vorlesungen (14 × 90 min) | 21 h |", "| Vor- und Nachbereitung | 21 h |", "| Übungen: 14 Übungstermine (21 h) und Bearbeitung in Zweiergruppen (39 h) | 60 h |", "| Prüfungsleistung und Vorbereitung | 48 h |"],
+  'en': ["| Key figure | Value |", "|---|---|", "| **Lectures** | 14 of 90 minutes |", "| **Exercise sessions** | 14 of 90 minutes |", "| **Exercises** | 10, in groups of two |", "| **ECTS credits** | 5 |", "| **Workload** | 150 h per student |", "", "| Share of work | Hours (planned) |", "|---|---|", "| Lectures (14 × 90 min) | 21 h |", "| Preparation and follow-up | 21 h |", "| Exercises: 14 sessions (21 h) and work in groups of two (39 h) | 60 h |", "| Assessment and preparation | 48 h |"]},
+ 'Übungsbetrieb': {
+  'de': ["| Phase | Zeitpunkt | Inhalt |", "|---|---|---|", "| **Ausgabe** | Woche x | Aufgabenblatt und Daten stehen bereit. Einstieg im Übungstermin. |", "| **Bearbeitung** | Zweiergruppen | Im Übungstermin und selbstständig, mit Betreuung. |", "| **Abgabe** | Woche x+1 | Ein Notebook je Gruppe, beide Namen und Beiträge. |", "| **Besprechung** | Übungstermin x+1 | Musterlösung, typische Fehler, offene Fragen. |", "", "| Regel | Festlegung |", "|---|---|", "| Übungstermin | wöchentlich 90 Minuten, getrennt von der Vorlesung (14 Termine) |", "| Gruppen | 2 Studierende, Bildung in Woche 1 |"],
+  'en': ["| Phase | When | Content |", "|---|---|---|", "| **Release** | week x | Worksheet and data are available. Start in the exercise session. |", "| **Working** | groups of two | In the session and independently, with support. |", "| **Submission** | week x+1 | One notebook per group, both names and contributions. |", "| **Review** | session x+1 | Sample solution, typical errors, open questions. |", "", "| Rule | Setting |", "|---|---|", "| Exercise session | weekly 90 minutes, separate from the lecture (14 sessions) |", "| Groups | 2 students, formed in week 1 |"]},
+ 'Vom Betrieb zur Einzelpflanze': {
+  'de': ["| Ebene | Typische Daten | Beispiel |", "|---|---|---|", "| **Betrieb** | Bilanzen, Jahreswerte | 1 Datensatz je Jahr |", "| **Schlag** | Schlagkartei, eine Kultur je Jahr | Hof Hasetal: 12 Schläge |", "| **Teilfläche** | Zonen, Applikationskarten, Raster | Sentinel-2: 100 Pixel je ha |", "| **Einzelpflanze, Einzeltier** | Kamera, Drohne, Sensorhalsband | Zentimeter bis Einzelobjekt |", "", "**Beispiel Satellit:** Ein Sentinel-2-Pixel (10 m × 10 m) deckt 100 m² ab, ein Hektar hat also 100 Pixel. Ein Schlag mit 13,5 ha besteht aus etwa 1.350 Pixeln je Spektralband.", "", "Folge: Je feiner die Auflösung, desto wichtiger werden Koordinatensystem, Positionsgenauigkeit und Qualitätsprüfung (VL 3, 5, 10)."],
+  'en': ["| Level | Typical data | Example |", "|---|---|---|", "| **Farm** | balance sheets, annual values | 1 record per year |", "| **Field** | field register, one crop per year | Hof Hasetal: 12 fields |", "| **Sub-field** | zones, application maps, rasters | Sentinel-2: 100 pixels per ha |", "| **Single plant, single animal** | camera, drone, sensor collar | centimetres to single object |", "", "**Satellite example:** A Sentinel-2 pixel (10 m × 10 m) covers 100 m², so one hectare has 100 pixels. A 13.5 ha field consists of about 1,350 pixels per spectral band.", "", "Consequence: the finer the resolution, the more important coordinate system, positioning accuracy and quality checks become (L 3, 5, 10)."]},
+ 'Fallbeispiel Düngung': {
+  'de': ["| Schritt | Format | Inhalt |", "|---|---|---|", "| **1 Auftrag** | ISO-XML | Soll: 120 kg N/ha auf Schlag 3 (Silomais) |", "| **2 Maschine** | Protokoll | 1.129 Punkte, 24 m Arbeitsbreite, im Mittel 10 km/h |", "| **3 Auswertung** | Python | Ø 120,4 kg N/ha, 14,3 % der Punkte weichen über 10 % vom Soll ab, gesamt etwa 1.625 kg N |", "| **4 Schlagkartei** | SQL | 444 kg KAS 27 je ha, das sind 119,88 kg N/ha |", "| **5 Nachweis** | Dokumentation | Düngung belegen, Abweichungen erklären |", "", "Frage: Soll, Ist und Kartei weichen leicht ab. Welcher Wert gilt für den Nachweis, und wer entscheidet das? Daten aus Übung 1 und Übung 4 (synthetisch)."],
+  'en': ["| Step | Format | Content |", "|---|---|---|", "| **1 Order** | ISO-XML | Target: 120 kg N/ha on field 3 (silage maize) |", "| **2 Machine** | log | 1,129 points, 24 m working width, 10 km/h on average |", "| **3 Analysis** | Python | mean 120.4 kg N/ha, 14.3 % of points deviate more than 10 % from target, total about 1,625 kg N |", "| **4 Field register** | SQL | 444 kg CAN 27 per ha, i.e. 119.88 kg N/ha |", "| **5 Evidence** | documentation | prove fertilisation, explain deviations |", "", "Question: target, actual and register differ slightly. Which value counts as evidence, and who decides? Data from exercise 1 and exercise 4 (synthetic)."]},
+})
+
+OVR.update({
+ 'Digital Farming ist': {
+  'de': ["| Schritt | Beispiele |", "|---|---|", "| **Messen** | Sensoren, Satelliten, Wetter, Bodenproben |", "| **Entscheiden** | Analyse, Modelle, Beratung |", "| **Ausführen** | Maschinen, Applikationskarten, Teilflächen-Steuerung |", "| **Dokumentieren** | Schlagkartei, Nachweise, Auswertung |", "", "Rückkopplung: Ergebnisse verbessern die nächste Messung.", "", "Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Der Wert entsteht erst, wenn die Daten zusammengeführt, geprüft und verwendet werden."],
+  'en': ["| Step | Examples |", "|---|---|", "| **Measure** | sensors, satellites, weather, soil samples |", "| **Decide** | analysis, models, advice |", "| **Execute** | machines, application maps, site-specific control |", "| **Document** | field register, evidence, evaluation |", "", "Feedback: results improve the next measurement.", "", "Every step produces data that must fit the next step. Value only arises when the data are combined, checked and used."]},
+})
+
+_J = lambda a,b,c,d,e,f,h: ["::: {.columns}", "::: {.column width=\"30%\"}", f"**{a}**", "", "| schlag_id | bezeichnung |", "|---|---|", "| 1 | Schlag 1 |", "| 2 | Schlag 2 |", ":::", "::: {.column width=\"36%\"}", f"**{b}**", "", "| schlag_id | jahr | kultur_id |", "|---|---|---|", "| 1 | 2026 | 1 |", "| 2 | 2026 | 2 |", ":::", "::: {.column width=\"30%\"}", f"**{c}**", "", "| kultur_id | name |", "|---|---|", f"| 1 | {d} |", f"| 2 | {e} |", ":::", ":::", "", "```sql", "FROM schlag s", "JOIN anbau a USING (schlag_id)", "JOIN kultur k USING (kultur_id)", "```", "", f"**{f}**", "", "| bezeichnung | jahr | name |", "|---|---|---|", f"| Schlag 1 | 2026 | {d} |", f"| Schlag 2 | 2026 | {e} |", "", h]
+OVR.update({'JOIN: Tabellen': {
+ 'de': _J('schlag','anbau','kultur','Winterweizen','Zuckerrüben','Ergebnis','Der JOIN folgt den Fremdschlüsseln: schlag_id verbindet schlag und anbau, kultur_id verbindet anbau und kultur.'),
+ 'en': [x.replace('bezeichnung','name').replace('| jahr |','| year |') for x in _J('schlag','anbau','kultur','Winter wheat','Sugar beet','Result','The JOIN follows the foreign keys: schlag_id connects schlag and anbau, kultur_id connects anbau and kultur.')]}})
 def build_vl(i, lang):
     k, sl, title = vl_meta(i, lang); c = L[lang]
     sub = ''
@@ -90,12 +154,18 @@ def build_vl(i, lang):
     mod = 'Datenmanagement in der Landwirtschaft' if lang == 'de' else 'Data Management in Agriculture'
     sub = f'{c["vl"]} {num} · Modul {mod}' if lang == 'de' else f'{c["vl"]} {num} · Module {mod}'
     foot = ('Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/%s.html) · [Übersicht](../index.html)' if lang == 'de' else 'Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/%s.html) · [Overview](../index.html)') % slug(i)
-    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: true\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
+    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: false\n    include-after-body: ../../assets/fit.html\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
     skr = [f'---\ntitle: "{c["vl"]} {num}: {title.replace(chr(34), chr(39))}"\nlang: {lang}\n---\n',
            f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}} [PDF](../folien/downloads/{slug(i)}.pdf){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
     for sl_ in sl[1:]:
         lay = sl_['layout']; ttl = t(sl_['title'], lang).replace('\n', ' ')
         body = items_md(sl_, lang, sl)
+        if i == 13 and sl_['title'].startswith('Übersicht: zehn'):
+            body = [re.sub(r'\| ([^|]*) \| ([^|]*) \|$', lambda m: '| ' + m.group(1) + ' → ' + m.group(2) + ' |', ln) if (ln.startswith('| ') and not ln.startswith('|---')) else (ln.replace('---|---|', '---|', 1) if ln.startswith('|---') else ln) for ln in b.split('\n')] if False else body
+            body = ['\n'.join(re.sub(r'\| ([^|]*) \| ([^|]*) \|$', lambda m: '| ' + m.group(1) + ' → ' + m.group(2) + ' |', ln) if (ln.startswith('| ') and not ln.startswith('|---')) else (ln[:-4] if ln.startswith('|---') else ln) for ln in b.split('\n')) for b in body]
+        if i in (0, 1):
+            for kk, vv in OVR.items():
+                if sl_['title'].startswith(kk): body = ['\n'.join(vv[lang])]
         notes = tl(sl_['notes'], lang) if sl_['notes'] else ''
         if lay == 'Abschnittsüberschrift':
             s.append(f'\n# {ttl}\n')

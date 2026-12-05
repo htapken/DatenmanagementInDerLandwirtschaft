@@ -118,13 +118,7 @@ The edge distance is computed with the field geometry (EPSG:25832, metres). For 
 
 ### How many points does each rule remove?
 
-|  | remaining points |
-|---|---|
-| Raw | 3748 |
-| without standstill | 3686 |
-| without edge | 3083 |
-| in range | 3056 |
-| without outliers | 3022 |
+![](../../assets/charts/chart-en-74648cdc7a.svg){fig-alt="remaining points"}
 
 - **−62**: Standstill removed (v < 1 km/h)
 - **−603**: Edge zone removed (< 15 m)
@@ -199,11 +193,7 @@ Part 3: gaps, units, time, space, terms.
 
 ### Missing values: three strategies, three means
 
-|  | Mean soil moisture |
-|---|---|
-| Ignore gaps | 0.218 |
-| interpolate | 0.22 |
-| replace with 0 | 0.196 |
+![](../../assets/charts/chart-en-3eecc282e4.svg){fig-alt="Mean soil moisture"}
 
 - **0,218**: without gaps: mean of the available values
 - **0,220**: interpolated: plausible for a short gap
