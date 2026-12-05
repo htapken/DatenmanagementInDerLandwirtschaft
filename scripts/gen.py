@@ -167,6 +167,9 @@ OVR.update({
  'ER-Modell: die Bausteine': {
   'de': ["| Baustein | Symbol (Elmasri/Navathe) | Beispiel Hof Hasetal |", "|---|---|---|", "| Entität | Rechteck (schwach: Doppelrechteck) | Schlag, Kultur, Maßnahme, Betriebsmittel |", "| Attribut | Oval, Schlüssel unterstrichen, Teilschlüssel gestrichelt | bezeichnung, flaeche_ha, datum, menge_kg_ha |", "| Beziehung | Raute (identifizierend: Doppelraute) | Betrieb besitzt Schlag |", "| Kardinalität | 1, N, M an der Verbindungslinie | 1:N (Betrieb–Schlag), N:M (Schlag–Kultur) |", "", "Faustregel: Entitäten sind die Substantive, Beziehungen die Verben im Gespräch mit dem Landwirt. Notation: Elmasri/Navathe, Grundlagen von Datenbanksystemen."],
   'en': ["| Building block | Symbol (Elmasri/Navathe) | Example Hof Hasetal |", "|---|---|---|", "| Entity | rectangle (weak: double rectangle) | field, crop, operation, input |", "| Attribute | oval, key underlined, partial key dashed | bezeichnung, flaeche_ha, datum, menge_kg_ha |", "| Relationship | diamond (identifying: double diamond) | farm owns field |", "| Cardinality | 1, N, M on the connecting line | 1:N (farm–field), N:M (field–crop) |", "", "Rule of thumb: entities are the nouns, relationships the verbs in the talk with the farmer. Notation: Elmasri/Navathe, Fundamentals of Database Systems."]},
+ 'Ergebnis der Normalisierung': {
+  'de': ['![](../../assets/figs/normalisiert-de.svg){fig-alt="Drei normalisierte Tabellen mit Primär- und Fremdschlüsseln"}', 'Der N-Gehalt von KAS 27 steht jetzt einmal. Eine Änderung betrifft eine Zeile, alle Maßnahmen sehen sofort den neuen Wert.'],
+  'en': ['![](../../assets/figs/normalisiert-en.svg){fig-alt="Three normalised tables with primary and foreign keys"}', 'The N content of CAN 27 now appears once. A change affects one row; all actions immediately see the new value.']},
  'ER-Diagramm des Hof': {
   'de': ["![](../../assets/figs/er-elmasri-de.svg){fig-alt=\"ER-Diagramm des Hof Hasetal in der Notation nach Elmasri und Navathe\"}"],
   'en': ["![](../../assets/figs/er-elmasri-en.svg){fig-alt=\"ER diagram of Hof Hasetal in Elmasri and Navathe notation\"}"]},
@@ -187,6 +190,7 @@ def build_vl(i, lang):
            f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}} [PDF](../folien/downloads/{slug(i)}.pdf){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
     for sl_ in sl[1:]:
         lay = sl_['layout']; ttl = t(sl_['title'], lang).replace('\n', ' ')
+        if i == 1 and sl_['title'].startswith('Vom ER-Modell zur Tabelle'): ttl += ' (vereinfacht)' if lang == 'de' else ' (simplified)'
         body = items_md(sl_, lang, sl)
         if i == 13 and sl_['title'].startswith('Übersicht: zehn'):
             body = [re.sub(r'\| ([^|]*) \| ([^|]*) \|$', lambda m: '| ' + m.group(1) + ' → ' + m.group(2) + ' |', ln) if (ln.startswith('| ') and not ln.startswith('|---')) else (ln.replace('---|---|', '---|', 1) if ln.startswith('|---') else ln) for ln in b.split('\n')] if False else body

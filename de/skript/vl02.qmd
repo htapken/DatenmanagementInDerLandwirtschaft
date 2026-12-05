@@ -123,7 +123,7 @@ Wer Bezeichnungen als Schlüssel nutzt, bricht bei jeder Umbenennung alle Verkn�
 Der Fremdschlüssel ist das, was Daten wirklich verbindet. Ersatzschlüssel entkoppeln die Identität von der Fachlichkeit.
 
 
-### Vom ER-Modell zur Tabelle: Abbildungsregeln
+### Vom ER-Modell zur Tabelle: Abbildungsregeln (vereinfacht)
 
 | ER-Element | Wird zu | Beispiel |
 |---|---|---|
@@ -237,30 +237,7 @@ Faustregel: Jedes Nichtschlüsselattribut hängt vom Schlüssel, vom ganzen Schl
 
 ### Ergebnis der Normalisierung: drei Tabellen
 
-**schlag**
-
-| id | bezeichnung | ha |
-|---|---|---|
-| 1 | Schlag 1 | 13,5 |
-| 2 | Schlag 2 | 13,5 |
-| 3 | Schlag 3 | 13,5 |
-
-**betriebsmittel**
-
-| id | name | N % |
-|---|---|---|
-| 1 | KAS 27 | 27 |
-| 2 | Harnstoff | 46 |
-
-**massnahme**
-
-| schlag | datum | mittel | kg/ha |
-|---|---|---|---|
-| 1 | 10.03. | 1 | 250 |
-| 1 | 20.04. | 1 | 200 |
-| 2 | 05.04. | 2 | 150 |
-| 3 | 12.05. | 1 | 444 |
-
+![](../../assets/figs/normalisiert-de.svg){fig-alt="Drei normalisierte Tabellen mit Primär- und Fremdschlüsseln"}
 Der N-Gehalt von KAS 27 steht jetzt einmal. Eine Änderung betrifft eine Zeile, alle Maßnahmen sehen sofort den neuen Wert.
 
 Aus der Excel-Liste werden drei Tabellen. Jede Tatsache steht einmal: Fläche im Schlag, N-Gehalt im Betriebsmittel. Die Maßnahme verweist nur noch per ID.

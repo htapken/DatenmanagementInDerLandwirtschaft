@@ -277,6 +277,36 @@ def schema():
         ax.add_patch(FancyArrowPatch((8.0, yl), (8.6, yl), arrowstyle='-|>', mutation_scale=14, color=RED, lw=1.8)); ax.text(8.75, yl, ('verweist auf den PK' if l == 'de' else 'references the PK'), va='center', fontsize=11)
         save(fig, 'schema', l)
 
+def normalisiert():
+    for l in LANGS:
+        de = l == 'de'
+        TB = {
+         'schlag': (.2, 3.3, 5.0, [('id', 'PK'), ('bezeichnung' if de else 'name', ''), ('ha', '')], [('1', 'Schlag 1' if de else 'Field 1', '13,5'), ('2', 'Schlag 2' if de else 'Field 2', '13,5'), ('3', 'Schlag 3' if de else 'Field 3', '13,5')]),
+         'betriebsmittel': (.2, .7, 5.0, [('id', 'PK'), ('name', ''), ('N %', '')], [('1', 'KAS 27' if de else 'CAN 27', '27'), ('2', 'Harnstoff' if de else 'Urea', '46')]),
+         'massnahme': (7.0, 1.6, 5.0, [('schlag', 'PK,FK'), ('datum' if de else 'date', 'PK'), ('mittel' if de else 'input', 'FK'), ('kg/ha', '')], [('1', '10.03.', '1', '250'), ('1', '20.04.', '1', '200'), ('2', '05.04.', '2', '150'), ('3', '12.05.', '1', '444')]),
+        }
+        fig, ax = plt.subplots(figsize=(12, 5.3)); ax.set_xlim(0, 12); ax.set_ylim(-.1, 5.3); ax.axis('off'); ax.set_aspect('equal')
+        RH = .4; geo = {}
+        for n, (x, y, w, cols, rows) in TB.items():
+            h = RH * (len(rows) + 2); top = y + h; cw = w / len(cols)
+            ax.add_patch(Rectangle((x, y), w, h, fc='white', ec=NAVY, lw=2, zorder=2)); ax.add_patch(Rectangle((x, top - RH), w, RH, fc=NAVY, zorder=3))
+            ax.text(x + w / 2, top - RH / 2, n, color='white', ha='center', va='center', fontweight='bold', zorder=4)
+            for j, (c, f) in enumerate(cols):
+                cx = x + j * cw; yy = top - RH * 1.5
+                ax.add_patch(Rectangle((cx, top - 2 * RH), cw, RH, fc='#FFF2CC' if 'PK' in f else ('#DCE6F4' if 'FK' in f else '#F2F2F2'), ec=GRY, lw=.6, zorder=3))
+                ax.text(cx + .1, top - 1.5 * RH, c, va='center', fontweight='bold', fontsize=11, zorder=4)
+                if 'PK' in f: ax.plot([cx + .1, cx + .1 + .1 * len(c)], [top - 1.5 * RH - .13] * 2, color='black', lw=1.2, zorder=5)
+            for r, row in enumerate(rows):
+                for j, v in enumerate(row): ax.text(x + j * cw + .1, top - 2 * RH - RH * (r + .5), v, va='center', fontsize=11, zorder=4)
+                if r: ax.plot([x, x + w], [top - 2 * RH - RH * r] * 2, color='#D0D0D0', lw=.8, zorder=3)
+            geo[n] = (x, y, w, top)
+        def arr(a, b, rad=0): ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=16, color=RED, lw=1.8, connectionstyle=f'arc3,rad={rad}', zorder=6))
+        arr((7.0, 3.4), (5.2, 4.1), .0); arr((7.0, 2.0), (5.2, 1.55), .0)
+        ax.text(6.1, 4.1, 'schlag → schlag.id' if de else 'schlag → schlag.id', ha='center', fontsize=9, color=RED); ax.text(6.1, 1.2, ('mittel → betriebsmittel.id' if de else 'input → betriebsmittel.id'), ha='center', fontsize=9, color=RED)
+        ax.add_patch(Rectangle((.2, .08), .3, .24, fc='#FFF2CC', ec=GRY)); ax.text(.6, .2, 'PK ' + ('Primärschlüssel (unterstrichen)' if de else 'primary key (underlined)'), va='center', fontsize=10)
+        ax.add_patch(Rectangle((6.2, .08), .3, .24, fc='#DCE6F4', ec=GRY)); ax.text(6.6, .2, 'FK ' + ('Fremdschlüssel' if de else 'foreign key'), va='center', fontsize=10)
+        save(fig, 'normalisiert', l)
+
 if __name__ == '__main__':
-    for f in (hofkarte, kreislauf, lebenszyklus, er, rasterstufen, gnss, mqtt, baender, wetter, api, pipeline, zwilling, fair, akteure, er_en, schema):
+    for f in (hofkarte, kreislauf, lebenszyklus, er, rasterstufen, gnss, mqtt, baender, wetter, api, pipeline, zwilling, fair, akteure, er_en, schema, normalisiert):
         f(); print(f.__name__)
