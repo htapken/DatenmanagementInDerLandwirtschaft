@@ -1,6 +1,7 @@
 """Verschneidung: Boden unter dem Schlag
 Folie: VL 4, Verschneidung: Boden unter dem Schlag   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_verschneidung_boden.py
 """
 from pathlib import Path

@@ -7,6 +7,7 @@ import java.util.*;
  * Referenzverdunstung nach Hargreaves
  * Folie: VL 7, Referenzverdunstung nach Hargreaves   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl07Hargreaves.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl07Hargreaves {

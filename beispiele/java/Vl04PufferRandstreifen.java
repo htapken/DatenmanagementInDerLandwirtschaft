@@ -7,6 +7,7 @@ import java.util.*;
  * Gewässerrandstreifen: Fläche im 20-m-Puffer
  * Folie: VL 4, Puffer: Gewässerrandstreifen berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (Fläche per Raster aus 1-m-Zellen abgeschätzt)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl04PufferRandstreifen.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl04PufferRandstreifen {

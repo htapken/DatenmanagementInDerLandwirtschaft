@@ -1,6 +1,7 @@
 """NMEA-Satz parsen und prüfen
 Folie: VL 5, NMEA-Satz parsen und prüfen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: nur Python (keine zusätzlichen Pakete)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl05_nmea_parsen.py
 """
 from pathlib import Path

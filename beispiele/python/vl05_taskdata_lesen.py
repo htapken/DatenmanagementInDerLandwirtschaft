@@ -1,6 +1,7 @@
 """TASKDATA.XML mit Python einlesen
 Folie: VL 5, TASKDATA.XML mit Python einlesen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: nur Python (keine zusätzlichen Pakete)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl05_taskdata_lesen.py
 """
 from pathlib import Path

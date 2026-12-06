@@ -1,6 +1,7 @@
 """Geometrie in Python: ein Schlag als Shapely-Objekt
 Folie: VL 3, Geometrie in Python   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl03_geometrie_schlag.py
 """
 from pathlib import Path

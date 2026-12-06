@@ -1,6 +1,7 @@
 """Zeitreihe bereinigen, interpolieren, glätten
 Folie: VL 9, Bereinigen, interpolieren, glätten   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas scipy
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl09_zeitreihe_glaetten.py
 """
 from pathlib import Path

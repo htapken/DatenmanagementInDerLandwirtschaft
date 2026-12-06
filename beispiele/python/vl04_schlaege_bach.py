@@ -1,6 +1,7 @@
 """Welche Schläge schneiden den Bach?
 Folie: VL 4, Beispiel: Welche Schläge schneiden den Bach?   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_schlaege_bach.py
 """
 from pathlib import Path

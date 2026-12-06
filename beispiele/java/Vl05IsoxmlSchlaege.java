@@ -7,6 +7,7 @@ import java.util.*;
  * Schläge aus ISO-XML lesen
  * Folie: VL 5, Schläge aus ISO-XML als GeoDataFrame (Java-Entsprechung)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl05IsoxmlSchlaege.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl05IsoxmlSchlaege {

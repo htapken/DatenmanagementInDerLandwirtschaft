@@ -7,6 +7,7 @@ import java.util.*;
  * Mapping auf eine Codeliste
  * Folie: VL 11, Mapping auf eine Codeliste   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl11Codeliste.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl11Codeliste {

@@ -7,6 +7,7 @@ import java.util.*;
  * TASKDATA.XML einlesen
  * Folie: VL 5, TASKDATA.XML mit Python einlesen (Java-Entsprechung)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl05TaskdataLesen.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl05TaskdataLesen {

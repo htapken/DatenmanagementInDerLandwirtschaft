@@ -1,6 +1,7 @@
 """Schläge aus ISO-XML als GeoDataFrame
 Folie: VL 5, Schläge aus ISO-XML als GeoDataFrame   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl05_isoxml_schlaege.py
 """
 from pathlib import Path

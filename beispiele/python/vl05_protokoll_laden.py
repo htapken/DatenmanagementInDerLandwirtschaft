@@ -1,6 +1,7 @@
 """Protokoll laden und georeferenzieren
 Folie: VL 5, Protokoll laden und georeferenzieren   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl05_protokoll_laden.py
 """
 from pathlib import Path

@@ -7,6 +7,7 @@ import java.util.*;
  * Schläge laden und Fläche berechnen
  * Folie: VL 1, Beispiel: Schläge laden, Fläche berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (Java ohne GIS-Bibliothek: Fläche mit Gaußscher Trapezformel)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl01SchlaegeFlaeche.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl01SchlaegeFlaeche {

@@ -7,6 +7,7 @@ import java.util.*;
  * Raster schreiben und lesen (ESRI-ASCII-Grid)
  * Folie: VL 3, Raster schreiben und lesen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (Java ohne GDAL: das ASCII-Grid ist ein einfaches Textformat, das QGIS öffnet)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl03RasterSchreiben.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl03RasterSchreiben {

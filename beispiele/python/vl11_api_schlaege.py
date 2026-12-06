@@ -1,6 +1,7 @@
 """Schnittstelle mit FastAPI
 Folie: VL 11, Schnittstelle mit FastAPI   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install fastapi uvicorn geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl11_api_schlaege.py
 """
 from pathlib import Path

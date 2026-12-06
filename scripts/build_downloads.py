@@ -12,7 +12,8 @@ def add(z, base, rel_dirs, skip=()):
                 full = os.path.join(dp, f)
                 z.write(full, 'dm-' + base + '/' + os.path.relpath(full, ROOT))
 
-README_PY = '''Datenmanagement in der Landwirtschaft - Python-Beispiele
+README_PY = '''Lizenz: CC BY 4.0, Namensnennung Prof. Dr. Heiko Tapken, Hochschule Osnabrück. Alle Daten sind synthetisch.
+Datenmanagement in der Landwirtschaft - Python-Beispiele
 =========================================================
 Entpacken Sie das ZIP komplett (die Ordner "beispiele" und "daten" müssen nebeneinander liegen).
   python -m venv .venv
@@ -22,7 +23,8 @@ Entpacken Sie das ZIP komplett (die Ordner "beispiele" und "daten" müssen neben
 Beispiele mit Datenbank (vl02, vl06): oben in der Datei DB_NAME, DB_USER und DB_PASSWORD eintragen;
 die Datenbank vorher mit beispiele/sql/01_ddl.sql und 02_inserts.sql anlegen.
 '''
-README_JAVA = '''Datenmanagement in der Landwirtschaft - Java-Beispiele
+README_JAVA = '''Lizenz: CC BY 4.0, Namensnennung Prof. Dr. Heiko Tapken, Hochschule Osnabrück. Alle Daten sind synthetisch.
+Datenmanagement in der Landwirtschaft - Java-Beispiele
 =======================================================
 Voraussetzung: JDK 17 oder neuer. Das ZIP komplett entpacken ("beispiele" und "daten" nebeneinander).
   cd beispiele/java
@@ -42,11 +44,12 @@ def build():
         p = f'{OUT}/dm-{name}.zip'
         with zipfile.ZipFile(p, 'w', zipfile.ZIP_DEFLATED) as z:
             add(z, name, dirs)
+            z.write(f'{ROOT}/LICENSE', f'dm-{name}/LICENSE')
             if readme: z.writestr(f'dm-{name}/LIESMICH.txt', readme)
         print(p, os.path.getsize(p) // 1024, 'KB')
 
 PAGE = {
- 'de': ('Downloads', '''Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Repositories. Alle Daten sind **synthetisch**.
+ 'de': ('Downloads', '''Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Repositories. Alle Daten sind **synthetisch**. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück.
 
 ## Pakete
 
@@ -72,7 +75,7 @@ PAGE = {
 
 {JV}
 '''),
- 'en': ('Downloads', '''All files are also available individually in the `beispiele/` and `daten/` folders of the repository. All data is **synthetic**.
+ 'en': ('Downloads', '''All files are also available individually in the `beispiele/` and `daten/` folders of the repository. All data is **synthetic**. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), attribution: Prof. Dr. Heiko Tapken, Hochschule Osnabrück.
 
 ## Packages
 

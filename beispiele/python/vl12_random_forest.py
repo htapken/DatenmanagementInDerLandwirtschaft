@@ -1,6 +1,7 @@
 """Random Forest mit gruppierter Kreuzvalidierung
 Folie: VL 12, Random Forest mit gruppierter Kreuzvalidierung   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas scikit-learn
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl12_random_forest.py
 """
 from pathlib import Path

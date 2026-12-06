@@ -7,6 +7,7 @@ import java.util.*;
  * Abruf einer REST-API: Wetterdaten von Bright Sky
  * Folie: VL 7, Abruf über eine REST-API   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: JDK 17 oder neuer; Internetzugang (sonst werden die Beispieldaten aus daten/ verwendet)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl07RestWetter.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl07RestWetter {

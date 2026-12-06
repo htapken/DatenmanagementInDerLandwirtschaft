@@ -1,6 +1,7 @@
 """IDW: Niederschlag zwischen Stationen interpolieren
 Folie: VL 7, IDW in Python   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install numpy
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl07_idw.py
 """
 from pathlib import Path

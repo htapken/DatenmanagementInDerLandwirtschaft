@@ -1,6 +1,7 @@
 """sjoin: Punkte und Polygone verbinden
 Folie: VL 4, sjoin: Punkte und Polygone verbinden   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas pandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_sjoin_punkte.py
 """
 from pathlib import Path

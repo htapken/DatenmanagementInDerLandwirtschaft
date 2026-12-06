@@ -7,6 +7,7 @@ import java.util.*;
  * Empfänger: validieren und idempotent speichern
  * Folie: VL 6, Empfänger: validieren und idempotent speichern   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: PostgreSQL mit 01_ddl.sql (Ordner beispiele/sql); JDBC-Treiber. Die MQTT-Nachrichten werden simuliert, ein Broker ist nicht nötig.
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java -cp postgresql-<version>.jar Vl06Empfaenger.java   (JDBC-Treiber von jdbc.postgresql.org herunterladen)
  */
 public class Vl06Empfaenger {

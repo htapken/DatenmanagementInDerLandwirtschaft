@@ -7,6 +7,7 @@ import java.util.*;
  * Schnittstelle mit dem JDK-Webserver
  * Folie: VL 11, Schnittstelle (Java-Entsprechung zu FastAPI)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: JDK 17 oder neuer. Starten, dann im Browser http://127.0.0.1:8000/schlaege/3 öffnen (Beenden mit Strg+C).
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl11ApiSchlaege.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl11ApiSchlaege {

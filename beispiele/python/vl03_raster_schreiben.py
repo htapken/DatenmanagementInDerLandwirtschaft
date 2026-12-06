@@ -1,6 +1,7 @@
 """Raster schreiben und lesen mit rasterio
 Folie: VL 3, Raster schreiben und lesen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install rasterio numpy
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl03_raster_schreiben.py
 """
 from pathlib import Path

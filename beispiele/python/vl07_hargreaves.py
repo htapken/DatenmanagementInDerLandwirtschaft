@@ -1,6 +1,7 @@
 """Referenzverdunstung nach Hargreaves
 Folie: VL 7, Referenzverdunstung nach Hargreaves   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: nur Python (keine zusätzlichen Pakete)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl07_hargreaves.py
 """
 from pathlib import Path

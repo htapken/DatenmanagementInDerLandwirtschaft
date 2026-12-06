@@ -1,12 +1,9 @@
 ---
 title: "Downloads"
 lang: de
-format:
-  html:
-    include-before-body: ../assets/topbar-de-d1.html
 ---
 
-Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Repositories. Alle Daten sind **synthetisch**.
+Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Repositories. Alle Daten sind **synthetisch**. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück.
 
 ## Pakete
 

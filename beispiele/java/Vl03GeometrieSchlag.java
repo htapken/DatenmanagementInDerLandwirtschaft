@@ -7,6 +7,7 @@ import java.util.*;
  * Geometrie in Java: Fläche, Umfang, Schwerpunkt
  * Folie: VL 3, Geometrie in Python (Java-Entsprechung)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl03GeometrieSchlag.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl03GeometrieSchlag {

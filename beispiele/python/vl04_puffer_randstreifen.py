@@ -1,6 +1,7 @@
 """Puffer: Gewässerrandstreifen berechnen
 Folie: VL 4, Puffer: Gewässerrandstreifen berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_puffer_randstreifen.py
 """
 from pathlib import Path

@@ -7,6 +7,7 @@ import java.util.*;
  * SQL-Abfrage mit JDBC ausführen
  * Folie: VL 2, Abfrage (Java-Entsprechung zum DataFrame)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: PostgreSQL mit 01_ddl.sql und 02_inserts.sql (Ordner beispiele/sql); JDBC-Treiber
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java -cp postgresql-<version>.jar Vl02AbfrageDataframe.java   (JDBC-Treiber von jdbc.postgresql.org herunterladen)
  */
 public class Vl02AbfrageDataframe {

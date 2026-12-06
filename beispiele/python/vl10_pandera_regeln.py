@@ -1,6 +1,7 @@
 """Regeln als Code prüfen mit pandera
 Folie: VL 10, Regeln als Code prüfen mit pandera   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas pandera
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl10_pandera_regeln.py
 """
 from pathlib import Path

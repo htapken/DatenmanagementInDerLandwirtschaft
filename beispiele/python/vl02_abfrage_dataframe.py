@@ -1,6 +1,7 @@
 """SQL-Abfrage in einen DataFrame laden
 Folie: VL 2, Python: Abfrage in einen DataFrame laden   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas sqlalchemy "psycopg[binary]"; Datenbank mit 01_ddl.sql und 02_inserts.sql (Ordner beispiele/sql)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl02_abfrage_dataframe.py
 """
 from pathlib import Path

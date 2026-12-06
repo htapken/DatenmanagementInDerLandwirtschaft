@@ -7,6 +7,7 @@ import java.util.*;
  * Protokoll laden
  * Folie: VL 5, Protokoll laden und georeferenzieren   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl05ProtokollLaden.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl05ProtokollLaden {

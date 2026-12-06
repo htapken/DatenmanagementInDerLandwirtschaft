@@ -7,6 +7,7 @@ import java.util.*;
  * Regeln als Code prüfen
  * Folie: VL 10, Regeln als Code prüfen mit pandera (Java-Entsprechung)   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl10Regeln.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl10Regeln {

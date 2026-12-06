@@ -7,6 +7,7 @@ import java.util.*;
  * Ein Punkt in drei Koordinatensystemen
  * Folie: VL 3, Ein Punkt in vier Koordinatensystemen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (Java ohne PROJ: UTM und Web-Mercator selbst gerechnet, EPSG:3035 siehe Python-Beispiel)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl03Koordinatensysteme.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl03Koordinatensysteme {

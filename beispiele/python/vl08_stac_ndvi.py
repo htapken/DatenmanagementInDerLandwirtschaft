@@ -1,6 +1,7 @@
 """Szenen suchen (STAC) und NDVI berechnen
 Folie: VL 8, Szenen suchen und NDVI für einen Schlag berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pystac-client rasterio geopandas numpy; Internetzugang (sonst werden die Beispielszenen aus daten/szenen verwendet)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl08_stac_ndvi.py
 """
 from pathlib import Path

@@ -1,6 +1,7 @@
 """Ein Punkt in vier Koordinatensystemen
 Folie: VL 3, Ein Punkt in vier Koordinatensystemen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pyproj
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl03_koordinatensysteme.py
 """
 from pathlib import Path

@@ -7,6 +7,7 @@ import java.util.*;
  * NMEA-Satz parsen und prüfen
  * Folie: VL 5, NMEA-Satz parsen und prüfen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl05NmeaParsen.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl05NmeaParsen {

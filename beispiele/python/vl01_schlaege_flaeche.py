@@ -1,6 +1,7 @@
 """Schläge laden und Fläche berechnen
 Folie: VL 1, Beispiel: Schläge laden, Fläche berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl01_schlaege_flaeche.py
 """
 from pathlib import Path

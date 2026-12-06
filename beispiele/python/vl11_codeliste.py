@@ -1,6 +1,7 @@
 """Mapping auf eine Codeliste
 Folie: VL 11, Mapping auf eine Codeliste   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl11_codeliste.py
 """
 from pathlib import Path

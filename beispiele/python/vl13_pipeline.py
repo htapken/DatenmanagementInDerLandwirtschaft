@@ -1,6 +1,7 @@
 """Pipeline: Bronze, Silber, Gold, wiederholbar (idempotent)
 Folie: VL 13, Struktur der Pipeline   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install pandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl13_pipeline.py
 """
 from pathlib import Path

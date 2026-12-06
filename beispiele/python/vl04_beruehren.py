@@ -1,6 +1,7 @@
 """Berühren ist nicht Überlappen
 Folie: VL 4, Berühren ist nicht Überlappen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install shapely
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_beruehren.py
 """
 from pathlib import Path

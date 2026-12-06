@@ -7,6 +7,7 @@ import java.util.*;
  * Punkte und Polygone verbinden (räumlicher Join)
  * Folie: VL 4, sjoin: Punkte und Polygone verbinden   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl04SjoinPunkte.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl04SjoinPunkte {

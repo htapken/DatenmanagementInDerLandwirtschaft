@@ -7,6 +7,7 @@ import java.util.*;
  * Berühren ist nicht Überlappen
  * Folie: VL 4, Berühren ist nicht Überlappen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (zwei Rechtecke, achsenparallel)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl04Beruehren.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl04Beruehren {

@@ -7,6 +7,7 @@ import java.util.*;
  * NDVI aus Rot- und Nahinfrarotband
  * Folie: VL 8, Szenen suchen und NDVI für einen Schlag berechnen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (Java ohne GeoTIFF-Bibliothek: die Pixel von Schlag 1 stehen in daten/szenen/s2_20260412_schlag1.csv; die STAC-Suche zeigt das Python-Beispiel)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl08StacNdvi.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl08StacNdvi {

@@ -7,6 +7,7 @@ import java.util.*;
  * WFS-Abfrage: GetFeature-URL bauen
  * Folie: VL 11, WFS-Abfrage: GetFeature-URL bauen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: JDK; example.org ist ein Platzhalter, die URL wird nur gebaut und angezeigt
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl11WfsUrl.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl11WfsUrl {

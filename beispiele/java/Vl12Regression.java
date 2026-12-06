@@ -7,6 +7,7 @@ import java.util.*;
  * Ertragsmodell mit schlagweiser Kreuzvalidierung
  * Folie: VL 12, Random Forest mit gruppierter Kreuzvalidierung   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (vereinfacht: lineare Regression statt Random Forest; leave-one-field-out entspricht der gruppierten Kreuzvalidierung)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl12Regression.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl12Regression {

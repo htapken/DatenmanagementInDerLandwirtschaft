@@ -1,6 +1,7 @@
 """WFS-Abfrage: GetFeature-URL bauen
 Folie: VL 11, WFS-Abfrage: GetFeature-URL bauen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas; Hinweis: example.org ist ein Platzhalter, die URL wird nur gebaut und angezeigt
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl11_wfs_url.py
 """
 from pathlib import Path

@@ -1,6 +1,7 @@
 """Abruf einer REST-API: Wetterdaten von Bright Sky
 Folie: VL 7, Abruf über eine REST-API   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install requests pandas; Internetzugang (sonst werden die Beispieldaten aus daten/ verwendet)
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl07_rest_wetter.py
 """
 from pathlib import Path

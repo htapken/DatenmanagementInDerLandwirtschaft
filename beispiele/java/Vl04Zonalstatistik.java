@@ -7,6 +7,7 @@ import java.util.*;
  * Zonalstatistik: Höhe je Schlag aus einem Raster
  * Folie: VL 4, Zonalstatistik: Höhe je Schlag aus einem Raster   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (liest das Raster als ASCII-Grid dgm10.asc)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl04Zonalstatistik.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl04Zonalstatistik {

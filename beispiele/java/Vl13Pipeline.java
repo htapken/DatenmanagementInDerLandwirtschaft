@@ -7,6 +7,7 @@ import java.util.*;
  * Pipeline: Bronze, Silber, Gold, wiederholbar (idempotent)
  * Folie: VL 13, Struktur der Pipeline   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl13Pipeline.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl13Pipeline {

@@ -7,6 +7,7 @@ import java.util.*;
  * Zeitreihe bereinigen, interpolieren, glätten
  * Folie: VL 9, Bereinigen, interpolieren, glätten   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
  * Voraussetzung: nur das JDK, keine zusätzlichen Pakete (ohne Savitzky-Golay, das zeigt das Python-Beispiel)
+ * Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
  * Aufruf:        java Vl09ZeitreiheGlaetten.java        (im Ordner dieser Datei; JDK 17 oder neuer)
  */
 public class Vl09ZeitreiheGlaetten {

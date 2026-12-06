@@ -1,12 +1,9 @@
 ---
 title: "Downloads"
 lang: en
-format:
-  html:
-    include-before-body: ../assets/topbar-en-d1.html
 ---
 
-All files are also available individually in the `beispiele/` and `daten/` folders of the repository. All data is **synthetic**.
+All files are also available individually in the `beispiele/` and `daten/` folders of the repository. All data is **synthetic**. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), attribution: Prof. Dr. Heiko Tapken, Hochschule Osnabrück.
 
 ## Packages
 

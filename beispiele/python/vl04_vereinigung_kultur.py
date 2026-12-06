@@ -1,6 +1,7 @@
 """Vereinigung: Flächen je Kultur zusammenfassen
 Folie: VL 4, Vereinigung: Flächen je Kultur zusammenfassen   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_vereinigung_kultur.py
 """
 from pathlib import Path

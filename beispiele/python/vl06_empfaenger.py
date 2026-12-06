@@ -1,6 +1,7 @@
 """MQTT-Empfänger: validieren und idempotent speichern
 Folie: VL 6, Empfänger: validieren und idempotent speichern   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install "psycopg[binary]"; Datenbank mit 01_ddl.sql (Ordner beispiele/sql). Ohne MQTT-Broker lauffähig: die Nachrichten werden hier simuliert.
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl06_empfaenger.py
 """
 from pathlib import Path

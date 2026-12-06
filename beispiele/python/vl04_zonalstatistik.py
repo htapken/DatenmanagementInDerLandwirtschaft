@@ -1,6 +1,7 @@
 """Zonalstatistik: Höhe je Schlag aus einem Raster
 Folie: VL 4, Zonalstatistik: Höhe je Schlag aus einem Raster   (Modul Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken)
 Voraussetzung: pip install rasterstats geopandas
+Lizenz:        CC BY 4.0, Namensnennung: Prof. Dr. Heiko Tapken, Hochschule Osnabrück
 Aufruf:        python vl04_zonalstatistik.py
 """
 from pathlib import Path
