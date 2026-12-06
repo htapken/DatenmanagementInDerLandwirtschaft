@@ -169,6 +169,11 @@ def schlag(schlag_id: int):
 - **404**: bei unbekannter ID
 - **EPSG:4326**: GeoJSON verlangt WGS 84
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl11_api_schlaege.py" download>Python</a> · <a href="../../beispiele/java/Vl11ApiSchlaege.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Die Funktion liefert ein GeoJSON-Feature in EPSG:4326. FastAPI erzeugt daraus automatisch eine OpenAPI-Beschreibung. Im Container mit dem TestClient geprüft.
 
 
@@ -258,6 +263,11 @@ schlaege = gpd.read_file(url)
 - **srsName**: gewünschtes Koordinatensystem
 - **count**: begrenzt die Antwortmenge
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl11_wfs_url.py" download>Python</a> · <a href="../../beispiele/java/Vl11WfsUrl.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Die URL wurde im Container erzeugt, die Adresse example.org ist ein Platzhalter. Typische Parameter: Dienst, Version, Anfrage, Objekttyp, Ausgabeformat, Koordinatensystem und Anzahl.
 
 
@@ -318,6 +328,11 @@ print(ser[gemappt.isna()].tolist())
 
 Wichtig: Nicht abgebildete Werte melden, nicht stillschweigend verwerfen.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl11_codeliste.py" download>Python</a> · <a href="../../beispiele/java/Vl11Codeliste.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Zwölf Einträge aus mehreren Systemen werden auf vier Kulturen abgebildet. Ausgabe im Container: 11 verschiedene Schreibweisen, nach dem Mapping 4 Werte, nicht abgebildet: ['Winter-Weizen']. „Winter-Weizen“ fehlt absichtlich im Mapping.
 
 
@@ -339,7 +354,7 @@ Derselbe Ertragsdatensatz (3.748 Zeilen) als CSV 226,9 KB, gzip-komprimiert 41,5
 | Muster | Beschreibung | Geeignet für |
 |---|---|---|
 | Punkt-zu-Punkt | jede Quelle direkt mit jedem Ziel | wenige Systeme |
-| Zentrale Datenbank | alle Daten in ein Schema | kleine bis mittlere Betriebe |
+| Zentrale Datenbank | alle Daten in ein Datenbankschema | kleine bis mittlere Betriebe |
 | Data Lake | Rohdaten ablegen, später modellieren | viele heterogene Quellen |
 | Föderation, Datenraum | Daten bleiben bei den Eigentümern, Zugriff nach Regeln | übergreifende Zusammenarbeit |
 

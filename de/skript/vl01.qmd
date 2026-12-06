@@ -79,7 +79,7 @@ Jede Woche gibt es neben der Vorlesung einen Übungstermin von 90 Minuten. Eine 
 
 | Übung | Thema | zu VL | Ausgabe | Abgabe |
 |---|---|---|---|---|
-| 1 | Datenmodell in PostgreSQL und SQL-Abfragen | 2 | Woche 2 | Woche 3 |
+| 1 | Datenbankschema in PostgreSQL und SQL-Abfragen | 2 | Woche 2 | Woche 3 |
 | 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 | Woche 4 |
 | 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 | Woche 5 |
 | 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 | Woche 6 |
@@ -276,29 +276,18 @@ Im Übungsdatensatz: 3.748 Zeilen, 227 KB als CSV. Die Menge ist klein, die Qual
 Rechnung gemeinsam durchführen. Fahrgeschwindigkeit 6 km/h = 1,67 m/s; bei 1,8 s Messtakt sind das 3 m. Bei 12 m Arbeitsbreite entfallen 36 m² auf einen Messpunkt, also etwa 278 Punkte je Hektar und rund 3.750 Punkte für 13,5 ha. Im Übungsdatensatz sind es 3.748 Zeilen (227 KB als CSV). Die Datenmenge ist klein, die Schwierigkeit liegt in Qualität und Verknüpfung.
 
 
-### Die vier V: Variety und Veracity dominieren
+### Big Data und die vier V
 
-**Volume**
+**Big Data** bezeichnet Datenbestände, die wegen ihrer Menge, Geschwindigkeit, Vielfalt und Unsicherheit mit klassischen Methoden schwer zu speichern und auszuwerten sind. Beschrieben werden sie durch die vier V:
 
-- Datenmenge
-- Beispiel: Satellitenzeitreihen, Drohnen-Orthomosaike
+| V | Bedeutung | Beispiel Landwirtschaft | Aufwand im Betrieb |
+|---|---|---|---|
+| **Volume** | Datenmenge | Satellitenzeitreihen, Drohnen-Orthomosaike | selten das Problem |
+| **Velocity** | Datenstrom, Geschwindigkeit | Maschinentelemetrie, Sensoren im Minutentakt | mittel |
+| **Variety** | Vielfalt der Formate und Quellen | viele Hersteller, wenig Standardisierung | **groß** |
+| **Veracity** | Verlässlichkeit der Daten | Kalibrierung, Ausfälle, Drift, Eingabefehler | **groß** |
 
-**Velocity**
-
-- Datenstrom und Geschwindigkeit
-- Beispiel: Maschinentelemetrie, Sensoren im Minutentakt
-
-**Variety**
-
-- Vielfalt der Formate und Quellen
-- Beispiel: Viele Hersteller, wenig Standardisierung
-
-**Veracity**
-
-- Verlässlichkeit der Daten
-- Beispiel: Kalibrierung, Ausfälle, Drift, Eingabefehler
-
-Dunkel markiert: Hier liegt in der Landwirtschaft der größte Aufwand. Das reine Datenvolumen ist selten das Problem.
+In der Landwirtschaft liegt der größte Aufwand bei Variety und Veracity, nicht beim reinen Datenvolumen.
 
 Das reine Datenvolumen ist selten das Problem. Schwierig sind die vielen Hersteller und Formate sowie die Zuverlässigkeit der Messung.
 
@@ -310,16 +299,7 @@ Abschnitt 2: Was passiert mit Daten, und wer ist beteiligt?
 
 ### Der Datenlebenszyklus
 
-- 1  Erfassen
-- 2  Übertragen
-- 3  Speichern
-- 4  Bereinigen
-- Rückkopplung
-- 8  Archivieren oder Löschen
-- 7  Nutzen
-- 6  Analysieren
-- 5  Integrieren
-
+![](../../assets/figs/lebenszyklus-de.svg){fig-alt="Datenlebenszyklus in acht nummerierten Stufen mit Rückkopplung"}
 Jede Stufe braucht Verantwortliche, Regeln und Dokumentation. Fehler, die früh entstehen, wirken in allen späteren Stufen weiter.
 
 Acht Stufen. Jede braucht Verantwortliche und Dokumentation. Der Pfeil links zeigt die Rückkopplung.
@@ -327,9 +307,25 @@ Acht Stufen. Jede braucht Verantwortliche und Dokumentation. Der Pfeil links zei
 
 ### Beispiel: Lebenszyklus eines Düngedatums
 
-![](../../assets/figs/lebenszyklus-de.svg){fig-alt="Sechs Stufen des Datenlebenszyklus"}
+| Stufe | Was passiert mit dem Düngedatum von Schlag 3? |
 
-**Erzeugen**: Streuer misst 120,4 kg/ha · **Erfassen**: 1.129 Protokollpunkte · **Speichern**: Datei und Datenbank · **Aufbereiten**: Plausibilitätsprüfung · **Nutzen**: Nachweis und Auswertung · **Archivieren**: Aufbewahrungsfristen beachten
+|---|---|
+
+| 1 Erfassen | Der Streuer misst 120,4 kg N/ha je Position |
+
+| 2 Übertragen | Protokoll per USB-Stick oder Cloud |
+
+| 3 Speichern | Datei `protokoll_schlag3.csv`, Schlagkartei in der Datenbank |
+
+| 4 Bereinigen | Plausibilitätsprüfung der 1.129 Protokollpunkte |
+
+| 5 Integrieren | Zuordnung zu Schlag 3 über Schlag-ID und Koordinatensystem |
+
+| 6 Analysieren | Mittelwert, Abweichung vom Soll von 120 kg N/ha |
+
+| 7 Nutzen | Düngenachweis, Planung der nächsten Gabe |
+
+| 8 Archivieren | Aufbewahrungsfristen beachten, danach löschen |
 
 
 ### Lebenszyklus: Kernfragen und Werkzeuge im Modul
@@ -358,7 +354,9 @@ Diese Tabelle ordnet jede Stufe den späteren Vorlesungen zu. Sie dient auch als
 | **4 Schlagkartei** | SQL | 444 kg KAS 27 je ha, das sind 119,88 kg N/ha |
 | **5 Nachweis** | Dokumentation | Düngung belegen, Abweichungen erklären |
 
-Frage: Soll, Ist und Kartei weichen leicht ab. Welcher Wert gilt für den Nachweis, und wer entscheidet das? Daten aus Übung 1 und Übung 4 (synthetisch).
+Frage: Soll, Ist und Kartei weichen leicht ab. Welcher Wert gilt für den Nachweis, und wer entscheidet das?
+
+Herkunft der Zahlen: Auftrag und Maschinenprotokoll (`TASKDATA.XML`, `protokoll_schlag3.csv`) stammen aus Übung 4, die Schlagkartei aus Übung 1. Alle Daten sind synthetisch.
 
 Durchgängiges Beispiel aus den Übungen 1 und 4 (synthetische Daten). Soll 120 kg N/ha auf Schlag 3. Das Maschinenprotokoll ergibt im Mittel 120,4 kg N/ha, die Schlagkartei 119,88 (444 kg KAS 27 mit 27 % N). Frage an die Studierenden: Welche Zahl gilt für die Dokumentation, und warum weichen sie ab?
 
@@ -446,6 +444,16 @@ Abschnitt 3: Konkrete Beispiele mit nachgerechneten Zahlen aus den Übungsdaten.
 
 ### Beispielbetrieb „Hof Hasetal“
 
+::: {.columns}
+
+::: {.column width="52%"}
+
+![](../../assets/figs/hofkarte-de.svg){fig-alt="Karte der zwölf Schläge"}
+
+:::
+
+::: {.column width="48%"}
+
 | Kultur 2026 | Schläge | Fläche |
 |---|---|---|
 | Winterweizen | 1–3 | 40,5 ha |
@@ -454,6 +462,12 @@ Abschnitt 3: Konkrete Beispiele mit nachgerechneten Zahlen aus den Übungsdaten.
 | Grünland | 10–12 | 40,5 ha |
 
 12 Schläge à 13,5 ha, zusammen 162 ha. Daten des Hofs: Geodaten und Boden (VL 3, 4), Maschinenprotokolle (VL 5), Bodensensoren (VL 6), Wetter und Satellit (VL 7–9), Ertragsdaten (VL 10).
+
+
+
+:::
+
+:::
 
 Fiktiver Betrieb, alle Daten sind synthetisch. Er begleitet alle Vorlesungen und Übungen. Die Karte ist schematisch, die tatsächlichen Schläge sind leicht gedreht.
 
@@ -497,6 +511,11 @@ print(s[["bezeichnung", "kultur_2026", "flaeche_ha"]].head(3))
 
 Typischer Fehler: Wäre die Datei in EPSG:4326, lieferte .area Grad² statt Quadratmeter. Deshalb zuerst mit to_crs(25832) in ein metrisches System wechseln.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl01_schlaege_flaeche.py" download>Python</a> · <a href="../../beispiele/java/Vl01SchlaegeFlaeche.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Erstes Python-Beispiel mit GeoPandas. Ergebnis aus Übung 2: alle zwölf Schläge haben 13,5 ha. Typischer Fehler: .area auf EPSG:4326 liefert Grad², GeoPandas warnt.
 
 
@@ -532,7 +551,7 @@ Verteilung der 3.748 Ertragspunkte von Schlag 1 vor und nach der Bereinigung (St
 
 ### Beispiel: Drei Sensoren, drei Fehlerbilder
 
-![](../../assets/charts/chart-de-c041ff03d6.svg){fig-alt="Schlag 1, Schlag 2, Schlag 3"}
+![](../../assets/figs/sensoren-de.svg){fig-alt="Drei Sensorkurven mit Ausreißer, Ausfall und festhängendem Wert"}
 
 - **Schlag 1: Ausreißer**: Wert 1,9 am 3.5. um 02:00 Uhr, unmöglich und abgewiesen
 - **Schlag 2: Ausfall**: keine Daten 2.5. 09:10 bis 19:20 Uhr (10 h 10 min)
@@ -543,7 +562,7 @@ Simulierte Bodenfeuchte aus Übung 5, alle zwei Stunden dargestellt, 1. bis 5. M
 
 ### Beispiel: Temperatursumme berechnen
 
-| Tag | Tmax °C | Tmin °C | Mittel °C | Beitrag | Summe |
+| Tag | Tmax °C | Tmin °C | Mittel °C | Beitrag (Gradtage) | Summe |
 |---|---|---|---|---|---|
 | 1 | 14 | 4 | 9 | 4 | 4 |
 | 2 | 18 | 8 | 13 | 8 | 12 |
@@ -551,13 +570,13 @@ Simulierte Bodenfeuchte aus Übung 5, alle zwei Stunden dargestellt, 1. bis 5. M
 | 4 | 6 | −2 | 2 | 0 | 12 |
 | 5 | 20 | 10 | 15 | 10 | 22 |
 
-**Rechenregel**
+**So wird gerechnet** (Basistemperatur im Beispiel 5 °C)
 
-- Beitrag = max(0, Mittel − Basis)
-- Mittel = (Tmax + Tmin) / 2
-- Basistemperatur hier 5 °C
+- **Mittel** = (Tmax + Tmin) / 2, an Tag 1: (14 + 4) / 2 = 9
+- **Beitrag** = die Wärme, die der Tag zur Entwicklung beiträgt: Mittel − Basis, mindestens 0. An Tag 1: 9 − 5 = 4. Kalte Tage geben 0, nie einen negativen Wert (Tag 3 und 4).
+- **Summe** = laufende Summe der Beiträge, nach fünf Tagen 22 Gradtage
 
-- **Ergebnis: 22 Gradtage nach fünf Tagen. Kalte Tage zählen nicht negativ, sie stoppen nur die Entwicklung.**: Anwendung: Vorhersage von Entwicklungsstadien und Erntezeitpunkt (VL 7).
+Anwendung: Vorhersage von Entwicklungsstadien und Erntezeitpunkt (VL 7).
 
 Fünf Tage mit Beispielwerten, Basistemperatur 5 °C (Beispielwert, kulturabhängig). Tag 3: Mittel 5 °C minus Basis ergibt 0. Tag 4: Mittel 2 °C liegt unter der Basis, der Beitrag ist nicht negativ, sondern 0. Summe 22 Grad Tage. VL 7 vertieft mit echten DWD-Daten.
 
@@ -566,14 +585,16 @@ Fünf Tage mit Beispielwerten, Basistemperatur 5 °C (Beispielwert, kulturabhän
 
 ![](../../assets/charts/chart-de-4da8ffe95b.svg){fig-alt="NDVI"}
 
-| Oberfläche | Rot | NIR | NDVI |
-|---|---|---|---|
-| dichter Bestand | 0,05 | 0,45 | 0,80 |
-| lückiger Bestand | 0,10 | 0,30 | 0,50 |
-| offener Boden | 0,25 | 0,30 | 0,09 |
-| Wasser | 0,04 | 0,02 | −0,33 |
+| Oberfläche | Rot | NIR | NDVI | Deutung |
+|---|---|---|---|---|
+| dichter Bestand | 0,05 | 0,45 | 0,80 | gesunde, dichte Vegetation |
+| lückiger Bestand | 0,10 | 0,30 | 0,50 | lückige oder junge Vegetation |
+| offener Boden | 0,25 | 0,30 | 0,09 | kaum Vegetation |
+| Wasser | 0,04 | 0,02 | −0,33 | negativ: Wasser verschluckt Nahinfrarot |
 
-Beispiel dichter Bestand: NDVI = (0,45 − 0,05) / (0,45 + 0,05) = 0,40 / 0,50 = 0,80. Beispielwerte, keine Messungen.
+**Rot und NIR** sind Reflexionsgrade (0 bis 1): Anteil des Lichts, der im roten bzw. nahinfraroten Band zurückgeworfen wird. **NDVI** = (NIR − Rot) / (NIR + Rot), Werte von −1 bis +1. Grüne Pflanzen schlucken Rot und werfen Nahinfrarot stark zurück, deshalb steigt der NDVI mit der Vegetationsdichte.
+
+Beispiel dichter Bestand: (0,45 − 0,05) / (0,45 + 0,05) = 0,40 / 0,50 = 0,80. Das Diagramm zeigt die vier NDVI-Werte. Beispielwerte, keine Messungen.
 
 Beispielwerte zur Veranschaulichung, keine Messwerte. Bei Sentinel-2 sind Rot = Band B04 und NIR = Band B08. NDVI = (NIR − Rot) / (NIR + Rot). Gesunde Vegetation reflektiert viel Nahinfrarot und absorbiert Rot. VL 8 vertieft mit echten Szenen.
 
@@ -766,7 +787,7 @@ Drei Sätze, die man behalten sollte.
 
 - VL 2: Datenmodellierung und Datenbanken
 - ER-Modell für den Hof Hasetal, SQL, PostgreSQL
-- Übung 1: Datenmodell in PostgreSQL umsetzen
+- Übung 1: Datenbankschema in PostgreSQL umsetzen
 
 **1. Welche Datenquellen fallen bei einem Winterweizenschlag an? Ordnen Sie Takt und Format zu.**
 

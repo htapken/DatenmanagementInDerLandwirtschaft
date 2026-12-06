@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl05.html) · [Übersicht](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl05.html) · [Übersicht](../index.html) · [💾 SQL-Paket](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl05-de.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -158,6 +161,11 @@ print(ok, round(lat, 6), round(lon, 6), f[6], f[7], f[8])
 
 Grad und Minuten: NMEA liefert ddmm.mmmm, die Umrechnung in Dezimalgrad ist Pflicht.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl05_nmea_parsen.py" download>Python</a> · <a href="../../beispiele/java/Vl05NmeaParsen.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
 Konstruierter Beispielsatz (Position wie Schlag 1). Die Prüfsumme ist das XOR aller Zeichen zwischen $ und *. Ausgabe im Container: True 52.292608 8.05149 4 12 0.8.
 :::
@@ -272,6 +280,11 @@ print(len(list(root.iter("PNT"))))
 
 Merke: Zuerst zählen und prüfen, dann auswerten. Eine fehlende Schlaggeometrie fällt sonst erst spät auf.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl05_taskdata_lesen.py" download>Python</a> · <a href="../../beispiele/java/Vl05TaskdataLesen.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
 Im Container ausgeführt. Die Datei enthält 12 Schläge, 12 Aufträge, einen Kunden und einen Betrieb. Jeder Schlag hat fünf Punkte (geschlossener Ring), zusammen 60.
 :::
@@ -295,6 +308,11 @@ felder = gpd.GeoDataFrame(zeilen, crs=4326).to_crs(25832)
 - **Reihenfolge**: Polygon erwartet (x, y) = (Länge, Breite)
 - **CRS**: ISO-XML liefert WGS 84 (EPSG:4326)
 - **Fläche**: max. 1 m² Abweichung zur Datei
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl05_isoxml_schlaege.py" download>Python</a> · <a href="../../beispiele/java/Vl05IsoxmlSchlaege.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 ::: notes
 Die Reihenfolge (Länge, Breite) ist die Falle: C ist die Breite, D die Länge. Die Flächenangabe der Datei weicht um höchstens 1 m² von der Geometriefläche ab (Rundung), ausgeführt in Übung 4.
@@ -345,6 +363,11 @@ print(len(g), g.zeit.iloc[0], g.zeit.iloc[-1])
 | menge_kg_ha | 122,5 |
 
 - Reihenfolge: points_from_xy erwartet erst Länge (x), dann Breite (y).
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl05_protokoll_laden.py" download>Python</a> · <a href="../../beispiele/java/Vl05ProtokollLaden.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 ::: notes
 Das Protokoll (synthetisch) hat 1.129 Zeilen, 66,4 KB als CSV. Es enthält Zeit (UTC), Breite, Länge, Geschwindigkeit und Menge in kg N/ha. Die Position wird nach EPSG:25832 projiziert, damit Abstände in Metern entstehen.

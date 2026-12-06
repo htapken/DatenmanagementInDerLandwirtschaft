@@ -342,7 +342,7 @@ The questions come from L 15 of the lecture notes and apply to every new data se
 
 | Task | Reference |
 |---|---|
-| Design a data model for farm, field, action and write SQL | L 2, Exercise 1 |
+| Design an ER model for farm, field, action, derive the database schema and write SQL | L 2, Exercise 1 |
 | Determine the area share in the riparian buffer strip | L 4, Exercise 3 |
 | Read ISO-XML, check a log for plausibility | L 5, Exercise 4 |
 | Compute growing degree days and water balance | L 7, Exercise 6 |
@@ -357,7 +357,7 @@ Example task types as orientation. The form of examination is set by the module 
 
 | No. | Task | for L | Release → Submission |
 |---|---|---|---|
-| 1 | Data model in PostgreSQL and SQL queries | 2 | Week 2 → Week 3 |
+| 1 | Database schema in PostgreSQL and SQL queries | 2 | Week 2 → Week 3 |
 | 2 | Load geodata, transform, compute areas | 3 | Week 3 → Week 4 |
 | 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 → Week 5 |
 | 4 | Evaluate ISO-XML and machine log | 5 | Week 5 → Week 6 |

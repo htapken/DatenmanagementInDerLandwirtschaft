@@ -149,6 +149,11 @@ for epsg in (4326, 25832, 3857, 3035):
 
 Merke: Dasselbe Objekt, vier Zahlenpaare. Ohne Angabe des Systems sind Zahlen nicht interpretierbar.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl03_koordinatensysteme.py" download>Python</a> · <a href="../../beispiele/java/Vl03Koordinatensysteme.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Der Punkt Dom Osnabrück (52,2799° N, 8,0472° E). Im Container mit pyproj ausgeführt. always_xy erzwingt die Reihenfolge Länge, Breite.
 
 
@@ -210,6 +215,11 @@ print(round(d / 1000))   # 6331
 
 Regel: Reihenfolge immer explizit festlegen (always_xy=True) und mit einem bekannten Punkt prüfen.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl03_achsenreihenfolge.py" download>Python</a> · <a href="../../beispiele/java/Vl03Achsenreihenfolge.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Vertauschte Koordinaten verschieben den Punkt um über 6.000 km. Im Container berechnet. GeoJSON, Shapely und PROJ mit always_xy nutzen Länge, Breite (x, y). Der EPSG-Standard für 4326 und viele GPS-Anzeigen nennen Breite zuerst.
 
 
@@ -252,6 +262,11 @@ print(g.is_valid)
 | is_valid | True |
 
 Einheit: Fläche in m² und Umfang in m, weil die Daten in EPSG:25832 vorliegen.
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl03_geometrie_schlag.py" download>Python</a> · <a href="../../beispiele/java/Vl03GeometrieSchlag.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 Ausgeführt mit GeoPandas 1.2 und Shapely 2.2. Das Polygon hat fünf Koordinaten, weil der Ring geschlossen ist (erster gleich letzter Punkt).
 
@@ -313,6 +328,11 @@ with rasterio.open("ertrag_10m.tif") as src:
 | NoData | −9999 |
 
 Georeferenzierung: Aus Ursprung und Zellgröße lässt sich jede Zelle einer Koordinate zuordnen.
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl03_raster_schreiben.py" download>Python</a> · <a href="../../beispiele/java/Vl03RasterSchreiben.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 Ausgeführt mit rasterio. from_origin(west, nord, Zellbreite, Zellhöhe) legt die obere linke Ecke fest. Die Datei ist nur 6,6 KB groß.
 

@@ -30,3 +30,10 @@ Starten Sie zuerst den Empfänger, dann den Simulator. Für (b) und (c) helfen F
 ## Abgabe
 
 Schema, Empfänger, SQL-Abfragen, Ergebnisse und die Fehlerbeschreibung.
+
+## Dateien zum Download
+
+-   [`mosquitto.conf`](../../umgebung/mosquitto.conf)
+-   [`sensor_sim.py`](../../daten/sensor_sim.py)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

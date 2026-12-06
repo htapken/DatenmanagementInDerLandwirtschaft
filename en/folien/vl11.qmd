@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl11.html) · [Overview](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl11.html) · [Overview](../index.html) · [💾 SQL package](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl11-en.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -198,6 +201,11 @@ def schlag(schlag_id: int):
 - **404**: for an unknown ID
 - **EPSG:4326**: GeoJSON requires WGS 84
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl11_api_schlaege.py" download>Python</a> · <a href="../../beispiele/java/Vl11ApiSchlaege.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 ::: notes
 The function returns a GeoJSON feature in EPSG:4326. FastAPI automatically generates an OpenAPI description from it. Checked in the container with the TestClient.
 :::
@@ -297,6 +305,11 @@ schlaege = gpd.read_file(url)
 - **srsName**: desired coordinate system
 - **count**: limits the response size
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl11_wfs_url.py" download>Python</a> · <a href="../../beispiele/java/Vl11WfsUrl.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 ::: notes
 The URL was generated in the container; the address example.org is a placeholder. Typical parameters: service, version, request, feature type, output format, coordinate system and count.
 :::
@@ -365,6 +378,11 @@ print(ser[gemappt.isna()].tolist())
 
 Important: report unmapped values, do not silently discard them.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl11_codeliste.py" download>Python</a> · <a href="../../beispiele/java/Vl11Codeliste.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 ::: notes
 Twelve entries from several systems are mapped to four crops. Output in the container: 11 different spellings, after the mapping 4 values, not mapped: ['Winter-Weizen']. "Winter-Weizen" is deliberately missing in the mapping.
 :::
@@ -390,7 +408,7 @@ The same yield data set (3,748 rows) as CSV 226.9 KB, gzip-compressed 41.5 KB, P
 | Pattern | Description | Suitable for |
 |---|---|---|
 | Point-to-point | each source directly to each target | few systems |
-| Central database | all data in one schema | small to medium farms |
+| Central database | all data in one database schema | small to medium farms |
 | Data lake | store raw data, model later | many heterogeneous sources |
 | Federation, data space | data stay with the owners, access by rules | cross-organisational collaboration |
 

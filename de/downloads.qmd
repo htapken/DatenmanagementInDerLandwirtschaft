@@ -1,0 +1,93 @@
+---
+title: "Downloads"
+lang: de
+format:
+  html:
+    include-before-body: ../assets/topbar-de-d1.html
+---
+
+Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Repositories. Alle Daten sind **synthetisch**.
+
+## Pakete
+
+| Paket | Inhalt |
+|---|---|
+| [dm-sql-paket.zip](../downloads/dm-sql-paket.zip) | DDL (`01_ddl.sql`), Insert-Skripte (`02_inserts.sql`, `03_inserts_messung.sql`) und die SQL-Befehle der Vorlesungen (`10_vlNN_befehle.sql`) für PostgreSQL/PostGIS |
+| [dm-beispiele-python.zip](../downloads/dm-beispiele-python.zip) | 29 lauffähige Python-Beispiele, Daten, Umgebung (`requirements.txt`), SQL-Paket |
+| [dm-beispiele-java.zip](../downloads/dm-beispiele-java.zip) | 29 lauffähige Java-Beispiele (nur JDK), Daten, SQL-Paket |
+| [dm-daten.zip](../downloads/dm-daten.zip) | alle Daten der Übungen und die Entwicklungsumgebung (`docker-compose.yml`, `mosquitto.conf`, `requirements.txt`) |
+
+## Hinweise für Programmieranfänger
+
+-   Die Beispiele mit Datenbank (Python `vl02`, `vl06`; Java `Vl02`, `Vl06`) enthalten oben **Platzhalter** für Datenbankname, Benutzer und Passwort (`DEINE_DATENBANK`, `DEIN_BENUTZER`, `DEIN_PASSWORT`). Tragen Sie dort Ihre Werte ein und laden Sie die Datei nie mit echtem Passwort in ein öffentliches Repository hoch.
+-   Zuerst die Datenbank anlegen: `01_ddl.sql`, dann `02_inserts.sql` (und `03_inserts_messung.sql`) ausführen.
+-   Java: `java Vl01SchlaegeFlaeche.java` startet eine Datei direkt, ohne vorher zu kompilieren (JDK 17 oder neuer).
+-   Beispiele mit Internetzugriff (Wetter-API, STAC) fallen ohne Netz auf Beispieldaten in `daten/` zurück.
+
+## Python-Beispiele
+
+| VL | Folie | Datei |
+|---|---|---|
+| 1 | Beispiel: Schläge laden | [`vl01_schlaege_flaeche.py`](../beispiele/python/vl01_schlaege_flaeche.py) |
+| 2 | Python: Abfrage in einen | [`vl02_abfrage_dataframe.py`](../beispiele/python/vl02_abfrage_dataframe.py) |
+| 3 | Ein Punkt in vier | [`vl03_koordinatensysteme.py`](../beispiele/python/vl03_koordinatensysteme.py) |
+| 3 | Achsenreihenfolge | [`vl03_achsenreihenfolge.py`](../beispiele/python/vl03_achsenreihenfolge.py) |
+| 3 | Geometrie in Python | [`vl03_geometrie_schlag.py`](../beispiele/python/vl03_geometrie_schlag.py) |
+| 3 | Raster schreiben | [`vl03_raster_schreiben.py`](../beispiele/python/vl03_raster_schreiben.py) |
+| 4 | Beispiel: Welche Schläge | [`vl04_schlaege_bach.py`](../beispiele/python/vl04_schlaege_bach.py) |
+| 4 | Berühren ist nicht | [`vl04_beruehren.py`](../beispiele/python/vl04_beruehren.py) |
+| 4 | Puffer: | [`vl04_puffer_randstreifen.py`](../beispiele/python/vl04_puffer_randstreifen.py) |
+| 4 | Verschneidung: | [`vl04_verschneidung_boden.py`](../beispiele/python/vl04_verschneidung_boden.py) |
+| 4 | Vereinigung: | [`vl04_vereinigung_kultur.py`](../beispiele/python/vl04_vereinigung_kultur.py) |
+| 4 | sjoin: | [`vl04_sjoin_punkte.py`](../beispiele/python/vl04_sjoin_punkte.py) |
+| 4 | Zonalstatistik: | [`vl04_zonalstatistik.py`](../beispiele/python/vl04_zonalstatistik.py) |
+| 5 | NMEA-Satz parsen | [`vl05_nmea_parsen.py`](../beispiele/python/vl05_nmea_parsen.py) |
+| 5 | TASKDATA.XML mit Python | [`vl05_taskdata_lesen.py`](../beispiele/python/vl05_taskdata_lesen.py) |
+| 5 | Schläge aus ISO-XML | [`vl05_isoxml_schlaege.py`](../beispiele/python/vl05_isoxml_schlaege.py) |
+| 5 | Protokoll laden | [`vl05_protokoll_laden.py`](../beispiele/python/vl05_protokoll_laden.py) |
+| 6 | Empfänger: validieren | [`vl06_empfaenger.py`](../beispiele/python/vl06_empfaenger.py) |
+| 7 | Abruf über eine REST-API | [`vl07_rest_wetter.py`](../beispiele/python/vl07_rest_wetter.py) |
+| 7 | Referenzverdunstung nach | [`vl07_hargreaves.py`](../beispiele/python/vl07_hargreaves.py) |
+| 7 | IDW in Python | [`vl07_idw.py`](../beispiele/python/vl07_idw.py) |
+| 8 | Szenen suchen und NDVI | [`vl08_stac_ndvi.py`](../beispiele/python/vl08_stac_ndvi.py) |
+| 9 | Bereinigen, interpolieren | [`vl09_zeitreihe_glaetten.py`](../beispiele/python/vl09_zeitreihe_glaetten.py) |
+| 10 | Regeln als Code | [`vl10_pandera_regeln.py`](../beispiele/python/vl10_pandera_regeln.py) |
+| 11 | Schnittstelle mit FastAPI | [`vl11_api_schlaege.py`](../beispiele/python/vl11_api_schlaege.py) |
+| 11 | WFS-Abfrage: | [`vl11_wfs_url.py`](../beispiele/python/vl11_wfs_url.py) |
+| 11 | Mapping auf eine Codeliste | [`vl11_codeliste.py`](../beispiele/python/vl11_codeliste.py) |
+| 12 | Random Forest mit | [`vl12_random_forest.py`](../beispiele/python/vl12_random_forest.py) |
+| 13 | Struktur der Pipeline | [`vl13_pipeline.py`](../beispiele/python/vl13_pipeline.py) |
+
+## Java-Beispiele
+
+| VL | Folie | Datei |
+|---|---|---|
+| 1 | Beispiel: Schläge laden | [`Vl01SchlaegeFlaeche.java`](../beispiele/java/Vl01SchlaegeFlaeche.java) |
+| 2 | Python: Abfrage in einen | [`Vl02AbfrageDataframe.java`](../beispiele/java/Vl02AbfrageDataframe.java) |
+| 3 | Ein Punkt in vier | [`Vl03Koordinatensysteme.java`](../beispiele/java/Vl03Koordinatensysteme.java) |
+| 3 | Achsenreihenfolge | [`Vl03Achsenreihenfolge.java`](../beispiele/java/Vl03Achsenreihenfolge.java) |
+| 3 | Geometrie in Python | [`Vl03GeometrieSchlag.java`](../beispiele/java/Vl03GeometrieSchlag.java) |
+| 3 | Raster schreiben | [`Vl03RasterSchreiben.java`](../beispiele/java/Vl03RasterSchreiben.java) |
+| 4 | Beispiel: Welche Schläge | [`Vl04SchlaegeBach.java`](../beispiele/java/Vl04SchlaegeBach.java) |
+| 4 | Berühren ist nicht | [`Vl04Beruehren.java`](../beispiele/java/Vl04Beruehren.java) |
+| 4 | Puffer: | [`Vl04PufferRandstreifen.java`](../beispiele/java/Vl04PufferRandstreifen.java) |
+| 4 | Verschneidung: | [`Vl04VerschneidungBoden.java`](../beispiele/java/Vl04VerschneidungBoden.java) |
+| 4 | Vereinigung: | [`Vl04VereinigungKultur.java`](../beispiele/java/Vl04VereinigungKultur.java) |
+| 4 | sjoin: | [`Vl04SjoinPunkte.java`](../beispiele/java/Vl04SjoinPunkte.java) |
+| 4 | Zonalstatistik: | [`Vl04Zonalstatistik.java`](../beispiele/java/Vl04Zonalstatistik.java) |
+| 5 | NMEA-Satz parsen | [`Vl05NmeaParsen.java`](../beispiele/java/Vl05NmeaParsen.java) |
+| 5 | TASKDATA.XML mit Python | [`Vl05TaskdataLesen.java`](../beispiele/java/Vl05TaskdataLesen.java) |
+| 5 | Schläge aus ISO-XML | [`Vl05IsoxmlSchlaege.java`](../beispiele/java/Vl05IsoxmlSchlaege.java) |
+| 5 | Protokoll laden | [`Vl05ProtokollLaden.java`](../beispiele/java/Vl05ProtokollLaden.java) |
+| 6 | Empfänger: validieren | [`Vl06Empfaenger.java`](../beispiele/java/Vl06Empfaenger.java) |
+| 7 | Abruf über eine REST-API | [`Vl07RestWetter.java`](../beispiele/java/Vl07RestWetter.java) |
+| 7 | Referenzverdunstung nach | [`Vl07Hargreaves.java`](../beispiele/java/Vl07Hargreaves.java) |
+| 7 | IDW in Python | [`Vl07Idw.java`](../beispiele/java/Vl07Idw.java) |
+| 8 | Szenen suchen und NDVI | [`Vl08StacNdvi.java`](../beispiele/java/Vl08StacNdvi.java) |
+| 9 | Bereinigen, interpolieren | [`Vl09ZeitreiheGlaetten.java`](../beispiele/java/Vl09ZeitreiheGlaetten.java) |
+| 10 | Regeln als Code | [`Vl10Regeln.java`](../beispiele/java/Vl10Regeln.java) |
+| 11 | Schnittstelle mit FastAPI | [`Vl11ApiSchlaege.java`](../beispiele/java/Vl11ApiSchlaege.java) |
+| 11 | WFS-Abfrage: | [`Vl11WfsUrl.java`](../beispiele/java/Vl11WfsUrl.java) |
+| 11 | Mapping auf eine Codeliste | [`Vl11Codeliste.java`](../beispiele/java/Vl11Codeliste.java) |
+| 12 | Random Forest mit | [`Vl12Regression.java`](../beispiele/java/Vl12Regression.java) |
+| 13 | Struktur der Pipeline | [`Vl13Pipeline.java`](../beispiele/java/Vl13Pipeline.java) |

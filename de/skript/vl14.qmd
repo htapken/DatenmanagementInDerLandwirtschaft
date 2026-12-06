@@ -351,7 +351,7 @@ Die Fragen stammen aus VL 15 des Skripts und gelten für jeden neuen Datensatz.
 
 | Aufgabe | Verweis |
 |---|---|
-| Datenmodell für Betrieb, Schlag, Maßnahme entwerfen und SQL schreiben | VL 2, Übung 1 |
+| ER-Modell für Betrieb, Schlag, Maßnahme entwerfen, Datenbankschema ableiten und SQL schreiben | VL 2, Übung 1 |
 | Flächenanteil im Gewässerrandstreifen bestimmen | VL 4, Übung 3 |
 | ISO-XML lesen, Protokoll auf Plausibilität prüfen | VL 5, Übung 4 |
 | Temperatursumme und Wasserbilanz berechnen | VL 7, Übung 6 |
@@ -366,7 +366,7 @@ Beispielhafte Aufgabentypen als Orientierung. Die Prüfungsform legt das Modulha
 
 | Nr. | Aufgabe | zu VL | Ausgabe → Abgabe |
 |---|---|---|---|
-| 1 | Datenmodell in PostgreSQL und SQL-Abfragen | 2 | Woche 2 → Woche 3 |
+| 1 | Datenbankschema in PostgreSQL und SQL-Abfragen | 2 | Woche 2 → Woche 3 |
 | 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 → Woche 4 |
 | 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 → Woche 5 |
 | 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 → Woche 6 |

@@ -30,3 +30,11 @@ Beiträge der Temperatursumme dürfen nicht negativ sein. Die Formel für die as
 ## Abgabe
 
 Notebook mit Monatstabelle, Diagramm der kumulierten Wasserbilanz und kurzer Interpretation.
+
+## Dateien zum Download
+
+-   [`stationen.csv`](../../daten/stationen.csv)
+-   [`wetter_stunden.csv`](../../daten/wetter_stunden.csv)
+-   [`wetter_tag.csv`](../../daten/wetter_tag.csv)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

@@ -16,7 +16,7 @@ format:
 - **Sketch an IoT architecture**: Sensor, radio, gateway, broker, storage, analysis for a use case.
 - **Choose a radio technology**: LoRaWAN, NB-IoT, WLAN, Bluetooth by range, energy and data rate.
 - **Apply MQTT**: Topics, wildcards, QoS, message formats, security.
-- **Store and check a data stream robustly**: Receiver, schema, idempotency, detect gaps and stuck sensors.
+- **Store and check a data stream robustly**: Receiver, database schema, idempotency, detect gaps and stuck sensors.
 
 Four goals. Examples run with the exercise data from exercise 5.
 
@@ -219,7 +219,7 @@ Example configuration, not run in the course. Compared with the exercise (listen
 
 ## 3  Receiving, storage, checking
 
-Part 3: receiver, schema, error detection (results from exercise 5).
+Part 3: receiver, database schema, error detection (results from exercise 5).
 
 
 ### Receiver: validate and store idempotently
@@ -243,10 +243,15 @@ def on_message(client, userdata, msg):
 - **Idempotent**: duplicate messages do no harm
 - **Log**: rejected messages with reason
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl06_empfaenger.py" download>Python</a> · <a href="../../beispiele/java/Vl06Empfaenger.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Excerpt from the receiver of exercise 5. Faulty messages are logged with the reason, processing continues. ON CONFLICT DO NOTHING makes storing idempotent.
 
 
-### Schema for measured values
+### Database schema for measured values
 
 ```sql
 CREATE TABLE messung (
@@ -286,7 +291,7 @@ Measured with Mosquitto 2 and PostgreSQL 16 in the container. The simulator publ
 
 ### Three sensors, three error patterns
 
-![](../../assets/charts/chart-en-b29775b648.svg){fig-alt="Field 1, Field 2, Field 3"}
+![](../../assets/figs/sensoren-en.svg){fig-alt="Three sensor curves with outlier, outage and stuck value"}
 
 Outlier, outage and stuck sensor look completely different in the curve.
 

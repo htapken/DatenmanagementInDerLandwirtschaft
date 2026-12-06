@@ -16,7 +16,7 @@ format:
 - **IoT-Architektur skizzieren**: Sensor, Funk, Gateway, Broker, Speicherung, Auswertung für einen Anwendungsfall.
 - **Funktechnik auswählen**: LoRaWAN, NB-IoT, WLAN, Bluetooth nach Reichweite, Energie und Datenrate.
 - **MQTT anwenden**: Topics, Wildcards, QoS, Nachrichtenformate, Sicherheit.
-- **Datenstrom robust speichern und prüfen**: Empfänger, Schema, Idempotenz, Lücken und festhängende Sensoren erkennen.
+- **Datenstrom robust speichern und prüfen**: Empfänger, Datenbankschema, Idempotenz, Lücken und festhängende Sensoren erkennen.
 
 Vier Ziele. Beispiele laufen mit den Übungsdaten aus Übung 5.
 
@@ -219,7 +219,7 @@ Beispielkonfiguration, im Kurs nicht ausgeführt. Gegenüber der Übung (listene
 
 ## 3  Empfang, Speicherung, Prüfung
 
-Teil 3: Empfänger, Schema, Fehlererkennung (Ergebnisse aus Übung 5).
+Teil 3: Empfänger, Datenbankschema, Fehlererkennung (Ergebnisse aus Übung 5).
 
 
 ### Empfänger: validieren und idempotent speichern
@@ -243,10 +243,15 @@ def on_message(client, userdata, msg):
 - **Idempotent**: doppelte Nachrichten stören nicht
 - **Protokollieren**: abgelehnte Nachrichten mit Grund
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl06_empfaenger.py" download>Python</a> · <a href="../../beispiele/java/Vl06Empfaenger.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Auszug aus dem Empfänger der Übung 5. Fehlerhafte Nachrichten werden mit Grund protokolliert, die Verarbeitung läuft weiter. ON CONFLICT DO NOTHING macht das Speichern idempotent.
 
 
-### Schema für Messwerte
+### Datenbankschema für Messwerte
 
 ```sql
 CREATE TABLE messung (
@@ -286,7 +291,7 @@ Gemessen mit Mosquitto 2 und PostgreSQL 16 im Container. Der Simulator veröffen
 
 ### Drei Sensoren, drei Fehlerbilder
 
-![](../../assets/charts/chart-de-c041ff03d6.svg){fig-alt="Schlag 1, Schlag 2, Schlag 3"}
+![](../../assets/figs/sensoren-de.svg){fig-alt="Drei Sensorkurven mit Ausreißer, Ausfall und festhängendem Wert"}
 
 Ausreißer, Ausfall und festhängender Sensor sehen in der Kurve völlig verschieden aus.
 

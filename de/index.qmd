@@ -18,7 +18,7 @@ format:
 <h1>Datenmanagement in der Landwirtschaft</h1>
 <p class="lead">Folien, Lernskripte und Übungen von Betriebs-, Geo-, Maschinen- und Sensordaten über Wetter und Satelliten bis zu Datenqualität, Analyse, Architekturen und Recht – mit durchgängigem Beispiel „Hof Hasetal“. Prof. Dr. Heiko Tapken, Hochschule Osnabrück.</p>
 <div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Beispiele: Hof Hasetal (synthetische Daten)</span><span>📄 Folien · Lernskript · PPTX</span><span>👥 Übungen in Zweiergruppen</span><span>🤖 AI-Tutor</span></div>
-<p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a></p>
+<p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
 <section class="grid">
@@ -34,7 +34,7 @@ format:
 <article class="card">
 <div class="ch"><div class="ico">🗄️</div><div><div class="kap">Vorlesung 2 · Woche 2</div><h2>Datenmodellierung und Datenbanken</h2></div></div>
 <p>Einen Sachverhalt als ER-Modell darstellen, Ein Modell in Tabellen überführen und normalisieren, Daten mit SQL abfragen, Das passende Datenbanksystem wählen</p>
-<div class="tags"><span>38 Folien</span><span>Übung 1: Datenmodell, PostgreSQL, SQL</span></div>
+<div class="tags"><span>38 Folien</span><span>Übung 1: Datenbankschema, PostgreSQL, SQL</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl02.html">Lesen</a></div>
 <div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl02.pdf">⬇ PDF</a><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
@@ -151,7 +151,7 @@ format:
 </section>
 <section class="uebs"><h3>Übungsblätter</h3><p class="uhint">Ausgabe in Woche <em>x</em>, Abgabe in Woche <em>x</em>+1, Gruppen mit zwei Studierenden. Datenbasis und Umgebung: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">Allgemeine Hinweise</a>.</p>
 <table><thead><tr><th>Blatt</th><th>Thema</th><th>Ausgabe → Abgabe</th><th></th></tr></thead><tbody>
-<tr><td><strong>Blatt 1</strong></td><td>Datenmodell, PostgreSQL, SQL</td><td>Woche 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Blatt 1</strong></td><td>Datenbankschema, PostgreSQL, SQL</td><td>Woche 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Blatt 2</strong></td><td>Geodaten, CRS, Flächen</td><td>Woche 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-02.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Blatt 3</strong></td><td>PostGIS, Verschneidung, Raumindex</td><td>Woche 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-03.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Blatt 4</strong></td><td>ISO-XML, Maschinendaten</td><td>Woche 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-04.pdf">⬇ PDF</a></td></tr>

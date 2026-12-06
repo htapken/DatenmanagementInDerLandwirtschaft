@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl04.html) · [Übersicht](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl04.html) · [Übersicht](../index.html) · [💾 SQL-Paket](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl04-de.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -137,6 +140,11 @@ print(treffer["schlag_id"].tolist())   # [1, 2, 7, 8]
 
 Ergebnis: Vier von zwölf Schlägen schneiden den Bach. Mit einem Puffer von 20 m kommt Schlag 6 hinzu.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_schlaege_bach.py" download>Python</a> · <a href="../../beispiele/java/Vl04SchlaegeBach.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
 Der Haseufer-Bach ist 1.857 m lang und quert die Schläge 1, 2, 7 und 8. Schlag 6 liegt nur 13 m entfernt und wird nicht geschnitten.
 :::
@@ -174,6 +182,11 @@ print(q1.intersection(q2).geom_type, q1.intersection(q2).area)
 
 Praxis: Bei Flächenanteilen reine Berührungen mit HAVING SUM(area) > 1 oder einem Flächenfilter ausschließen.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_beruehren.py" download>Python</a> · <a href="../../beispiele/java/Vl04Beruehren.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
 Zwei Quadrate teilen eine Kante. Ausgabe: True True False, dann LineString 0.0. Der Schnitt ist eine Linie ohne Fläche. In PostGIS ergibt SUM(ST_Area(ST_Intersection(...))) für solche Paare 0.
 :::
@@ -208,6 +221,11 @@ print(rs[["schlag_id", "ha"]])
 
 Einheit: buffer(20) bedeutet 20 Meter nur in einem metrischen System. In EPSG:4326 wären es 20 Grad.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_puffer_randstreifen.py" download>Python</a> · <a href="../../beispiele/java/Vl04PufferRandstreifen.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
 Fläche der Schläge im 20-m-Randstreifen um den Bach (Übung 3 mit PostGIS liefert dieselben Werte). Puffer arbeitet in den Einheiten des Koordinatensystems, hier Meter.
 :::
@@ -230,6 +248,11 @@ print(ov[ov.schlag_id == 2][["bodenart", "ha"]])
 | lehmiger Sand | 6,75 |
 
 Ergebnis: Aus einem Schlag werden zwei Teilflächen mit je einer Bodenart. Diese Teilflächen sind die Grundlage für Zonen und Düngung.
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_verschneidung_boden.py" download>Python</a> · <a href="../../beispiele/java/Vl04VerschneidungBoden.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 ::: notes
 overlay schneidet beide Ebenen und übernimmt die Attribute beider Seiten. Schlag 2 liegt auf der Grenze zwischen Sand und lehmigem Sand, die Bodengrenze halbiert ihn.
@@ -278,6 +301,11 @@ print(dis[["schlag_id", "ha"]])
 | Zuckerrüben | 3 | 40,5 |
 
 Anwendung: Flächen je Kultur melden, Kulturartenkarten zeichnen, Fruchtfolgen auswerten.
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_vereinigung_kultur.py" download>Python</a> · <a href="../../beispiele/java/Vl04VereinigungKultur.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 ::: notes
 dissolve fasst Schläge gleicher Kultur zu einer Geometrie zusammen. Da die Schläge nicht aneinandergrenzen, entsteht je Kultur ein MultiPolygon aus drei Teilen.
@@ -331,12 +359,12 @@ Kennwerte aus GeoPandas, Schlag 1 (13,5 ha). Der negative Puffer entfernt den Ra
 
 ## Räumlicher Verbund: Proben den Schlägen zuordnen
 
-- **43 im Schlag**: 17 außerhalb, rote Kreuze
-- **Je Schlag 1 bis 6**: Schlag 9: 6 Proben, Schlag 12: 1 Probe
+- **38 im Schlag**: 22 außerhalb, rote Kreuze
+- **Je Schlag 1 bis 6**: Schlag 6: 6 Proben, Schlag 9: 1 Probe
 - **sjoin**: left join über within
 
 ::: notes
-Sechzig zufällige Beispielpunkte (Seed 7). sjoin mit predicate=within weist jedem Punkt den Schlag zu. 43 Proben liegen in Schlägen, 17 dazwischen. Die Verteilung auf die Schläge ist ungleich: Schlag 9 hat sechs Proben, Schlag 12 nur eine. Alle Zahlen im Container berechnet.
+Sechzig zufällige Beispielpunkte (Seed 42). sjoin mit predicate=within weist jedem Punkt den Schlag zu. 38 Proben liegen in Schlägen, 22 dazwischen. Die Verteilung auf die Schläge ist ungleich: Schlag 6 hat sechs Proben, Schlag 9 nur eine. Alle Zahlen im Container berechnet.
 :::
 
 
@@ -348,22 +376,27 @@ Sechzig zufällige Beispielpunkte (Seed 7). sjoin mit predicate=within weist jed
 j = gpd.sjoin(pts, s[["schlag_id", "geometry"]],
                how="left", predicate="within")
 print(j["schlag_id"].notna().sum(),
-      j["schlag_id"].isna().sum())     # 43 17
+      j["schlag_id"].isna().sum())     # 38 22
 print(j.groupby("schlag_id").size().to_dict())
 ```
 
 | Schlag | Proben |
 |---|---|
-| 1 | 2 |
-| 2 | 5 |
-| 9 | 6 |
-| 12 | 1 |
-| alle 12 zusammen | 43 |
+| 1 | 3 |
+| 2 | 2 |
+| 6 | 6 |
+| 9 | 1 |
+| alle 12 zusammen | 38 |
 
 Praxis: Proben ohne Schlag sind ein Qualitätsbefund: falsche Koordinate oder Probe am Rand?
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_sjoin_punkte.py" download>Python</a> · <a href="../../beispiele/java/Vl04SjoinPunkte.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
-left join behält alle 60 Punkte. Punkte außerhalb aller Schläge erhalten NaN. Ein inner join würde sie verwerfen. Verteilung der 43 Proben auf die Schläge 1 bis 12 (Schlag 12 hat nur eine).
+left join behält alle 60 Punkte. Punkte außerhalb aller Schläge erhalten NaN. Ein inner join würde sie verwerfen. Verteilung der 38 Proben auf die Schläge 1 bis 12 (Schlag 9 hat nur eine).
 :::
 
 
@@ -376,7 +409,7 @@ Teil 3: Räumliche Datenbank mit Raumindex.
 
 ## PostGIS: räumliche Erweiterung für PostgreSQL
 
-- **Geometrietypen**: geometry und geography mit Typ und SRID im Schema, zum Beispiel geometry(Polygon, 25832).
+- **Geometrietypen**: geometry und geography mit Typ und SRID im Datenbankschema, zum Beispiel geometry(Polygon, 25832).
 - **Funktionen**: Mehr als 300 Funktionen mit Präfix ST_: ST_Intersects, ST_Buffer, ST_Area, ST_Distance.
 - **Raumindex**: GIST-Index auf Hüllrechtecken macht räumliche Verbunde bei großen Tabellen schnell.
 - Getestet mit PostgreSQL 16 und PostGIS 3.4.
@@ -386,7 +419,7 @@ Die Funktionsanzahl ist grob (PostGIS dokumentiert mehrere hundert Funktionen). 
 :::
 
 
-## Geometrie im Schema: Fehler werden abgewiesen
+## Geometrie im Datenbankschema: Fehler werden abgewiesen
 
 | Eingabe | Meldung von PostGIS |
 |---|---|
@@ -394,10 +427,10 @@ Die Funktionsanzahl ist grob (PostGIS dokumentiert mehrere hundert Funktionen). 
 | Punkt in Spalte geometry(Polygon, 25832) | Geometry type (Point) does not match column type (Polygon) |
 | ST_Intersects mit Polygon (25832) und Punkt (4326) | Operation on mixed SRID geometries (Polygon, 25832) != (Point, 4326) |
 
-Typ und SRID gehören ins Schema: Die Datenbank prüft sie bei jedem Insert.
+Typ und SRID gehören ins Datenbankschema: Die Datenbank prüft sie bei jedem Insert.
 
 ::: notes
-Meldungen im Container ausgeführt. Typ und SRID im Schema schützen vor falschen Geometrien.
+Meldungen im Container ausgeführt. Typ und SRID im Datenbankschema schützen vor falschen Geometrien.
 :::
 
 
@@ -603,44 +636,49 @@ print(st[0])
 
 | Schlag | Mittel m | Min m | Max m |
 |---|---|---|---|
-| 1 | 53,8 | 52,1 | 55,5 |
-| 4 | 61,1 | 59,3 | 63,0 |
-| 7 | 65,8 | 60,3 | 71,5 |
-| 8 | 67,1 | 63,4 | 71,6 |
-| 12 | 68,0 | 66,2 | 71,1 |
+| 1 | 58,1 | 56,4 | 59,8 |
+| 4 | 63,5 | 61,9 | 65,3 |
+| 7 | 61,5 | 59,5 | 64,0 |
+| 8 | 62,8 | 61,7 | 64,2 |
+| 9 | 54,2 | 52,7 | 55,7 |
 
 Prinzip: Vektor (Schlag) wählt die Zellen aus, Raster liefert die Werte. So entsteht eine Attributspalte je Schlag.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl04_zonalstatistik.py" download>Python</a> · <a href="../../beispiele/java/Vl04Zonalstatistik.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 ::: notes
-Synthetisches Höhenmodell mit 10-m-Zellen (Ebene mit einer Kuppe). Zonalstatistik fasst die Rasterzellen unter jedem Schlag zusammen und liefert einen Wert je Polygon.
+Synthetisches Höhenmodell mit 10-m-Zellen (sanftes Gefälle mit einem flachen Hügel). Zonalstatistik fasst die Rasterzellen unter jedem Schlag zusammen und liefert einen Wert je Polygon.
 :::
 
 
 ## Das Höhenmodell unter den Schlägen
 
-- **Schlag 1**: niedrigster Schlag, Mittel 53,8 m
-- **Schlag 12**: höchster Schlag, Mittel 68,0 m
+- **Schlag 9**: niedrigster Schlag, Mittel 54,2 m
+- **Schlag 4**: höchster Schlag, Mittel 63,5 m
 - **Synthetisch**: nur zur Veranschaulichung
 
 ::: notes
-Synthetisches Höhenmodell (10-m-Zellen) mit den Schlägen. Die Kuppe liegt im Nordosten, dort ist die Höhe am größten. Die Schläge 7, 8, 11 und 12 liegen an der Kuppe, Schlag 1 am niedrigsten Punkt. Echte Höhenmodelle liefern die Landesvermessungsämter.
+Synthetisches Höhenmodell (10-m-Zellen) mit den Schlägen. Das Gelände steigt sanft an und hat einen flachen Hügel. Schlag 9 liegt am niedrigsten, Schlag 4 am höchsten. Echte Höhenmodelle liefern die Landesvermessungsämter.
 :::
 
 
 ## Hangneigung je Schlag
 
-![](../../assets/charts/chart-de-e20c60f7ad.svg){fig-alt="maximale Neigung (%)"}
+![](../../assets/charts/chart-de-0064a5a6b9.svg){fig-alt="maximale Neigung (%)"}
 
 ```text
 gy, gx = np.gradient(dem, 10)
 slope = np.hypot(gx, gy) * 100
 ```
 
-- **Hinweis**: Hier nur schwach geneigt (maximal 2,8 %). Reale Hänge sind steiler.
+- **Hinweis**: Hier nur schwach geneigt (maximal 6,2 %). Reale Hänge sind steiler.
 - Maximale Hangneigung je Schlag, aus dem Höhenmodell berechnet.
 
 ::: notes
-Hangneigung in Prozent aus dem synthetischen Höhenmodell: numpy.gradient über die 10-m-Zellen, dann Zonalstatistik je Schlag. Die Schläge 7 (2,8 %) und 11 (2,5 %) sind am steilsten. Echte Auswertungen verwenden das Landes-DGM und beachten Auflösung und Glättung.
+Hangneigung in Prozent aus dem synthetischen Höhenmodell: numpy.gradient über die 10-m-Zellen, dann Zonalstatistik je Schlag. Die Schläge 3 (6,2 %) und 4 (6,1 %) sind am steilsten. Echte Auswertungen verwenden das Landes-DGM und beachten Auflösung und Glättung.
 :::
 
 

@@ -261,6 +261,11 @@ schema.validate(df, lazy=True)
 
 Prinzip: Qualität ist ein Prozess: Regeln bei jedem Import ausführen, Bericht ablegen.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl10_pandera_regeln.py" download>Python</a> · <a href="../../beispiele/java/Vl10Regeln.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Ausgeführt auf dem Rohdatensatz mit lazy=True (alle Verstöße sammeln). Befund: {'ertrag_dt_ha': 30, 'geschw_kmh': 62}. Prüfregeln als Code lassen sich bei jedem Import ausführen und protokollieren.
 
 

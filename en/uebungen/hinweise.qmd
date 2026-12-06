@@ -50,7 +50,7 @@ Exercise 1 creates the database, exercise 3 builds on it. The results of exercis
 
 | No. | Topic                                  | For L  |
 |-----|----------------------------------------|--------|
-| 1   | Data model, PostgreSQL, SQL            | 2      |
+| 1   | Database schema, PostgreSQL, SQL            | 2      |
 | 2   | Geodata, CRS, areas                    | 3      |
 | 3   | PostGIS, intersection, spatial index   | 4      |
 | 4   | ISO-XML, machine data                  | 5      |

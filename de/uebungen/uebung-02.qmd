@@ -29,3 +29,9 @@ Achten Sie auf die Reihenfolge Länge/Breite bei Punkten. `to_crs` transformiert
 ## Abgabe
 
 Notebook mit Tabelle der Flächen, Begründung der Abweichungen und kurzem Vergleich der Dateiformate.
+
+## Dateien zum Download
+
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

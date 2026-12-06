@@ -10,7 +10,7 @@ format:
 
 | No. | Topic | Lecture | Release (week) | Due (week) | Download |
 |---|---|---|---|---|---|
-| 1 | [Data model, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 | [PDF](downloads/uebung-01.pdf) |
+| 1 | [Database schema, PostgreSQL, SQL](uebung-01.qmd) | 2 | 2 | 3 | [PDF](downloads/uebung-01.pdf) |
 | 2 | [Geodata, CRS, areas](uebung-02.qmd) | 3 | 3 | 4 | [PDF](downloads/uebung-02.pdf) |
 | 3 | [PostGIS, overlay, spatial index](uebung-03.qmd) | 4 | 4 | 5 | [PDF](downloads/uebung-03.pdf) |
 | 4 | [ISO-XML, machine data](uebung-04.qmd) | 5 | 5 | 6 | [PDF](downloads/uebung-04.pdf) |

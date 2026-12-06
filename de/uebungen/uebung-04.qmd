@@ -30,3 +30,10 @@ In ISO-XML steht die Breite in `C` und die Länge in `D`. Wenden erkennen Sie an
 ## Abgabe
 
 Notebook mit Tabelle der Prüfungen, Spurkarte und kurzer Bewertung des Protokolls.
+
+## Dateien zum Download
+
+-   [`TASKDATA.XML`](../../daten/TASKDATA.XML)
+-   [`protokoll_schlag3.csv`](../../daten/protokoll_schlag3.csv)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

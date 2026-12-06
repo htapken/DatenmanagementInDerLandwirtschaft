@@ -30,3 +30,10 @@ GeoJSON verlangt Koordinaten in Grad (Länge, Breite). Parameter gehören gebund
 ## Abgabe
 
 `api.py`, Testskript mit Ausgaben und eine halbe Seite zu Aufgabe 6.
+
+## Dateien zum Download
+
+-   [`ertrag_schlag1.csv`](../../daten/ertrag_schlag1.csv)
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

@@ -28,7 +28,7 @@ Vier Lernziele. Alle Beispiele laufen auf der Datenbank, die in Übung 1 aufgeba
 - **30 min**: Teil 2: SQL
 - **17 min**: Teil 3: Systeme, Python
 - **10 min**: Abschluss
-- **Modellieren und Normalisieren**: Vom Sachverhalt zum Schema, an einer Excel-Liste des Hofs gezeigt.
+- **Modellieren und Normalisieren**: Vom Sachverhalt zum Datenbankschema, an einer Excel-Liste des Hofs gezeigt.
 - **SQL live**: Alle Abfragen sind auf PostgreSQL 16 getestet. Ergebnisse stehen auf den Folien.
 - **Mitmachen**: Mini-Aufgabe: ER-Modell für Bodenproben entwerfen.
 
@@ -46,27 +46,20 @@ Leitbeispiel bleibt der Hof Hasetal mit 12 Schlägen und den Daten aus den Übun
 
 ## 1  Datenmodellierung
 
-Teil 1: Vom Sachverhalt zum Schema.
+Teil 1: Vom Sachverhalt zum Datenbankschema.
 
 
 ### Vom Sachverhalt zum Modell: drei Ebenen
 
-**Konzeptionell**
+| Ebene | Frage | Datenmodell (Beschreibungsmittel) | Datenschema (Ergebnis für den Hof) |
+|---|---|---|---|
+| **Konzeptionell** | Was gibt es, wie hängt es zusammen? | ER-Modell | ER-Schema: Schlag gehört zu Betrieb, pro Jahr eine Kultur |
+| **Logisch** | Wie sieht das in Tabellen aus? | relationales Modell | schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha) |
+| **Physisch** | Wie speichert das System es? | Speicherstrukturen | flaeche_ha NUMERIC(8,2), Index auf (schlag_id, datum) |
 
-ER-Modell: Was gibt es, wie hängt es zusammen? Unabhängig von der Technik.
-Beispiel: Ein Schlag gehört zu einem Betrieb und hat pro Jahr eine Hauptkultur.
+**Datenmodell** = Beschreibungsmittel (z. B. ER-Modell, relationales Modell, Dokumentenmodell). **Datenschema** = die mit einem Datenmodell beschriebene Struktur einer konkreten Datenbank, hier die Hof Hasetal Datenbank. Ein Datenbankschema ist also kein Datenmodell.
 
-**Logisch**
-
-Tabellen, Schlüssel, Normalformen.
-Beispiel: schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha)
-
-**Physisch**
-
-Datentypen, Indizes, Speicher im konkreten System.
-Beispiel: flaeche_ha NUMERIC(8,2), Index auf (schlag_id, datum)
-
-Erst das Konzept klären, dann die Tabellen, zuletzt die Technik. Fehler im Konzept sind später am teuersten.
+Erst das konzeptionelle Schema klären, dann die Tabellen, zuletzt die Technik. Fehler im Konzept sind später am teuersten.
 
 Jede Ebene beantwortet eine andere Frage. Die Modellierung beginnt immer mit Gesprächen mit den Fachleuten, nicht mit SQL.
 
@@ -132,29 +125,36 @@ Der Fremdschlüssel ist das, was Daten wirklich verbindet. Ersatzschlüssel entk
 | 1:N-Beziehung | Fremdschlüssel auf der n-Seite | schlag.betrieb_id verweist auf betrieb |
 | N:M-Beziehung | Zwischentabelle mit zwei Fremdschlüsseln | anbau (schlag_id, kultur_id, jahr) |
 
-Mit diesen vier Regeln lässt sich jedes ER-Modell mechanisch in ein Schema überführen.
+Mit diesen vier Regeln lässt sich jedes ER-Modell mechanisch in ein Datenbankschema überführen.
 
 
-### Beispiel: Eine Frage über drei Tabellen
+### Beispiel: Eine Frage über fünf Tabellen
 
-Frage: Wie viel Stickstoff hat Schlag 3 insgesamt erhalten?
+Frage: Wie viel Stickstoff hat Schlag 3 im Jahr 2026 insgesamt erhalten?
 
 ```sql
-SELECT s.bezeichnung, k.name, s.flaeche_ha,
-       d.n_kg_ha, s.flaeche_ha * d.n_kg_ha AS n_gesamt_kg
+SELECT s.bezeichnung, k.name AS kultur, s.flaeche_ha,
+       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100) AS n_kg_ha,
+       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
+         * s.flaeche_ha AS n_gesamt_kg
 FROM schlag s
 JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
-JOIN duengung d USING (schlag_id)
-WHERE s.schlag_id = 3;
+JOIN massnahme m USING (schlag_id)
+JOIN betriebsmittel b USING (mittel_id)
+WHERE s.schlag_id = 3 AND a.jahr = 2026
+  AND m.art = 'Düngung'
+GROUP BY s.schlag_id, s.bezeichnung, k.name, s.flaeche_ha;
 ```
 
-| bezeichnung | name | flaeche_ha | n_kg_ha | n_gesamt_kg |
+| bezeichnung | kultur | flaeche_ha | n_kg_ha | n_gesamt_kg |
 |---|---|---|---|---|
-| Schlag 3 | Silomais | 13,5 | 120 | 1.620 |
+| Schlag 3 | Silomais | 13,5 | 119,88 | 1.618,38 |
+
+444 kg KAS 27 mit 27 % Stickstoff ergeben 119,88 kg N/ha, auf 13,5 ha sind das 1.618,38 kg N.
 
 
-### Das Schema in SQL (Auszug)
+### Das Datenbankschema in SQL (Auszug)
 
 ```sql
 CREATE TABLE schlag (
@@ -175,7 +175,7 @@ CREATE TABLE anbau (
 ```
 
 - **REFERENCES**: Fremdschlüssel: Der Wert muss in der Zieltabelle existieren.
-- **CHECK**: Fachliche Regel direkt im Schema: Fläche größer null.
+- **CHECK**: Fachliche Regel direkt im Datenbankschema: Fläche größer null.
 - **UNIQUE**: Zwei Hauptkulturen je Schlag und Jahr sind nicht möglich.
 
 Auszug aus Übung 1. Das vollständige Schema enthält zusätzlich betriebsmittel und massnahme.
@@ -528,7 +528,16 @@ Es gibt kein bestes System. Entscheidend sind Zugriffsmuster, Datenmenge und Anf
 
 ### Dieselbe Messung: relational und als Dokument
 
-- Relationale Zeile
+::: {.columns}
+::: {.column width="46%"}
+**Relational: eine Zeile der Tabelle `messwert`**
+
+| sensor_id | ts | vwc | temp_c |
+|---|---|---|---|
+| schlag3_30cm | 2026-05-01 00:00 | 0,30 | 12,1 |
+:::
+::: {.column width="54%"}
+**Dokument: dieselbe Messung als JSON**
 
 ```json
 {
@@ -536,16 +545,15 @@ Es gibt kein bestes System. Entscheidend sind Zugriffsmuster, Datenmenge und Anf
   "ts": "2026-05-01T00:00:00Z",
   "vwc": 0.30,
   "temp_c": 12.1,
-  "geraet": {"typ": "Bodensonde",
-              "firmware": "2.1"}
+  "geraet": {"typ": "Bodensonde", "firmware": "2.1"}
 }
 ```
+:::
+:::
 
-| sensor_id | ts | vwc | temp_c |
-|---|---|---|---|
-| schlag3_30cm | 2026-05-01 00:00 | 0,30 | 12,1 |
-
-Relational: feste Spalten, Prüfung durch das Schema. Dokument: flexibel, Prüfung muss die Anwendung leisten.
+- **Relational**: feste Spalten mit Datentypen, die Prüfung leistet das Datenbankschema (NOT NULL, CHECK). Die Gerätedaten stehen in einer eigenen Tabelle.
+- **Dokument**: die Struktur darf je Dokument abweichen, Geräteangaben sind verschachtelt. Die Prüfung muss die Anwendung leisten.
+- **Faustregel**: feste, stark verknüpfte Daten relational, wechselnde Strukturen als Dokument.
 
 Links als JSON-Dokument mit verschachtelten Geräteangaben, rechts als relationale Zeile. Die Struktur im Dokument darf je Hersteller abweichen, in der Tabelle sind Spalten fest.
 
@@ -603,6 +611,11 @@ print(df.groupby("kultur")["flaeche_ha"].sum())
 
 Merke: Filtern, verknüpfen und aggregieren gehört in die Datenbank. Python übernimmt Analyse, Grafik und Modellierung.
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl02_abfrage_dataframe.py" download>Python</a> · <a href="../../beispiele/java/Vl02AbfrageDataframe.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Ergebnis der letzten Zeile: Grünland 40,5, Silomais 40,5, Winterweizen 40,5, Zuckerrüben 40,5. Im Container getestet.
 
 
@@ -651,7 +664,7 @@ Drei Sätze zum Mitnehmen.
 
 - VL 3: Geodaten I
 - Koordinatensysteme, Vektor und Raster, Dateiformate
-- Übung 1: Datenmodell in PostgreSQL umsetzen
+- Übung 1: Datenbankschema in PostgreSQL umsetzen
 
 **1. Warum ist UNIQUE (schlag_id, jahr) in anbau sinnvoll, und wann wäre es falsch (Zweitfrucht)?**
 
@@ -673,4 +686,4 @@ Drei Sätze zum Mitnehmen.
 
 - PostgreSQL 16 Dokumentation: SQL-Sprache, Indizes, EXPLAIN.
 - SQLAlchemy und pandas: read_sql.
-- Übung 1: Datenmodell in PostgreSQL.
+- Übung 1: Datenbankschema in PostgreSQL.

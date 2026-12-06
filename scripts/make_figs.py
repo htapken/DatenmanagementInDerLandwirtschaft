@@ -55,15 +55,18 @@ def kreislauf():
         save(fig, 'kreislauf', l)
 # ---------- 3 Lebenszyklus (6 Stufen)
 def lebenszyklus():
-    N = {'de': ['Erzeugen', 'Erfassen', 'Speichern', 'Aufbereiten', 'Nutzen', 'Archivieren'], 'en': ['Create', 'Capture', 'Store', 'Process', 'Use', 'Archive']}
+    N = {'de': ['Erfassen', 'Übertragen', 'Speichern', 'Bereinigen', 'Integrieren', 'Analysieren', 'Nutzen', 'Archivieren\noder Löschen'], 'en': ['Capture', 'Transfer', 'Store', 'Clean', 'Integrate', 'Analyse', 'Use', 'Archive\nor delete']}
     for l in LANGS:
-        fig, ax = canvas(9, 4.2, 9, 4.2)
-        xs = [0.1, 3.1, 6.1]; row = [(xs[0], 2.6), (xs[1], 2.6), (xs[2], 2.6), (xs[2], 0.5), (xs[1], 0.5), (xs[0], 0.5)]
-        for (x, y), n in zip(row, N[l]): box(ax, x, y, 2.7, 0.95, n)
-        for i in range(5):
-            (x1, y1), (x2, y2) = row[i], row[i + 1]
-            if y1 == y2: arrow(ax, (x1 + 2.7 if x2 > x1 else x1, y1 + .48), (x2 if x2 > x1 else x2 + 2.7, y2 + .48))
-            else: arrow(ax, (x1 + 1.35, y1), (x2 + 1.35, y2 + .95))
+        fig, ax = canvas(10, 4.6, 10, 4.6)
+        row = [(0.0 + 2.6 * i, 3.2) for i in range(4)] + [(0.0 + 2.6 * (3 - i), 0.5) for i in range(4)]
+        for k, ((x, y), n) in enumerate(zip(row, N[l])):
+            box(ax, x, y, 2.2, 1.0, f'{k + 1}  {n}', fc=NAVY if k < 7 else GRY, fs=13)
+        for k in range(7):
+            (x1, y1), (x2, y2) = row[k], row[k + 1]
+            if y1 == y2: arrow(ax, (x1 + 2.2 if x2 > x1 else x1, y1 + .5), (x2 if x2 > x1 else x2 + 2.2, y2 + .5))
+            else: arrow(ax, (x1 + 1.1, y1), (x2 + 1.1, y2 + 1.0))
+        arrow(ax, (1.1, 1.5), (1.1, 3.2), c=RED, ls='--')
+        ax.text(1.35, 2.35, 'Rückkopplung' if l == 'de' else 'feedback', color=RED, fontsize=11, va='center')
         save(fig, 'lebenszyklus', l)
 # ---------- 4 ER
 def er():
@@ -226,17 +229,17 @@ def _er_draw(l):
     de = l == 'de'
     N = dict(betrieb='Betrieb' if de else 'Farm', schlag='Schlag' if de else 'Field', kultur='Kultur' if de else 'Crop', mass='Maßnahme' if de else 'Operation', mittel='Betriebsmittel' if de else 'Input')
     R = dict(bes='besitzt' if de else 'owns', bau='baut an' if de else 'grows', erh='erhält' if de else 'receives', ver='verwendet' if de else 'uses')
-    ent(1.3, 3.2, N['betrieb']); ent(5.4, 3.2, N['schlag']); ent(9.6, 3.2, N['kultur']); ent(5.4, .9, N['mass'], weak=True); ent(10.4, .9, N['mittel'], hw=1.15)
-    rel(3.35, 3.2, R['bes']); rel(7.5, 3.2, R['bau']); rel(5.4, 2.05, R['erh'], ident=True); rel(7.9, .9, R['ver'])
+    ent(1.3, 3.2, N['betrieb']); ent(5.4, 3.2, N['schlag']); ent(9.6, 3.2, N['kultur']); ent(5.4, .9, N['mass']); ent(10.4, .9, N['mittel'], hw=1.15)
+    rel(3.35, 3.2, R['bes']); rel(7.5, 3.2, R['bau']); rel(5.4, 2.05, R['erh']); rel(7.9, .9, R['ver'])
     ln((2.2, 3.2), (2.4, 3.2)); ln((4.3, 3.2), (4.5, 3.2)); ln((6.3, 3.2), (6.55, 3.2)); ln((8.45, 3.2), (8.7, 3.2))
-    ln((5.4, 2.6), (5.4, 2.55)); ln((5.4, 2.55), (5.4, 2.85)); ln((5.4, 1.5), (5.4, 1.25), dbl=True)
+    ln((5.4, 2.6), (5.4, 2.55)); ln((5.4, 2.55), (5.4, 2.85)); ln((5.4, 1.5), (5.4, 1.25))
     ln((6.3, .9), (6.95, .9)); ln((8.85, .9), (9.25, .9))
     card(2.2, 3.5, '1'); card(4.5, 3.5, 'N'); card(6.3, 3.5, 'N'); card(8.7, 3.5, 'M'); card(5.65, 2.75, '1'); card(5.65, 1.4, 'N'); card(6.5, 1.15, 'N'); card(9.05, 1.15, '1')
     attr(.8, 4.9, 'betrieb_id', (1.15, 3.55), key=True); attr(2.3, 4.9, 'name', (1.45, 3.55))
     attr(4.4, 4.9, 'schlag_id', (5.1, 3.55), key=True); attr(6.05, 4.9, 'bezeichnung', (5.7, 3.55), w=1.65); attr(3.7, 2.25, 'flaeche_ha', (4.9, 3.0), w=1.5)
     attr(7.5, 1.95 + .0, 'jahr', (7.5, 2.65), w=1.0)
     attr(9.0, 4.9, 'kultur_id', (9.4, 3.55), key=True); attr(10.6, 4.9, 'name', (9.9, 3.55))
-    attr(3.9, -.35, 'datum', (4.9, .55), partial=True, w=1.2); attr(5.4, -.35, 'art', (5.4, .55), partial=True, w=1.0); attr(6.9, -.35, 'menge_kg_ha', (5.9, .55), w=1.7)
+    attr(3.1, -.35, 'massnahme_id', (4.7, .55), key=True, w=1.9); attr(4.75, -.35, 'datum', (5.1, .55), w=1.0); attr(5.9, -.35, 'art', (5.5, .55), w=.9); attr(7.35, -.35, 'menge_kg_ha', (5.9, .55), w=1.7)
     attr(9.0, -.35, 'mittel_id', (10.0, .55), key=True, w=1.3); attr(10.4, -.35 - .0, 'name', (10.4, .55), w=1.0); attr(11.7, -.35, 'typ', (10.8, .55), w=.9); attr(11.2, 2.0, 'n_gehalt_prozent', (10.8, 1.25), w=2.1)
     return fig
 def er_en():
@@ -245,9 +248,9 @@ def schema():
     T = {
      'betrieb': (.2, 4.0, [('betrieb_id', 'PK'), ('name', '')]),
      'schlag': (3.4, 3.3, [('schlag_id', 'PK'), ('betrieb_id', 'FK'), ('bezeichnung', ''), ('flaeche_ha', '')]),
-     'anbau': (6.8, 3.7, [('schlag_id', 'PK,FK'), ('jahr', 'PK'), ('kultur_id', 'FK')]),
+     'anbau': (6.8, 3.7, [('anbau_id', 'PK'), ('schlag_id', 'FK'), ('jahr', ''), ('kultur_id', 'FK')]),
      'kultur': (10.0, 4.0, [('kultur_id', 'PK'), ('name', '')]),
-     'massnahme': (3.4, -.1, [('schlag_id', 'PK,FK'), ('datum', 'PK'), ('art', 'PK'), ('mittel_id', 'FK'), ('menge_kg_ha', '')]),
+     'massnahme': (3.4, -.3, [('massnahme_id', 'PK'), ('schlag_id', 'FK'), ('datum', ''), ('art', ''), ('mittel_id', 'FK'), ('menge_kg_ha', '')]),
      'betriebsmittel': (7.4, .3, [('mittel_id', 'PK'), ('name', ''), ('typ', ''), ('n_gehalt_prozent', '')]),
     }
     W = 2.4; RH = .38
@@ -283,7 +286,7 @@ def normalisiert():
         TB = {
          'schlag': (.2, 3.3, 5.0, [('id', 'PK'), ('bezeichnung' if de else 'name', ''), ('ha', '')], [('1', 'Schlag 1' if de else 'Field 1', '13,5'), ('2', 'Schlag 2' if de else 'Field 2', '13,5'), ('3', 'Schlag 3' if de else 'Field 3', '13,5')]),
          'betriebsmittel': (.2, .7, 5.0, [('id', 'PK'), ('name', ''), ('N %', '')], [('1', 'KAS 27' if de else 'CAN 27', '27'), ('2', 'Harnstoff' if de else 'Urea', '46')]),
-         'massnahme': (7.0, 1.6, 5.0, [('schlag', 'PK,FK'), ('datum' if de else 'date', 'PK'), ('mittel' if de else 'input', 'FK'), ('kg/ha', '')], [('1', '10.03.', '1', '250'), ('1', '20.04.', '1', '200'), ('2', '05.04.', '2', '150'), ('3', '12.05.', '1', '444')]),
+         'massnahme': (7.0, 1.6, 5.0, [('id', 'PK'), ('schlag', 'FK'), ('datum' if de else 'date', ''), ('mittel' if de else 'input', 'FK'), ('kg/ha', '')], [('1', '1', '10.03.', '1', '250'), ('2', '1', '20.04.', '1', '200'), ('3', '2', '05.04.', '2', '150'), ('4', '3', '12.05.', '1', '444')]),
         }
         fig, ax = plt.subplots(figsize=(12, 5.3)); ax.set_xlim(0, 12); ax.set_ylim(-.1, 5.3); ax.axis('off'); ax.set_aspect('equal')
         RH = .4; geo = {}
@@ -307,6 +310,36 @@ def normalisiert():
         ax.add_patch(Rectangle((6.2, .08), .3, .24, fc='#DCE6F4', ec=GRY)); ax.text(6.6, .2, 'FK ' + ('Fremdschlüssel' if de else 'foreign key'), va='center', fontsize=10)
         save(fig, 'normalisiert', l)
 
+def sensoren():
+    import random
+    from datetime import datetime, timedelta
+    random.seed(1); vwc = {1: .30, 2: .28, 3: .33}; ser = {1: [], 2: [], 3: []}
+    for i in range(600):
+        for sn in (1, 2, 3):
+            vwc[sn] = min(.5, max(.1, vwc[sn] + random.gauss(-.0003, .002)))
+            if sn == 2 and 200 <= i < 260: ser[2].append(None); continue
+            w = vwc[sn]
+            if sn == 3 and i >= 400: w = .331
+            if sn == 1 and i == 300: w = 1.9
+            ser[sn].append(w)
+    h = [i / 6 for i in range(600)]
+    for l in LANGS:
+        de = l == 'de'
+        fig, axs = plt.subplots(1, 3, figsize=(12, 3.8))
+        T = [('Schlag 1: Ausreißer' if de else 'Field 1: outlier'), ('Schlag 2: Ausfall' if de else 'Field 2: outage'), ('Schlag 3: festhängend' if de else 'Field 3: stuck')]
+        for ax, sn, t in zip(axs, (1, 2, 3), T):
+            y = [float('nan') if v is None else v for v in ser[sn]]
+            ax.plot(h, y, color=NAVY, lw=1.6)
+            ax.set_title(t, color=NAVY, fontsize=12); ax.set_xlabel('Stunden seit 1.5.' if de else 'hours since 1 May'); ax.spines[['top', 'right']].set_visible(False)
+            if sn == 1:
+                ax.set_ylim(0, 2.1); ax.plot([50], [1.9], 'o', color=RED, ms=9); ax.annotate('1,9' if de else '1.9', (50, 1.9), (68, 1.85), color=RED, fontweight='bold', fontsize=12, arrowprops=dict(arrowstyle='-', color=RED))
+                ax.set_ylabel('Bodenfeuchte (m³/m³)' if de else 'soil moisture (m³/m³)')
+            else:
+                ax.set_ylim(.1, .5)
+            if sn == 2: ax.axvspan(200 / 6, 260 / 6, color=RED, alpha=.15); ax.text(230 / 6, .45, '10 h 10 min', color=RED, ha='center', fontweight='bold')
+            if sn == 3: ax.axvline(400 / 6, color=RED, ls='--'); ax.text(405 / 6, .42, '0,331' if de else '0.331', color=RED, fontweight='bold')
+        fig.tight_layout(); save(fig, 'sensoren', l)
+
 if __name__ == '__main__':
-    for f in (hofkarte, kreislauf, lebenszyklus, er, rasterstufen, gnss, mqtt, baender, wetter, api, pipeline, zwilling, fair, akteure, er_en, schema, normalisiert):
+    for f in (hofkarte, kreislauf, lebenszyklus, er, rasterstufen, gnss, mqtt, baender, wetter, api, pipeline, zwilling, fair, akteure, er_en, schema, normalisiert, sensoren):
         f(); print(f.__name__)

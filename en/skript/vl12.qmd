@@ -152,6 +152,11 @@ print(rmse, r2_score(df.ertrag, pred))
 - **RMSE**: 7.47 dt/ha
 - **R²**: 0,34
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl12_random_forest.py" download>Python</a> · <a href="../../beispiele/java/Vl12Regression.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Run in the container. With grouping by field: RMSE 7.47 dt/ha, R² 0.34. The same model with random folds gives RMSE 6.26 and R² 0.54.
 
 

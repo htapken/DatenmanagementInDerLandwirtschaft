@@ -1,0 +1,14 @@
+-- Datenmanagement in der Landwirtschaft, Prof. Dr. Heiko Tapken, Hochschule Osnabrück
+-- Beispieldatenbank Hof Hasetal (fiktiv, alle Daten synthetisch), PostgreSQL 16 mit PostGIS
+-- 10_vl13_befehle.sql: alle SQL-Befehle aus den Folien von Vorlesung 13
+-- Reihenfolge: 01_ddl.sql, 02_inserts.sql (und für VL 6: 03_inserts_messung.sql)
+
+-- ---------------------------------------------------------
+-- Folie: Dockerfile für die Pipeline (Beispiel)
+-- (Fragment, kein vollständiger Befehl)
+-- FROM python:3.12-slim
+-- WORKDIR /app
+-- COPY requirements.txt .
+-- RUN pip install --no-cache-dir -r requirements.txt
+-- COPY . .
+-- CMD ["python", "pipeline.py", "2026"]

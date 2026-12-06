@@ -160,6 +160,11 @@ def pipeline(jahr):
 - **Status**: written or skipped
 - **Return**: Path for the next stage
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl13_pipeline.py" download>Python</a> · <a href="../../beispiele/java/Vl13Pipeline.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Each stage returns the path of the output and the status. Idempotency: with the same hash or a newer output file it is skipped.
 
 

@@ -116,8 +116,25 @@ def vl_meta(i, lang):
     title = re.sub(r'^(VL|L)\s*\d+:\s*', '', title)
     return k, sl, title
 def slug(i): return f'vl{i+1:02d}'
+TERMS = [
+ ('Datenmodell in PostgreSQL und SQL-Abfragen', 'Datenbankschema in PostgreSQL und SQL-Abfragen'), ('Datenmodell in PostgreSQL umsetzen', 'Datenbankschema in PostgreSQL umsetzen'),
+ ('Datenmodell in PostgreSQL.', 'Datenbankschema in PostgreSQL.'), ('Datenmodell, PostgreSQL, SQL', 'Datenbankschema, PostgreSQL, SQL'),
+ ('Datenmodell für Betrieb, Schlag, Maßnahme entwerfen und SQL schreiben', 'ER-Modell für Betrieb, Schlag, Maßnahme entwerfen, Datenbankschema ableiten und SQL schreiben'),
+ ('Das Schema in SQL (Auszug)', 'Das Datenbankschema in SQL (Auszug)'), ('Vom Sachverhalt zum Schema', 'Vom Sachverhalt zum Datenbankschema'),
+ ('in ein Schema überführen', 'in ein Datenbankschema überführen'), ('direkt im Schema', 'direkt im Datenbankschema'), ('das vollständige Schema', 'das vollständige Datenbankschema'),
+ ('Setzen Sie das Modell als SQL-Schema um', 'Setzen Sie das ER-Modell als Datenbankschema in SQL um'), ('SQL-Schema, Ladeskript', 'Datenbankschema (SQL), Ladeskript'),
+ ('Data model in PostgreSQL and SQL queries', 'Database schema in PostgreSQL and SQL queries'), ('implement the data model in PostgreSQL', 'implement the database schema in PostgreSQL'),
+ ('data model in PostgreSQL.', 'database schema in PostgreSQL.'), ('Data model, PostgreSQL, SQL', 'Database schema, PostgreSQL, SQL'),
+ ('Design a data model for farm, field, action and write SQL', 'Design an ER model for farm, field, action, derive the database schema and write SQL'),
+ ('The schema in SQL (excerpt)', 'The database schema in SQL (excerpt)'), ('From the situation to the schema', 'From the situation to the database schema'),
+ ('into a schema', 'into a database schema'), ('directly in the schema', 'directly in the database schema'), ('full schema additionally', 'full database schema additionally'),
+ ('checked by the schema', 'checked by the database schema'), ('Implement the model as an SQL schema', 'Implement the ER model as a database schema in SQL'), ('SQL schema, loading script', 'database schema (SQL), loading script'),
+ ('Prüfung durch das Schema', 'Prüfung durch das Datenbankschema'), ('Schema für Messwerte', 'Datenbankschema für Messwerte'), ('Geometrie im Schema', 'Geometrie im Datenbankschema'), ('SRID im Schema', 'SRID im Datenbankschema'), ('gehören ins Schema', 'gehören ins Datenbankschema'), ('Empfänger, Schema,', 'Empfänger, Datenbankschema,'), ('alle Daten in ein Schema', 'alle Daten in ein Datenbankschema'), ('Schema for measured values', 'Database schema for measured values'), ('Geometry in the schema', 'Geometry in the database schema'), ('SRID in the schema', 'SRID in the database schema'), ('belong in the schema', 'belong in the database schema'), ('Receiver, schema,', 'Receiver, database schema,'), ('receiver, schema,', 'receiver, database schema,'), ('all data in one schema', 'all data in one database schema'), ('Design a farm data model, implement it in PostgreSQL', 'Design an ER model of the farm, derive the database schema, implement it in PostgreSQL'),
+]
+
 def write(path, s):
     s = s.replace('**Date**\n\nPosition and orientation of the ellipsoid', '**Datum** (geodetic datum)\n\nPosition and orientation of the ellipsoid')
+    for a_, b_ in TERMS: s = s.replace(a_, b_)
     if '/vl02.qmd' in path: s = s.replace('n:m', 'N:M').replace('1:n', '1:N').replace('n:1', 'N:1').replace('N:M-Beziehung', 'N:M-Beziehung')
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write(s)
 
@@ -161,7 +178,7 @@ _J = lambda a,b,c,d,e,f,h: ["::: {.columns}", "::: {.column width=\"30%\"}", f"*
 OVR.update({'JOIN: Tabellen': {
  'de': _J('schlag','anbau','kultur','Winterweizen','Zuckerrüben','Ergebnis','Der JOIN folgt den Fremdschlüsseln: schlag_id verbindet schlag und anbau, kultur_id verbindet anbau und kultur.'),
  'en': [x.replace('bezeichnung','name').replace('| jahr |','| year |') for x in _J('schlag','anbau','kultur','Winter wheat','Sugar beet','Result','The JOIN follows the foreign keys: schlag_id connects schlag and anbau, kultur_id connects anbau and kultur.')]}})
-import extras
+import extras, overrides, dl_map
 
 OVR.update({
  'ER-Modell: die Bausteine': {
@@ -184,8 +201,8 @@ def build_vl(i, lang):
     # ---------- slides
     mod = 'Datenmanagement in der Landwirtschaft' if lang == 'de' else 'Data Management in Agriculture'
     sub = f'{c["vl"]} {num} · Modul {mod}' if lang == 'de' else f'{c["vl"]} {num} · Module {mod}'
-    foot = ('Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/%s.html) · [Übersicht](../index.html)' if lang == 'de' else 'Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/%s.html) · [Overview](../index.html)') % slug(i)
-    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: false\n    include-after-body: ../../assets/fit.html\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
+    foot = ('Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/%s.html) · [Übersicht](../index.html) · [💾 SQL-Paket](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)' if lang == 'de' else 'Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/%s.html) · [Overview](../index.html) · [💾 SQL package](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)') % slug(i)
+    s = [f'---\ntitle: "{title.replace(chr(34), chr(39))}"\nsubtitle: "{sub}"\nauthor: "Prof. Dr. Heiko Tapken · Hochschule Osnabrück · Fakultät IuI"\nlang: {lang}\nformat:\n  revealjs:\n    theme: [default, ../../assets/slides.scss]\n    width: 1280\n    height: 720\n    margin: 0\n    slide-number: c\n    footer: "{foot}"\n    scrollable: false\n    include-after-body: ../../assets/fit.html\n    include-in-header:\n      - text: |\n          <style>.reveal .slides section#title-slide::before {{ background-image: url(../../assets/titel/vl{i+1:02d}-{lang}.svg) !important; background-size: cover !important; }}</style>\n    toc: false\n    code-line-numbers: false\n    link-external-newwindow: true\n  pptx:\n    reference-doc: ../../assets/hs-template.pptx\n    slide-level: 2\n---\n']
     skr = [f'---\ntitle: "{c["vl"]} {num}: {title.replace(chr(34), chr(39))}"\nlang: {lang}\n---\n',
            f'::: {{.callout-tip appearance="minimal"}}\n[{c["folien"]} (Reveal.js)](../folien/{slug(i)}.html){{.btn .btn-outline-primary .btn-sm}} [PPTX](../folien/{slug(i)}.pptx){{.btn .btn-outline-primary .btn-sm}} [PDF](../folien/downloads/{slug(i)}.pdf){{.btn .btn-outline-primary .btn-sm}}\n:::\n']
     for sl_ in sl[1:]:
@@ -198,6 +215,10 @@ def build_vl(i, lang):
         if i in (0, 1):
             for kk, vv in OVR.items():
                 if sl_['title'].startswith(kk): body = ['\n'.join(vv[lang])]
+        for (ovl, ovp), ovf_ in overrides.OVRF.items():
+            if ovl == i + 1 and sl_['title'].startswith(ovp):
+                body = ovf_(body, lang)
+                if (ovl, ovp) in overrides.TOV: ttl = overrides.TOV[(ovl, ovp)][lang]
         notes = tl(sl_['notes'], lang) if sl_['notes'] else ''
         if lay == 'Abschnittsüberschrift':
             s.append(f'\n# {ttl}\n')
@@ -209,17 +230,28 @@ def build_vl(i, lang):
         cls = ' {.example}' if re.match(r'(Beispiel|Fallbeispiel|Rechenbeispiel|Example|Case example|Worked example|Calculation example|Fall:|Case:)', ttl) else ''
         s.append(f'\n## {ttl}{cls}\n')
         for b in body: s.append(b + '\n')
+        dlh = ''
+        for (dv, dp, dpy, djv) in dl_map.M:
+            if dv == i + 1 and sl_['title'].startswith(dp):
+                lbl = 'Lauffähiges Beispiel zum Download' if lang == 'de' else 'Runnable example to download'
+                dlh = (f'\n```{{=html}}\n<p class="dl">💾 {lbl}: <a href="../../beispiele/python/{dpy}.py" download>Python</a> · '
+                       f'<a href="../../beispiele/java/{djv}.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">{"Daten" if lang == "de" else "data"}</a></p>\n```\n')
+        if dlh: s.append(dlh)
         if notes: s.append(f'::: notes\n{notes}\n:::\n')
         skr.append(f'\n### {ttl}\n')
         for b in body: skr.append(b + '\n')
+        if dlh: skr.append(dlh)
         if notes: skr.append(f'*{notes}*\n' if False else notes + '\n')
         for (xv, xa, xe, xd) in extras.X:
             if xv == i + 1 and sl_['title'].startswith(xa):
                 xt, xb = xd[lang]
                 s.append(f'\n## {xt}' + (' {.example}' if xe else '') + '\n'); skr.append(f'\n### {xt}\n')
                 for b in xb: s.append(b + '\n'); skr.append(b + '\n')
-    write(f'{ROOT}/{lang}/folien/{slug(i)}.qmd', '\n'.join(s))
-    write(f'{ROOT}/{lang}/skript/{slug(i)}.qmd', '\n'.join(skr))
+    s_txt, skr_txt = '\n'.join(s), '\n'.join(skr)
+    for a_, b_ in overrides.TEXTFIX.get((i + 1, lang), []):
+        s_txt = s_txt.replace(a_, b_); skr_txt = skr_txt.replace(a_, b_)
+    write(f'{ROOT}/{lang}/folien/{slug(i)}.qmd', s_txt)
+    write(f'{ROOT}/{lang}/skript/{slug(i)}.qmd', skr_txt)
 if __name__ == '__main__':
     for lang in sys.argv[1:] or ['de']:
         for i in range(14): build_vl(i, lang)

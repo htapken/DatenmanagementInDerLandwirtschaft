@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl02.html) · [Overview](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl02.html) · [Overview](../index.html) · [💾 SQL package](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl02-en.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -41,7 +44,7 @@ Four learning objectives. All examples run on the database built in exercise 1.
 - **30 min**: Part 2: SQL
 - **17 min**: Part 3: Systems, Python
 - **10 min**: Wrap-up
-- **Modelling and normalising**: From the situation to the schema, shown with a farm's Excel list.
+- **Modelling and normalising**: From the situation to the database schema, shown with a farm's Excel list.
 - **SQL live**: All queries are tested on PostgreSQL 16. Results are shown on the slides.
 - **Join in**: Mini task: design an ER model for soil samples.
 
@@ -64,28 +67,21 @@ The running example remains Hof Hasetal with 12 fields and the data from the exe
 # 1  Data modelling
 
 ::: notes
-Part 1: From the situation to the schema.
+Part 1: From the situation to the database schema.
 :::
 
 
-## From situation to model: three levels
+## From the situation to the model: three levels
 
-**Conceptual**
+| Level | Question | Data model (means of description) | Database schema (result for the farm) |
+|---|---|---|---|
+| **Conceptual** | What exists, how is it related? | ER model | ER schema: a field belongs to a farm, one crop per year |
+| **Logical** | What does it look like in tables? | relational model | schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha) |
+| **Physical** | How does the system store it? | storage structures | flaeche_ha NUMERIC(8,2), index on (schlag_id, datum) |
 
-ER model: what exists, how is it connected? Independent of technology.
-Example: a field belongs to a farm and has one main crop per year.
+**Data model** = means of description (e.g. ER model, relational model, document model). **Database schema** = the structure of a concrete database described with a data model, here the Hof Hasetal database. A database schema is therefore not a data model.
 
-**Logical**
-
-Tables, keys, normal forms.
-Example: schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha)
-
-**Physical**
-
-Data types, indexes, storage in the concrete system.
-Example: flaeche_ha NUMERIC(8,2), index on (schlag_id, datum)
-
-First clarify the concept, then the tables, finally the technology. Errors in the concept are the most expensive later.
+Clarify the conceptual schema first, then the tables, the technology last. Errors in the concept are the most expensive later.
 
 ::: notes
 Each level answers a different question. Modelling always starts with conversations with the experts, not with SQL.
@@ -162,30 +158,37 @@ The foreign key is what really connects data. Surrogate keys decouple identity f
 | N:M relationship | Junction table with two foreign keys | anbau (schlag_id, kultur_id, jahr) |
 
 ::: notes
-With these four rules every ER model can be turned mechanically into a schema.
+With these four rules every ER model can be turned mechanically into a database schema.
 :::
 
 
-## Example: one question across three tables {.example}
+## Example: one question across five tables {.example}
 
-Question: how much nitrogen did field 3 receive in total?
+Question: how much nitrogen did field 3 receive in total in 2026?
 
 ```sql
-SELECT s.bezeichnung, k.name, s.flaeche_ha,
-       d.n_kg_ha, s.flaeche_ha * d.n_kg_ha AS n_total_kg
+SELECT s.bezeichnung, k.name AS kultur, s.flaeche_ha,
+       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100) AS n_kg_ha,
+       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
+         * s.flaeche_ha AS n_gesamt_kg
 FROM schlag s
 JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
-JOIN duengung d USING (schlag_id)
-WHERE s.schlag_id = 3;
+JOIN massnahme m USING (schlag_id)
+JOIN betriebsmittel b USING (mittel_id)
+WHERE s.schlag_id = 3 AND a.jahr = 2026
+  AND m.art = 'Düngung'
+GROUP BY s.schlag_id, s.bezeichnung, k.name, s.flaeche_ha;
 ```
 
-| bezeichnung | name | flaeche_ha | n_kg_ha | n_total_kg |
+| bezeichnung | kultur | flaeche_ha | n_kg_ha | n_gesamt_kg |
 |---|---|---|---|---|
-| Schlag 3 | Silage maize | 13.5 | 120 | 1,620 |
+| Schlag 3 | Silage maize | 13.5 | 119.88 | 1,618.38 |
+
+444 kg CAN 27 with 27 % nitrogen give 119.88 kg N/ha, on 13.5 ha that is 1,618.38 kg N.
 
 
-## The schema in SQL (excerpt)
+## The database schema in SQL (excerpt)
 
 ```sql
 CREATE TABLE schlag (
@@ -206,11 +209,11 @@ CREATE TABLE anbau (
 ```
 
 - **REFERENCES**: Foreign key: the value must exist in the target table.
-- **CHECK**: Business rule directly in the schema: area greater than zero.
+- **CHECK**: Business rule directly in the database schema: area greater than zero.
 - **UNIQUE**: Two main crops per field and year are not possible.
 
 ::: notes
-Excerpt from exercise 1. The full schema additionally contains betriebsmittel and massnahme.
+Excerpt from exercise 1. The full database schema additionally contains betriebsmittel and massnahme.
 :::
 
 
@@ -596,7 +599,16 @@ There is no best system. Access patterns, data volume and consistency requiremen
 
 ## The same measurement: relational and as a document
 
-- Relational row
+::: {.columns}
+::: {.column width="46%"}
+**Relational: one row of the table `messwert`**
+
+| sensor_id | ts | vwc | temp_c |
+|---|---|---|---|
+| schlag3_30cm | 2026-05-01 00:00 | 0.30 | 12.1 |
+:::
+::: {.column width="54%"}
+**Document: the same measurement as JSON**
 
 ```json
 {
@@ -604,16 +616,15 @@ There is no best system. Access patterns, data volume and consistency requiremen
   "ts": "2026-05-01T00:00:00Z",
   "vwc": 0.30,
   "temp_c": 12.1,
-  "geraet": {"typ": "Bodensonde",
-              "firmware": "2.1"}
+  "device": {"type": "soil probe", "firmware": "2.1"}
 }
 ```
+:::
+:::
 
-| sensor_id | ts | vwc | temp_c |
-|---|---|---|---|
-| schlag3_30cm | 2026-05-01 00:00 | 0,30 | 12,1 |
-
-Relational: fixed columns, checked by the schema. Document: flexible, the application has to do the checking.
+- **Relational**: fixed columns with data types, checking is done by the database schema (NOT NULL, CHECK). Device data live in a table of their own.
+- **Document**: the structure may differ per document, device data are nested. The application has to do the checking.
+- **Rule of thumb**: fixed, strongly linked data relational, changing structures as documents.
 
 ::: notes
 On the left as a JSON document with nested device information, on the right as a relational row. The structure in the document may differ per manufacturer; in the table the columns are fixed.
@@ -675,6 +686,11 @@ print(df.groupby("kultur")["flaeche_ha"].sum())
 
 Remember: filtering, joining and aggregating belong in the database. Python takes over analysis, plotting and modelling.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl02_abfrage_dataframe.py" download>Python</a> · <a href="../../beispiele/java/Vl02AbfrageDataframe.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 ::: notes
 Result of the last row: grassland 40.5, silage maize 40.5, winter wheat 40.5, sugar beet 40.5. Tested in the container.
 :::
@@ -731,7 +747,7 @@ Three sentences to take away.
 
 - L 3: Geodata I
 - Coordinate systems, vector and raster, file formats
-- Exercise 1: implement the data model in PostgreSQL
+- Exercise 1: implement the database schema in PostgreSQL
 
 **1. Why is UNIQUE (schlag_id, jahr) in anbau sensible, and when would it be wrong (second crop)?**
 
@@ -755,4 +771,4 @@ Transition: fields have geometries. How do you store them, and what do coordinat
 
 - PostgreSQL 16 documentation: SQL language, indexes, EXPLAIN.
 - SQLAlchemy and pandas: read_sql.
-- Exercise 1: data model in PostgreSQL.
+- Exercise 1: database schema in PostgreSQL.

@@ -31,3 +31,10 @@ The position is in `rechtswert` and `hochwert` (EPSG:25832). The grid can be bui
 ## Submission
 
 Notebook with a rule log (points removed per rule), before-and-after comparison, yield map and report.
+
+## Files to download
+
+-   [`ertrag_schlag1.csv`](../../daten/ertrag_schlag1.csv)
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   All data and the development environment: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Example programs for the lectures: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL package](../../downloads/dm-sql-paket.zip)

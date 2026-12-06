@@ -90,7 +90,7 @@ format:
 <h1>{T["title"]}</h1>
 <p class="lead">{T["lead"]}</p>
 <div class="badges">{''.join(f'<span>{esc(b)}</span>' for b in T["badges"])}</div>
-<p><a class="btn hero-btn" href="plan.html">{T["plan"]}</a> <a class="btn hero-btn alt" href="tutor.html">{T["tutor"]}</a></p>
+<p><a class="btn hero-btn" href="plan.html">{T["plan"]}</a> <a class="btn hero-btn alt" href="tutor.html">{T["tutor"]}</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
 <section class="grid">

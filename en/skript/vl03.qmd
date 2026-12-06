@@ -149,6 +149,11 @@ for epsg in (4326, 25832, 3857, 3035):
 
 Remember: the same object, four number pairs. Without the system, numbers cannot be interpreted.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl03_koordinatensysteme.py" download>Python</a> · <a href="../../beispiele/java/Vl03Koordinatensysteme.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 The point Osnabrück Cathedral (52.2799° N, 8.0472° E). Run in the container with pyproj. always_xy forces the order longitude, latitude.
 
 
@@ -210,6 +215,11 @@ print(round(d / 1000))   # 6331
 
 Rule: always set the order explicitly (always_xy=True) and check with a known point.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl03_achsenreihenfolge.py" download>Python</a> · <a href="../../beispiele/java/Vl03Achsenreihenfolge.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Swapped coordinates move the point by over 6,000 km. Computed in the container. GeoJSON, Shapely and PROJ with always_xy use longitude, latitude (x, y). The EPSG standard for 4326 and many GPS displays name latitude first.
 
 
@@ -252,6 +262,11 @@ print(g.is_valid)
 | is_valid | True |
 
 Unit: area in m² and perimeter in m because the data are in EPSG:25832.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl03_geometrie_schlag.py" download>Python</a> · <a href="../../beispiele/java/Vl03GeometrieSchlag.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 Run with GeoPandas 1.2 and Shapely 2.2. The polygon has five coordinates because the ring is closed (first equals last point).
 
@@ -313,6 +328,11 @@ with rasterio.open("ertrag_10m.tif") as src:
 | NoData | −9999 |
 
 Georeferencing: from origin and cell size every cell can be assigned to a coordinate.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl03_raster_schreiben.py" download>Python</a> · <a href="../../beispiele/java/Vl03RasterSchreiben.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 Run with rasterio. from_origin(west, north, cell width, cell height) sets the upper left corner. The file is only 6.6 KB.
 

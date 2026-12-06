@@ -213,6 +213,11 @@ ndvi = (nir - rot) / (nir + rot)
 - **Section**: mask cuts out the field
 - **Offset**: Scaling and offset from the metadata
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl08_stac_ndvi.py" download>Python</a> · <a href="../../beispiele/java/Vl08StacNdvi.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Example code, not run against the live catalogue in the course. It shows the procedure: search, read band, clip with the field geometry, form NDVI. Check catalogue address and field names before use.
 
 

@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl08.html) · [Overview](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl08.html) · [Overview](../index.html) · [💾 SQL package](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl08-en.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -255,6 +258,11 @@ ndvi = (nir - rot) / (nir + rot)
 - **Search**: Place, period, cloud cover
 - **Section**: mask cuts out the field
 - **Offset**: Scaling and offset from the metadata
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl08_stac_ndvi.py" download>Python</a> · <a href="../../beispiele/java/Vl08StacNdvi.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 ::: notes
 Example code, not run against the live catalogue in the course. It shows the procedure: search, read band, clip with the field geometry, form NDVI. Check catalogue address and field names before use.

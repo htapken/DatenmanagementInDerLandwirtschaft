@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-05T21:44:40.337287</dc:date>
+    <dc:date>2026-12-05T22:52:20.026147</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -31,158 +31,158 @@ z
   <g id="axes_1">
    <g id="_GeoPandasPolyCollection_1">
     <defs>
-     <path id="m2b74626d69" d="M 108.216718 -126.532769 
+     <path id="m69cfef7742" d="M 108.216718 -126.532769 
 L 161.426091 -129.078881 
 L 165.245259 -49.264821 
 L 112.035886 -46.718709 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m2b74626d69" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m69cfef7742" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_2">
     <defs>
-     <path id="me96d95095b" d="M 180.698187 -48.232508 
+     <path id="mfecbdf2231" d="M 180.698187 -48.232508 
 L 181.55058 -128.133344 
 L 234.817804 -127.565082 
 L 233.965411 -47.664246 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#me96d95095b" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#mfecbdf2231" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_3">
     <defs>
-     <path id="mc100eaf9d1" d="M 249.703132 -126.107333 
+     <path id="m69185ca052" d="M 249.703132 -126.107333 
 L 302.869087 -129.43919 
 L 307.866872 -49.690257 
 L 254.700917 -46.3584 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#mc100eaf9d1" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m69185ca052" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_4">
     <defs>
-     <path id="m2b89e8af7d" d="M 321.816696 -126.91046 
+     <path id="m1f86d515d8" d="M 321.816696 -126.91046 
 L 375.055348 -128.745109 
 L 377.807322 -48.88713 
 L 324.568669 -47.052481 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m2b89e8af7d" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m1f86d515d8" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_5">
     <defs>
-     <path id="mab1d862cae" d="M 107.335185 -149.369062 
+     <path id="m6bc37f5e2f" d="M 107.335185 -149.369062 
 L 112.990105 -229.074094 
 L 166.126793 -225.304147 
 L 160.471872 -145.599115 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#mab1d862cae" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m6bc37f5e2f" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_6">
     <defs>
-     <path id="m5001449053" d="M 177.90185 -224.943228 
+     <path id="md44393f263" d="M 177.90185 -224.943228 
 L 230.988669 -229.360209 
 L 237.61414 -149.72998 
 L 184.527321 -145.313 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m5001449053" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#md44393f263" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_7">
     <defs>
-     <path id="mda06b7a451" d="M 250.357222 -226.034264 
+     <path id="m16145627ab" d="M 250.357222 -226.034264 
 L 303.572157 -228.461348 
 L 307.212782 -148.638945 
 L 253.997847 -146.211861 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#mda06b7a451" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m16145627ab" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_8">
     <defs>
-     <path id="ma3bff40342" d="M 321.216157 -225.910233 
+     <path id="m66e885ed86" d="M 321.216157 -225.910233 
 L 374.420031 -228.568786 
 L 378.407861 -148.762976 
 L 325.203987 -146.104423 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#ma3bff40342" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m66e885ed86" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_9">
     <defs>
-     <path id="mae2e0ecdd7" d="M 107.560581 -248.633427 
+     <path id="mcb527655dd" d="M 107.560581 -248.633427 
 L 112.743312 -328.370555 
 L 165.901397 -324.9154 
 L 160.718665 -245.178273 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#mae2e0ecdd7" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#mcb527655dd" x="0" y="349.9104" style="fill: #e8c65a; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_10">
     <defs>
-     <path id="m722cd96af6" d="M 180.777909 -247.053859 
+     <path id="m1829f420fd" d="M 180.777909 -247.053859 
 L 181.469824 -326.956246 
 L 234.738082 -326.494969 
 L 234.046167 -246.592582 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m722cd96af6" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m1829f420fd" x="0" y="349.9104" style="fill: #b07aa1; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_11">
     <defs>
-     <path id="m89c4acebce" d="M 251.25579 -247.432451 
+     <path id="m4367229481" d="M 251.25579 -247.432451 
 L 253.057503 -327.317519 
 L 306.314215 -326.116376 
 L 304.512501 -246.231309 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m89c4acebce" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m4367229481" x="0" y="349.9104" style="fill: #8cb369; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="_GeoPandasPolyCollection_12">
     <defs>
-     <path id="m313aa5fbe6" d="M 320.277625 -324.634257 
+     <path id="m05e8d04edb" d="M 320.277625 -324.634257 
 L 373.400178 -328.5984 
 L 379.346392 -248.91457 
 L 326.223839 -244.950428 
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p0be21fba00)">
-     <use xlink:href="#m313aa5fbe6" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#pbe03f22986)">
+     <use xlink:href="#m05e8d04edb" x="0" y="349.9104" style="fill: #4e9f6b; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="LineCollection_1">
@@ -190,7 +190,7 @@ z
 L 198.87962 222.058914 
 L 287.663378 177.667035 
 L 411.96064 142.153531 
-" clip-path="url(#p0be21fba00)" style="fill: none; stroke: #00b0f0; stroke-width: 4"/>
+" clip-path="url(#pbe03f22986)" style="fill: none; stroke: #00b0f0; stroke-width: 4"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f3864" x="136.730989" y="265.908089" transform="rotate(-0 136.730989 265.908089)">1</text>
@@ -277,7 +277,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p0be21fba00">
+  <clipPath id="pbe03f22986">
    <rect x="85.680328" y="7.2" width="341.81747" height="310.464"/>
   </clipPath>
  </defs>

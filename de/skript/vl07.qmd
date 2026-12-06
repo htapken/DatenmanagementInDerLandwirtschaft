@@ -95,6 +95,11 @@ df["timestamp"] = pd.to_datetime(df["timestamp"])
 - **Antwort**: Liste stündlicher Wetterdatensätze
 - **Prüfen**: Einheiten, Zeitzone, fehlende Werte
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl07_rest_wetter.py" download>Python</a> · <a href="../../beispiele/java/Vl07RestWetter.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Beispielcode, im Kurs nicht gegen die Live-API ausgeführt (kein Netzzugriff im Testsystem). Bright Sky stellt Daten des Deutschen Wetterdienstes über eine einfache API bereit. Feldnamen und Verfügbarkeit vor der Nutzung in der Dokumentation prüfen.
 
 
@@ -178,6 +183,11 @@ et0 = 0.0023 * (tmean + 17.8) * math.sqrt(tmax - tmin) * ra_mm(52.3, doy)
 - **Eingang**: Tmax, Tmin und Breite
 - **Näherung**: Hargreaves ersetzt fehlende Strahlungsdaten
 - **Besser**: Penman-Monteith bei vollständigen Daten
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl07_hargreaves.py" download>Python</a> · <a href="../../beispiele/java/Vl07Hargreaves.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 Vereinfachtes Verfahren nach Hargreaves mit Temperaturen und astronomischer Strahlung (FAO-56 für Ra). Am 21. Juni liefert Ra bei 52,3° N etwa 41,7 MJ/m² und Tag. Das Standardverfahren FAO-56 Penman-Monteith braucht zusätzlich Strahlung, Wind und Luftfeuchte und ist genauer.
 
@@ -268,6 +278,11 @@ print(round((w * v).sum() / w.sum(), 2))   # 5.15
 - **Alternative**: Kriging mit Fehlerschätzung
 
 Merke: Der Interpolationsfehler gehört zu jedem Ergebnis, nicht nur der Wert.
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl07_idw.py" download>Python</a> · <a href="../../beispiele/java/Vl07Idw.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 Ausgabe im Container: 5,15. Die Gewichte entsprechen 1 geteilt durch das Quadrat des Abstands. Höhen und Gelände berücksichtigt IDW nicht.
 

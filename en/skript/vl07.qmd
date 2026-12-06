@@ -103,6 +103,11 @@ df["timestamp"] = pd.to_datetime(df["timestamp"])
 - **Response**: List of hourly weather records
 - **Check**: Units, time zone, missing values
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_rest_wetter.py" download>Python</a> · <a href="../../beispiele/java/Vl07RestWetter.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Example code, not run against the live API in the course (no network access in the test system). Bright Sky provides data of the German Weather Service via a simple API. Check field names and availability in the documentation before use.
 
 
@@ -186,6 +191,11 @@ et0 = 0.0023 * (tmean + 17.8) * math.sqrt(tmax - tmin) * ra_mm(52.3, doy)
 - **Input**: Tmax, Tmin and latitude
 - **Approximation**: Hargreaves replaces missing radiation data
 - **Better**: Penman-Monteith with complete data
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_hargreaves.py" download>Python</a> · <a href="../../beispiele/java/Vl07Hargreaves.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 Simplified method after Hargreaves with temperatures and astronomical radiation (FAO-56 for Ra). On 21 June Ra at 52.3° N gives about 41.7 MJ/m² per day. The standard method FAO-56 Penman-Monteith additionally needs radiation, wind and humidity and is more accurate.
 
@@ -276,6 +286,11 @@ print(round((w * v).sum() / w.sum(), 2))   # 5.15
 - **Alternative**: Kriging with error estimate
 
 Remember: the interpolation error belongs to every result, not only the value.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_idw.py" download>Python</a> · <a href="../../beispiele/java/Vl07Idw.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 Output in the container: 5.15. The weights correspond to 1 divided by the square of the distance. IDW does not take elevation and terrain into account.
 

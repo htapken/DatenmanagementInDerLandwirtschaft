@@ -3,6 +3,10 @@ project:
   output-dir: _site
   resources:
     - assets/tutor-index-*.json
+    - beispiele/**
+    - daten/**
+    - umgebung/**
+    - downloads/*.zip
     - de/folien/downloads/*.pdf
     - en/folien/downloads/*.pdf
     - de/uebungen/downloads/*.pdf

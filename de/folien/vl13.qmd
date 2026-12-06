@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl13.html) · [Übersicht](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl13.html) · [Übersicht](../index.html) · [💾 SQL-Paket](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl13-de.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -193,6 +196,11 @@ def pipeline(jahr):
 - **Hash**: erkennt veränderte Quelldateien
 - **Status**: geschrieben oder übersprungen
 - **Rückgabe**: Pfad für die nächste Stufe
+
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl13_pipeline.py" download>Python</a> · <a href="../../beispiele/java/Vl13Pipeline.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
 
 ::: notes
 Jede Stufe liefert den Pfad der Ausgabe und den Status zurück. Idempotenz: Bei gleichem Hash oder neuerer Ausgabedatei wird übersprungen.

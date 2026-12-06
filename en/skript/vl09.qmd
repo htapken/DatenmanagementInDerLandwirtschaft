@@ -119,6 +119,11 @@ sg = savgol_filter(daily.values, 31, 3)         # Savitzky-Golay
 - **Interpolation**: fills gaps, invents information
 - **Smoothing**: dampens noise, changes details
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl09_zeitreihe_glaetten.py" download>Python</a> · <a href="../../beispiele/java/Vl09ZeitreiheGlaetten.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Processing steps: remove outliers by median comparison, interpolate to a daily grid, then smooth with moving average or Savitzky-Golay. Run in this script with the synthetic series.
 
 

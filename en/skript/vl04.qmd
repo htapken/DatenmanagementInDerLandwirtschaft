@@ -108,6 +108,11 @@ print(treffer["schlag_id"].tolist())   # [1, 2, 7, 8]
 
 Result: four of twelve fields intersect the stream. With a 20 m buffer field 6 is added.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_schlaege_bach.py" download>Python</a> · <a href="../../beispiele/java/Vl04SchlaegeBach.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 The Haseufer stream is 1,857 m long and crosses fields 1, 2, 7 and 8. Field 6 lies only 13 m away and is not intersected.
 
 
@@ -141,6 +146,11 @@ print(q1.intersection(q2).geom_type, q1.intersection(q2).area)
 
 In practice: for area shares, exclude pure touches with HAVING SUM(area) > 1 or an area filter.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_beruehren.py" download>Python</a> · <a href="../../beispiele/java/Vl04Beruehren.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Two squares share an edge. Output: True True False, then LineString 0.0. The intersection is a line without area. In PostGIS SUM(ST_Area(ST_Intersection(...))) gives 0 for such pairs.
 
 
@@ -171,6 +181,11 @@ print(rs[["schlag_id", "ha"]])
 
 Unit: buffer(20) means 20 metres only in a metric system. In EPSG:4326 it would be 20 degrees.
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_puffer_randstreifen.py" download>Python</a> · <a href="../../beispiele/java/Vl04PufferRandstreifen.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 Area of the fields in the 20 m margin strip around the stream (exercise 3 with PostGIS gives the same values). Buffer works in the units of the coordinate system, here metres.
 
 
@@ -191,6 +206,11 @@ print(ov[ov.schlag_id == 2][["bodenart", "ha"]])
 | loamy sand | 6,75 |
 
 Result: one field becomes two sub-areas with one soil type each. These sub-areas are the basis for zones and fertilising.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_verschneidung_boden.py" download>Python</a> · <a href="../../beispiele/java/Vl04VerschneidungBoden.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 overlay intersects both layers and takes over the attributes of both sides. Field 2 lies on the boundary between sand and loamy sand; the soil boundary halves it.
 
@@ -233,6 +253,11 @@ print(dis[["schlag_id", "ha"]])
 | Sugar beet | 3 | 40,5 |
 
 Use: report areas per crop, draw crop maps, analyse crop rotations.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_vereinigung_kultur.py" download>Python</a> · <a href="../../beispiele/java/Vl04VereinigungKultur.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 dissolve merges fields of the same crop into one geometry. Because the fields do not adjoin, each crop yields a MultiPolygon of three parts.
 
@@ -280,11 +305,11 @@ Key figures from GeoPandas, field 1 (13.5 ha). The negative buffer removes the m
 
 ### Spatial join: assign samples to fields
 
-- **43 inside a field**: 17 outside, red crosses
-- **1 to 6 per field**: Field 9: 6 samples, field 12: 1 sample
+- **38 inside a field**: 22 outside, red crosses
+- **1 to 6 per field**: Field 6: 6 samples, field 9: 1 sample
 - **sjoin**: left join via within
 
-Sixty random example points (seed 7). sjoin with predicate=within assigns each point its field. 43 samples lie in fields, 17 in between. The distribution over the fields is uneven: field 9 has six samples, field 12 only one. All numbers computed in the container.
+Sixty random example points (seed 42). sjoin with predicate=within assigns each point its field. 38 samples lie in fields, 22 in between. The distribution over the fields is uneven: field 6 has six samples, field 9 only one. All numbers computed in the container.
 
 
 ### sjoin: join points and polygons
@@ -295,21 +320,26 @@ Sixty random example points (seed 7). sjoin with predicate=within assigns each p
 j = gpd.sjoin(pts, s[["schlag_id", "geometry"]],
                how="left", predicate="within")
 print(j["schlag_id"].notna().sum(),
-      j["schlag_id"].isna().sum())     # 43 17
+      j["schlag_id"].isna().sum())     # 38 22
 print(j.groupby("schlag_id").size().to_dict())
 ```
 
 | Field | Samples |
 |---|---|
-| 1 | 2 |
-| 2 | 5 |
-| 9 | 6 |
-| 12 | 1 |
-| all 12 together | 43 |
+| 1 | 3 |
+| 2 | 2 |
+| 6 | 6 |
+| 9 | 1 |
+| all 12 together | 38 |
 
 In practice: samples without a field are a quality finding: wrong coordinate or sample at the edge?
 
-left join keeps all 60 points. Points outside all fields get NaN. An inner join would discard them. Distribution of the 43 samples over fields 1 to 12 (field 12 has only one).
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_sjoin_punkte.py" download>Python</a> · <a href="../../beispiele/java/Vl04SjoinPunkte.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
+left join keeps all 60 points. Points outside all fields get NaN. An inner join would discard them. Distribution of the 38 samples over fields 1 to 12 (field 9 has only one).
 
 
 ## 3  PostGIS
@@ -319,7 +349,7 @@ Part 3: spatial database with spatial index.
 
 ### PostGIS: spatial extension for PostgreSQL
 
-- **Geometry types**: geometry and geography with type and SRID in the schema, for example geometry(Polygon, 25832).
+- **Geometry types**: geometry and geography with type and SRID in the database schema, for example geometry(Polygon, 25832).
 - **Functions**: More than 300 functions with prefix ST_: ST_Intersects, ST_Buffer, ST_Area, ST_Distance.
 - **Spatial index**: A GIST index on bounding boxes makes spatial joins fast on large tables.
 - Tested with PostgreSQL 16 and PostGIS 3.4.
@@ -327,7 +357,7 @@ Part 3: spatial database with spatial index.
 The function count is rough (PostGIS documents several hundred functions). The examples run in the container with PostGIS 3.4.2.
 
 
-### Geometry in the schema: errors are rejected
+### Geometry in the database schema: errors are rejected
 
 | Input | Message from PostGIS |
 |---|---|
@@ -335,9 +365,9 @@ The function count is rough (PostGIS documents several hundred functions). The e
 | Point in column geometry(Polygon, 25832) | Geometry type (Point) does not match column type (Polygon) |
 | ST_Intersects with polygon (25832) and point (4326) | Operation on mixed SRID geometries (Polygon, 25832) != (Point, 4326) |
 
-Type and SRID belong in the schema: the database checks them on every insert.
+Type and SRID belong in the database schema: the database checks them on every insert.
 
-Messages run in the container. Type and SRID in the schema protect against wrong geometries.
+Messages run in the container. Type and SRID in the database schema protect against wrong geometries.
 
 
 ### Load data: GeoPandas or ogr2ogr
@@ -524,21 +554,26 @@ print(st[0])
 
 | Field | Mean m | Min m | Max m |
 |---|---|---|---|
-| 1 | 53,8 | 52,1 | 55,5 |
-| 4 | 61,1 | 59,3 | 63,0 |
-| 7 | 65,8 | 60,3 | 71,5 |
-| 8 | 67,1 | 63,4 | 71,6 |
-| 12 | 68,0 | 66,2 | 71,1 |
+| 1 | 58.1 | 56.4 | 59.8 |
+| 4 | 63.5 | 61.9 | 65.3 |
+| 7 | 61.5 | 59.5 | 64.0 |
+| 8 | 62.8 | 61.7 | 64.2 |
+| 9 | 54.2 | 52.7 | 55.7 |
 
 Principle: the vector (field) selects the cells, the raster supplies the values. This yields one attribute column per field.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl04_zonalstatistik.py" download>Python</a> · <a href="../../beispiele/java/Vl04Zonalstatistik.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 Synthetic elevation model with 10 m cells (plain with a hill). Zonal statistics summarises the raster cells under each field and returns one value per polygon.
 
 
 ### The elevation model under the fields
 
-- **Field 1**: lowest field, mean 53.8 m
-- **Field 12**: highest field, mean 68.0 m
+- **Field 9**: lowest field, mean 54.2 m
+- **Field 4**: highest field, mean 63.5 m
 - **Synthetic**: for illustration only
 
 Synthetic elevation model (10 m cells) with the fields. The hill lies in the north-east, where the elevation is greatest. Fields 7, 8, 11 and 12 lie at the hill, field 1 at the lowest point. Real elevation models are supplied by the state survey offices.
@@ -546,17 +581,17 @@ Synthetic elevation model (10 m cells) with the fields. The hill lies in the nor
 
 ### Slope per field
 
-![](../../assets/charts/chart-en-160227070c.svg){fig-alt="maximum slope (%)"}
+![](../../assets/charts/chart-en-2e6e0e1fc9.svg){fig-alt="maximum slope (%)"}
 
 ```text
 gy, gx = np.gradient(dem, 10)
 slope = np.hypot(gx, gy) * 100
 ```
 
-- **Note**: Only slightly sloping here (maximum 2.8 %). Real slopes are steeper.
+- **Note**: Only slightly sloping here (maximum 6.2 %). Real slopes are steeper.
 - Maximum slope per field, computed from the elevation model.
 
-Slope in percent from the synthetic elevation model: numpy.gradient over the 10 m cells, then zonal statistics per field. Fields 7 (2.8 %) and 11 (2.5 %) are steepest. Real analyses use the state DEM and take resolution and smoothing into account.
+Slope in percent from the synthetic elevation model: numpy.gradient over the 10 m cells, then zonal statistics per field. Fields 3 (6.2 %) and 4 (6.1 %) are steepest. Real analyses use the state DEM and take resolution and smoothing into account.
 
 
 ### Official geodata: typical sources

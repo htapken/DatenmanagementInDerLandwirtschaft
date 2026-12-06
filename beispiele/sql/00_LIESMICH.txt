@@ -1,0 +1,18 @@
+Beispieldatenbank Hof Hasetal (fiktiv, alle Daten synthetisch)
+=================================================================
+Inhalt
+  01_ddl.sql                 Datenbankschema (DDL): CREATE TABLE ...
+  02_inserts.sql             Beispieldaten (12 Schläge mit Geometrie, Anbau, Betriebsmittel, Maßnahmen, Gewässer, Boden)
+  03_inserts_messung.sql     simulierte Bodenfeuchte-Messwerte (Vorlesung 6)
+  10_vlNN_befehle.sql        alle SQL-Befehle aus den Folien der Vorlesung NN
+
+So geht es (Terminal, PostgreSQL mit PostGIS ist installiert)
+  1. Datenbank anlegen:   createdb -h localhost -U DEIN_BENUTZER hasetal
+  2. Schema anlegen:      psql -h localhost -U DEIN_BENUTZER -d hasetal -f 01_ddl.sql
+  3. Daten laden:         psql -h localhost -U DEIN_BENUTZER -d hasetal -f 02_inserts.sql
+                          psql -h localhost -U DEIN_BENUTZER -d hasetal -f 03_inserts_messung.sql
+  4. Befehle ausprobieren: psql -h localhost -U DEIN_BENUTZER -d hasetal -f 10_vl02_befehle.sql
+Statt DEIN_BENUTZER setzt du den Benutzernamen deiner Datenbank ein, das Passwort fragt psql ab.
+Wer das Docker-Setup aus dem Ordner umgebung/ benutzt, startet es dort mit  docker compose up -d.
+
+English: Example database Hof Hasetal (fictitious, all data synthetic). Run the files in the order 01, 02, 03 with psql; replace DEIN_BENUTZER by your database user name. The files 10_vlNN_befehle.sql hold all SQL commands from the slides of lecture NN.

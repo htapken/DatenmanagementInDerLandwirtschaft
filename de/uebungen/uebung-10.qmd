@@ -30,3 +30,13 @@ Verwenden Sie Funktionen aus den Übungen 6 und 7 wieder. Geben Sie Pfade relati
 ## Abgabe
 
 Pipeline-Skript, die beiden Lauf-Protokolle, Merkmals- und Prognosetabelle, Bericht und eine Seite Dokumentation (Annahmen, Prüfungen, Grenzen). Die Übung eignet sich als Prüfungsleistung (Projektarbeit).
+
+## Dateien zum Download
+
+-   [`bodenpunkte.csv`](../../daten/bodenpunkte.csv)
+-   [`historie.csv`](../../daten/historie.csv)
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   [`wetter_tag.csv`](../../daten/wetter_tag.csv)
+-   [`szenen/ (26 Szenen + index.csv, in dm-daten.zip)`](../../downloads/dm-daten.zip)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

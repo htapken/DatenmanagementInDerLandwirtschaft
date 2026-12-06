@@ -10,9 +10,12 @@ format:
     height: 720
     margin: 0
     slide-number: c
-    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl10.html) · [Overview](../index.html)"
+    footer: "Prof. Dr. Heiko Tapken · [📖 Lecture notes](../skript/vl10.html) · [Overview](../index.html) · [💾 SQL package](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
     include-after-body: ../../assets/fit.html
+    include-in-header:
+      - text: |
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl10-en.svg) !important; background-size: cover !important; }</style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -297,6 +300,11 @@ schema.validate(df, lazy=True)
 | speed_kmh | 62 |
 
 Principle: quality is a process: run rules at every import, store a report.
+
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl10_pandera_regeln.py" download>Python</a> · <a href="../../beispiele/java/Vl10Regeln.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
 
 ::: notes
 Run on the raw data set with lazy=True (collect all violations). Finding: {'ertrag_dt_ha': 30, 'geschw_kmh': 62}. Check rules as code can be run and logged at every import.

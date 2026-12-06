@@ -213,6 +213,11 @@ ndvi = (nir - rot) / (nir + rot)
 - **Ausschnitt**: mask schneidet den Schlag aus
 - **Offset**: Skalierung und Offset aus den Metadaten
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl08_stac_ndvi.py" download>Python</a> · <a href="../../beispiele/java/Vl08StacNdvi.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Beispielcode, im Kurs nicht gegen den Live-Katalog ausgeführt. Er zeigt den Ablauf: suchen, Band lesen, mit der Schlaggeometrie ausschneiden, NDVI bilden. Katalogadresse und Feldnamen vor der Nutzung prüfen.
 
 

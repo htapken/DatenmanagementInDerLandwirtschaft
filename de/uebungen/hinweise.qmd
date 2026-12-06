@@ -50,7 +50,7 @@ In Woche 1 bilden sich die Gruppen und die Umgebung wird eingerichtet. In den Wo
 
 | Nr. | Thema                                 | zu VL  |
 |-----|---------------------------------------|--------|
-| 1   | Datenmodell, PostgreSQL, SQL          | 2      |
+| 1   | Datenbankschema, PostgreSQL, SQL          | 2      |
 | 2   | Geodaten, CRS, Flächen                | 3      |
 | 3   | PostGIS, Verschneidung, Raumindex     | 4      |
 | 4   | ISO-XML, Maschinendaten               | 5      |

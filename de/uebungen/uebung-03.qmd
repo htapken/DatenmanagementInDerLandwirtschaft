@@ -30,3 +30,11 @@ format:
 ## Abgabe
 
 SQL-Skripte, Ergebnistabellen, beide Ausführungspläne mit Zeiten und ein kurzer Kommentar.
+
+## Dateien zum Download
+
+-   [`boden.gpkg`](../../daten/boden.gpkg)
+-   [`gewaesser.gpkg`](../../daten/gewaesser.gpkg)
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

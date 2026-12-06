@@ -79,7 +79,7 @@ Besides the lecture there is an exercise session of 90 minutes every week. An ex
 
 | Exercise | Topic | for L | Release | Submission |
 |---|---|---|---|---|
-| 1 | Data model in PostgreSQL and SQL queries | 2 | Week 2 | Week 3 |
+| 1 | Database schema in PostgreSQL and SQL queries | 2 | Week 2 | Week 3 |
 | 2 | Load geodata, transform, compute areas | 3 | Week 3 | Week 4 |
 | 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 | Week 5 |
 | 4 | Evaluate ISO-XML and machine log | 5 | Week 5 | Week 6 |
@@ -276,29 +276,18 @@ In the exercise data set: 3,748 rows, 227 KB as CSV. The volume is small; qualit
 Work through the calculation together. Driving speed 6 km/h = 1.67 m/s; at a 1.8 s measuring interval that is 3 m. With a 12 m working width, 36 m² fall on one measuring point, so about 278 points per hectare and around 3,750 points for 13.5 ha. The exercise data set has 3,748 rows (227 KB as CSV). The data volume is small; the difficulty lies in quality and linking.
 
 
-### The four Vs: variety and veracity dominate
+### Big data and the four Vs
 
-**Volume**
+**Big data** means data sets that are hard to store and analyse with classical methods because of their volume, velocity, variety and uncertainty. They are described by the four Vs:
 
-- Amount of data
-- Example: satellite time series, drone orthomosaics
+| V | Meaning | Example in agriculture | Effort on the farm |
+|---|---|---|---|
+| **Volume** | amount of data | satellite time series, drone orthomosaics | rarely the problem |
+| **Velocity** | data stream, speed | machine telemetry, sensors every minute | medium |
+| **Variety** | variety of formats and sources | many manufacturers, little standardisation | **high** |
+| **Veracity** | reliability of the data | calibration, outages, drift, input errors | **high** |
 
-**Velocity**
-
-- Data stream and speed
-- Example: machine telemetry, sensors every minute
-
-**Variety**
-
-- Diversity of formats and sources
-- Example: many manufacturers, little standardisation
-
-**Veracity**
-
-- Reliability of the data
-- Example: calibration, outages, drift, input errors
-
-Dark marked: this is where agriculture has the greatest effort. Pure data volume is rarely the problem.
+In agriculture the greatest effort lies in variety and veracity, not in the raw data volume.
 
 Pure data volume is rarely the problem. The difficulties are the many manufacturers and formats and the reliability of measurement.
 
@@ -310,26 +299,33 @@ Section 2: What happens to data, and who is involved?
 
 ### The data life cycle
 
-- 1  Capture
-- 2  Transmit
-- 3  Store
-- 4  Clean
-- Feedback
-- 8  Archive or delete
-- 7  Use
-- 6  Analyse
-- 5  Integrate
-
-Each stage needs people in charge, rules and documentation. Errors that arise early keep acting in all later stages.
+![](../../assets/figs/lebenszyklus-en.svg){fig-alt="Data life cycle in eight numbered stages with feedback"}
+Every stage needs people in charge, rules and documentation. Errors that arise early affect all later stages.
 
 Eight stages. Each needs people in charge and documentation. The arrow on the left shows the feedback.
 
 
 ### Example: life cycle of a fertilisation record
 
-![](../../assets/figs/lebenszyklus-en.svg){fig-alt="Six stages of the data life cycle"}
+| Stage | What happens to the fertilisation record of field 3? |
 
-**Create**: spreader measures 120.4 kg/ha · **Capture**: 1,129 log points · **Store**: file and database · **Process**: plausibility check · **Use**: evidence and analysis · **Archive**: observe retention periods
+|---|---|
+
+| 1 Capture | The spreader measures 120.4 kg N/ha per position |
+
+| 2 Transfer | Log via USB stick or cloud |
+
+| 3 Store | File `protokoll_schlag3.csv`, field register in the database |
+
+| 4 Clean | Plausibility check of the 1,129 log points |
+
+| 5 Integrate | Assignment to field 3 via field ID and coordinate system |
+
+| 6 Analyse | Mean, deviation from the target of 120 kg N/ha |
+
+| 7 Use | Fertilisation evidence, planning of the next application |
+
+| 8 Archive | Observe retention periods, then delete |
 
 
 ### Life cycle: key questions and tools in the module
@@ -358,7 +354,9 @@ This table assigns each stage to the later lectures. It also serves as a revisio
 | **4 Field register** | SQL | 444 kg CAN 27 per ha, i.e. 119.88 kg N/ha |
 | **5 Evidence** | documentation | prove fertilisation, explain deviations |
 
-Question: target, actual and register differ slightly. Which value counts as evidence, and who decides? Data from exercise 1 and exercise 4 (synthetic).
+Question: target, actual and register differ slightly. Which value counts as evidence, and who decides?
+
+Where the numbers come from: order and machine log (`TASKDATA.XML`, `protokoll_schlag3.csv`) are from exercise 4, the field register from exercise 1. All data are synthetic.
 
 Running example from exercises 1 and 4 (synthetic data). Target 120 kg N/ha on field 3. The machine log gives on average 120.4 kg N/ha, the field record 119.88 (444 kg CAN 27 with 27 % N). Question to the students: which number counts for documentation, and why do they differ?
 
@@ -446,6 +444,16 @@ Section 3: Concrete examples with recalculated numbers from the exercise data. T
 
 ### Example farm "Hof Hasetal"
 
+::: {.columns}
+
+::: {.column width="52%"}
+
+![](../../assets/figs/hofkarte-en.svg){fig-alt="Map of the twelve fields"}
+
+:::
+
+::: {.column width="48%"}
+
 | Crop 2026 | Fields | Area |
 |---|---|---|
 | Winter wheat | 1–3 | 40.5 ha |
@@ -454,6 +462,12 @@ Section 3: Concrete examples with recalculated numbers from the exercise data. T
 | Grassland | 10–12 | 40.5 ha |
 
 12 fields of 13.5 ha, 162 ha in total. Farm data: geodata and soil (L 3, 4), machine logs (L 5), soil sensors (L 6), weather and satellite (L 7–9), yield data (L 10).
+
+
+
+:::
+
+:::
 
 Fictitious farm, all data are synthetic. It accompanies all lectures and exercises. The map is schematic; the actual fields are slightly rotated.
 
@@ -497,6 +511,11 @@ print(s[["bezeichnung", "kultur_2026", "flaeche_ha"]].head(3))
 
 Typical mistake: if the file were in EPSG:4326, .area would return degrees² instead of square metres. So first switch to a metric system with to_crs(25832).
 
+
+```{=html}
+<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl01_schlaege_flaeche.py" download>Python</a> · <a href="../../beispiele/java/Vl01SchlaegeFlaeche.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
+```
+
 First Python example with GeoPandas. Result from exercise 2: all twelve fields have 13.5 ha. Typical mistake: .area on EPSG:4326 returns degrees², GeoPandas warns.
 
 
@@ -532,7 +551,7 @@ Distribution of the 3,748 yield points of field 1 before and after cleaning (sta
 
 ### Example: three sensors, three error patterns
 
-![](../../assets/charts/chart-en-b29775b648.svg){fig-alt="Field 1, Field 2, Field 3"}
+![](../../assets/figs/sensoren-en.svg){fig-alt="Three sensor curves with outlier, outage and stuck value"}
 
 - **Field 1: outlier**: Value 1.9 on 3 May at 02:00, impossible and rejected
 - **Field 2: outage**: no data 2 May 09:10 to 19:20 (10 h 10 min)
@@ -543,7 +562,7 @@ Simulated soil moisture from exercise 5, shown every two hours, 1 to 5 May. Sens
 
 ### Example: compute growing degree days
 
-| Day | Tmax °C | Tmin °C | Mean °C | Contribution | Sum |
+| Day | Tmax °C | Tmin °C | Mean °C | Contribution (degree days) | Sum |
 |---|---|---|---|---|---|
 | 1 | 14 | 4 | 9 | 4 | 4 |
 | 2 | 18 | 8 | 13 | 8 | 12 |
@@ -551,13 +570,13 @@ Simulated soil moisture from exercise 5, shown every two hours, 1 to 5 May. Sens
 | 4 | 6 | −2 | 2 | 0 | 12 |
 | 5 | 20 | 10 | 15 | 10 | 22 |
 
-**Rule**
+**How it is calculated** (base temperature 5 °C in the example)
 
-- Contribution = max(0, mean − base)
-- Mean = (Tmax + Tmin) / 2
-- Base temperature here 5 °C
+- **Mean** = (Tmax + Tmin) / 2, on day 1: (14 + 4) / 2 = 9
+- **Contribution** = the warmth the day adds to development: mean − base, at least 0. Day 1: 9 − 5 = 4. Cold days give 0, never a negative value (days 3 and 4).
+- **Sum** = running sum of the contributions, 22 degree days after five days
 
-- **Result: 22 degree days after five days. Cold days do not count negatively; they only stop development.**: Use: predicting development stages and harvest time (L 7).
+Use: predicting development stages and harvest date (L 7).
 
 Five days with example values, base temperature 5 °C (example value, depends on crop). Day 3: mean 5 °C minus base gives 0. Day 4: mean 2 °C is below the base, the contribution is not negative but 0. Sum 22 degree days. L 7 deepens this with real DWD data.
 
@@ -566,14 +585,16 @@ Five days with example values, base temperature 5 °C (example value, depends on
 
 ![](../../assets/charts/chart-en-c9f47f8897.svg){fig-alt="NDVI"}
 
-| Surface | Red | NIR | NDVI |
-|---|---|---|---|
-| dense crop | 0,05 | 0,45 | 0,80 |
-| sparse crop | 0,10 | 0,30 | 0,50 |
-| bare soil | 0,25 | 0,30 | 0,09 |
-| Water | 0,04 | 0,02 | −0,33 |
+| Surface | Red | NIR | NDVI | Interpretation |
+|---|---|---|---|---|
+| dense crop | 0.05 | 0.45 | 0.80 | healthy, dense vegetation |
+| patchy crop | 0.10 | 0.30 | 0.50 | patchy or young vegetation |
+| bare soil | 0.25 | 0.30 | 0.09 | hardly any vegetation |
+| water | 0.04 | 0.02 | −0.33 | negative: water absorbs near infrared |
 
-Example dense crop: NDVI = (0.45 − 0.05) / (0.45 + 0.05) = 0.40 / 0.50 = 0.80. Example values, not measurements.
+**Red and NIR** are reflectances (0 to 1): the share of light reflected in the red or near-infrared band. **NDVI** = (NIR − Red) / (NIR + Red), values from −1 to +1. Green plants absorb red and reflect near infrared strongly, so NDVI rises with vegetation density.
+
+Example dense crop: (0.45 − 0.05) / (0.45 + 0.05) = 0.40 / 0.50 = 0.80. The chart shows the four NDVI values. Example values, not measurements.
 
 Example values for illustration, not measured values. For Sentinel-2, red = band B04 and NIR = band B08. NDVI = (NIR − red) / (NIR + red). Healthy vegetation reflects much near-infrared and absorbs red. L 8 deepens this with real scenes.
 
@@ -766,7 +787,7 @@ Three sentences worth remembering.
 
 - L 2: Data modelling and databases
 - ER model for Hof Hasetal, SQL, PostgreSQL
-- Exercise 1: implement the data model in PostgreSQL
+- Exercise 1: implement the database schema in PostgreSQL
 
 **1. Which data sources arise for a winter wheat field? Assign cycle and format.**
 

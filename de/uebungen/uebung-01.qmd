@@ -1,5 +1,5 @@
 ---
-title: "Übung 1: Datenmodell, PostgreSQL, SQL"
+title: "Übung 1: Datenbankschema, PostgreSQL, SQL"
 lang: de
 format:
   html:
@@ -17,7 +17,7 @@ format:
 ## Aufgaben
 
 1.  Entwerfen Sie ein ER-Modell für den Betrieb mit Schlägen, Kulturen je Jahr, Betriebsmitteln und Maßnahmen (Aussaat, Düngung, Pflanzenschutz, Ernte). Zeichnen Sie das Modell und begründen Sie die Kardinalitäten.
-2.  Setzen Sie das Modell als SQL-Schema um (Primär- und Fremdschlüssel, mindestens drei CHECK- oder UNIQUE-Bedingungen).
+2.  Setzen Sie das ER-Modell als Datenbankschema in SQL um (Primär- und Fremdschlüssel, mindestens drei CHECK- oder UNIQUE-Bedingungen).
 3.  Laden Sie die Schlaggrunddaten aus `hof_hasetal.gpkg` (Bezeichnung, Fläche, Kultur 2026) per Python in die Datenbank und tragen Sie die Betriebsmittel und Maßnahmen aus der Tabelle unten ein.
 4.  Schreiben Sie SQL-Abfragen für: (a) Fläche je Kultur 2026, (b) Stickstoffdüngung je Schlag in kg N/ha und kg N gesamt, (c) Schläge ohne Düngung 2026, (d) kumulierte Stickstoffmenge je Schlag nach Datum.
 5.  Testen Sie, dass ein ungültiger Datensatz (negative Menge) abgewiesen wird.
@@ -37,4 +37,10 @@ Die Fläche lässt sich aus der Geometrie in einem metrischen Koordinatensystem 
 
 ## Abgabe
 
-ER-Diagramm (Bild), SQL-Schema, Ladeskript, Abfragen mit Ergebnissen.
+ER-Diagramm (Bild), Datenbankschema (SQL), Ladeskript, Abfragen mit Ergebnissen.
+
+## Dateien zum Download
+
+-   [`hof_hasetal.gpkg`](../../daten/hof_hasetal.gpkg)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

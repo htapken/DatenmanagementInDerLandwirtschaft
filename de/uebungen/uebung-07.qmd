@@ -33,3 +33,9 @@ Reflexion = (Pixelwert − Offset) / Skalierung. `rasterio.features.geometry_mas
 ## Abgabe
 
 Notebook mit Zeitreihendiagramm, Tabelle der Kennwerte und Vergleich mit und ohne Maske.
+
+## Dateien zum Download
+
+-   [`szenen/ (26 Szenen + index.csv, in dm-daten.zip)`](../../downloads/dm-daten.zip)
+-   Alle Daten und die Entwicklungsumgebung: [dm-daten.zip](../../downloads/dm-daten.zip)
+-   Beispielprogramme zu den Vorlesungen: [Python](../../downloads/dm-beispiele-python.zip) · [Java](../../downloads/dm-beispiele-java.zip) · [SQL-Paket](../../downloads/dm-sql-paket.zip)

@@ -15,3 +15,7 @@ psycopg[binary]
 sqlalchemy
 fastapi
 httpx
+rasterstats
+pystac-client
+uvicorn
+requests

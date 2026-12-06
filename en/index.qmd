@@ -18,7 +18,7 @@ format:
 <h1>Data Management in Agriculture</h1>
 <p class="lead">Slides, lecture notes and exercises from farm, geo, machine and sensor data through weather and satellites to data quality, analytics, architectures and law – with the running example “Hof Hasetal”. Prof. Dr. Heiko Tapken, Osnabrück University of Applied Sciences.</p>
 <div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Examples: Hof Hasetal (synthetic data)</span><span>📄 Slides · notes · PPTX</span><span>👥 Exercises in groups of two</span><span>🤖 AI tutor</span></div>
-<p><a class="btn hero-btn" href="plan.html">📅 View schedule</a> <a class="btn hero-btn alt" href="tutor.html">🤖 Ask the AI tutor</a></p>
+<p><a class="btn hero-btn" href="plan.html">📅 View schedule</a> <a class="btn hero-btn alt" href="tutor.html">🤖 Ask the AI tutor</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
 <section class="grid">
@@ -34,7 +34,7 @@ format:
 <article class="card">
 <div class="ch"><div class="ico">🗄️</div><div><div class="kap">Lecture 2 · Week 2</div><h2>Data modelling and databases</h2></div></div>
 <p>Represent a situation as an ER model, Turn a model into tables and normalise it, Query data with SQL, Choose a suitable database system</p>
-<div class="tags"><span>38 slides</span><span>Exercise 1: Data model, PostgreSQL, SQL</span></div>
+<div class="tags"><span>38 slides</span><span>Exercise 1: Database schema, PostgreSQL, SQL</span></div>
 <div class="links"><div class="lbl">Slides</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Open</a></div>
 <div class="lbl">Lecture notes</div><div class="lnk"><a class="btn" href="skript/vl02.html">Read</a></div>
 <div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl02.pdf">⬇ PDF</a><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
@@ -151,7 +151,7 @@ format:
 </section>
 <section class="uebs"><h3>Exercise sheets</h3><p class="uhint">Release in week <em>x</em>, due in week <em>x</em>+1, groups of two students. Data and environment: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">General notes</a>.</p>
 <table><thead><tr><th>Sheet</th><th>Topic</th><th>Release → due</th><th></th></tr></thead><tbody>
-<tr><td><strong>Sheet 1</strong></td><td>Data model, PostgreSQL, SQL</td><td>Week 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
+<tr><td><strong>Sheet 1</strong></td><td>Database schema, PostgreSQL, SQL</td><td>Week 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Sheet 2</strong></td><td>Geodata, CRS, areas</td><td>Week 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-02.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Sheet 3</strong></td><td>PostGIS, overlay, spatial index</td><td>Week 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-03.pdf">⬇ PDF</a></td></tr>
 <tr><td><strong>Sheet 4</strong></td><td>ISO-XML, machine data</td><td>Week 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Tasks</a><a class="btn" href="uebungen/downloads/uebung-04.pdf">⬇ PDF</a></td></tr>

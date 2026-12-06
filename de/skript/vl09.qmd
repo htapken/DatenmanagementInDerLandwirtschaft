@@ -119,6 +119,11 @@ sg = savgol_filter(daily.values, 31, 3)         # Savitzky-Golay
 - **Interpolation**: füllt Lücken, erfindet Information
 - **Glättung**: dämpft Rauschen, verändert Details
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl09_zeitreihe_glaetten.py" download>Python</a> · <a href="../../beispiele/java/Vl09ZeitreiheGlaetten.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Schritte der Verarbeitung: Ausreißer per Median-Vergleich entfernen, auf ein Tagesraster interpolieren, dann mit gleitendem Mittel oder Savitzky-Golay glätten. Ausgeführt in diesem Skript mit der synthetischen Reihe.
 
 

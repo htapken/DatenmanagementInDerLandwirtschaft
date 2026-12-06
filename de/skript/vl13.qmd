@@ -161,6 +161,11 @@ def pipeline(jahr):
 - **Status**: geschrieben oder übersprungen
 - **Rückgabe**: Pfad für die nächste Stufe
 
+
+```{=html}
+<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl13_pipeline.py" download>Python</a> · <a href="../../beispiele/java/Vl13Pipeline.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
+```
+
 Jede Stufe liefert den Pfad der Ausgabe und den Status zurück. Idempotenz: Bei gleichem Hash oder neuerer Ausgabedatei wird übersprungen.
 
 
