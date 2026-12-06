@@ -164,7 +164,7 @@ format:
 </tbody></table></section>
 <section class="howto"><h3>How to use the slides</h3><div class="how"><div><strong>Navigate</strong><p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>F</kbd> fullscreen · <kbd>O</kbd> overview · <kbd>S</kbd> speaker notes</p></div>
 <div><strong>📄 Lecture notes</strong><p>All slides as one long page – for reading, searching (<kbd>Ctrl</kbd>+<kbd>F</kbd>) and printing.</p></div>
-<div><strong>🤖 AI tutor</strong><p>Questions about the course and exercises – Socratic, no ready-made solutions. Your own Anthropic API key is required.</p></div></div></section>
+<div><strong>🤖 AI tutor</strong><p>Questions about the course and exercises – Socratic, no ready-made solutions. Works with Anthropic, OpenAI, Google, Mistral or a local model (Ollama, LM Studio).</p></div></div></section>
 <section class="feedback"><div><h3>✏️ Found an error? An idea?</h3><p>Feedback on slides and exercises goes in as an issue in the GitHub repository. You need a free GitHub account – please do not enter personal data.</p></div><a class="btn pri" href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/issues/new/choose">✏️ Give feedback</a></section>
 </main>
 ```

@@ -61,10 +61,10 @@ def home(lang):
               ('Release in week <em>x</em>, due in week <em>x</em>+1, groups of two students. Data and environment: <a href="%s/tree/main/daten">daten/</a> · <a href="%s/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">General notes</a>.' % (REPO, REPO))
     how = ('''<div><strong>Navigieren</strong><p><kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>S</kbd> Sprechernotizen</p></div>
 <div><strong>📄 Lernskript</strong><p>Alle Folien als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken.</p></div>
-<div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Eigener Anthropic-API-Schlüssel nötig.</p></div>''' if de else
+<div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Wahlweise Anthropic, OpenAI, Google, Mistral oder ein lokales Modell (Ollama, LM Studio).</p></div>''' if de else
            '''<div><strong>Navigate</strong><p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>F</kbd> fullscreen · <kbd>O</kbd> overview · <kbd>S</kbd> speaker notes</p></div>
 <div><strong>📄 Lecture notes</strong><p>All slides as one long page – for reading, searching (<kbd>Ctrl</kbd>+<kbd>F</kbd>) and printing.</p></div>
-<div><strong>🤖 AI tutor</strong><p>Questions about the course and exercises – Socratic, no ready-made solutions. Your own Anthropic API key is required.</p></div>''')
+<div><strong>🤖 AI tutor</strong><p>Questions about the course and exercises – Socratic, no ready-made solutions. Works with Anthropic, OpenAI, Google, Mistral or a local model (Ollama, LM Studio).</p></div>''')
     how_h = 'So arbeiten Sie mit den Folien' if de else 'How to use the slides'
     fb_h = '✏️ Fehler gefunden? Eine Idee?' if de else '✏️ Found an error? An idea?'
     fb_p = 'Hinweise zu Folien und Übungen erscheinen als Issue im GitHub-Repository. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen.' if de else 'Feedback on slides and exercises goes in as an issue in the GitHub repository. You need a free GitHub account – please do not enter personal data.'

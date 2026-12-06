@@ -164,7 +164,7 @@ format:
 </tbody></table></section>
 <section class="howto"><h3>So arbeiten Sie mit den Folien</h3><div class="how"><div><strong>Navigieren</strong><p><kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>S</kbd> Sprechernotizen</p></div>
 <div><strong>📄 Lernskript</strong><p>Alle Folien als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken.</p></div>
-<div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Eigener Anthropic-API-Schlüssel nötig.</p></div></div></section>
+<div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Wahlweise Anthropic, OpenAI, Google, Mistral oder ein lokales Modell (Ollama, LM Studio).</p></div></div></section>
 <section class="feedback"><div><h3>✏️ Fehler gefunden? Eine Idee?</h3><p>Hinweise zu Folien und Übungen erscheinen als Issue im GitHub-Repository. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen.</p></div><a class="btn pri" href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/issues/new/choose">✏️ Hinweis geben</a></section>
 </main>
 ```

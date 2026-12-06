@@ -7,7 +7,7 @@ format:
     include-before-body: ../assets/topbar-en-d1.html
 ---
 
-The AI tutor answers questions about the course and helps with the exercises – **Socratic, without ready-made solutions**. It searches the lecture notes and exercise sheets and passes the best passages to the language model as context. You need your own Anthropic API key.
+The AI tutor answers questions about the course and helps with the exercises – **Socratic, without ready-made solutions**. It searches the lecture notes and exercise sheets and passes the best passages to the language model as context. You choose the provider yourself: Anthropic, OpenAI, Google Gemini, Mistral, OpenRouter, Groq, your own OpenAI-compatible server or a **local model** (Ollama, LM Studio) with no account and no cost.
 
 ```{=html}
 <div id="tutor-root" data-lang="en" data-base=".."></div>
