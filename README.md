@@ -21,7 +21,7 @@ Alle Daten sind synthetisch (fiktiver „Hof Hasetal“). / All data are synthet
 
 1. Beide Repos unter `htapken` anlegen (privat/öffentlich). Den Inhalt dieses Ordners in das **private** Repo pushen (Branch `main`).
 2. Öffentliches Repo: Settings → Pages → Source: *GitHub Actions*.
-3. Fine-grained Personal Access Token erzeugen (nur das öffentliche Repo, *Contents: Read and write*) und im privaten Repo als Secret `PUBLIC_REPO_TOKEN` hinterlegen (Settings → Secrets and variables → Actions).
+3. Fine-grained Personal Access Token erzeugen (nur das öffentliche Repo, *Contents: Read and write* und *Workflows: Read and write*) und im privaten Repo als Secret `PUBLIC_REPO_TOKEN` hinterlegen (Settings → Secrets and variables → Actions).
 4. Bei jedem Push auf `main` im privaten Repo läuft `.github/workflows/sync-public.yml`: Spiegel ohne Lösungen → öffentliches Repo → `pages.yml` baut und veröffentlicht die Seite (`https://htapken.github.io/DatenmanagementInDerLandwirtschaft`).
 
 ## Lokal bauen / Build locally
