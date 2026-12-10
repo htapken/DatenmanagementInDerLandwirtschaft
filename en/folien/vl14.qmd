@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl14-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl14-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl14-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl14-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl14-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl14-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -65,7 +65,7 @@ Transition from L 13 to L 14.
 :::
 
 
-# 1  Legal framework
+# 1  Legal framework {.s1}
 
 ::: notes
 Part 1: Which rules apply to agricultural data? Legal status 11.11.2026 after research in specialist publications. Not legal advice. Update before the start of the semester.
@@ -225,7 +225,7 @@ Simplified presentation under Regulation (EU) 2024/1689 as amended by the Digita
 :::
 
 
-# 2  Data sovereignty
+# 2  Data sovereignty {.s2}
 
 ::: notes
 Part 2: contracts, platforms, dependence.
@@ -299,7 +299,7 @@ Possible approach: the user of the machine under the Data Act is whoever owns, r
 | Authority | application, inspection | specialist law |
 
 
-# 3  Ethics and responsibility
+# 3  Ethics and responsibility {.s3}
 
 ::: notes
 Part 3: consequences, dependence, sustainability.
@@ -350,7 +350,7 @@ The mistakes come from typical practical cases.
 :::
 
 
-# 4  Summary and exam
+# 4  Summary and exam {.s4}
 
 ::: notes
 Part 4: the path of the data, key figures, exam.

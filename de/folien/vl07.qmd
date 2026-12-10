@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl07-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl07-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl07-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl07-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl07-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl07-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -68,7 +68,7 @@ Hinweis an die Studierenden: In der Übung 6 werden echte Daten verwendet.
 :::
 
 
-# 1  Quellen und Aufbereitung
+# 1  Quellen und Aufbereitung {.s1}
 
 ::: notes
 Teil 1: Stationen, Radar, Reanalyse, Aggregation.
@@ -168,7 +168,7 @@ Der Regen fällt von 04 bis 09 UTC. Beim Fenster 06 bis 06 UTC (wie bei manchen 
 :::
 
 
-# 2  Agrarmeteorologische Kenngrößen
+# 2  Agrarmeteorologische Kenngrößen {.s2}
 
 ::: notes
 Teil 2: Temperatursumme, Verdunstung, Wasserbilanz. Synthetische Reihe April bis Juli.
@@ -277,7 +277,7 @@ Die Definitionen von Sommertag, Heißer Tag und Frosttag entsprechen gängigen K
 :::
 
 
-# 3  Vom Punkt zum Schlag
+# 3  Vom Punkt zum Schlag {.s3}
 
 ::: notes
 Teil 3: Räumliche Übertragung und ihre Unsicherheit.
@@ -353,7 +353,7 @@ Die Wahl hängt vom Aufwand und der benötigten Genauigkeit ab.
 :::
 
 
-# 4  Klima und Praxis
+# 4  Klima und Praxis {.s4}
 
 ::: notes
 Teil 4: Langjährige Mittel, Extreme, Fehler, Mini-Aufgabe.

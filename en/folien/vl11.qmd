@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl11-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl11-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl11-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl11-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl11-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl11-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Transition from L 10 to L 11.
 :::
 
 
-# 1  FAIR and metadata
+# 1  FAIR and metadata {.s1}
 
 ::: notes
 Part 1: Findable, Accessible, Interoperable, Reusable.
@@ -161,7 +161,7 @@ The hash was computed in the container from the generated CSV file. If one byte 
 :::
 
 
-# 2  Interfaces
+# 2  Interfaces {.s2}
 
 ::: notes
 Part 2: REST, OpenAPI, OGC.
@@ -336,7 +336,7 @@ Structure of a response (simplified). The test API returned 3 fields for silage 
 :::
 
 
-# 3  Vocabularies and integration patterns
+# 3  Vocabularies and integration patterns {.s3}
 
 ::: notes
 Part 3: common terms and architecture patterns.

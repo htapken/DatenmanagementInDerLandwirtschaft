@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl09-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl09-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl09-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl09-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl09-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl09-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -72,7 +72,7 @@ Teil 3 und Teil 4 können bei Zeitnot gekürzt werden.
 :::
 
 
-# 1  Zeitreihen aus Szenen
+# 1  Zeitreihen aus Szenen {.s1}
 
 ::: notes
 Teil 1: Von Einzelwerten zur Kurve.
@@ -206,7 +206,7 @@ Komposite verwischen schnelle Änderungen, etwa nach einem Schnitt auf Grünland
 :::
 
 
-# 2  Bewirtschaftungszonen
+# 2  Bewirtschaftungszonen {.s2}
 
 ::: notes
 Teil 2: Muster innerhalb eines Schlags.
@@ -288,7 +288,7 @@ Clustering findet immer Gruppen, auch in zufälligen Daten. Die Prüfung entsche
 :::
 
 
-# 3  Drohnen
+# 3  Drohnen {.s3}
 
 ::: notes
 Teil 3: UAV-Daten im Vergleich zu Satelliten.
@@ -394,7 +394,7 @@ Die genaue Einordnung nach Betriebskategorie und Gewicht übernimmt VL 14 nicht 
 :::
 
 
-# 4  Foundation Models für Erdbeobachtung
+# 4  Foundation Models für Erdbeobachtung {.s4}
 
 ::: notes
 Teil 4: Vortrainierte Modelle auf Satellitendaten.

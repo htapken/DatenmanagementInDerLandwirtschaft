@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl12-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl12-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl12-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl12-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl12-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl12-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -73,7 +73,7 @@ Transition from L 11 to L 12.
 :::
 
 
-# 1  Question and features
+# 1  Question and features {.s1}
 
 ::: notes
 Part 1: what should the model achieve, and with what?
@@ -129,7 +129,7 @@ Synthetically generated: 12 fields times 10 years = 120 rows. Yield lies between
 :::
 
 
-# 2  Model and validation
+# 2  Model and validation {.s2}
 
 ::: notes
 Part 2: training, key figures, cross-validation, data leakage.
@@ -278,7 +278,7 @@ Permutation importance of the random forest (20 repetitions): how much does R² 
 :::
 
 
-# 3  Image data and limits
+# 3  Image data and limits {.s3}
 
 ::: notes
 Part 3: deep learning, explainability, transferability.
@@ -327,7 +327,7 @@ Every forecast should be published with a statement of uncertainty and limits of
 :::
 
 
-# 4  LLMs and agents
+# 4  LLMs and agents {.s4}
 
 ::: notes
 Part 4: language models as a tool for data.

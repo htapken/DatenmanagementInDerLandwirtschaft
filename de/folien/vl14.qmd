@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl14-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl14-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl14-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl14-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl14-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl14-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -65,7 +65,7 @@ Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung
 :::
 
 
-# 1  Rechtsrahmen
+# 1  Rechtsrahmen {.s1}
 
 ::: notes
 Teil 1: Welche Regeln gelten für Agrardaten? Rechtsstand 11.11.2026 nach Recherche in Fachpublikationen. Keine Rechtsberatung. Vor Semesterbeginn aktualisieren.
@@ -228,7 +228,7 @@ Vereinfachte Darstellung nach Verordnung (EU) 2024/1689 in der durch den Digital
 :::
 
 
-# 2  Datensouveränität
+# 2  Datensouveränität {.s2}
 
 ::: notes
 Teil 2: Verträge, Plattformen, Abhängigkeit.
@@ -305,7 +305,7 @@ Möglicher Ansatz: Nutzer der Maschine im Sinne des Data Act ist, wer sie besitz
 | Behörde | Antrag, Kontrolle | Fachrecht |
 
 
-# 3  Ethik und Verantwortung
+# 3  Ethik und Verantwortung {.s3}
 
 ::: notes
 Teil 3: Folgen, Abhängigkeit, Nachhaltigkeit.
@@ -359,7 +359,7 @@ Die Fehler stammen aus typischen Praxisfällen.
 :::
 
 
-# 4  Zusammenfassung und Prüfung
+# 4  Zusammenfassung und Prüfung {.s4}
 
 ::: notes
 Teil 4: Der Weg der Daten, Kennzahlen, Prüfung.

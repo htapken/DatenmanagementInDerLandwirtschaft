@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl06-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl06-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl06-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl06-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl06-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl06-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Teil 3 ist der längste Teil und enthält die Ergebnisse aus Übung 5.
 :::
 
 
-# 1  IoT-Architektur
+# 1  IoT-Architektur {.s1}
 
 ::: notes
 Teil 1: Sensor bis Auswertung.
@@ -144,7 +144,7 @@ Rechnung: 60 × 24 × 365 geteilt durch den Takt in Minuten. 50 Sensoren aus der
 :::
 
 
-# 2  MQTT
+# 2  MQTT {.s2}
 
 ::: notes
 Teil 2: Publish/Subscribe, Topics, QoS, Formate, Sicherheit.
@@ -261,7 +261,7 @@ Beispielkonfiguration, im Kurs nicht ausgeführt. Gegenüber der Übung (listene
 :::
 
 
-# 3  Empfang, Speicherung, Prüfung
+# 3  Empfang, Speicherung, Prüfung {.s3}
 
 ::: notes
 Teil 3: Empfänger, Datenbankschema, Fehlererkennung (Ergebnisse aus Übung 5).

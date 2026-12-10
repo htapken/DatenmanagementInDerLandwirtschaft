@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl04-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl04-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl04-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl04-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl04-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl04-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -78,7 +78,7 @@ Four typical questions. Each is answered with numbers in this lecture.
 :::
 
 
-# 1  Spatial relationships
+# 1  Spatial relationships {.s1}
 
 ::: notes
 Part 1: predicates. They return true or false.
@@ -188,7 +188,7 @@ Two squares share an edge. Output: True True False, then LineString 0.0. The int
 :::
 
 
-# 2  Processing geometries
+# 2  Processing geometries {.s2}
 
 ::: notes
 Part 2: buffer, overlay, union, distance, join.
@@ -396,7 +396,7 @@ left join keeps all 60 points. Points outside all fields get NaN. An inner join 
 :::
 
 
-# 3  PostGIS
+# 3  PostGIS {.s3}
 
 ::: notes
 Part 3: spatial database with spatial index.
@@ -611,7 +611,7 @@ The two complement each other: preprocessing in the database, analysis and visua
 :::
 
 
-# 4  Raster and official data
+# 4  Raster and official data {.s4}
 
 ::: notes
 Part 4: zonal statistics, slope, sources.

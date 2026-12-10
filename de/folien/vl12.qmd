@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl12-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl12-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl12-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl12-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl12-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl12-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -73,7 +73,7 @@ Sind die Daten integriert und geprüft, lassen sich Modelle trainieren. Agrardat
 :::
 
 
-# 1  Fragestellung und Merkmale
+# 1  Fragestellung und Merkmale {.s1}
 
 ::: notes
 Teil 1: Was soll das Modell leisten, und womit?
@@ -129,7 +129,7 @@ Synthetisch erzeugt: 12 Schläge mal 10 Jahre = 120 Zeilen. Der Ertrag liegt zwi
 :::
 
 
-# 2  Modell und Validierung
+# 2  Modell und Validierung {.s2}
 
 ::: notes
 Teil 2: Training, Kennzahlen, Kreuzvalidierung, Datenlecks.
@@ -278,7 +278,7 @@ Permutationswichtigkeit des Random Forest (20 Wiederholungen): Wie stark sinkt R
 :::
 
 
-# 3  Bilddaten und Grenzen
+# 3  Bilddaten und Grenzen {.s3}
 
 ::: notes
 Teil 3: Deep Learning, Erklärbarkeit, Übertragbarkeit.
@@ -331,7 +331,7 @@ Jede Prognose gehört mit Unsicherheitsangabe und Anwendungsgrenzen veröffentli
 :::
 
 
-# 4  LLMs und Agenten
+# 4  LLMs und Agenten {.s4}
 
 ::: notes
 Teil 4: Sprachmodelle als Werkzeug für Daten.

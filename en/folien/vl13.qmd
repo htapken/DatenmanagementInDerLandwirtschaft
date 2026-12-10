@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl13-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl13-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl13-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl13-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl13-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl13-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -65,7 +65,7 @@ Transition from L 12 to L 13.
 :::
 
 
-# 1  Building blocks and decisions
+# 1  Building blocks and decisions {.s1}
 
 ::: notes
 Part 1: architecture layers, FMIS, edge and cloud.
@@ -157,7 +157,7 @@ File sizes from the run of the example pipeline in the container.
 **Bronze**: 1,129 rows unchanged · **Silver**: checked and georeferenced · **Gold**: mean 120.4 kg N/ha per field.
 
 
-# 2  Pipeline: live logs
+# 2  Pipeline: live logs {.s2}
 
 ::: notes
 Part 2: a real pipeline, run twice.
@@ -278,7 +278,7 @@ Orchestration tools solve dependencies, retry and monitoring. The effort pays of
 :::
 
 
-# 3  Operation and reproducibility
+# 3  Operation and reproducibility {.s3}
 
 ::: notes
 Part 3: containers, versions, monitoring, backup.
@@ -346,7 +346,7 @@ Check cloud costs and storage locations before deciding.
 :::
 
 
-# 4  Digital twins
+# 4  Digital twins {.s4}
 
 ::: notes
 Part 4: a model that lives with measured data.

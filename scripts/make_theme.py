@@ -54,7 +54,7 @@ html.print-pdf .reveal .slides .pdf-page section#title-slide, html.print-pdf .re
 /* Titel- und Abschnittsfolien */
 .reveal .slides section#title-slide, .reveal .slides section.level1 {{ padding: 0; }}
 .reveal .slides section#title-slide::before, .reveal .slides section.level1::before {{ content: ""; position: absolute; left: 63px; top: 120px; width: 564px; height: 376px; background: url("{jpg('ppt/media/image2.jpeg')}") center/cover no-repeat; }}
-.reveal .slides section.level1::before {{ background-image: url("{jpg('ppt/media/image3.jpg')}"); }}
+.reveal .slides section.level1::before {{ background-image: none; background-color: #D3E4F0; }}
 .reveal .slides section#title-slide::after, .reveal .slides section.level1::after {{ content: ""; position: absolute; left: 655px; top: 481px; width: 561px; height: 2px; background: $hs-cyan; }}
 .reveal .slides section#title-slide h1.title {{ position: absolute; left: 670px; top: 200px; width: 513px; height: 250px; margin: 0; display: flex; align-items: center; font: italic bold 38px/1.1 "Arial Narrow", Arial, sans-serif; }}
 .reveal .slides section.level1 > h1 {{ position: absolute; left: 670px; top: 250px; width: 513px; height: 200px; margin: 0; display: flex; align-items: center; font: italic bold 38px/1.1 "Arial Narrow", Arial, sans-serif; text-transform: none; }}

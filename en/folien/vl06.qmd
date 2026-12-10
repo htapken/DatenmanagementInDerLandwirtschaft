@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl06-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl06-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl06-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl06-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl06-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl06-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Transition from L 5 to L 6.
 :::
 
 
-# 1  IoT architecture
+# 1  IoT architecture {.s1}
 
 ::: notes
 Part 1: sensor to analysis.
@@ -144,7 +144,7 @@ Calculation: 60 × 24 × 365 divided by the cycle in minutes. 50 sensors scaled 
 :::
 
 
-# 2  MQTT
+# 2  MQTT {.s2}
 
 ::: notes
 Part 2: publish/subscribe, topics, QoS, formats, security.
@@ -261,7 +261,7 @@ Example configuration, not run in the course. Compared with the exercise (listen
 :::
 
 
-# 3  Receiving, storage, checking
+# 3  Receiving, storage, checking {.s3}
 
 ::: notes
 Part 3: receiver, database schema, error detection (results from exercise 5).

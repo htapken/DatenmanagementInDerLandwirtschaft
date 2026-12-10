@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl05-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl05-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl05-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl05-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl05-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl05-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Teil 4 ist kurz und lässt sich bei Zeitnot in Teil 3 ziehen.
 :::
 
 
-# 1  Die Maschine als Datenquelle
+# 1  Die Maschine als Datenquelle {.s1}
 
 ::: notes
 Teil 1: CAN-Bus, ISOBUS, GNSS.
@@ -193,7 +193,7 @@ Bei 24 m Arbeitsbreite führt ein Spurversatz e zu Überlappung oder Lücke von 
 2 m von 24 m sind **8,3 %**: Auf der Überlappung wird doppelt gedüngt, in der Lücke gar nicht.
 
 
-# 2  ISO-XML: Austauschformat für Aufträge
+# 2  ISO-XML: Austauschformat für Aufträge {.s2}
 
 ::: notes
 Teil 2: Struktur, Elemente, Parsing.
@@ -334,7 +334,7 @@ Die Liste stammt aus typischen Erfahrungen mit herstellerübergreifenden Daten.
 :::
 
 
-# 3  Maschinenprotokoll auswerten
+# 3  Maschinenprotokoll auswerten {.s3}
 
 ::: notes
 Teil 3: Düngerstreuer auf Schlag 3, Zahlen aus Übung 4.
@@ -440,7 +440,7 @@ Das Beispiel knüpft an VL 1 an (Fallbeispiel Düngung). Die Abweichungen sind k
 :::
 
 
-# 4  Austausch und Datenhoheit
+# 4  Austausch und Datenhoheit {.s4}
 
 ::: notes
 Teil 4: Wege von der Maschine in die Betriebssoftware.

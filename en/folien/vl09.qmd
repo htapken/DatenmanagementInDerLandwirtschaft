@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl09-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl09-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl09-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl09-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl09-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl09-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -72,7 +72,7 @@ Transition from L 8 to L 9.
 :::
 
 
-# 1  Time series from scenes
+# 1  Time series from scenes {.s1}
 
 ::: notes
 Part 1: from single values to the curve.
@@ -206,7 +206,7 @@ Composites blur rapid changes, for example after a cut on grassland.
 :::
 
 
-# 2  Management zones
+# 2  Management zones {.s2}
 
 ::: notes
 Part 2: patterns within a field.
@@ -288,7 +288,7 @@ Clustering always finds groups, even in random data. The check decides.
 :::
 
 
-# 3  Drones
+# 3  Drones {.s3}
 
 ::: notes
 Part 3: UAV data compared with satellites.
@@ -394,7 +394,7 @@ The exact classification by operating category and weight is not covered in deta
 :::
 
 
-# 4  Foundation models for Earth observation
+# 4  Foundation models for Earth observation {.s4}
 
 ::: notes
 Part 4: pretrained models on satellite data.

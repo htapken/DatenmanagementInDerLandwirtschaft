@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl02-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl02-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl02-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl02-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl02-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl02-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Leitbeispiel bleibt der Hof Hasetal mit 12 Schlägen und den Daten aus den Übun
 :::
 
 
-# 1  Datenmodellierung
+# 1  Datenmodellierung {.s1}
 
 ::: notes
 Teil 1: Vom Sachverhalt zum Datenbankschema.
@@ -304,7 +304,7 @@ Denormalisierung ist eine bewusste Entscheidung, kein Versehen. Wichtig ist, das
 :::
 
 
-# 2  SQL: Abfragen und Auswertung
+# 2  SQL: Abfragen und Auswertung {.s2}
 
 ::: notes
 Teil 2: SQL. Alle Abfragen wurden auf PostgreSQL 16 mit den Übungsdaten ausgeführt.
@@ -576,7 +576,7 @@ Auszüge aus EXPLAIN (ANALYZE) im Container. Ohne Index liest PostgreSQL die gan
 :::
 
 
-# 3  Datenbanksysteme und Python
+# 3  Datenbanksysteme und Python {.s3}
 
 ::: notes
 Teil 3: Welches System wofür, und wie spricht man es aus Python an?

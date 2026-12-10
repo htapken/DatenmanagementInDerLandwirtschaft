@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl10-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl10-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl10-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl10-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl10-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl10-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -72,7 +72,7 @@ Agrardaten sind fehlerbehaftet. Wer auf ungeprüften Daten auswertet, trifft fal
 :::
 
 
-# 1  Qualität erkennen
+# 1  Qualität erkennen {.s1}
 
 ::: notes
 Teil 1: Dimensionen und Befunde.
@@ -112,7 +112,7 @@ Rechnung Verzögerung: 6 km/h = 1,67 m/s, mal 10 s = 16,7 m, geteilt durch 3 m A
 :::
 
 
-# 2  Bereinigen
+# 2  Bereinigen {.s2}
 
 ::: notes
 Teil 2: Regeln, Zählung, Wirkung.
@@ -249,7 +249,7 @@ Ein kleiner Bericht gehört zu jeder Bereinigung: Was wurde mit welchem Ergebnis
 :::
 
 
-# 3  Fehlende Werte und Harmonisierung
+# 3  Fehlende Werte und Harmonisierung {.s3}
 
 ::: notes
 Teil 3: Lücken, Einheiten, Zeit, Raum, Begriffe.
@@ -319,7 +319,7 @@ Ausgeführt auf dem Rohdatensatz mit lazy=True (alle Verstöße sammeln). Befund
 :::
 
 
-# 4  Qualität als Prozess
+# 4  Qualität als Prozess {.s4}
 
 ::: notes
 Teil 4: Reproduzierbarkeit, Fehler, Mini-Aufgabe.

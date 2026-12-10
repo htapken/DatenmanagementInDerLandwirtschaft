@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl05-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl05-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl05-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl05-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl05-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl05-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -68,7 +68,7 @@ Transition from L 4 to L 5.
 :::
 
 
-# 1  The machine as a data source
+# 1  The machine as a data source {.s1}
 
 ::: notes
 Part 1: CAN bus, ISOBUS, GNSS.
@@ -197,7 +197,7 @@ With a 24 m working width a track offset e leads to overlap or gap of e / 24 m w
 2 m of 24 m is **8.3 %**: the overlap is fertilised twice, the gap not at all.
 
 
-# 2  ISO-XML: exchange format for jobs
+# 2  ISO-XML: exchange format for jobs {.s2}
 
 ::: notes
 Part 2: structure, elements, parsing.
@@ -338,7 +338,7 @@ The list comes from typical experience with cross-manufacturer data.
 :::
 
 
-# 3  Evaluate the machine log
+# 3  Evaluate the machine log {.s3}
 
 ::: notes
 Part 3: fertiliser spreader on field 3, numbers from exercise 4.
@@ -444,7 +444,7 @@ The example links to L 1 (case study fertilising). The deviations are small; the
 :::
 
 
-# 4  Exchange and data sovereignty
+# 4  Exchange and data sovereignty {.s4}
 
 ::: notes
 Part 4: routes from the machine into the farm software.

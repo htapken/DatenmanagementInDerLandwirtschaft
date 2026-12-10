@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl03-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl03-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl03-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl03-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl03-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl03-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -82,7 +82,7 @@ Zwölf Schläge in EPSG:25832 (UTM 32N), synthetische Daten. Die Zahlen auf den 
 EPSG:25832: Rechtswert etwa 435.000 m, Hochwert etwa 5.794.000 m. Zwölf Schläge à 13,5 ha, der Bach quert die Schläge 1, 2, 7 und 8.
 
 
-# 1  Bezugssysteme
+# 1  Bezugssysteme {.s1}
 
 ::: notes
 Teil 1: Geoid, Ellipsoid, Datum, Projektion, EPSG, UTM.
@@ -265,7 +265,7 @@ Vertauschte Koordinaten verschieben den Punkt um über 6.000 km. Im Container be
 :::
 
 
-# 2  Vektor- und Rasterdaten
+# 2  Vektor- und Rasterdaten {.s2}
 
 ::: notes
 Teil 2: Zwei Grundmodelle für Geodaten.
@@ -426,7 +426,7 @@ Zellzahl = Fläche / Zellfläche. Die Werte für 20 m und 60 m sind rechnerisch,
 :::
 
 
-# 3  Dateiformate
+# 3  Dateiformate {.s3}
 
 ::: notes
 Teil 3: Welches Format für welchen Zweck?
@@ -537,7 +537,7 @@ Konzeptfolie. Sentinel-2-Daten liegen in öffentlichen Katalogen oft als COG vor
 :::
 
 
-# 4  Typische Fehler und Praxis
+# 4  Typische Fehler und Praxis {.s4}
 
 ::: notes
 Teil 4: Fehlerbilder, Mini-Aufgabe und Werkzeuge.

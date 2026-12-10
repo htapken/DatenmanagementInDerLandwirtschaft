@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl02-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl02-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl02-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl02-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl02-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl02-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ The running example remains Hof Hasetal with 12 fields and the data from the exe
 :::
 
 
-# 1  Data modelling
+# 1  Data modelling {.s1}
 
 ::: notes
 Part 1: From the situation to the database schema.
@@ -301,7 +301,7 @@ Denormalisation is a deliberate decision, not an oversight. What matters is that
 :::
 
 
-# 2  SQL: queries and analysis
+# 2  SQL: queries and analysis {.s2}
 
 ::: notes
 Part 2: SQL. All queries were run on PostgreSQL 16 with the exercise data.
@@ -573,7 +573,7 @@ Excerpts from EXPLAIN (ANALYZE) in the container. Without an index PostgreSQL re
 :::
 
 
-# 3  Database systems and Python
+# 3  Database systems and Python {.s3}
 
 ::: notes
 Part 3: which system for what, and how do you address it from Python?

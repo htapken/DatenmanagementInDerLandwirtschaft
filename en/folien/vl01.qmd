@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl01-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl01-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl01-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl01-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl01-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl01-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -139,7 +139,7 @@ The module follows this path. Today we get the overview; details follow in the l
 :::
 
 
-# 1  Data in agriculture
+# 1  Data in agriculture {.s1}
 
 ::: notes
 Section 1: How does data arise on the farm?
@@ -338,7 +338,7 @@ Pure data volume is rarely the problem. The difficulties are the many manufactur
 :::
 
 
-# 2  Data life cycle and actors
+# 2  Data life cycle and actors {.s2}
 
 ::: notes
 Section 2: What happens to data, and who is involved?
@@ -501,7 +501,7 @@ Overview only, deepened in L 14. Research status 9 Nov 2026: the EU Data Act (Re
 :::
 
 
-# 3  Examples from Hof Hasetal
+# 3  Examples from Hof Hasetal {.s3}
 
 ::: notes
 Section 3: Concrete examples with recalculated numbers from the exercise data. They anticipate later lectures and show what the students will do themselves. Show a selection depending on time; the rest serves for follow-up.

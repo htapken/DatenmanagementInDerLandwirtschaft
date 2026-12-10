@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl07-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl07-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl07-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl07-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl07-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl07-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -72,7 +72,7 @@ Transition from L 6 to L 7.
 :::
 
 
-# 1  Sources and preparation
+# 1  Sources and preparation {.s1}
 
 ::: notes
 Part 1: stations, radar, reanalysis, aggregation.
@@ -176,7 +176,7 @@ The rain falls from 04 to 09 UTC. With the window 06 to 06 UTC (as usual for som
 :::
 
 
-# 2  Agrometeorological indicators
+# 2  Agrometeorological indicators {.s2}
 
 ::: notes
 Part 2: growing degree days, evapotranspiration, water balance. Synthetic series April to July.
@@ -285,7 +285,7 @@ The definitions of summer day, hot day and frost day correspond to common charac
 :::
 
 
-# 3  From point to field
+# 3  From point to field {.s3}
 
 ::: notes
 Part 3: spatial transfer and its uncertainty.
@@ -361,7 +361,7 @@ The choice depends on effort and the accuracy needed.
 :::
 
 
-# 4  Climate and practice
+# 4  Climate and practice {.s4}
 
 ::: notes
 Part 4: long-term means, extremes, mistakes, mini task.

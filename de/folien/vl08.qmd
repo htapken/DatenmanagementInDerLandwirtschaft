@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl08-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl08-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl08-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl08-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl08-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl08-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -68,7 +68,7 @@ Teil 3 (STAC) ist Beispielcode, im Testsystem ohne Netzzugriff nicht ausgeführt
 :::
 
 
-# 1  Grundlagen der Fernerkundung
+# 1  Grundlagen der Fernerkundung {.s1}
 
 ::: notes
 Teil 1: Spektralsignaturen, Missionen, Bänder, Verarbeitungsstufen.
@@ -132,7 +132,7 @@ Seit Processing Baseline 04.00 (ab 2022) gilt bei Sentinel-2 L2A ein Offset von 
 :::
 
 
-# 2  Vegetationsindizes
+# 2  Vegetationsindizes {.s2}
 
 ::: notes
 Teil 2: NDVI und Verwandte, mit Zahlenbeispielen.
@@ -217,7 +217,7 @@ Für Stickstoff in späteren Stadien eignen sich Rote-Kante-Indizes besser (NDRE
 :::
 
 
-# 3  Zugriff über STAC
+# 3  Zugriff über STAC {.s3}
 
 ::: notes
 Teil 3: Szenen suchen und Ausschnitte lesen.
@@ -291,7 +291,7 @@ Konstruiertes Beispiel zur Veranschaulichung (Kennung, Zeit und Wolkenbedeckung 
 :::
 
 
-# 4  Wolken und Qualität
+# 4  Wolken und Qualität {.s4}
 
 ::: notes
 Teil 4: Szenenklassifikation, Wolkenmaske, Übung.

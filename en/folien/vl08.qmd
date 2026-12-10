@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl08-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl08-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl08-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl08-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl08-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl08-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -68,7 +68,7 @@ Transition from L 7 to L 8.
 :::
 
 
-# 1  Fundamentals of remote sensing
+# 1  Fundamentals of remote sensing {.s1}
 
 ::: notes
 Part 1: spectral signatures, missions, bands, processing levels.
@@ -132,7 +132,7 @@ Since processing baseline 04.00 (from 2022) Sentinel-2 L2A uses an offset of 100
 :::
 
 
-# 2  Vegetation indices
+# 2  Vegetation indices {.s2}
 
 ::: notes
 Part 2: NDVI and relatives, with numerical examples.
@@ -217,7 +217,7 @@ For nitrogen in later stages red-edge indices are better suited (NDRE).
 :::
 
 
-# 3  Access via STAC
+# 3  Access via STAC {.s3}
 
 ::: notes
 Part 3: search scenes and read sections.
@@ -291,7 +291,7 @@ Constructed example for illustration (identifier, time and cloud cover are inven
 :::
 
 
-# 4  Clouds and quality
+# 4  Clouds and quality {.s4}
 
 ::: notes
 Part 4: scene classification, cloud mask, exercise.

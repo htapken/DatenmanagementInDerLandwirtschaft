@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl10-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl10-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl10-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl10-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl10-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl10-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -64,7 +64,7 @@ Transition from L 9 to L 10.
 :::
 
 
-# 1  Recognise quality
+# 1  Recognise quality {.s1}
 
 ::: notes
 Part 1: dimensions and findings.
@@ -104,7 +104,7 @@ Delay calculation: 6 km/h = 1.67 m/s, times 10 s = 16.7 m, divided by 3 m spacin
 :::
 
 
-# 2  Clean
+# 2  Clean {.s2}
 
 ::: notes
 Part 2: rules, counting, effect.
@@ -241,7 +241,7 @@ A small report belongs to every cleaning: what was removed with what result? Out
 :::
 
 
-# 3  Missing values and harmonisation
+# 3  Missing values and harmonisation {.s3}
 
 ::: notes
 Part 3: gaps, units, time, space, terms.
@@ -311,7 +311,7 @@ Run on the raw data set with lazy=True (collect all violations). Finding: {'ertr
 :::
 
 
-# 4  Quality as a process
+# 4  Quality as a process {.s4}
 
 ::: notes
 Part 4: reproducibility, mistakes, mini task.

@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl13-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl13-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl13-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl13-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl13-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl13-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -69,7 +69,7 @@ Teil 2 zeigt echte Protokolle einer Pipeline.
 :::
 
 
-# 1  Bausteine und Entscheidungen
+# 1  Bausteine und Entscheidungen {.s1}
 
 ::: notes
 Teil 1: Architekturschichten, FMIS, Edge und Cloud.
@@ -158,7 +158,7 @@ Dateigrößen aus dem Lauf der Beispiel-Pipeline im Container.
 **Bronze**: 1.129 Zeilen unverändert · **Silber**: geprüft und georeferenziert · **Gold**: Ø 120,4 kg N/ha je Schlag.
 
 
-# 2  Pipeline: Live-Protokolle
+# 2  Pipeline: Live-Protokolle {.s2}
 
 ::: notes
 Teil 2: Eine echte Pipeline, zweimal ausgeführt.
@@ -279,7 +279,7 @@ Orchestrierungswerkzeuge lösen Abhängigkeiten, Wiederholung und Überwachung. 
 :::
 
 
-# 3  Betrieb und Reproduzierbarkeit
+# 3  Betrieb und Reproduzierbarkeit {.s3}
 
 ::: notes
 Teil 3: Container, Versionen, Überwachung, Sicherung.
@@ -347,7 +347,7 @@ Cloud-Kosten und Speicherorte vor der Entscheidung prüfen.
 :::
 
 
-# 4  Digitale Zwillinge
+# 4  Digitale Zwillinge {.s4}
 
 ::: notes
 Teil 4: Ein Modell, das mit Messdaten lebt.

@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl01-de.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl01-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl01-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl01-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl01-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl01-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -139,7 +139,7 @@ Das Modul folgt diesem Weg. Heute bekommen wir den Überblick, Details folgen in
 :::
 
 
-# 1  Daten in der Landwirtschaft
+# 1  Daten in der Landwirtschaft {.s1}
 
 ::: notes
 Abschnitt 1: Wie entstehen Daten im Betrieb?
@@ -338,7 +338,7 @@ Das reine Datenvolumen ist selten das Problem. Schwierig sind die vielen Herstel
 :::
 
 
-# 2  Datenlebenszyklus und Akteure
+# 2  Datenlebenszyklus und Akteure {.s2}
 
 ::: notes
 Abschnitt 2: Was passiert mit Daten, und wer ist beteiligt?
@@ -501,7 +501,7 @@ Nur Überblick, Vertiefung in VL 14. Stand der Recherche 09.11.2026: Der EU Data
 :::
 
 
-# 3  Beispiele aus dem Hof Hasetal
+# 3  Beispiele aus dem Hof Hasetal {.s3}
 
 ::: notes
 Abschnitt 3: Konkrete Beispiele mit nachgerechneten Zahlen aus den Übungsdaten. Sie greifen den späteren Vorlesungen vor und zeigen, was die Studierenden selbst tun werden. Je nach Zeit eine Auswahl zeigen, der Rest dient der Nachbereitung.

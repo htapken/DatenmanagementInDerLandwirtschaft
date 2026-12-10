@@ -15,7 +15,7 @@ format:
     include-after-body: ../../assets/fit.html
     include-in-header:
       - text: |
-          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl03-en.svg) !important; background-size: cover !important; }</style>
+          <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl03-en.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl03-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl03-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl03-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl03-s4.svg) !important; background-size: cover !important; } </style>
     toc: false
     code-line-numbers: false
     link-external-newwindow: true
@@ -82,7 +82,7 @@ Twelve fields in EPSG:25832 (UTM 32N), synthetic data. The numbers on the axes a
 EPSG:25832: easting about 435,000 m, northing about 5,794,000 m. Twelve fields of 13.5 ha, the stream crosses fields 1, 2, 7 and 8.
 
 
-# 1  Reference systems
+# 1  Reference systems {.s1}
 
 ::: notes
 Part 1: geoid, ellipsoid, datum, projection, EPSG, UTM.
@@ -265,7 +265,7 @@ Swapped coordinates move the point by over 6,000 km. Computed in the container. 
 :::
 
 
-# 2  Vector and raster data
+# 2  Vector and raster data {.s2}
 
 ::: notes
 Part 2: two basic models for geodata.
@@ -426,7 +426,7 @@ Cell count = area / cell area. The values for 20 m and 60 m are computed; a fiel
 :::
 
 
-# 3  File formats
+# 3  File formats {.s3}
 
 ::: notes
 Part 3: which format for which purpose?
@@ -537,7 +537,7 @@ Concept slide. Sentinel-2 data in public catalogues are often available as COG. 
 :::
 
 
-# 4  Typical mistakes and practice
+# 4  Typical mistakes and practice {.s4}
 
 ::: notes
 Part 4: error patterns, mini task and tools.
