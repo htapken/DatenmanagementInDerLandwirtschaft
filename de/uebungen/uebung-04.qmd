@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf" download="uebung-04.pdf">⬇ PDF</a></p>
 ```
 
 **Lernziel:** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen.

@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-04.pdf" download="uebung-04.pdf">⬇ PDF</a></p>
 ```
 
 **Learning goal:** Read task data in ISO-XML format, georeference a machine log and check it for plausibility.

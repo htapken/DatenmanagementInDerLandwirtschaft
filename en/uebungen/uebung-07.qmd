@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-07.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-07.pdf" download="uebung-07.pdf">⬇ PDF</a></p>
 ```
 
 **Learning goal:** Search scenes, compute NDVI per field, mask clouds and produce a smoothed time series with key figures.

@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf" download="uebung-10.pdf">⬇ PDF</a></p>
 ```
 
 **Lernziel:** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert.

@@ -28,8 +28,8 @@ def home(lang):
         title='Datenmanagement in der Landwirtschaft' if de else 'Data Management in Agriculture',
         lead=('Folien, Lernskripte und Übungen von Betriebs-, Geo-, Maschinen- und Sensordaten über Wetter und Satelliten bis zu Datenqualität, Analyse, Architekturen und Recht – mit durchgängigem Beispiel „Hof Hasetal“. Prof. Dr. Heiko Tapken, Hochschule Osnabrück.' if de else
               'Slides, lecture notes and exercises from farm, geo, machine and sensor data through weather and satellites to data quality, analytics, architectures and law – with the running example “Hof Hasetal”. Prof. Dr. Heiko Tapken, Osnabrück University of Applied Sciences.'),
-        badges=(['🗄️ PostgreSQL 16 + PostGIS', '🌾 Beispiele: Hof Hasetal (synthetische Daten)', '📄 Folien · Lernskript · PPTX', '👥 Übungen in Zweiergruppen', '🤖 AI-Tutor'] if de else
-                ['🗄️ PostgreSQL 16 + PostGIS', '🌾 Examples: Hof Hasetal (synthetic data)', '📄 Slides · notes · PPTX', '👥 Exercises in groups of two', '🤖 AI tutor']),
+        badges=(['🗄️ PostgreSQL 16 + PostGIS', '🌾 Beispiele: Hof Hasetal (synthetische Daten)', '📄 Folien · Lernskript · PDF', '👥 Übungen in Zweiergruppen', '🤖 AI-Tutor'] if de else
+                ['🗄️ PostgreSQL 16 + PostGIS', '🌾 Examples: Hof Hasetal (synthetic data)', '📄 Slides · notes · PDF', '👥 Exercises in groups of two', '🤖 AI tutor']),
         plan='📅 Ablaufplan ansehen' if de else '📅 View schedule', tutor='🤖 AI-Tutor fragen' if de else '🤖 Ask the AI tutor',
         other='🇬🇧 English' if de else '🇩🇪 Deutsch', otherhref='../en/index.html' if de else '../de/index.html',
         lec='Vorlesung' if de else 'Lecture', wk='Woche' if de else 'Week', sl='Folien' if de else 'slides',
@@ -48,7 +48,7 @@ def home(lang):
 <div class="tags"><span>{n} {T["sl"]}</span><span>{esc(tag)}</span></div>
 <div class="links"><div class="lbl">{T["l_sl"]}</div><div class="lnk"><a class="btn pri" href="folien/vl{i+1:02d}.html">{T["open"]}</a></div>
 <div class="lbl">{T["l_sk"]}</div><div class="lnk"><a class="btn" href="skript/vl{i+1:02d}.html">{T["read"]}</a></div>
-<div class="lbl">{T["l_dl"]}</div><div class="lnk"><a class="btn" href="folien/downloads/vl{i+1:02d}.pdf">⬇ PDF</a><a class="btn" href="folien/vl{i+1:02d}.pptx">⬇ PPTX</a></div>
+<div class="lbl">{T["l_dl"]}</div><div class="lnk"><a class="btn" href="folien/downloads/vl{i+1:02d}.pdf" download="vl{i+1:02d}.pdf">⬇ PDF</a></div>
 <div class="lbl">{T["l_ex"]}</div><div class="lnk">{exl}</div></div>
 </article>''')
     rows = []

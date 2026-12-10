@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-10.pdf" download="uebung-10.pdf">⬇ PDF</a></p>
 ```
 
 **Learning goal:** Build a reproducible, idempotent pipeline that combines weather, satellite and field data into features, validates a yield model and delivers a forecast with a report.

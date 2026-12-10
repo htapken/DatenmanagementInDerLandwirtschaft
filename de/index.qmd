@@ -17,7 +17,7 @@ format:
 <p class="eyebrow">Agrarsystemtechnologien · 4. Semester · 5 ECTS</p>
 <h1>Datenmanagement in der Landwirtschaft</h1>
 <p class="lead">Folien, Lernskripte und Übungen von Betriebs-, Geo-, Maschinen- und Sensordaten über Wetter und Satelliten bis zu Datenqualität, Analyse, Architekturen und Recht – mit durchgängigem Beispiel „Hof Hasetal“. Prof. Dr. Heiko Tapken, Hochschule Osnabrück.</p>
-<div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Beispiele: Hof Hasetal (synthetische Daten)</span><span>📄 Folien · Lernskript · PPTX</span><span>👥 Übungen in Zweiergruppen</span><span>🤖 AI-Tutor</span></div>
+<div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Beispiele: Hof Hasetal (synthetische Daten)</span><span>📄 Folien · Lernskript · PDF</span><span>👥 Übungen in Zweiergruppen</span><span>🤖 AI-Tutor</span></div>
 <p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
@@ -28,7 +28,7 @@ format:
 <div class="tags"><span>46 Folien</span><span>Gruppenbildung, Umgebung einrichten</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl01.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl01.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl01.pdf">⬇ PDF</a><a class="btn" href="folien/vl01.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl01.pdf" download="vl01.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
 </article>
 <article class="card">
@@ -37,7 +37,7 @@ format:
 <div class="tags"><span>38 Folien</span><span>Übung 1: Datenbankschema, PostgreSQL, SQL</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl02.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl02.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl02.pdf">⬇ PDF</a><a class="btn" href="folien/vl02.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl02.pdf" download="vl02.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-01.html">Blatt 1</a></div></div>
 </article>
 <article class="card">
@@ -46,7 +46,7 @@ format:
 <div class="tags"><span>37 Folien</span><span>Übung 2: Geodaten, CRS, Flächen</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl03.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl03.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl03.pdf">⬇ PDF</a><a class="btn" href="folien/vl03.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl03.pdf" download="vl03.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-02.html">Blatt 2</a></div></div>
 </article>
 <article class="card">
@@ -55,7 +55,7 @@ format:
 <div class="tags"><span>39 Folien</span><span>Übung 3: PostGIS, Verschneidung, Raumindex</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl04.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl04.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl04.pdf">⬇ PDF</a><a class="btn" href="folien/vl04.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl04.pdf" download="vl04.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-03.html">Blatt 3</a></div></div>
 </article>
 <article class="card">
@@ -64,7 +64,7 @@ format:
 <div class="tags"><span>30 Folien</span><span>Übung 4: ISO-XML, Maschinendaten</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl05.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl05.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl05.pdf">⬇ PDF</a><a class="btn" href="folien/vl05.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl05.pdf" download="vl05.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-04.html">Blatt 4</a></div></div>
 </article>
 <article class="card">
@@ -73,7 +73,7 @@ format:
 <div class="tags"><span>28 Folien</span><span>Übung 5: MQTT, Zeitreihen</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl06.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl06.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl06.pdf">⬇ PDF</a><a class="btn" href="folien/vl06.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl06.pdf" download="vl06.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-05.html">Blatt 5</a></div></div>
 </article>
 <article class="card">
@@ -82,7 +82,7 @@ format:
 <div class="tags"><span>25 Folien</span><span>Übung 6: Wetter, Temperatursumme, Wasserbilanz</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl07.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl07.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl07.pdf">⬇ PDF</a><a class="btn" href="folien/vl07.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl07.pdf" download="vl07.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-06.html">Blatt 6</a></div></div>
 </article>
 <article class="card">
@@ -91,7 +91,7 @@ format:
 <div class="tags"><span>27 Folien</span><span>Übung 7: Sentinel-2, NDVI-Zeitreihe</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl08.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl08.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl08.pdf">⬇ PDF</a><a class="btn" href="folien/vl08.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl08.pdf" download="vl08.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Blatt 7</a></div></div>
 </article>
 <article class="card">
@@ -100,7 +100,7 @@ format:
 <div class="tags"><span>33 Folien</span><span>Übung 7: Sentinel-2, NDVI-Zeitreihe</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl09.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl09.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl09.pdf">⬇ PDF</a><a class="btn" href="folien/vl09.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl09.pdf" download="vl09.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-07.html">Blatt 7</a></div></div>
 </article>
 <article class="card">
@@ -109,7 +109,7 @@ format:
 <div class="tags"><span>23 Folien</span><span>Übung 8: Ertragsdaten bereinigen</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl10.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl10.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl10.pdf">⬇ PDF</a><a class="btn" href="folien/vl10.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl10.pdf" download="vl10.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-08.html">Blatt 8</a></div></div>
 </article>
 <article class="card">
@@ -118,7 +118,7 @@ format:
 <div class="tags"><span>30 Folien</span><span>Übung 9: REST-API, OGC, Metadaten</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl11.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl11.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl11.pdf">⬇ PDF</a><a class="btn" href="folien/vl11.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl11.pdf" download="vl11.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-09.html">Blatt 9</a></div></div>
 </article>
 <article class="card">
@@ -127,7 +127,7 @@ format:
 <div class="tags"><span>29 Folien</span><span>Übung 10: Mini-Projekt: Pipeline mit Modell</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl12.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl12.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl12.pdf">⬇ PDF</a><a class="btn" href="folien/vl12.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl12.pdf" download="vl12.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Blatt 10</a></div></div>
 </article>
 <article class="card">
@@ -136,7 +136,7 @@ format:
 <div class="tags"><span>31 Folien</span><span>Übung 10: Mini-Projekt: Pipeline mit Modell</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl13.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl13.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl13.pdf">⬇ PDF</a><a class="btn" href="folien/vl13.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl13.pdf" download="vl13.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><a class="btn" href="uebungen/uebung-10.html">Blatt 10</a></div></div>
 </article>
 <article class="card">
@@ -145,7 +145,7 @@ format:
 <div class="tags"><span>31 Folien</span><span>Prüfungsvorbereitung</span></div>
 <div class="links"><div class="lbl">Folien</div><div class="lnk"><a class="btn pri" href="folien/vl14.html">▶ Öffnen</a></div>
 <div class="lbl">Lernskript</div><div class="lnk"><a class="btn" href="skript/vl14.html">Lesen</a></div>
-<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl14.pdf">⬇ PDF</a><a class="btn" href="folien/vl14.pptx">⬇ PPTX</a></div>
+<div class="lbl">Download</div><div class="lnk"><a class="btn" href="folien/downloads/vl14.pdf" download="vl14.pdf">⬇ PDF</a></div>
 <div class="lbl">Übung</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
 </article>
 </section>

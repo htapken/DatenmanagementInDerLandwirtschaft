@@ -7,7 +7,7 @@ format:
 ---
 
 ```{=html}
-<p class="pdf-link"><a class="btn pri" href="downloads/uebung-03.pdf">⬇ PDF</a></p>
+<p class="pdf-link"><a class="btn pri" href="downloads/uebung-03.pdf" download="uebung-03.pdf">⬇ PDF</a></p>
 ```
 
 **Lernziel:** Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1.

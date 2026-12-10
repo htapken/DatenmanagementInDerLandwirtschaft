@@ -3,7 +3,7 @@
 Quarto-Projekt (DE/EN) zum Modul im 4. Semester Agrarsystemtechnologien, Hochschule Osnabrück (Prof. Dr. Heiko Tapken).
 Quarto project (DE/EN) for the 4th-semester module, Osnabrück University of Applied Sciences.
 
-Inhalt / Contents: Ablaufplan/Schedule · Skript/Lecture notes (14) · Folien/Slides (14, Reveal.js + PPTX im Hochschul-Template) · Übungen/Exercises (10) · AI-Tutor · Daten/Data (synthetisch/synthetic) · Umgebung/Environment (Docker Compose).
+Inhalt / Contents: Ablaufplan/Schedule · Skript/Lecture notes (14) · Folien/Slides (14, Reveal.js im Hochschul-Design, Export nur als PDF) · Übungen/Exercises (10) · AI-Tutor · Daten/Data (synthetisch/synthetic) · Umgebung/Environment (Docker Compose).
 Alle Daten sind synthetisch (fiktiver „Hof Hasetal“). / All data are synthetic.
 
 ## Zwei Repositories / Two repositories
