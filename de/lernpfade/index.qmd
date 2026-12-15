@@ -1,24 +1,30 @@
 ---
 title: "Lernpfade"
 lang: de
-toc: false
+pagetitle: "Lernpfade"
 format:
   html:
-    include-before-body: ../../assets/topbar-de-d2.html
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Jedes Übungsblatt ist in **kleine Module** zerlegt (insgesamt 43). Ein Modul dauert 15 bis 50 Minuten und besteht aus einem Ziel, ein paar Schritten und einer Kontrollfrage. Sie haken ein Modul ab, wenn Sie die Frage beantworten können. Der Fortschritt wird nur in Ihrem Browser gespeichert (kein Konto, keine Rangliste).
-
 ```{=html}
+<style>#title-block-header{display:none}</style>
 <link rel="stylesheet" href="../../assets/lernpfade.css">
-<div id="lp-total" class="lp-total" data-total="43"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 43 Modulen</div><div id="lp-badges" class="lp-badges"></div></div>
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Übersicht</a></div>
+<p class="eyebrow">Mikroaufgaben · 10 Pfade</p>
+<h1>Lernpfade</h1>
+<p class="lead">43 kleine Module zu den zehn Übungsblättern, mit Kontrollfragen und eigenem Fortschritt.</p>
+<p><a class="btn hero-btn" href="../praktikum/index.html">🧪 Praktikum</a> <a class="btn hero-btn alt" href="../tutorials/index.html">📘 Tutorials</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="sec" style="margin-top:22px"><div id="lp-total" class="lp-total" data-total="43"><b>Ihr Gesamtfortschritt</b><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 43 Modulen</div><div id="lp-badges" class="lp-badges"></div></div></section>
+<div class="note">Jedes Übungsblatt ist in kleine Module zerlegt. Ein Modul dauert 15 bis 50 Minuten: Ziel, ein paar Schritte, eine Kontrollfrage. Haken Sie ab, wenn Sie die Frage beantworten können. Der Fortschritt wird nur in Ihrem Browser gespeichert (kein Konto, keine Rangliste). Abzeichen: 🌱 erstes Modul · 🧭 halber Pfad · 🏁 Pfad abgeschlossen · 🌾 alle zehn Pfade.</div>
 <div class="lp-grid"><a class="lp-card" href="pfad-01.html" data-pfad="1" data-n="4"><div class="lp-h">Pfad 1</div><div class="lp-t">Datenbankschema, PostgreSQL, SQL</div><div class="lp-m">4 Module · ca. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-02.html" data-pfad="2" data-n="5"><div class="lp-h">Pfad 2</div><div class="lp-t">Geodaten, CRS, Flächen</div><div class="lp-m">5 Module · ca. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 5</div></a><a class="lp-card" href="pfad-03.html" data-pfad="3" data-n="4"><div class="lp-h">Pfad 3</div><div class="lp-t">PostGIS, Verschneidung, Raumindex</div><div class="lp-m">4 Module · ca. 115 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-04.html" data-pfad="4" data-n="4"><div class="lp-h">Pfad 4</div><div class="lp-t">ISO-XML, Maschinendaten</div><div class="lp-m">4 Module · ca. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-05.html" data-pfad="5" data-n="4"><div class="lp-h">Pfad 5</div><div class="lp-t">MQTT, Zeitreihen</div><div class="lp-m">4 Module · ca. 125 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-06.html" data-pfad="6" data-n="5"><div class="lp-h">Pfad 6</div><div class="lp-t">Wetter, Temperatursumme, Wasserbilanz</div><div class="lp-m">5 Module · ca. 130 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 5</div></a><a class="lp-card" href="pfad-07.html" data-pfad="7" data-n="4"><div class="lp-h">Pfad 7</div><div class="lp-t">Sentinel-2, NDVI-Zeitreihe</div><div class="lp-m">4 Module · ca. 135 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-08.html" data-pfad="8" data-n="4"><div class="lp-h">Pfad 8</div><div class="lp-t">Ertragsdaten bereinigen</div><div class="lp-m">4 Module · ca. 125 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-09.html" data-pfad="9" data-n="4"><div class="lp-h">Pfad 9</div><div class="lp-t">REST-API, OGC, Metadaten</div><div class="lp-m">4 Module · ca. 130 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 4</div></a><a class="lp-card" href="pfad-10.html" data-pfad="10" data-n="5"><div class="lp-h">Pfad 10</div><div class="lp-t">Mini-Projekt: Pipeline mit Modell</div><div class="lp-m">5 Module · ca. 205 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von 5</div></a></div>
 <p><button id="lp-reset" class="lp-btn">Fortschritt zurücksetzen</button></p>
 <script src="../../assets/lernpfade.js"></script>
+</main>
 ```
-
-## Abzeichen
-
-Abzeichen sind eine Erinnerung an das, was Sie geschafft haben: 🌱 erstes Modul, 🧭 halber Pfad, 🏁 Pfad abgeschlossen und 🌾 alle zehn Pfade.
-
-Die Aufgabentexte der Blätter bleiben maßgeblich. Die Lernpfade ersetzen sie nicht, sie strukturieren die Bearbeitung.

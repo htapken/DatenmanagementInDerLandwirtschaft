@@ -122,6 +122,7 @@ def inject():
         rel = os.path.relpath(f, ROOT).split(os.sep)
         lang = rel[0]
         if len(rel) == 2 and rel[1] == 'index.qmd': continue
+        if len(rel) == 3 and rel[1] in ('praktikum', 'lernpfade', 'tutorials') and rel[2] == 'index.qmd': continue
         if len(rel) == 3 and rel[1] == 'folien' and rel[2].startswith('vl'): continue
         depth = len(rel) - 1
         s = open(f).read()

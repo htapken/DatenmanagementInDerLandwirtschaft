@@ -1,19 +1,26 @@
 ---
 title: "Tutorials"
 lang: de
+pagetitle: "Tutorials"
 format:
   html:
-    include-before-body: ../../assets/topbar-de-d2.html
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Ein Tutorial zeigt das **Prinzip aus den Folien** mit einer **konkreten Bibliothek**: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit (Python, getestet). Platzhalter für Zugangsdaten (`DEIN_BENUTZER`, `DEIN_PASSWORT`) tragen Sie selbst ein.
-
--   [Schnittstellen mit FastAPI](fastapi.qmd)
--   [GeoPandas, Shapely und pyproj](geopandas.qmd)
--   [ISO-XML und Maschinenprotokolle (ElementTree, pandas)](iso-xml.qmd)
--   [MQTT mit paho-mqtt](mqtt.qmd)
--   [Rasterdaten mit rasterio](rasterio.qmd)
--   [Ertragsmodelle mit scikit-learn](scikit-learn.qmd)
--   [PostgreSQL aus Python (SQLAlchemy, pandas)](sql-python.qmd)
--   [Wetterdaten abrufen und aggregieren (requests, pandas)](wetter-api.qmd)
--   [Zeitreihen bereinigen und glätten (pandas, SciPy)](zeitreihen.qmd)
+```{=html}
+<style>#title-block-header{display:none}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Übersicht</a></div>
+<p class="eyebrow">Bibliotheken · lauffähiger Code</p>
+<h1>Tutorials</h1>
+<p class="lead">Neun Tutorials zu den Python-Bibliotheken des Moduls.</p>
+<p><a class="btn hero-btn" href="../praktikum/index.html">🧪 Praktikum</a> <a class="btn hero-btn alt" href="../lernpfade/index.html">🧭 Lernpfade</a> <a class="btn hero-btn alt" href="../downloads.html">💾 Downloads</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<div class="note" style="margin-top:22px">Ein Tutorial zeigt das <b>Prinzip aus den Folien</b> mit einer <b>konkreten Bibliothek</b>: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit. Platzhalter für Zugangsdaten (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) tragen Sie selbst ein.</div><section class="grid g3" style="margin-top:0"><article class="card g"><div class="ch"><div class="ico">🔌</div><div><div class="kap">Tutorial</div><h2>Schnittstellen mit FastAPI</h2></div></div><a class="btn pri" href="fastapi.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🗺️</div><div><div class="kap">Tutorial</div><h2>GeoPandas, Shapely und pyproj</h2></div></div><a class="btn pri" href="geopandas.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🚜</div><div><div class="kap">Tutorial</div><h2>ISO-XML und Maschinenprotokolle (ElementTree, pandas)</h2></div></div><a class="btn pri" href="iso-xml.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">📡</div><div><div class="kap">Tutorial</div><h2>MQTT mit paho-mqtt</h2></div></div><a class="btn pri" href="mqtt.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🛰️</div><div><div class="kap">Tutorial</div><h2>Rasterdaten mit rasterio</h2></div></div><a class="btn pri" href="rasterio.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🤖</div><div><div class="kap">Tutorial</div><h2>Ertragsmodelle mit scikit-learn</h2></div></div><a class="btn pri" href="scikit-learn.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🗄️</div><div><div class="kap">Tutorial</div><h2>PostgreSQL aus Python (SQLAlchemy, pandas)</h2></div></div><a class="btn pri" href="sql-python.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">🌦️</div><div><div class="kap">Tutorial</div><h2>Wetterdaten abrufen und aggregieren (requests, pandas)</h2></div></div><a class="btn pri" href="wetter-api.html">Öffnen</a></article><article class="card g"><div class="ch"><div class="ico">📈</div><div><div class="kap">Tutorial</div><h2>Zeitreihen bereinigen und glätten (pandas, SciPy)</h2></div></div><a class="btn pri" href="zeitreihen.html">Öffnen</a></article></section>
+</main>
+```

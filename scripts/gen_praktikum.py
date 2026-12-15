@@ -14,43 +14,55 @@ def sheet(n):
     ab = re.search(r'## Abgabe\s+(.+?)(?:\n##|\Z)', t, re.S)
     return goal, (ab.group(1).strip() if ab else '')
 
-def praktikum():
-    rows = []
-    for n in range(1, 11):
-        goal, ab = sheet(n)
-        rows.append(f'| [{n}](../uebungen/uebung-{n:02d}.qmd) | **{gs.ueb_title(n, "de")}.** {goal} | {gs.UEB_VL[n]} | Wo. {gs.EX[n][1]} | Wo. {gs.EX[n][2]} | [Lernpfad](../lernpfade/pfad-{n:02d}.qmd) |')
-    txt = '''---
-title: "Praktikum"
+def shell(title, eyebrow, lead, buttons, body):
+    btn = ' '.join(f'<a class="btn hero-btn{" alt" if i else ""}" href="{h}">{t}</a>' for i, (t, h) in enumerate(buttons))
+    return f'''---
+title: "{title}"
 lang: de
+pagetitle: "{title}"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Das Praktikum begleitet die Vorlesung mit **zehn Übungsblättern**. Jede Woche gibt es einen 90-minütigen Übungstermin. Die Blätter werden wochenweise bearbeitet: **Ausgabe** in Woche x, **Abgabe** in Woche x+1, Besprechung im Übungstermin. Sie arbeiten in kleinen Gruppen mit der Python- und Datenbankumgebung aus dem Ordner `umgebung` (Docker Compose). Alle Daten sind synthetisch und stehen unter [Downloads](../downloads.qmd) bereit.
-
-## So arbeiten Sie
-
-1.  **Vorbereiten:** Lesen Sie das [Lernskript](../skript/index.qmd)-Kapitel zur Vorlesung und sehen Sie sich die Folien an.
-2.  **Üben:** Gehen Sie den [Lernpfad](../lernpfade/index.qmd) zum Blatt durch. Er teilt das Blatt in kleine Mikroaufgaben mit Kontrollfrage und zeigt Ihren Fortschritt.
-3.  **Nachschlagen:** Die [Tutorials](../tutorials/index.qmd) zeigen die verwendeten Bibliotheken mit lauffähigen Beispielen.
-4.  **Fragen:** Der [AI-Tutor](../tutor.qmd) hilft sokratisch und gibt keine fertigen Lösungen.
-5.  **Abgeben:** Geben Sie Ihre Lösung im vorgegebenen Format ab (siehe Tabelle und Blatt).
-
-Hinweise zu Abgabeweg, Gruppengröße und Bewertung gibt die Lehrperson in der ersten Veranstaltung bekannt.
-
-## Übersicht der Blätter
-
-| Blatt | Thema und Lernziel | VL | Aus­gabe | Abgabe | Üben |
-|---|---|---|---|---|---|
-''' + '\n'.join(rows) + '''
-
-## Was Sie abgeben
-
-''' + '\n'.join(f'-   **Blatt {n}:** {sheet(n)[1]}' for n in range(1, 11)) + '''
-
-## Gute wissenschaftliche Praxis
-
-Quelltext und Berichte sind Ihre eigene Arbeit. Hilfsmittel (auch KI-Werkzeuge) kennzeichnen Sie. Zugangsdaten gehören nie in abgegebene Dateien. Verwenden Sie Platzhalter wie `DEIN_PASSWORT`.
+```{{=html}}
+<style>#title-block-header{{display:none}}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Übersicht</a></div>
+<p class="eyebrow">{eyebrow}</p>
+<h1>{title}</h1>
+<p class="lead">{lead}</p>
+<p>{btn}</p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+{body}
+</main>
+```
 '''
-    W(f'{ROOT}/de/praktikum/index.qmd', txt)
+
+def praktikum():
+    cards = []
+    for n in range(1, 11):
+        goal, ab = sheet(n)
+        v = gs.UEB_VL[n]; e = gs.EX[n]
+        cards.append(f'''<article class="card g">
+<div class="ch"><div class="ico">{n}</div><div><div class="kap">Blatt {n} · zu VL {v}</div><h2>{esc(gs.ueb_title(n, "de"))}</h2></div></div>
+<p>{esc(goal)}</p>
+<div class="tags"><span>Ausgabe Woche {e[1]}</span><span>Abgabe Woche {e[2]}</span><span>{len(LP[n])} Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> {esc(re.sub(r"[`*]", "", ab))}</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-{n:02d}.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-{n:02d}.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-{n:02d}.html">Lernpfad</a></div></div>
+</article>''')
+    steps = '''<div class="steps"><div><b>Vorbereiten</b>Kapitel im <a href="../skript/index.html">Lernskript</a> lesen, Folien ansehen.</div><div><b>Üben</b>Den <a href="../lernpfade/index.html">Lernpfad</a> zum Blatt in kleinen Modulen durchgehen.</div><div><b>Nachschlagen</b><a href="../tutorials/index.html">Tutorials</a> zeigen die Bibliotheken mit lauffähigem Code.</div><div><b>Abgeben</b>Lösung im Format der Tabelle abgeben. Fragen? Der <a href="../tutor.html">AI-Tutor</a> hilft ohne fertige Lösungen.</div></div>'''
+    body = f'''<section class="sec" style="margin-top:22px"><h3>So läuft das Praktikum</h3>{steps}</section>
+<div class="note">Zehn Übungsblätter, wochenweise: <b>Ausgabe</b> in Woche x, <b>Abgabe</b> in Woche x+1, Besprechung im Übungstermin. Arbeitsumgebung (Docker Compose) und synthetische Daten stehen unter <a href="../downloads.html">Downloads</a>. Hinweise zu Abgabeweg, Gruppengröße und Bewertung gibt die Lehrperson in der ersten Veranstaltung bekannt.</div>
+<section class="grid g3" style="margin-top:0">{chr(10).join(cards)}</section>
+<section class="sec"><h3>Gute wissenschaftliche Praxis</h3><p style="margin:0">Quelltext und Berichte sind Ihre eigene Arbeit. Hilfsmittel (auch KI-Werkzeuge) kennzeichnen Sie. Zugangsdaten gehören nie in abgegebene Dateien, verwenden Sie Platzhalter wie <code>DEIN_PASSWORT</code>.</p></section>'''
+    W(f'{ROOT}/de/praktikum/index.qmd', shell('Praktikum', 'Übungen · 10 Blätter', 'Zehn Übungsblätter begleiten die Vorlesung. Dazu gibt es Lernpfade mit Mikroaufgaben, Tutorials je Bibliothek und den AI-Tutor.', [('🧭 Lernpfade', '../lernpfade/index.html'), ('📘 Tutorials', '../tutorials/index.html'), ('💾 Downloads', '../downloads.html')], body))
 
 def lernpfade():
     tot = sum(len(v) for v in LP.values())
@@ -58,28 +70,12 @@ def lernpfade():
     for n in range(1, 11):
         goal, _ = sheet(n); mods = LP[n]; mins = sum(m[1] for m in mods)
         cards.append(f'<a class="lp-card" href="pfad-{n:02d}.html" data-pfad="{n}" data-n="{len(mods)}"><div class="lp-h">Pfad {n}</div><div class="lp-t">{esc(gs.ueb_title(n, "de"))}</div><div class="lp-m">{len(mods)} Module · ca. {mins} min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 von {len(mods)}</div></a>')
-    idx = f'''---
-title: "Lernpfade"
-lang: de
-toc: false
----
-
-Jedes Übungsblatt ist in **kleine Module** zerlegt (insgesamt {tot}). Ein Modul dauert 15 bis 50 Minuten und besteht aus einem Ziel, ein paar Schritten und einer Kontrollfrage. Sie haken ein Modul ab, wenn Sie die Frage beantworten können. Der Fortschritt wird nur in Ihrem Browser gespeichert (kein Konto, keine Rangliste).
-
-```{{=html}}
-<link rel="stylesheet" href="../../assets/lernpfade.css">
-<div id="lp-total" class="lp-total" data-total="{tot}"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von {tot} Modulen</div><div id="lp-badges" class="lp-badges"></div></div>
+    body = f'''<section class="sec" style="margin-top:22px"><div id="lp-total" class="lp-total" data-total="{tot}"><b>Ihr Gesamtfortschritt</b><div class="lp-bar big"><i></i></div><div class="lp-s">0 von {tot} Modulen</div><div id="lp-badges" class="lp-badges"></div></div></section>
+<div class="note">Jedes Übungsblatt ist in kleine Module zerlegt. Ein Modul dauert 15 bis 50 Minuten: Ziel, ein paar Schritte, eine Kontrollfrage. Haken Sie ab, wenn Sie die Frage beantworten können. Der Fortschritt wird nur in Ihrem Browser gespeichert (kein Konto, keine Rangliste). Abzeichen: 🌱 erstes Modul · 🧭 halber Pfad · 🏁 Pfad abgeschlossen · 🌾 alle zehn Pfade.</div>
 <div class="lp-grid">{''.join(cards)}</div>
 <p><button id="lp-reset" class="lp-btn">Fortschritt zurücksetzen</button></p>
-<script src="../../assets/lernpfade.js"></script>
-```
-
-## Abzeichen
-
-Abzeichen sind eine Erinnerung an das, was Sie geschafft haben: 🌱 erstes Modul, 🧭 halber Pfad, 🏁 Pfad abgeschlossen und 🌾 alle zehn Pfade.
-
-Die Aufgabentexte der Blätter bleiben maßgeblich. Die Lernpfade ersetzen sie nicht, sie strukturieren die Bearbeitung.
-'''
+<script src="../../assets/lernpfade.js"></script>'''
+    idx = shell('Lernpfade', 'Mikroaufgaben · 10 Pfade', f'{tot} kleine Module zu den zehn Übungsblättern, mit Kontrollfragen und eigenem Fortschritt.', [('🧪 Praktikum', '../praktikum/index.html'), ('📘 Tutorials', '../tutorials/index.html')], body)
     W(f'{ROOT}/de/lernpfade/index.qmd', idx)
     for n in range(1, 11):
         goal, ab = sheet(n); mods = LP[n]
@@ -132,14 +128,10 @@ def tutorials():
         title = re.search(r'title: "(.+?)"', t).group(1)
         W(f'{ROOT}/de/tutorials/{name}.qmd', t)
         items.append((name, title))
-    idx = '''---
-title: "Tutorials"
-lang: de
----
-
-Ein Tutorial zeigt das **Prinzip aus den Folien** mit einer **konkreten Bibliothek**: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit (Python, getestet). Platzhalter für Zugangsdaten (`DEIN_BENUTZER`, `DEIN_PASSWORT`) tragen Sie selbst ein.
-
-''' + '\n'.join(f'-   [{t.replace("Tutorial: ", "")}]({n}.qmd)' for n, t in items) + '\n'
+    ic = {'geopandas':'🗺️','rasterio':'🛰️','sql-python':'🗄️','mqtt':'📡','wetter-api':'🌦️','zeitreihen':'📈','fastapi':'🔌','scikit-learn':'🤖','iso-xml':'🚜'}
+    cs = ''.join(f'<article class="card g"><div class="ch"><div class="ico">{ic.get(n, "📘")}</div><div><div class="kap">Tutorial</div><h2>{esc(t.replace("Tutorial: ", ""))}</h2></div></div><a class="btn pri" href="{n}.html">Öffnen</a></article>' for n, t in items)
+    body = f'<div class="note" style="margin-top:22px">Ein Tutorial zeigt das <b>Prinzip aus den Folien</b> mit einer <b>konkreten Bibliothek</b>: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit. Platzhalter für Zugangsdaten (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) tragen Sie selbst ein.</div><section class="grid g3" style="margin-top:0">{cs}</section>'
+    idx = shell('Tutorials', 'Bibliotheken · lauffähiger Code', 'Neun Tutorials zu den Python-Bibliotheken des Moduls.', [('🧪 Praktikum', '../praktikum/index.html'), ('🧭 Lernpfade', '../lernpfade/index.html'), ('💾 Downloads', '../downloads.html')], body)
     W(f'{ROOT}/de/tutorials/index.qmd', idx)
 
 if __name__ == '__main__':

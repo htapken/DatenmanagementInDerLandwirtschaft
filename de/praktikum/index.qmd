@@ -1,51 +1,108 @@
 ---
 title: "Praktikum"
 lang: de
+pagetitle: "Praktikum"
 format:
   html:
-    include-before-body: ../../assets/topbar-de-d2.html
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
 ---
 
-Das Praktikum begleitet die Vorlesung mit **zehn Übungsblättern**. Jede Woche gibt es einen 90-minütigen Übungstermin. Die Blätter werden wochenweise bearbeitet: **Ausgabe** in Woche x, **Abgabe** in Woche x+1, Besprechung im Übungstermin. Sie arbeiten in kleinen Gruppen mit der Python- und Datenbankumgebung aus dem Ordner `umgebung` (Docker Compose). Alle Daten sind synthetisch und stehen unter [Downloads](../downloads.qmd) bereit.
-
-## So arbeiten Sie
-
-1.  **Vorbereiten:** Lesen Sie das [Lernskript](../skript/index.qmd)-Kapitel zur Vorlesung und sehen Sie sich die Folien an.
-2.  **Üben:** Gehen Sie den [Lernpfad](../lernpfade/index.qmd) zum Blatt durch. Er teilt das Blatt in kleine Mikroaufgaben mit Kontrollfrage und zeigt Ihren Fortschritt.
-3.  **Nachschlagen:** Die [Tutorials](../tutorials/index.qmd) zeigen die verwendeten Bibliotheken mit lauffähigen Beispielen.
-4.  **Fragen:** Der [AI-Tutor](../tutor.qmd) hilft sokratisch und gibt keine fertigen Lösungen.
-5.  **Abgeben:** Geben Sie Ihre Lösung im vorgegebenen Format ab (siehe Tabelle und Blatt).
-
-Hinweise zu Abgabeweg, Gruppengröße und Bewertung gibt die Lehrperson in der ersten Veranstaltung bekannt.
-
-## Übersicht der Blätter
-
-| Blatt | Thema und Lernziel | VL | Aus­gabe | Abgabe | Üben |
-|---|---|---|---|---|---|
-| [1](../uebungen/uebung-01.qmd) | **Datenbankschema, PostgreSQL, SQL.** Ein Betriebsdatenmodell entwerfen, in PostgreSQL umsetzen und mit SQL auswerten. | 2 | Wo. 2 | Wo. 3 | [Lernpfad](../lernpfade/pfad-01.qmd) |
-| [2](../uebungen/uebung-02.qmd) | **Geodaten, CRS, Flächen.** Koordinatensysteme sicher handhaben und Flächen korrekt berechnen. | 3 | Wo. 3 | Wo. 4 | [Lernpfad](../lernpfade/pfad-02.qmd) |
-| [3](../uebungen/uebung-03.qmd) | **PostGIS, Verschneidung, Raumindex.** Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1. | 4 | Wo. 4 | Wo. 5 | [Lernpfad](../lernpfade/pfad-03.qmd) |
-| [4](../uebungen/uebung-04.qmd) | **ISO-XML, Maschinendaten.** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen. | 5 | Wo. 5 | Wo. 6 | [Lernpfad](../lernpfade/pfad-04.qmd) |
-| [5](../uebungen/uebung-05.qmd) | **MQTT, Zeitreihen.** Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen. | 6 | Wo. 6 | Wo. 7 | [Lernpfad](../lernpfade/pfad-05.qmd) |
-| [6](../uebungen/uebung-06.qmd) | **Wetter, Temperatursumme, Wasserbilanz.** Wetterdaten aggregieren und daraus agrarmeteorologische Kenngrößen berechnen. | 7 | Wo. 7 | Wo. 8 | [Lernpfad](../lernpfade/pfad-06.qmd) |
-| [7](../uebungen/uebung-07.qmd) | **Sentinel-2, NDVI-Zeitreihe.** Szenen suchen, NDVI je Schlag berechnen, Wolken maskieren und eine geglättete Zeitreihe mit Kennwerten erzeugen. | 8, 9 | Wo. 9 | Wo. 10 | [Lernpfad](../lernpfade/pfad-07.qmd) |
-| [8](../uebungen/uebung-08.qmd) | **Ertragsdaten bereinigen.** Einen fehlerbehafteten Ertragsdatensatz mit dokumentierten Regeln bereinigen, die Wirkung belegen und eine Ertragskarte erzeugen. | 10 | Wo. 10 | Wo. 11 | [Lernpfad](../lernpfade/pfad-08.qmd) |
-| [9](../uebungen/uebung-09.qmd) | **REST-API, OGC, Metadaten.** Schlagdaten über eine versionierte, abgesicherte Schnittstelle bereitstellen, einen OGC-API-Features-ähnlichen Endpunkt anbieten und Metadaten ausliefern. | 11 | Wo. 11 | Wo. 12 | [Lernpfad](../lernpfade/pfad-09.qmd) |
-| [10](../uebungen/uebung-10.qmd) | **Mini-Projekt: Pipeline mit Modell.** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert. | 12, 13 | Wo. 13 | Wo. 14 | [Lernpfad](../lernpfade/pfad-10.qmd) |
-
-## Was Sie abgeben
-
--   **Blatt 1:** ER-Diagramm (Bild), Datenbankschema (SQL), Ladeskript, Abfragen mit Ergebnissen.
--   **Blatt 2:** Notebook mit Tabelle der Flächen, Begründung der Abweichungen und kurzem Vergleich der Dateiformate.
--   **Blatt 3:** SQL-Skripte, Ergebnistabellen, beide Ausführungspläne mit Zeiten und ein kurzer Kommentar.
--   **Blatt 4:** Notebook mit Tabelle der Prüfungen, Spurkarte und kurzer Bewertung des Protokolls.
--   **Blatt 5:** Schema, Empfänger, SQL-Abfragen, Ergebnisse und die Fehlerbeschreibung.
--   **Blatt 6:** Notebook mit Monatstabelle, Diagramm der kumulierten Wasserbilanz und kurzer Interpretation.
--   **Blatt 7:** Notebook mit Zeitreihendiagramm, Tabelle der Kennwerte und Vergleich mit und ohne Maske.
--   **Blatt 8:** Notebook mit Regelprotokoll (entfernte Punkte je Regel), Vorher-nachher-Vergleich, Ertragskarte und Bericht.
--   **Blatt 9:** `api.py`, Testskript mit Ausgaben und eine halbe Seite zu Aufgabe 6.
--   **Blatt 10:** Pipeline-Skript, die beiden Lauf-Protokolle, Merkmals- und Prognosetabelle, Bericht und eine Seite Dokumentation (Annahmen, Prüfungen, Grenzen). Die Übung eignet sich als Prüfungsleistung (Projektarbeit).
-
-## Gute wissenschaftliche Praxis
-
-Quelltext und Berichte sind Ihre eigene Arbeit. Hilfsmittel (auch KI-Werkzeuge) kennzeichnen Sie. Zugangsdaten gehören nie in abgegebene Dateien. Verwenden Sie Platzhalter wie `DEIN_PASSWORT`.
+```{=html}
+<style>#title-block-header{display:none}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Übersicht</a></div>
+<p class="eyebrow">Übungen · 10 Blätter</p>
+<h1>Praktikum</h1>
+<p class="lead">Zehn Übungsblätter begleiten die Vorlesung. Dazu gibt es Lernpfade mit Mikroaufgaben, Tutorials je Bibliothek und den AI-Tutor.</p>
+<p><a class="btn hero-btn" href="../lernpfade/index.html">🧭 Lernpfade</a> <a class="btn hero-btn alt" href="../tutorials/index.html">📘 Tutorials</a> <a class="btn hero-btn alt" href="../downloads.html">💾 Downloads</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="sec" style="margin-top:22px"><h3>So läuft das Praktikum</h3><div class="steps"><div><b>Vorbereiten</b>Kapitel im <a href="../skript/index.html">Lernskript</a> lesen, Folien ansehen.</div><div><b>Üben</b>Den <a href="../lernpfade/index.html">Lernpfad</a> zum Blatt in kleinen Modulen durchgehen.</div><div><b>Nachschlagen</b><a href="../tutorials/index.html">Tutorials</a> zeigen die Bibliotheken mit lauffähigem Code.</div><div><b>Abgeben</b>Lösung im Format der Tabelle abgeben. Fragen? Der <a href="../tutor.html">AI-Tutor</a> hilft ohne fertige Lösungen.</div></div></section>
+<div class="note">Zehn Übungsblätter, wochenweise: <b>Ausgabe</b> in Woche x, <b>Abgabe</b> in Woche x+1, Besprechung im Übungstermin. Arbeitsumgebung (Docker Compose) und synthetische Daten stehen unter <a href="../downloads.html">Downloads</a>. Hinweise zu Abgabeweg, Gruppengröße und Bewertung gibt die Lehrperson in der ersten Veranstaltung bekannt.</div>
+<section class="grid g3" style="margin-top:0"><article class="card g">
+<div class="ch"><div class="ico">1</div><div><div class="kap">Blatt 1 · zu VL 2</div><h2>Datenbankschema, PostgreSQL, SQL</h2></div></div>
+<p>Ein Betriebsdatenmodell entwerfen, in PostgreSQL umsetzen und mit SQL auswerten.</p>
+<div class="tags"><span>Ausgabe Woche 2</span><span>Abgabe Woche 3</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> ER-Diagramm (Bild), Datenbankschema (SQL), Ladeskript, Abfragen mit Ergebnissen.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-01.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-01.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-01.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">2</div><div><div class="kap">Blatt 2 · zu VL 3</div><h2>Geodaten, CRS, Flächen</h2></div></div>
+<p>Koordinatensysteme sicher handhaben und Flächen korrekt berechnen.</p>
+<div class="tags"><span>Ausgabe Woche 3</span><span>Abgabe Woche 4</span><span>5 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Notebook mit Tabelle der Flächen, Begründung der Abweichungen und kurzem Vergleich der Dateiformate.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-02.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-02.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-02.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">3</div><div><div class="kap">Blatt 3 · zu VL 4</div><h2>PostGIS, Verschneidung, Raumindex</h2></div></div>
+<p>Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1.</p>
+<div class="tags"><span>Ausgabe Woche 4</span><span>Abgabe Woche 5</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> SQL-Skripte, Ergebnistabellen, beide Ausführungspläne mit Zeiten und ein kurzer Kommentar.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-03.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-03.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-03.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">4</div><div><div class="kap">Blatt 4 · zu VL 5</div><h2>ISO-XML, Maschinendaten</h2></div></div>
+<p>Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen.</p>
+<div class="tags"><span>Ausgabe Woche 5</span><span>Abgabe Woche 6</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Notebook mit Tabelle der Prüfungen, Spurkarte und kurzer Bewertung des Protokolls.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-04.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-04.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-04.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">5</div><div><div class="kap">Blatt 5 · zu VL 6</div><h2>MQTT, Zeitreihen</h2></div></div>
+<p>Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen.</p>
+<div class="tags"><span>Ausgabe Woche 6</span><span>Abgabe Woche 7</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Schema, Empfänger, SQL-Abfragen, Ergebnisse und die Fehlerbeschreibung.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-05.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-05.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-05.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">6</div><div><div class="kap">Blatt 6 · zu VL 7</div><h2>Wetter, Temperatursumme, Wasserbilanz</h2></div></div>
+<p>Wetterdaten aggregieren und daraus agrarmeteorologische Kenngrößen berechnen.</p>
+<div class="tags"><span>Ausgabe Woche 7</span><span>Abgabe Woche 8</span><span>5 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Notebook mit Monatstabelle, Diagramm der kumulierten Wasserbilanz und kurzer Interpretation.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-06.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-06.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-06.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">7</div><div><div class="kap">Blatt 7 · zu VL 8, 9</div><h2>Sentinel-2, NDVI-Zeitreihe</h2></div></div>
+<p>Szenen suchen, NDVI je Schlag berechnen, Wolken maskieren und eine geglättete Zeitreihe mit Kennwerten erzeugen.</p>
+<div class="tags"><span>Ausgabe Woche 9</span><span>Abgabe Woche 10</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Notebook mit Zeitreihendiagramm, Tabelle der Kennwerte und Vergleich mit und ohne Maske.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-07.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-07.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-07.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">8</div><div><div class="kap">Blatt 8 · zu VL 10</div><h2>Ertragsdaten bereinigen</h2></div></div>
+<p>Einen fehlerbehafteten Ertragsdatensatz mit dokumentierten Regeln bereinigen, die Wirkung belegen und eine Ertragskarte erzeugen.</p>
+<div class="tags"><span>Ausgabe Woche 10</span><span>Abgabe Woche 11</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Notebook mit Regelprotokoll (entfernte Punkte je Regel), Vorher-nachher-Vergleich, Ertragskarte und Bericht.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-08.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-08.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-08.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">9</div><div><div class="kap">Blatt 9 · zu VL 11</div><h2>REST-API, OGC, Metadaten</h2></div></div>
+<p>Schlagdaten über eine versionierte, abgesicherte Schnittstelle bereitstellen, einen OGC-API-Features-ähnlichen Endpunkt anbieten und Metadaten ausliefern.</p>
+<div class="tags"><span>Ausgabe Woche 11</span><span>Abgabe Woche 12</span><span>4 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> api.py, Testskript mit Ausgaben und eine halbe Seite zu Aufgabe 6.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-09.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-09.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-09.html">Lernpfad</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">10</div><div><div class="kap">Blatt 10 · zu VL 12, 13</div><h2>Mini-Projekt: Pipeline mit Modell</h2></div></div>
+<p>Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert.</p>
+<div class="tags"><span>Ausgabe Woche 13</span><span>Abgabe Woche 14</span><span>5 Lernmodule</span></div>
+<p style="font-size:.85rem"><b>Abgabe:</b> Pipeline-Skript, die beiden Lauf-Protokolle, Merkmals- und Prognosetabelle, Bericht und eine Seite Dokumentation (Annahmen, Prüfungen, Grenzen). Die Übung eignet sich als Prüfungsleistung (Projektarbeit).</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Blatt</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-10.html">Aufgaben</a> <a class="btn" href="../uebungen/downloads/uebung-10.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Üben</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-10.html">Lernpfad</a></div></div>
+</article></section>
+<section class="sec"><h3>Gute wissenschaftliche Praxis</h3><p style="margin:0">Quelltext und Berichte sind Ihre eigene Arbeit. Hilfsmittel (auch KI-Werkzeuge) kennzeichnen Sie. Zugangsdaten gehören nie in abgegebene Dateien, verwenden Sie Platzhalter wie <code>DEIN_PASSWORT</code>.</p></section>
+</main>
+```
