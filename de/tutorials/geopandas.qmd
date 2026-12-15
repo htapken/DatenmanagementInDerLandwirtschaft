@@ -1,0 +1,67 @@
+---
+lang: de
+title: "Tutorial: GeoPandas, Shapely und pyproj"
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+**Prinzip aus den Folien:** Geodaten sind Tabellen mit einer Geometriespalte, und jede Rechnung braucht ein bekanntes, metrisches Koordinatensystem (VL 3 und 4). **Bibliotheken:** `pyproj` transformiert Koordinaten, `shapely` rechnet mit Geometrien, `geopandas` verbindet beides mit pandas.
+
+## Installieren
+
+```bash
+pip install geopandas pyproj shapely pyogrio
+```
+
+## 1. Einen Punkt transformieren
+
+`Transformer.from_crs` erzeugt eine Transformation zwischen zwei Systemen. Mit `always_xy=True` gilt immer die Reihenfolge Länge, Breite.
+
+```python
+from pyproj import Transformer
+
+# always_xy=True: Reihenfolge immer Länge, Breite (bzw. Rechtswert, Hochwert)
+for epsg in (4326, 25832, 3857, 3035):
+    t = Transformer.from_crs(4326, epsg, always_xy=True)
+    print(epsg, t.transform(8.0472, 52.2799))      # Länge, Breite von Osnabrück-Nähe
+```
+
+Datei zum Download: [`vl03_koordinatensysteme.py`](../../beispiele/python/vl03_koordinatensysteme.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## 2. Schläge laden und Fläche berechnen
+
+Ein GeoDataFrame hat ein `crs`. `area` liefert Einheiten dieses Systems, also Quadratmeter nur in einem metrischen System.
+
+```python
+import geopandas as gpd
+
+s = gpd.read_file(DATEN / "hof_hasetal.gpkg", layer="schlaege")
+print(s.crs.to_epsg(), len(s))             # 25832 12
+s["flaeche_ha"] = s.area / 10_000          # Fläche in m² geteilt durch 10.000 = Hektar
+print(s[["bezeichnung", "kultur_2026", "flaeche_ha"]].head(3))
+```
+
+Datei zum Download: [`vl01_schlaege_flaeche.py`](../../beispiele/python/vl01_schlaege_flaeche.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## 3. Räumliche Fragen stellen
+
+Prädikate wie `intersects` liefern wahr oder falsch, Operationen wie `buffer` liefern neue Geometrien.
+
+```python
+import geopandas as gpd
+
+s = gpd.read_file(DATEN / "hof_hasetal.gpkg", layer="schlaege")
+bach = gpd.read_file(DATEN / "gewaesser.gpkg")
+treffer = s[s.intersects(bach.geometry.iloc[0])]
+print(treffer["schlag_id"].tolist())   # [1, 2, 7, 8]
+```
+
+Datei zum Download: [`vl04_schlaege_bach.py`](../../beispiele/python/vl04_schlaege_bach.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typische Stolpersteine
+
+- Fläche in EPSG:4326 berechnet: Ergebnis in Quadratgrad. Zuerst mit `to_crs(25832)` transformieren.
+- Länge und Breite vertauscht: `always_xy=True` verwenden.
+- Ungültige Geometrie: mit `is_valid` prüfen, mit `make_valid` reparieren.
+
+**Weiter:** [Folien VL 3](../folien/vl03.html) · [Folien VL 4](../folien/vl04.html) · [Lernpfad Übung 2](../lernpfade/pfad-02.html)

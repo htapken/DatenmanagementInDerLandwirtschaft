@@ -1,0 +1,85 @@
+---
+lang: de
+title: "Tutorial: Rasterdaten mit rasterio"
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+**Prinzip aus den Folien:** Ein Raster besteht aus Zellen mit Zellgröße, Ursprung, NoData-Wert und Bändern (VL 3). **Bibliothek:** `rasterio` liest und schreibt GeoTIFF und andere Rasterformate, `numpy` rechnet mit den Zellwerten.
+
+## Installieren
+
+```bash
+pip install rasterio numpy
+```
+
+## 1. Ein Raster schreiben
+
+Die Georeferenzierung steckt in der Transformation (`from_origin`: obere linke Ecke und Zellgröße) und im CRS.
+
+```python
+import numpy as np
+import rasterio
+from rasterio.transform import from_origin
+
+# Ein kleines Beispielraster: 47 Zeilen, 34 Spalten, Zellgröße 10 m
+grid = np.random.default_rng(1).normal(85, 8, (47, 34)).astype("float32")
+prof = dict(driver="GTiff", height=47, width=34, count=1,
+            dtype="float32", crs="EPSG:25832", nodata=-9999,
+            transform=from_origin(434980, 5794460, 10, 10))   # linke obere Ecke, Zellgröße
+ziel = Path(__file__).with_name("ertrag_10m.tif")
+with rasterio.open(ziel, "w", **prof) as dst:
+    dst.write(grid, 1)
+with rasterio.open(ziel) as src:
+    print(src.crs.to_epsg(), src.width, src.height, src.res)
+```
+
+Datei zum Download: [`vl03_raster_schreiben.py`](../../beispiele/python/vl03_raster_schreiben.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## 2. Szenen lesen und NDVI berechnen
+
+Satellitenszenen werden als Ganzzahlen mit Skalierung und Offset gespeichert. Erst nach der Umrechnung ergibt der NDVI sinnvolle Werte. Der Zugriff über einen STAC-Katalog liefert Links, die `rasterio` direkt aus der Cloud liest.
+
+```python
+import geopandas as gpd
+import numpy as np
+import rasterio
+from rasterio.mask import mask
+
+s = gpd.read_file(DATEN / "hof_hasetal.gpkg", layer="schlaege")
+schlag1 = s[s.schlag_id == 1]
+bbox = tuple(schlag1.to_crs(4326).total_bounds)     # west, süd, ost, nord
+
+
+def ndvi_aus(red, nir):
+    return (nir - red) / (nir + red)
+
+
+try:
+    from pystac_client import Client
+    cat = Client.open("https://earth-search.aws.element84.com/v1")
+    items = cat.search(collections=["sentinel-2-l2a"], bbox=bbox,
+                       datetime="2026-04-01/2026-07-31",
+                       query={"eo:cloud_cover": {"lt": 30}}).item_collection()
+    print(len(items), "Szenen gefunden (Wolkenbedeckung unter 30 %)")
+    # Lesen der Bänder B04 (Rot) und B08 (NIR) wie unten, nur mit href aus items[0].assets["red"].href
+except Exception as e:
+    print("STAC-Katalog nicht erreichbar (", type(e).__name__, "), nutze Beispielszenen aus daten/szenen")
+
+for tif in sorted((DATEN / "szenen").glob("s2_20260412.tif")):
+    with rasterio.open(tif) as src:
+        g = schlag1.to_crs(src.crs).geometry
+        arr, _ = mask(src, g, crop=True, filled=False)     # nur Pixel im Schlag
+    red, nir = arr[0].astype("float32"), arr[1].astype("float32")
+    print(tif.name, "NDVI Schlag 1:", round(float(ndvi_aus(red, nir).mean()), 3))
+```
+
+Datei zum Download: [`vl08_stac_ndvi.py`](../../beispiele/python/vl08_stac_ndvi.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typische Stolpersteine
+
+- Offset und Skalierung vergessen: NDVI wird falsch (zum Beispiel 0,57 statt 0,80).
+- NoData nicht maskiert: Werte wie −9999 verfälschen Mittelwerte.
+- Wolken nicht maskiert: Mittelwerte zeigen den Wolkenverlauf.
+
+**Weiter:** [Folien VL 8](../folien/vl08.html) · [Lernpfad Übung 7](../lernpfade/pfad-07.html)

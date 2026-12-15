@@ -63,6 +63,8 @@ Use the supplied course excerpts as the primary source and cite where you found 
   }
   $('t-prov').value = store('tutor-prov') || 'anthropic'; $('t-prov').onchange = () => { store('tutor-prov', $('t-prov').value); loadProv(); }; loadProv();
   let index = [], hist = [];
+  const QP = new URLSearchParams(location.search), SLCTX = QP.get('ctx') || '', SLVL = QP.get('vl') || '';
+  if (SLCTX) { const q0 = document.getElementById('t-q'); if (q0) q0.value = (lang === 'en' ? 'About the slide "' : 'Zur Folie "') + SLCTX + (lang === 'en' ? '" (lecture ' : '" (VL ') + SLVL + '): '; }
   fetch(`${base}/assets/tutor-index-${lang}.json`).then(r => r.json()).then(j => index = j).catch(() => {});
   const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   function md(s) {
@@ -89,12 +91,12 @@ Use the supplied course excerpts as the primary source and cite where you found 
     try { sessionStorage.setItem('tutor-key-' + pid, key); if ($('t-save').checked) localStorage.setItem('tutor-key-' + pid, key); else localStorage.removeItem('tutor-key-' + pid);
       sessionStorage.setItem('tutor-model-' + pid, $('t-model').value.trim()); sessionStorage.setItem('tutor-url-' + pid, $('t-url').value.trim()); } catch (e) {}
     $('t-q').value = ''; add('user', md(q));
-    const ctx = retrieve(q + ' ' + (hist.length ? hist[hist.length - 2].content : ''), P.local ? 4 : 6);
+    const ctx = retrieve(q + ' ' + SLCTX + ' ' + (hist.length ? hist[hist.length - 2].content : ''), P.local ? 4 : 6);
     const ctxText = ctx.map((c, i) => `[#${i + 1}] ${c.src} – ${c.title}\n${c.text}`).join('\n\n');
     hist.push({ role: 'user', content: q });
     const wait = add('bot', T.think);
     try {
-      const system = T.sys + '\n\n<kursauszuege>\n' + ctxText + '\n</kursauszuege>';
+      const system = T.sys + (SLCTX ? '\n\n<aktuelle_folie>VL ' + SLVL + ': ' + SLCTX + '</aktuelle_folie>' : '') + '\n\n<kursauszuege>\n' + ctxText + '\n</kursauszuege>';
       const msgs = hist.slice(-12), model = $('t-model').value.trim() || P.model, url = $('t-url').value.trim() || P.url;
       let r, j, a;
       if (P.kind === 'anthropic') {

@@ -1,0 +1,87 @@
+---
+lang: de
+title: "Tutorial: Schnittstellen mit FastAPI"
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+**Prinzip aus den Folien:** Eine Schnittstelle ist ein Vertrag mit allen künftigen Nutzern: Ressourcen statt Verben, Versionierung, erklärte Fehler, Dokumentation (VL 11). **Bibliothek:** `fastapi` (Schnittstelle), `uvicorn` (Server), `httpx` (Tests).
+
+## Installieren
+
+```bash
+pip install fastapi uvicorn httpx geopandas
+```
+
+## Eine kleine Schnittstelle
+
+Jede Funktion ist eine Ressource. Beim Start erzeugt FastAPI unter `/docs` automatisch die interaktive Dokumentation.
+
+```python
+import json
+
+import geopandas as gpd
+import uvicorn
+from fastapi import FastAPI, HTTPException
+
+S = gpd.read_file(DATEN / "hof_hasetal.gpkg", layer="schlaege")
+app = FastAPI(title="Hof Hasetal API", version="1.0")
+
+
+@app.get("/schlaege/{schlag_id}")
+def schlag(schlag_id: int):
+    r = S[S.schlag_id == schlag_id]
+    if r.empty:
+        raise HTTPException(404, "Schlag nicht gefunden")
+    return json.loads(r.to_crs(4326).to_json())["features"][0]
+
+
+if __name__ == "__main__":
+    # Starten, dann im Browser http://127.0.0.1:8000/schlaege/3 öffnen (Beenden mit Strg+C).
+    uvicorn.run(app, host="127.0.0.1", port=8000)
+```
+
+Datei zum Download: [`vl11_api_schlaege.py`](../../beispiele/python/vl11_api_schlaege.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+Starten: `uvicorn vl11_api_schlaege:app --reload`, dann im Browser `http://127.0.0.1:8000/docs` öffnen.
+
+## Codelisten und OGC-Abfragen
+
+```python
+import pandas as pd
+
+ser = pd.Series(["WW", "W-Weizen", "Weizen (Winter)", "ZR", "Wiese", "Mais", "WW", "Gerste"])
+mapping = {"WW": "Winterweizen", "W-Weizen": "Winterweizen", "Weizen (Winter)": "Winterweizen",
+           "ZR": "Zuckerrüben", "Wiese": "Grünland", "Mais": "Silomais"}
+gemappt = ser.map(mapping)
+print(ser.nunique(), gemappt.nunique())            # 7 verschiedene Schreibweisen -> 4 Werte (5 mit Gerste)
+print(ser[gemappt.isna()].tolist())                # nicht zugeordnet: ['Gerste'] -> Codeliste erweitern
+```
+
+Datei zum Download: [`vl11_codeliste.py`](../../beispiele/python/vl11_codeliste.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+```python
+import urllib.parse
+
+q = urllib.parse.urlencode({
+    "service": "WFS", "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "agrar:schlaege",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:25832", "count": 5})
+url = "https://example.org/geoserver/wfs?" + q      # Platzhalter-Server
+print(url)
+# Mit einem echten WFS-Server (URL ersetzen):
+#   import geopandas as gpd
+#   schlaege = gpd.read_file(url)
+```
+
+Datei zum Download: [`vl11_wfs_url.py`](../../beispiele/python/vl11_wfs_url.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typische Stolpersteine
+
+- Fehler ohne Statuscode oder Meldung zurückgeben.
+- Schlüssel im Quelltext statt in Umgebungsvariablen.
+- Versionierung vergessen: Änderungen brechen bestehende Clients.
+
+**Weiter:** [Folien VL 11](../folien/vl11.html) · [Lernpfad Übung 9](../lernpfade/pfad-09.html)

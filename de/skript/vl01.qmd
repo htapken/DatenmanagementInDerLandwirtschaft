@@ -5,812 +5,150 @@ format:
   html:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Folien (Reveal.js)](../folien/vl01.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl01.pdf){.btn .btn-outline-primary .btn-sm download="vl01.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lernskript:** Dieses Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang. Die Folien dazu: [vl01](../folien/vl01.html). Üben: [Praktikum](../praktikum/index.html) · [Lernpfade](../lernpfade/index.html).
+:::
 
-### Lernziele der Vorlesung
+## Worum es in dieser Vorlesung geht {#s0}
 
-- **Datenquellen einordnen**: Maschine, Sensor, Satellit, Wetter und Behörden nach Art, Takt und Format unterscheiden.
-- **Datenlebenszyklus beschreiben**: Von der Erfassung bis zur Archivierung: Stufen und typische Schwachstellen benennen.
-- **Akteure und Interessen verstehen**: Wer erzeugt Daten, wer nutzt sie, und warum ist die Verknüpfung das eigentliche Problem?
+Digitale Landwirtschaft wird oft über Maschinen beschrieben: autonome Traktoren, Drohnen, Melkroboter. Dieses Modul schaut auf das, was diese Technik erzeugt und braucht, nämlich **Daten**. Ein Betrieb sammelt heute Messwerte von Maschinen, Sensoren, Satelliten und Wetterdiensten. Dazu kommen Angaben aus Anträgen und Nachweisen. Nutzen entsteht erst, wenn diese Daten gespeichert, geprüft, miteinander verknüpft und ausgewertet werden. Das ist die Aufgabe des **Datenmanagements**.
 
-Drei Ziele: Quellen einordnen, den Lebenszyklus verstehen, Akteure und Interessen kennen.
+Die Vorlesung gibt in drei Teilen einen Überblick. Zuerst geht es um die Daten selbst: woher sie kommen, wie oft und in welcher Form. Dann folgen der Datenlebenszyklus und die Akteure, die mit Daten arbeiten. Zuletzt zeigen wir an Beispielen aus dem Hof Hasetal, wie sich die Begriffe in der Praxis darstellen. Alle Zahlen im Skript stammen aus synthetischen Daten für diesen fiktiven Betrieb. Sie sind realistisch gewählt, beschreiben aber keinen echten Betrieb.
 
+Am Ende können Sie Datenquellen nach Art, Takt und Format unterscheiden, die Stufen des Datenlebenszyklus benennen und erklären, welche Akteure welche Interessen an Daten haben.
 
-### Ablauf dieser Vorlesung (90 Minuten)
-
-- **10 min**: Einstieg
-- **25 min**: Teil 1: Daten in der Landwirtschaft
-- **20 min**: Teil 2: Lebenszyklus, Akteure
-- **25 min**: Teil 3: Beispiele und Demo
-- **10 min**: Abschluss
-- **Vortrag mit Beispielen**: Konzepte und Begriffe, immer am Beispielbetrieb „Hof Hasetal“. Alle Zahlen stammen aus den Übungsdaten.
-
-**Beispiele durchrechnen**
-
-Teil 3: Koordinaten, Ertragsdaten, Sensorreihen, Temperatursumme, NDVI und SQL am Hof Hasetal. Je nach Zeit wird eine Auswahl gezeigt.
-
-- **Mitmachen**: Mini-Aufgabe in Zweiergruppen: Datenquellen nach Takt und Format einordnen. Besprechung im Plenum.
-
-Zeitplan: 10 min Einstieg, 25 min Teil 1, 20 min Teil 2, 25 min Teil 3 (Beispiele und Demo, Auswahl nach Zeit), 10 min Abschluss mit Mini-Aufgabe und Fragen. Die Mini-Aufgabe (Folie Zuordnen) kann in Zweiergruppen gelöst werden.
-
-
-### Organisation des Moduls
-
-| Kennzahl | Wert |
-|---|---|
-| **Vorlesungen** | 14 à 90 Minuten |
-| **Übungstermine** | 14 à 90 Minuten |
-| **Übungsaufgaben** | 10, in Zweiergruppen |
-| **ECTS-Punkte** | 5 |
-| **Arbeitsaufwand** | 150 h pro Studierendem |
-
-| Arbeitsanteil | Stunden (geplant) |
-|---|---|
-| Vorlesungen (14 × 90 min) | 21 h |
-| Vor- und Nachbereitung | 21 h |
-| Übungen: 14 Übungstermine (21 h) und Bearbeitung in Zweiergruppen (39 h) | 60 h |
-| Prüfungsleistung und Vorbereitung | 48 h |
-
-Arbeitsaufwand: 150 h. Zu jeder Woche gehören eine Vorlesung und ein Übungstermin von je 90 Minuten, getrennt voneinander. Die Übungen tragen mit 60 h den größten Anteil, sie sind der Kern des Moduls und werden in Zweiergruppen bearbeitet.
-
-
-### Übungsbetrieb: wöchentlich in Zweiergruppen
-
-| Phase | Zeitpunkt | Inhalt |
-|---|---|---|
-| **Ausgabe** | Woche x | Aufgabenblatt und Daten stehen bereit. Einstieg im Übungstermin. |
-| **Bearbeitung** | Zweiergruppen | Im Übungstermin und selbstständig, mit Betreuung. |
-| **Abgabe** | Woche x+1 | Ein Notebook je Gruppe, beide Namen und Beiträge. |
-| **Besprechung** | Übungstermin x+1 | Musterlösung, typische Fehler, offene Fragen. |
-
-| Regel | Festlegung |
-|---|---|
-| Übungstermin | wöchentlich 90 Minuten, getrennt von der Vorlesung (14 Termine) |
-| Gruppen | 2 Studierende, Bildung in Woche 1 |
-
-Jede Woche gibt es neben der Vorlesung einen Übungstermin von 90 Minuten. Eine Aufgabe wird in Woche x ausgegeben und in Woche x+1 abgegeben, im Übungstermin der Folgewoche wird sie besprochen. Gruppen aus zwei Studierenden bilden sich in Woche 1. Je Gruppe wird ein Notebook abgegeben, beide nennen ihre Beiträge.
-
-
-### Übungsplan: Ausgabe und Abgabe
-
-| Übung | Thema | zu VL | Ausgabe | Abgabe |
-|---|---|---|---|---|
-| 1 | Datenbankschema in PostgreSQL und SQL-Abfragen | 2 | Woche 2 | Woche 3 |
-| 2 | Geodaten laden, transformieren, Flächen berechnen | 3 | Woche 3 | Woche 4 |
-| 3 | PostGIS-Abfragen, Verschneidung, Raumindex | 4 | Woche 4 | Woche 5 |
-| 4 | ISO-XML und Maschinenprotokoll auswerten | 5 | Woche 5 | Woche 6 |
-| 5 | MQTT-Sensorstrom in Zeitreihen-Tabelle | 6 | Woche 6 | Woche 7 |
-| 6 | Wetterdaten, Temperatursumme, Wasserbilanz | 7 | Woche 7 | Woche 8 |
-| 7 | Sentinel-2 über STAC, NDVI-Zeitreihe | 8, 9 | Woche 9 | Woche 10 |
-| 8 | Ertragsdaten bereinigen, Ertragskarte | 10 | Woche 10 | Woche 11 |
-| 9 | REST-API, OGC-Dienst, Metadaten | 11 | Woche 11 | Woche 12 |
-| 10 | Mini-Projekt: Pipeline mit Modell | 12, 13 | Woche 13 | Woche 14 |
-
-In den Wochen 1, 8 und 12 gibt es keine Neuausgabe: Gruppenbildung, Besprechung, Fragen.
-
-Die Übungen folgen den Vorlesungen. In den Wochen 8 und 12 gibt es keine neue Aufgabe, der Übungstermin dient der Besprechung und für Fragen. Übung 10 (Mini-Projekt) wird nach VL 13 in Woche 13 ausgegeben und ist in Woche 14 abzugeben.
-
-
-### Roter Faden: Der Weg der Daten
-
-| Schritt | Vorlesung | Leitfrage |
-|---|---|---|
-| **Modellieren** | VL 2 | Wie strukturiere ich Daten? |
-| **Verorten** | VL 3–4 | Wo ist es, in welchem Bezugssystem? |
-| **Erfassen** | VL 5–9 | Woher kommen die Daten? |
-| **Prüfen** | VL 10 | Kann ich den Daten trauen? |
-| **Verbinden** | VL 11 | Wie passen die Daten zusammen? |
-| **Auswerten** | VL 12 | Was folgt daraus, wie sicher? |
-| **Betreiben** | VL 13 | Läuft das dauerhaft? |
-| **Verantworten** | VL 14 | Wer darf was, mit welchen Folgen? |
-
-Heute (VL 1): Überblick über Quellen, Lebenszyklus und Akteure.
-
-Das Modul folgt diesem Weg. Heute bekommen wir den Überblick, Details folgen in den genannten Vorlesungen.
-
-
-## 1  Daten in der Landwirtschaft
-
-Abschnitt 1: Wie entstehen Daten im Betrieb?
-
+## 1 Daten in der Landwirtschaft {#s1}
 
 ### Vom Messwert zur Entscheidung
 
-Der Wert steigt mit jeder Stufe, ebenso die Anforderung an Kontext, Qualität und Dokumentation.
+Ein einzelner Messwert ist zunächst nur eine Zahl. Eine Bodenfeuchte von 0,31 sagt ohne Ort, Zeit, Tiefe und Einheit nichts. Erst mit diesem **Kontext** wird daraus eine **Information**. Vergleicht man die Information mit früheren Werten, ergibt sich **Wissen**: Die Bodenfeuchte sinkt seit vier Tagen. Erst auf dieser Stufe kann eine **Entscheidung** folgen, etwa die Beregnung zu planen oder weiter zu beobachten. Zu jeder Entscheidung gehören ein Verantwortlicher und eine Dokumentation.
 
-**Entscheidung**
+Mit jeder Stufe steigt der Wert der Daten, aber auch die Anforderung an Kontext, Qualität und Dokumentation. Für die Entscheidung muss man wissen, wo und wann gemessen wurde, mit welchem Gerät, und ob der Wert plausibel ist.
 
-- Beregnung planen oder weiter beobachten
-- Maßnahme mit Verantwortlichem und Dokumentation
+### Digital Farming als Datenkreislauf
 
-**Wissen**
+Daten fließen in der digitalen Landwirtschaft im Kreis. Man **misst** (Sensoren, Satelliten, Wetter, Bodenproben), **entscheidet** (Analyse, Modelle, Beratung), **führt aus** (Maschinen, Applikationskarten, Teilflächensteuerung) und **dokumentiert** (Schlagkartei, Nachweise, Auswertung). Die Ergebnisse verbessern die nächste Messung und die nächste Entscheidung. Ein Beispiel ist die Düngung: Die Bodenprobe und das Satellitenbild führen zu einer Empfehlung, der Düngerstreuer führt sie aus, das Protokoll belegt sie, und der Ertrag im Herbst zeigt, ob die Entscheidung gut war.
 
-- Die Bodenfeuchte sinkt seit vier Tagen
-- Einordnung im Zeitverlauf und im Vergleich
+### Wachsende Auflösung
 
-**Information**
+Daten gibt es in unterschiedlicher räumlicher Genauigkeit. Auf der Ebene des **Betriebs** liegt pro Jahr ein Datensatz vor, etwa eine Bilanz. Auf der Ebene des **Schlags** gehört zu jedem Jahr eine Kultur. Der Hof Hasetal hat zwölf Schläge. Auf der Ebene der **Teilfläche** arbeitet man mit Zonen, Applikationskarten und Rastern. Ein Sentinel-2-Pixel misst zehn mal zehn Meter, das sind rund 100 Pixel je Hektar. Auf der Ebene der **Einzelpflanze** oder des Einzeltiers entstehen Daten von Kameras, Drohnen und Sensorhalsbändern. Je feiner die Auflösung, desto größer sind die Datenmengen und desto wichtiger werden Speicherung und Qualitätssicherung.
 
-- Bodenfeuchte 0,27 (Volumenanteil), Schlag 3, 30 cm, 3. Mai, 06:00 Uhr UTC
-- Wert mit Sensor, Ort, Zeit und Einheit
+### Datenquellen im Überblick
 
-**Daten**
+Ein Betrieb hat mehrere Arten von Datenquellen. **Maschinen** liefern Positionen, Geschwindigkeiten, Erträge und Ausbringmengen im Takt von einem bis zehn Hertz, meist als ISO-XML, in Herstellerformaten oder als CSV. **Sensoren** messen etwa Bodenfeuchte oder Stallklima. **Satelliten** liefern etwa alle fünf Tage ein Bild, wenn keine Wolken stören. **Wetterdienste** stellen Stunden- und Tageswerte bereit, **Behörden** Flächen, Gewässer und Böden. Jede Quelle hat einen eigenen Takt, ein eigenes Format und eine eigene Fehlerart. Daraus entsteht die zentrale Schwierigkeit: Die Daten passen nicht ohne Weiteres zusammen.
 
-- 0,27
-- ein Zahlenwert ohne Kontext
-
-Ein einzelner Messwert ist noch keine Information. Erst Kontext (Sensor, Ort, Zeit, Einheit) macht ihn dazu. Fehler in der Kette wirken auf jede höhere Stufe. Beispiel mit der Bodenfeuchte aus Übung 5.
-
-
-### Digital Farming ist ein Datenkreislauf
-
-| Schritt | Beispiele |
-|---|---|
-| **Messen** | Sensoren, Satelliten, Wetter, Bodenproben |
-| **Entscheiden** | Analyse, Modelle, Beratung |
-| **Ausführen** | Maschinen, Applikationskarten, Teilflächen-Steuerung |
-| **Dokumentieren** | Schlagkartei, Nachweise, Auswertung |
-
-Rückkopplung: Ergebnisse verbessern die nächste Messung.
-
-Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Der Wert entsteht erst, wenn die Daten zusammengeführt, geprüft und verwendet werden.
-
-Jeder Schritt erzeugt Daten, die zum nächsten Schritt passen müssen. Wer eine Lücke hat, bricht den Kreislauf.
-
-
-### Beispiel: Düngung als Datenkreislauf
-
-![](../../assets/figs/kreislauf-de.svg){fig-alt="Kreislauf Messen, Entscheiden, Ausführen, Dokumentieren"}
-
-Messen: Bodenprobe und NDVI. Entscheiden: 120 kg N/ha. Ausführen: Düngerstreuer. Dokumentieren: Schlagkartei (444 kg KAS je ha).
-
-
-### Vom Betrieb zur Einzelpflanze: wachsende Auflösung
-
-| Ebene | Typische Daten | Beispiel |
-|---|---|---|
-| **Betrieb** | Bilanzen, Jahreswerte | 1 Datensatz je Jahr |
-| **Schlag** | Schlagkartei, eine Kultur je Jahr | Hof Hasetal: 12 Schläge |
-| **Teilfläche** | Zonen, Applikationskarten, Raster | Sentinel-2: 100 Pixel je ha |
-| **Einzelpflanze, Einzeltier** | Kamera, Drohne, Sensorhalsband | Zentimeter bis Einzelobjekt |
-
-**Beispiel Satellit:** Ein Sentinel-2-Pixel (10 m × 10 m) deckt 100 m² ab, ein Hektar hat also 100 Pixel. Ein Schlag mit 13,5 ha besteht aus etwa 1.350 Pixeln je Spektralband.
-
-Folge: Je feiner die Auflösung, desto wichtiger werden Koordinatensystem, Positionsgenauigkeit und Qualitätsprüfung (VL 3, 5, 10).
-
-Präzisionslandwirtschaft verschiebt die Betrachtung von der Fläche zur Teilfläche und zur Einzelpflanze oder zum Einzeltier. Mit jeder Stufe wächst die Datenmenge und die Anforderung an Ortsbezug. Sentinel-2: 10 m Pixel, also 100 Pixel je Hektar.
-
-
-### Datenquellen eines Betriebs im Überblick
-
-| Quelle | Beispiel | Typischer Takt | Typisches Format |
-|---|---|---|---|
-| Maschinen | Traktor, Mähdrescher, Düngerstreuer | 1 bis 10 Hz | ISO-XML, Herstellerformate, CSV |
-| Sensoren | Bodenfeuchte, Stallklima, Wetterstation | Minuten | MQTT/JSON, CSV |
-| Fernerkundung | Sentinel-2, Drohne | 5 Tage bis einmalig | GeoTIFF, COG |
-| Wetter | DWD-Stationen, Radar, Reanalysen | Stunde bis Tag | CSV, GRIB, NetCDF |
-| Behörden | Flurstücke, Boden, Förderanträge | jährlich | Shapefile, GeoPackage, WFS |
-| Betriebsführung | Schlagkartei, Betriebsmittel, Aufträge | pro Maßnahme | Datenbank, Excel, API |
-
-Jede Quelle hat einen eigenen Takt, ein eigenes Format und eine eigene Fehlerart.
-
-Takt und Format unterscheiden sich stark. Das ist der Grund, warum Integration später (VL 11) so viel Aufwand bedeutet.
-
-
-### Beispiel Winterweizen: Daten im Jahresverlauf
-
-| Quelle | Takt | Beispiele im Jahresverlauf (Okt–Aug) |
-|---|---|---|
-| **Wetter** | stündlich bis täglich | laufend |
-| **Satellit (Sentinel-2)** | etwa alle 5 Tage | Wolken verursachen Lücken |
-| **Bodensensoren** | Minutentakt | laufend |
-| **Maschinen** | pro Arbeitsgang | Aussaat, Düngung (2×), PSM, Ernte |
-| **Betrieb und Behörde** | einzelne Ereignisse | Planung, Antrag, Dokumentation |
-
-Schlag 1 (Winterweizen): fünf Quellen, fünf Takte, fünf Formate. PSM = Pflanzenschutzmaßnahme.
-
-Ein Schlag Winterweizen von Oktober bis August. Fragen: Welche Quelle liefert wann Daten? Wo entstehen Lücken?
-
+Am Winterweizen sieht man das im Jahresverlauf. Das Wetter liefert laufend Werte, der Satellit etwa alle fünf Tage, Bodensensoren im Minutentakt. Die Maschine produziert Daten nur punktuell: bei der Aussaat, bei der Düngung, beim Pflanzenschutz und bei der Ernte.
 
 ### Datenarten und ihre Speicherung
 
-| Datenart | Beispiel | Struktur | Speicherung | VL |
-|---|---|---|---|---|
-| Tabellen, Stammdaten | Schlagkartei, Betriebsmittel | strukturiert | relationale Datenbank | 2 |
-| Vektordaten | Schlaggrenzen, Spurlinien | strukturiert mit Geometrie | GeoPackage, PostGIS | 3, 4 |
-| Rasterdaten | Sentinel-2, Höhenmodell | Gitter aus Zellen | GeoTIFF, COG | 3, 8 |
-| Zeitreihen | Bodenfeuchte, Telemetrie | Messwert mit Zeitstempel | Zeitreihen-Datenbank | 6 |
-| Austauschformate | ISO-XML, JSON | halbstrukturiert | Dateien, Dokumentdatenbank | 5, 11 |
-| Bilder | Drohne, Stallkamera | unstrukturiert | Objektspeicher | 9, 12 |
+Nach ihrer Struktur unterscheidet man Tabellen und Stammdaten (zum Beispiel die Schlagkartei) von Vektordaten (Schlaggrenzen, Spurlinien), Rasterdaten (Satellitenbilder, Höhenmodelle), Zeitreihen (Sensoren, Wetter) und Dokumenten (Berichte, Verträge). Wer die Datenart kennt, kennt auch den Aufwand für Speicherung, Abfrage und Qualitätssicherung. Tabellen gehören in eine relationale Datenbank. Rasterdaten brauchen eigene Formate, Zeitreihen eine Zeitstempel-Logik. Diese Zuordnung begleitet das ganze Modul.
 
-Wer die Datenart kennt, kennt den Aufwand für Speicherung, Abfrage und Qualitätssicherung.
+### Ein Betrieb, drei Formate
 
-Diese Tabelle ist die Landkarte des Moduls: jede Datenart bekommt eine eigene Vorlesung. Zeitreihen und Raster haben jeweils eigene Anforderungen an Speicherung und Abfrage.
-
-
-### Ein Betrieb, drei Formate: Variety in der Praxis
-
-- **Maschine**: Ertrag als CSV
-
-```text
-zeit,rechtswert,hochwert,geschw_kmh,ertrag_dt_ha,feuchte_pct
-2026-08-05T10:00:01.800000Z,434995.4,5794320.1,6.56,45.8,15.7
-2026-08-05T10:00:03.600000Z,434995.4,5794323.1,6.44,43.5,15.1
-```
-
-- **Sensor**: MQTT-Nachricht
-
-```text
-Topic:   hof/hasetal/schlag3/bodenfeuchte/30cm
-Payload: {"ts": "2026-05-01T00:00:00+00:00", "vwc": 0.30, "temp_c": 12.1}
-```
-
-- **Standard**: ISO-XML
-
-```xml
-<PFD A="PFD1" C="Schlag 1" D="135000" E="CTR1" F="FRM1">
-  <PNT A="2" C="52.29260862" D="8.05149235" />
-```
-
-Unterschiede: Zeit mit und ohne Zeitzone, Ort als Rechtswert/Hochwert (EPSG:25832) oder Breite/Länge (EPSG:4326), Fläche in m² statt ha.
-
-Auszüge aus den Übungsdaten (synthetisch). Gleiche Welt, drei Darstellungen: Zeit mit und ohne Zeitzone, Ort als Rechtswert/Hochwert oder als Breite/Länge, Fläche in m². Genau diese Unterschiede machen die Integration aufwendig.
-
+Wie verschieden die Daten desselben Betriebs aussehen, zeigt ein Vergleich. Eine Ertragsdatei der Maschine ist eine **CSV-Datei** mit einer Zeile je Messpunkt: Zeitstempel, Rechtswert, Hochwert, Geschwindigkeit, Ertrag und Feuchte. Ein Bodenfeuchtesensor sendet **MQTT-Nachrichten** mit einem Topic wie `hof/hasetal/schlag3/bodenfeuchte/30cm` und einer kleinen JSON-Nachricht. Ein Satellit liefert **Rasterdaten** als GeoTIFF mit mehreren Bändern. Drei Quellen bedeuten drei Formate, drei Zeitlogiken und drei Fehlerbilder. Das ist mit **Variety**, der Vielfalt, gemeint.
 
 ### Rechenbeispiel: Datenpunkte je Schlag
 
-- Fahrgeschwindigkeit 6 km/h entspricht 1,67 m/s
-- 278  Ertragspunkte je ha
-- Messtakt 1,8 s: ein Punkt etwa alle 3 m
-- 100  Sentinel-2-Pixel je ha
-- Arbeitsbreite 12 m: 3 m × 12 m = 36 m² je Punkt
-- 10.000 m² / 36 m² ≈ 278 Punkte je Hektar
-- 144  Werte je Tag und Sensor
-- Schlag 1 mit 13,5 ha: etwa 3.750 Punkte
+Wie groß werden die Daten? Der Mähdrescher fährt mit 6 km/h, das sind 1,67 m/s. Bei einem Messtakt von 1,8 Sekunden entsteht etwa alle 3 Meter ein Punkt. Bei 12 Metern Arbeitsbreite gehört zu jedem Punkt eine Fläche von 3 m × 12 m = 36 m². Ein Hektar hat 10.000 m². Daraus folgen rund 278 Ertragspunkte je Hektar. Auf einem Schlag mit 13,5 ha sind das gut 3.700 Punkte, im Beispiel 3.748 vor der Bereinigung. Der Satellit liefert im gleichen Raum 100 Pixel je Hektar, also deutlich weniger Punkte, aber dafür regelmäßig und flächendeckend.
 
-Im Übungsdatensatz: 3.748 Zeilen, 227 KB als CSV. Die Menge ist klein, die Qualität ist die Herausforderung.
+### Die vier V
 
-Rechnung gemeinsam durchführen. Fahrgeschwindigkeit 6 km/h = 1,67 m/s; bei 1,8 s Messtakt sind das 3 m. Bei 12 m Arbeitsbreite entfallen 36 m² auf einen Messpunkt, also etwa 278 Punkte je Hektar und rund 3.750 Punkte für 13,5 ha. Im Übungsdatensatz sind es 3.748 Zeilen (227 KB als CSV). Die Datenmenge ist klein, die Schwierigkeit liegt in Qualität und Verknüpfung.
+Aus der Datenwissenschaft stammen vier Begriffe. **Volume** meint die Datenmenge, **Velocity** die Geschwindigkeit, mit der Daten entstehen, **Variety** die Vielfalt der Formate und **Veracity** die Verlässlichkeit. In der Landwirtschaft dominieren Variety und Veracity: Es gibt viele Hersteller mit wenig Standardisierung, und Sensoren fallen aus oder driften. Die reine Datenmenge ist dagegen selten das Problem.
 
-
-### Big Data und die vier V
-
-**Big Data** bezeichnet Datenbestände, die wegen ihrer Menge, Geschwindigkeit, Vielfalt und Unsicherheit mit klassischen Methoden schwer zu speichern und auszuwerten sind. Beschrieben werden sie durch die vier V:
-
-| V | Bedeutung | Beispiel Landwirtschaft | Aufwand im Betrieb |
-|---|---|---|---|
-| **Volume** | Datenmenge | Satellitenzeitreihen, Drohnen-Orthomosaike | selten das Problem |
-| **Velocity** | Datenstrom, Geschwindigkeit | Maschinentelemetrie, Sensoren im Minutentakt | mittel |
-| **Variety** | Vielfalt der Formate und Quellen | viele Hersteller, wenig Standardisierung | **groß** |
-| **Veracity** | Verlässlichkeit der Daten | Kalibrierung, Ausfälle, Drift, Eingabefehler | **groß** |
-
-In der Landwirtschaft liegt der größte Aufwand bei Variety und Veracity, nicht beim reinen Datenvolumen.
-
-Das reine Datenvolumen ist selten das Problem. Schwierig sind die vielen Hersteller und Formate sowie die Zuverlässigkeit der Messung.
-
-
-## 2  Datenlebenszyklus und Akteure
-
-Abschnitt 2: Was passiert mit Daten, und wer ist beteiligt?
-
+## 2 Datenlebenszyklus und Akteure {#s2}
 
 ### Der Datenlebenszyklus
 
-![](../../assets/figs/lebenszyklus-de.svg){fig-alt="Datenlebenszyklus in acht nummerierten Stufen mit Rückkopplung"}
-Jede Stufe braucht Verantwortliche, Regeln und Dokumentation. Fehler, die früh entstehen, wirken in allen späteren Stufen weiter.
+Daten haben ein Leben, das in Stufen verläuft: **Erfassen, Übertragen, Speichern, Bereinigen, Integrieren, Analysieren, Nutzen, Archivieren oder Löschen**. Aus der Nutzung entstehen neue Erfassungen, deshalb ist es ein Zyklus. Auf jeder Stufe braucht es Verantwortliche, Regeln und Dokumentation. Fehler, die früh entstehen, wirken in allen späteren Stufen weiter. Eine falsch kalibrierte Ertragsmessung bleibt auch nach perfekter Speicherung und Auswertung falsch.
 
-Acht Stufen. Jede braucht Verantwortliche und Dokumentation. Der Pfeil links zeigt die Rückkopplung.
+Im Modul ordnen wir die Vorlesungen den Stufen zu. Erfassen betrifft VL 5 bis 9, Bereinigen VL 10, Integrieren VL 11, Analysieren VL 12 und das Betreiben der Pipeline VL 13.
 
+### Fallbeispiel: ein Düngevorgang
 
-### Beispiel: Lebenszyklus eines Düngedatums
-
-| Stufe | Was passiert mit dem Düngedatum von Schlag 3? |
-
-|---|---|
-
-| 1 Erfassen | Der Streuer misst 120,4 kg N/ha je Position |
-
-| 2 Übertragen | Protokoll per USB-Stick oder Cloud |
-
-| 3 Speichern | Datei `protokoll_schlag3.csv`, Schlagkartei in der Datenbank |
-
-| 4 Bereinigen | Plausibilitätsprüfung der 1.129 Protokollpunkte |
-
-| 5 Integrieren | Zuordnung zu Schlag 3 über Schlag-ID und Koordinatensystem |
-
-| 6 Analysieren | Mittelwert, Abweichung vom Soll von 120 kg N/ha |
-
-| 7 Nutzen | Düngenachweis, Planung der nächsten Gabe |
-
-| 8 Archivieren | Aufbewahrungsfristen beachten, danach löschen |
-
-
-### Lebenszyklus: Kernfragen und Werkzeuge im Modul
-
-| Stufe | Kernfrage | Werkzeug oder Format im Modul | VL |
-|---|---|---|---|
-| Erfassen | Welche Quelle, wie genau? | GNSS, ISOBUS, Sensoren, Satelliten | 5–9 |
-| Übertragen | Wie kommen die Daten zum Speicher? | MQTT, REST, Dateiimport, Plattformen | 5, 6, 11 |
-| Speichern | Wo und in welchem Modell? | PostgreSQL/PostGIS, GeoPackage, Parquet | 2–4, 13 |
-| Bereinigen | Wie gut sind die Daten? | pandas, pandera, Plausibilitätsregeln | 10 |
-| Integrieren | Wie passen Daten zusammen? | Koordinatensysteme, Metadaten, OGC-Dienste | 3, 11 |
-| Analysieren | Was sagen die Daten? | GeoPandas, scikit-learn | 4, 12 |
-| Nutzen | Wer darf was? | APIs, Verträge, Data Act | 11, 14 |
-| Archivieren, Löschen | Wie lange, nach welchen Regeln? | Aufbewahrungsfristen, Reproduzierbarkeit | 13, 14 |
-
-Diese Tabelle ordnet jede Stufe den späteren Vorlesungen zu. Sie dient auch als Wiederholungshilfe vor der Prüfung.
-
-
-### Fallbeispiel Düngung: ein Datum auf Reisen
-
-| Schritt | Format | Inhalt |
-|---|---|---|
-| **1 Auftrag** | ISO-XML | Soll: 120 kg N/ha auf Schlag 3 (Silomais) |
-| **2 Maschine** | Protokoll | 1.129 Punkte, 24 m Arbeitsbreite, im Mittel 10 km/h |
-| **3 Auswertung** | Python | Ø 120,4 kg N/ha, 14,3 % der Punkte weichen über 10 % vom Soll ab, gesamt etwa 1.625 kg N |
-| **4 Schlagkartei** | SQL | 444 kg KAS 27 je ha, das sind 119,88 kg N/ha |
-| **5 Nachweis** | Dokumentation | Düngung belegen, Abweichungen erklären |
-
-Frage: Soll, Ist und Kartei weichen leicht ab. Welcher Wert gilt für den Nachweis, und wer entscheidet das?
-
-Herkunft der Zahlen: Auftrag und Maschinenprotokoll (`TASKDATA.XML`, `protokoll_schlag3.csv`) stammen aus Übung 4, die Schlagkartei aus Übung 1. Alle Daten sind synthetisch.
-
-Durchgängiges Beispiel aus den Übungen 1 und 4 (synthetische Daten). Soll 120 kg N/ha auf Schlag 3. Das Maschinenprotokoll ergibt im Mittel 120,4 kg N/ha, die Schlagkartei 119,88 (444 kg KAS 27 mit 27 % N). Frage an die Studierenden: Welche Zahl gilt für die Dokumentation, und warum weichen sie ab?
-
+Wie ein einzelnes Datum durch den Zyklus wandert, zeigt die Düngung auf Schlag 3 (Silomais). Der **Auftrag** liegt als ISO-XML vor und sagt: Sollmenge 120 kg N/ha. Die **Maschine** zeichnet ein Protokoll mit 1.129 Punkten bei 24 m Arbeitsbreite und im Mittel 10 km/h auf. Die **Auswertung** in Python ergibt im Mittel 120,4 kg N/ha. 14,3 Prozent der Punkte weichen mehr als 10 Prozent vom Soll ab. Insgesamt wurden etwa 1.625 kg Stickstoff ausgebracht. Schließlich wird die Maßnahme in der **Schlagkartei** dokumentiert. An diesem Beispiel sieht man drei Formate (XML, CSV, Datenbank), drei Werkzeuge und mehrere mögliche Bruchstellen auf einem Weg.
 
 ### Wo es in der Praxis hakt
 
-| Stufe | Typisches Problem | Beispiel aus der Landwirtschaft |
-|---|---|---|
-| Erfassen | falsche Kalibrierung, Drift | Ertragsmessung ohne Feuchtekalibrierung |
-| Übertragen | fehlende Netzabdeckung | Funklöcher, Daten bleiben im Terminal |
-| Speichern | Formatvielfalt, Medienbrüche | Herstellerformate, USB-Stick, Excel-Listen |
-| Bereinigen | Ausreißer, Lücken, Dubletten | Wenden und Randeffekte im Ertragsdatensatz |
-| Integrieren | unterschiedliche Bezugssysteme | Schlaggrenzen in ETRS89/UTM, Maschine in WGS 84 |
-| Nutzen | unklare Rechte | Wer darf Maschinendaten an Berater geben? |
-
-Meist liegt das Problem nicht beim Modell, sondern bei den Daten davor.
-
-Beispiele aus der Praxis. Jede Zeile wird in einer späteren Vorlesung vertieft.
-
+Jede Stufe hat typische Probleme. Beim Erfassen sind es falsche Kalibrierung und Drift. Beim Übertragen fehlt die Netzabdeckung, es gibt Funklöcher und verspätete Daten. Beim Speichern entstehen Dubletten und Formatbrüche. Meist liegt das Problem nicht beim Modell, sondern bei den Daten davor. Deshalb widmet sich eine eigene Vorlesung der Datenqualität.
 
 ### Datenqualität: sechs Dimensionen
 
-| Dimension | Leitfrage | Beispiel |
-|---|---|---|
-| **Vollständigkeit** | Fehlen Werte oder Zeiträume? | Sensorausfall über das Wochenende |
-| **Genauigkeit** | Stimmt der Wert mit der Wirklichkeit überein? | falsche Kalibrierung der Ertragsmessung |
-| **Konsistenz** | Widersprechen sich Datensätze? | Fläche in Kartei und aus Geometrie weichen ab |
-| **Aktualität** | Wie alt ist der Wert? | Bodenkarte aus den 1970er Jahren |
-| **Eindeutigkeit** | Gibt es Dubletten? | Schlag in zwei Systemen mit verschiedenen IDs |
-| **Validität** | Entspricht der Wert Format und Bereich? | Wassergehalt von 140 % |
-
-Vorschau auf VL 10. Qualität ist keine Eigenschaft der Daten, sondern ihrer Eignung für einen Zweck. Zu jeder Dimension ein Beispiel aus dem Betrieb.
-
+Datenqualität beschreibt man in sechs Dimensionen. **Vollständigkeit**: Fehlen Werte oder Zeiträume? Ein Sensorausfall über das Wochenende ist ein Beispiel. **Genauigkeit**: Stimmt der Wert mit der Wirklichkeit überein? **Konsistenz**: Widersprechen sich Datensätze, etwa die Fläche in Schlagkartei und Antrag? **Aktualität**, **Eindeutigkeit** und **Gültigkeit** (Werte im zulässigen Bereich und Format) ergänzen die Liste. Bei jedem Datensatz lohnt die Frage, welche Dimension verletzt sein könnte.
 
 ### Akteure und ihre Interessen
 
-- **Landwirt**: Entscheidungen, Nachweise, Kosten
-- **Lohnunternehmer**: Aufträge und Abrechnung über mehrere Betriebe
-- **Hersteller (Landtechnik)**: Maschinenoptimierung, Service, Geschäftsmodelle
-- **Berater und Software**: Empfehlungen, Plattformen, Abonnements
-- **Handel und Verarbeitung**: Qualität, Rückverfolgbarkeit
-- **Behörden**: Förderung, Kontrolle, Umweltmonitoring
-- **Forschung**: Modelle, Methoden, Vergleichbarkeit
-- **Plattformbetreiber**: Datenzugang, Netzwerkeffekte
+Mit Daten arbeiten viele Beteiligte. Der **Landwirt** will Entscheidungen, Nachweise und niedrige Kosten. Der **Lohnunternehmer** rechnet Aufträge für mehrere Betriebe ab. **Hersteller** von Landtechnik wollen Maschinen optimieren, Service anbieten und Geschäftsmodelle entwickeln. **Berater und Softwareanbieter** liefern Empfehlungen und Plattformen, **Handel und Verarbeitung** interessieren sich für Qualität und Rückverfolgbarkeit, **Behörden** für Nachweise und Kontrollen. Die Interessen sind nicht deckungsgleich, und genau dort entstehen Konflikte um Datenhoheit.
 
-Leitfrage: Wer erzeugt die Daten, wer besitzt sie, wer darf sie nutzen? (VL 14)
+### Datenfluss und Rechtsrahmen
 
-Jeder Akteur hat andere Interessen an denselben Daten. Die Rechtsfragen vertiefen wir in VL 14.
+Von der Maschine gibt es drei typische Wege: den **USB-Stick** mit ISO-XML (manuell, mit Medienbruch), die **Hersteller-Cloud** mit API (automatisch, aber vom Hersteller abhängig) und **Datenplattformen** wie agrirouter, die herstellerübergreifend Daten austauschen. Der Rechtsrahmen wird in VL 14 vertieft. Wichtig sind hier schon drei Dinge: Die **DSGVO** schützt Daten, die einer Person zuordenbar sind, und verlangt Rechtsgrundlage, Zweckbindung und Löschfristen. Der **EU Data Act** gilt seit dem 12.09.2025 und gibt Nutzern vernetzter Produkte Zugang zu den von ihnen erzeugten Daten. Das Digital-Omnibus-Paket würde den Data Act ändern und ist noch im Verfahren (Stand 09.11.2026). Das Skript ist keine Rechtsberatung.
 
+## 3 Beispiele aus dem Hof Hasetal {#s3}
 
-### Datenfluss: drei Wege von der Maschine
+### Der Beispielbetrieb
 
-- **USB-Stick (ISO-XML)**: manuell, Medienbruch
-- **Berater**: Empfehlungen
-- **Maschine**: Traktor, Mähdrescher
-- **Hersteller-Cloud mit API**: automatisch, vom Hersteller abhängig
-- **Betriebssoftware**: FMIS, Schlagkartei
-- **Behörde**: Antrag, Kontrolle
-- **Datenplattform (z. B. agrirouter)**: herstellerübergreifend, beide Seiten müssen unterstützen
+Der **Hof Hasetal** ist ein fiktiver Ackerbaubetrieb mit zwölf Schlägen zu je 13,5 ha, zusammen 162 Hektar. Im Jahr 2026 stehen auf jeweils drei Schlägen Winterweizen, Zuckerrüben, Silomais und Grünland. Alle Beispiele des Moduls, von den Schlaggrenzen über die Sensormessungen bis zu den Maschinenprotokollen, gehören zu diesem Betrieb. Dadurch bleiben Zahlen und Zusammenhänge über alle Vorlesungen hinweg vergleichbar.
 
-Je mehr Wege, desto mehr Formate, Zugriffsrechte und mögliche Medienbrüche.
+### Konkrete Beispiele
 
-Drei typische Wege. USB-Stick: Medienbruch, herstellerübergreifend. Hersteller-Cloud mit API: automatisch, aber Abhängigkeit vom Hersteller. Datenaustauschplattform (z. B. agrirouter): herstellerübergreifend, setzt Unterstützung beider Seiten voraus. Am Ende stehen Betriebssoftware, Berater und Behörde.
+Die Beispielfolien dieser Vorlesung zeigen kleine, gezielte Ausschnitte:
 
+- **Ein Punkt, vier Koordinatensysteme.** Dieselbe Position hat in WGS 84 (EPSG:4326) Gradwerte, in ETRS89/UTM 32N (EPSG:25832) Meterwerte und in Web-Mercator (EPSG:3857) wieder andere Zahlen. Flächen sollte man nur in einem metrischen Bezugssystem wie UTM 32N berechnen, im Beispiel ergibt sich für Schlag 1 sauber 13,50 ha.
+- **Schläge laden.** Mit wenigen Zeilen Python und `geopandas` liest man das GeoPackage und berechnet die Fläche.
+- **Eine Ertragsdatei.** Zeile für Zeile erkennt man die Fahrt: Der Hochwert steigt je 1,8 Sekunden um 3 Meter, der Mähdrescher fährt mit etwa 6 km/h nach Norden.
+- **Rohdaten und bereinigte Daten.** Aus 3.748 Punkten bleiben 3.022 übrig, das sind 19 Prozent weniger. Der Mittelwert steigt von 85,0 auf 88,5 dt/ha. Ursache sind 40 Nullwerte und 28 unplausibel hohe Werte, die den Mittelwert verzerren.
+- **Drei Sensoren, drei Fehlerbilder.** Auf Schlag 1 wird ein unmöglicher Wert abgewiesen (Ausreißer). Auf Schlag 2 fehlen Daten für gut zehn Stunden (Ausfall). Auf Schlag 3 bleibt der Wert konstant bei 0,331 stehen (festhängender Sensor).
+- **Temperatursumme und NDVI.** Beide sind einfache Rechenvorschriften auf Messwerten: Die Temperatursumme addiert die Tagesmittel über einer Basistemperatur, der NDVI bildet aus Rot- und Nahinfrarotband ein Maß für die Vitalität.
+- **Einheitenfallen.** 250 kg KAS 27 je Hektar entsprechen 67,5 kg Stickstoff, nicht 250. Und 85 dt/ha sind 8,5 t/ha.
+- **Zeitstempel.** Eine Messung um 10:00:01 UTC im August ist 12:00:01 Ortszeit (MESZ). Beim Ende der Sommerzeit kommt die Ortszeit 02:30 Uhr zweimal vor, deshalb speichert man in UTC.
+- **Codelisten.** „WW“, „Winterweizen“ und „Weizen (Winter)“ meinen dasselbe. Ohne Codeliste ergeben sich fünf Gruppen, mit Codeliste eine.
+- **Eine Frage an die Schlagkartei.** Eine SQL-Abfrage verknüpft Maßnahmen, Betriebsmittel und Schläge und liefert kg Stickstoff je Hektar und insgesamt.
+- **Schläge am Bach.** Mit einem 20-Meter-Puffer um das Gewässer ergeben sich betroffene Flächenanteile für die Schläge 1, 2, 7 und 8.
 
-### Rechtsrahmen im Überblick (Vorschau auf VL 14)
+### Ein Szenario zum Diskutieren
 
-| Regelwerk | Kernaussage | Folge für Betriebe |
-|---|---|---|
-| DSGVO | Daten, die einer Person zuordenbar sind, sind geschützt | Rechtsgrundlage, Zweckbindung, Löschfristen |
-| EU Data Act (seit 12.09.2025) | Nutzer vernetzter Produkte, auch Landmaschinen, erhalten Zugang zu den erzeugten Daten | Weitergabe an Berater oder Software möglich |
-| Düngerecht, Pflanzenschutzrecht | Maßnahmen müssen aufgezeichnet werden | Dokumentationspflicht, Nachweise |
-| GAP-Flächenmonitoring | Anträge werden zunehmend mit Satellitendaten überwacht | Datenqualität, Fristen, Nachweise |
-| Open Data, INSPIRE | Amtliche Geodaten sind teils frei nutzbar | Boden, Schutzgebiete, Gewässer als Quelle |
+Ein Lohnunternehmer arbeitet für drei Auftraggeber mit einer vernetzten Maschine. Wer ist hier Nutzer der Maschine, und wer hat Interesse an den Flächendaten? Welche Daten sind personenbezogen? Was muss ein Vertrag zur Datennutzung regeln? Solche Fragen haben keine eine richtige Antwort, trainieren aber den Blick auf Akteure und Interessen.
 
-Stand 09.11.2026. Das Digital-Omnibus-Paket würde den Data Act ändern und ist noch im Verfahren. Keine Rechtsberatung.
+### Der Werkzeugkasten
 
-Nur Überblick, Vertiefung in VL 14. Stand der Recherche 09.11.2026: Der EU Data Act (VO (EU) 2023/2854) gilt seit 12.09.2025. Das Digital-Omnibus-Paket der Kommission vom 19.11.2025 würde ihn ändern und ist noch im Gesetzgebungsverfahren. Vor Semesterbeginn aktualisieren. Keine Rechtsberatung.
+Im Modul arbeiten wir mit Python 3.12 und JupyterLab, mit pandas, numpy und matplotlib, mit PostgreSQL 16 und PostGIS 3 sowie mit weiteren Bibliotheken, die jeweils in der passenden Vorlesung eingeführt werden. Dazu gehören geopandas, rasterio und paho-mqtt.
 
-
-## 3  Beispiele aus dem Hof Hasetal
-
-Abschnitt 3: Konkrete Beispiele mit nachgerechneten Zahlen aus den Übungsdaten. Sie greifen den späteren Vorlesungen vor und zeigen, was die Studierenden selbst tun werden. Je nach Zeit eine Auswahl zeigen, der Rest dient der Nachbereitung.
-
-
-### Beispielbetrieb „Hof Hasetal“
-
-::: {.columns}
-
-::: {.column width="52%"}
-
-![](../../assets/figs/hofkarte-de.svg){fig-alt="Karte der zwölf Schläge"}
-
-:::
-
-::: {.column width="48%"}
-
-| Kultur 2026 | Schläge | Fläche |
-|---|---|---|
-| Winterweizen | 1–3 | 40,5 ha |
-| Zuckerrüben | 4–6 | 40,5 ha |
-| Silomais | 7–9 | 40,5 ha |
-| Grünland | 10–12 | 40,5 ha |
-
-12 Schläge à 13,5 ha, zusammen 162 ha. Daten des Hofs: Geodaten und Boden (VL 3, 4), Maschinenprotokolle (VL 5), Bodensensoren (VL 6), Wetter und Satellit (VL 7–9), Ertragsdaten (VL 10).
-
-
-
-:::
-
-:::
-
-Fiktiver Betrieb, alle Daten sind synthetisch. Er begleitet alle Vorlesungen und Übungen. Die Karte ist schematisch, die tatsächlichen Schläge sind leicht gedreht.
-
-
-### Beispiel: Ein Punkt, vier Koordinatensysteme
-
-| EPSG | Name | Einheit | Länge / Rechtswert | Breite / Hochwert |
-|---|---|---|---|---|
-| 4326 | WGS 84 (GPS) | Grad | 8,0472 | 52,2799 |
-| 25832 | ETRS89 / UTM 32N | m | 434.999 | 5.792.598 |
-| 3857 | Web-Mercator (Kartenkacheln) | m | 895.810 | 6.850.894 |
-| 3035 | ETRS89 / LAEA Europe | m | 4.187.741 | 3.242.931 |
-
-- Fläche von Schlag 1 je Bezugssystem
-- **13,50 ha**: UTM 32N (EPSG:25832)
-- **13,51 ha**: flächentreu (EPSG:3035)
-- **36,06 ha**: Web-Mercator (EPSG:3857)
-
-Rechnen nie in Grad (EPSG:4326) und nie in Web-Mercator: Dort ist die Fläche falsch oder bedeutungslos.
-
-Der Punkt Dom Osnabrück (52,2799 N, 8,0472 E) in vier Systemen. Die Fläche von Schlag 1 (13,5 ha in UTM) wird in Web-Mercator auf 36,06 ha aufgebläht, Faktor etwa 2,7 (1 / cos² der Breite). Werte aus Übung 2. VL 3 vertieft.
-
-
-### Beispiel: Schläge laden, Fläche berechnen
-
-- Ausgabe (gekürzt)
-
-```python
-import geopandas as gpd
-s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
-print(s.crs.to_epsg(), len(s))   # 25832 12
-s["flaeche_ha"] = s.area / 10_000
-print(s[["bezeichnung", "kultur_2026", "flaeche_ha"]].head(3))
-```
-
-| Schlag | Kultur | ha |
-|---|---|---|
-| Schlag 1 | Winterweizen | 13,5 |
-| Schlag 2 | Zuckerrüben | 13,5 |
-| Schlag 3 | Silomais | 13,5 |
-
-Typischer Fehler: Wäre die Datei in EPSG:4326, lieferte .area Grad² statt Quadratmeter. Deshalb zuerst mit to_crs(25832) in ein metrisches System wechseln.
-
-
-```{=html}
-<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl01_schlaege_flaeche.py" download>Python</a> · <a href="../../beispiele/java/Vl01SchlaegeFlaeche.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
-```
-
-Erstes Python-Beispiel mit GeoPandas. Ergebnis aus Übung 2: alle zwölf Schläge haben 13,5 ha. Typischer Fehler: .area auf EPSG:4326 liefert Grad², GeoPandas warnt.
-
-
-### Beispiel: Die ersten Zeilen einer Ertragsdatei
-
-| zeit (UTC) | Rechtswert | Hochwert | km/h | Ertrag dt/ha | Feuchte % |
-|---|---|---|---|---|---|
-| 2026-08-05 10:00:01,8 | 434.995,4 | 5.794.320,1 | 6,56 | 45,8 | 15,7 |
-| 2026-08-05 10:00:03,6 | 434.995,4 | 5.794.323,1 | 6,44 | 43,5 | 15,1 |
-| 2026-08-05 10:00:05,4 | 434.995,4 | 5.794.326,1 | 5,92 | 49,0 | 15,8 |
-| 2026-08-05 10:00:07,2 | 434.995,4 | 5.794.329,1 | 6,21 | 47,2 | 15,3 |
-| 2026-08-05 10:00:09,0 | 434.995,4 | 5.794.332,1 | 5,59 | 45,3 | 15,4 |
-
-- **Position**: Hochwert steigt je 1,8 s um 3,0 m: Fahrt nach Norden mit etwa 6 km/h
-- **Ertrag**: etwa 45 dt/ha am Rand, im Schlagmittel etwa 85 dt/ha: Randeffekt
-- **Koordinaten**: Rechts- und Hochwert in Metern (EPSG:25832), Zeit in UTC
-
-Echter Auszug aus ertrag_schlag1.csv (synthetisch). Die ersten Punkte liegen am Schlagrand: Der Ertrag ist dort mit 45 dt/ha deutlich niedriger als der Schlagmittelwert von etwa 85 dt/ha (Randeffekt). Der Hochwert steigt je 1,8 s um genau 3,0 m, also etwa 6 km/h.
-
-
-### Beispiel: Ertragsdaten roh und bereinigt
-
-![](../../assets/charts/chart-de-498163b3b0.svg){fig-alt="roh, bereinigt"}
-
-- **3.748 → 3.022**: Punkte vor und nach der Bereinigung (−19 %)
-- **85,0 → 88,5**: Mittelwert in dt/ha
-- **87,3 → 88,8**: Median in dt/ha
-
-Ertrag in dt/ha, Klassenbreite 20 dt/ha. Kaum sichtbar, aber mittelwertwirksam: 40 Nullwerte und 28 Werte ab 240 dt/ha.
-
-Verteilung der 3.748 Ertragspunkte von Schlag 1 vor und nach der Bereinigung (Stillstand unter 1 km/h, Randbereich unter 15 m, Wertebereich 0 bis 200 dt/ha, Ausreißer über 3 Interquartilsabstände). Danach 3.022 Punkte, Mittelwert steigt von 85,0 auf 88,5 dt/ha. Die Nullwerte und die Werte über 140 dt/ha sind Fehlmessungen. Details in VL 10 und Übung 8.
-
-
-### Beispiel: Drei Sensoren, drei Fehlerbilder
-
-![](../../assets/figs/sensoren-de.svg){fig-alt="Drei Sensorkurven mit Ausreißer, Ausfall und festhängendem Wert"}
-
-- **Schlag 1: Ausreißer**: Wert 1,9 am 3.5. um 02:00 Uhr, unmöglich und abgewiesen
-- **Schlag 2: Ausfall**: keine Daten 2.5. 09:10 bis 19:20 Uhr (10 h 10 min)
-- **Schlag 3: festhängend**: konstant 0,331 ab 3.5. 18:40 Uhr
-
-Simulierte Bodenfeuchte aus Übung 5, alle zwei Stunden dargestellt, 1. bis 5. Mai. Sensor 2 fällt 10 h 10 min aus (60 Messungen fehlen), Sensor 3 hängt ab dem 3. Mai 18:40 Uhr fest bei 0,331, bei Sensor 1 wird ein unmöglicher Wert (1,9) am 3. Mai 02:00 Uhr schon im Empfänger abgewiesen und fehlt daher. Die Feuchte sinkt in der simulierten Trockenphase.
-
-
-### Beispiel: Temperatursumme berechnen
-
-| Tag | Tmax °C | Tmin °C | Mittel °C | Beitrag (Gradtage) | Summe |
-|---|---|---|---|---|---|
-| 1 | 14 | 4 | 9 | 4 | 4 |
-| 2 | 18 | 8 | 13 | 8 | 12 |
-| 3 | 9 | 1 | 5 | 0 | 12 |
-| 4 | 6 | −2 | 2 | 0 | 12 |
-| 5 | 20 | 10 | 15 | 10 | 22 |
-
-**So wird gerechnet** (Basistemperatur im Beispiel 5 °C)
-
-- **Mittel** = (Tmax + Tmin) / 2, an Tag 1: (14 + 4) / 2 = 9
-- **Beitrag** = die Wärme, die der Tag zur Entwicklung beiträgt: Mittel − Basis, mindestens 0. An Tag 1: 9 − 5 = 4. Kalte Tage geben 0, nie einen negativen Wert (Tag 3 und 4).
-- **Summe** = laufende Summe der Beiträge, nach fünf Tagen 22 Gradtage
-
-Anwendung: Vorhersage von Entwicklungsstadien und Erntezeitpunkt (VL 7).
-
-Fünf Tage mit Beispielwerten, Basistemperatur 5 °C (Beispielwert, kulturabhängig). Tag 3: Mittel 5 °C minus Basis ergibt 0. Tag 4: Mittel 2 °C liegt unter der Basis, der Beitrag ist nicht negativ, sondern 0. Summe 22 Grad Tage. VL 7 vertieft mit echten DWD-Daten.
-
-
-### Beispiel: NDVI aus zwei Bändern berechnen
-
-![](../../assets/charts/chart-de-4da8ffe95b.svg){fig-alt="NDVI"}
-
-| Oberfläche | Rot | NIR | NDVI | Deutung |
-|---|---|---|---|---|
-| dichter Bestand | 0,05 | 0,45 | 0,80 | gesunde, dichte Vegetation |
-| lückiger Bestand | 0,10 | 0,30 | 0,50 | lückige oder junge Vegetation |
-| offener Boden | 0,25 | 0,30 | 0,09 | kaum Vegetation |
-| Wasser | 0,04 | 0,02 | −0,33 | negativ: Wasser verschluckt Nahinfrarot |
-
-**Rot und NIR** sind Reflexionsgrade (0 bis 1): Anteil des Lichts, der im roten bzw. nahinfraroten Band zurückgeworfen wird. **NDVI** = (NIR − Rot) / (NIR + Rot), Werte von −1 bis +1. Grüne Pflanzen schlucken Rot und werfen Nahinfrarot stark zurück, deshalb steigt der NDVI mit der Vegetationsdichte.
-
-Beispiel dichter Bestand: (0,45 − 0,05) / (0,45 + 0,05) = 0,40 / 0,50 = 0,80. Das Diagramm zeigt die vier NDVI-Werte. Beispielwerte, keine Messungen.
-
-Beispielwerte zur Veranschaulichung, keine Messwerte. Bei Sentinel-2 sind Rot = Band B04 und NIR = Band B08. NDVI = (NIR − Rot) / (NIR + Rot). Gesunde Vegetation reflektiert viel Nahinfrarot und absorbiert Rot. VL 8 vertieft mit echten Szenen.
-
-
-### Beispiel: Einheitenfallen bei Mengen und Erträgen
-
-| Betriebsmittel | Menge (kg Produkt/ha) | N-Gehalt | Rechnung | kg N/ha |
-|---|---|---|---|---|
-| KAS 27 | 250 | 27 % | 250 × 0,27 | 67,5 |
-| KAS 27 | 200 | 27 % | 200 × 0,27 | 54,0 |
-| Harnstoff | 150 | 46 % | 150 × 0,46 | 69,0 |
-| KAS 27 | 444 | 27 % | 444 × 0,27 | 119,88 |
-
-- **85 dt/ha**: = 8,5 t/ha = 8.500 kg/ha
-- **135.000 m²**: = 13,5 ha
-- **Faktor 10**: Verwechslung dt und t kostet eine Größenordnung
-
-Die Einheit gehört in den Spaltennamen (menge_kg_ha) oder in die Metadaten.
-
-Produktmenge ist nicht Nährstoffmenge: 444 kg KAS 27 je Hektar ergeben 119,88 kg N je Hektar. Weitere Fallen: dt/ha gegen t/ha (Faktor 10) und m² gegen ha (Faktor 10.000). Einheit gehört in den Spaltennamen oder in die Metadaten. Werte aus Übung 1.
-
-
-### Beispiel: Zeitstempel, UTC und Sommerzeit
-
-| Zeitstempel in UTC | Ortszeit | Zeitzone |
-|---|---|---|
-| 2026-08-05T10:00:01Z | 12:00:01 | MESZ (UTC+2), Sommerzeit |
-| 2026-01-15T10:00:00Z | 11:00:00 | MEZ (UTC+1), Winterzeit |
-| 2026-10-25T00:30:00Z | 02:30:00 | MESZ (UTC+2), letzte Stunde Sommerzeit |
-| 2026-10-25T01:30:00Z | 02:30:00 | MEZ (UTC+1), erste Stunde Winterzeit |
-
-**Beim Ende der Sommerzeit tritt die Ortszeit 02:30 Uhr zweimal auf. **
-
-Ohne Zeitzone lassen sich beide Messungen nicht unterscheiden, ein Primärschlüssel aus Sensor und Zeit würde kollidieren. Lösung: Zeitstempel in UTC speichern (PostgreSQL: TIMESTAMPTZ).
-
-Am 25.10.2026 endet die Sommerzeit um 01:00 UTC. Die Ortszeit 02:30 Uhr tritt deshalb zweimal auf: um 00:30 UTC als MESZ und um 01:30 UTC als MEZ. Ohne Zeitzone sind die beiden Messungen nicht unterscheidbar, ein Primärschlüssel (Sensor, Zeit) würde kollidieren (siehe Übung 5, TIMESTAMPTZ).
-
-
-### Beispiel: Begriffe mit Codeliste vereinheitlichen
-
-| Schreibweise | Quelle | Kultur (Codeliste) | kultur_id |
-|---|---|---|---|
-| WW | Maschinenterminal | Winterweizen | 1 |
-| Winterweizen | Schlagkartei | Winterweizen | 1 |
-| Weizen (Winter) | Förderantrag | Winterweizen | 1 |
-| W-Weizen | Excel-Liste des Beraters | Winterweizen | 1 |
-| Winter-Weizen | Software eines Dienstleisters | Winterweizen | 1 |
-
-- **5 Gruppen**: ohne Codeliste: GROUP BY auf dem Freitext
-- **1 Gruppe**: mit Codeliste: GROUP BY auf kultur_id
-
-Fünf Schreibweisen für dieselbe Kultur aus fünf Systemen (Beispiele). Ohne Codeliste liefert GROUP BY fünf Gruppen, mit Codeliste eine. In Übung 1 ist das die Tabelle kultur mit UNIQUE auf dem Namen. VL 11 vertieft mit Vokabularen wie AGROVOC.
-
-
-### Beispiel: Eine Frage an die Schlagkartei
-
-- Ergebnis
-
-```sql
-SELECT s.bezeichnung,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    AS n_kg_ha,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    * s.flaeche_ha AS n_kg_gesamt
-FROM massnahme m
-JOIN betriebsmittel b USING (mittel_id)
-JOIN schlag s USING (schlag_id)
-WHERE m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung,
-         s.flaeche_ha;
-```
-
-| Schlag | kg N/ha | kg N gesamt |
-|---|---|---|
-| Schlag 1 | 121,5 | 1.640,25 |
-| Schlag 2 | 69,0 | 931,5 |
-| Schlag 3 | 119,88 | 1.618,38 |
-| Schlag 4 | 81,0 | 1.093,5 |
-
-Schläge 5 bis 12 haben 2026 keine Düngung und fehlen im Ergebnis. Ein LEFT JOIN würde sie mit Nullwerten anzeigen.
-
-Abfrage (b) aus Übung 1, im Container getestet. Ergebnis: Schlag 1 121,5 kg N/ha (zwei Gaben), Schlag 2 69,0, Schlag 3 119,88, Schlag 4 81,0. Schläge 5 bis 12 haben keine Düngung und erscheinen nicht. VL 2 vertieft.
-
-
-### Beispiel: Welche Schläge liegen am Bach?
-
-![](../../assets/charts/chart-de-2db62dfb12.svg){fig-alt="Fläche im 20-m-Randstreifen (ha)"}
-
-- Anteil an der Schlagfläche
-
-| Schlag | ha | Anteil |
-|---|---|---|
-| Schlag 1 | 1,23 | 9,1 % |
-| Schlag 2 | 0,38 | 2,8 % |
-| Schlag 7 | 1,29 | 9,5 % |
-| Schlag 8 | 1,23 | 9,1 % |
-
-Alle übrigen Schläge sind nicht betroffen, etwa Schlag 3 mit 137 m Abstand zum Bach.
-
-Methode: ST_Buffer um das Gewässer, ST_Intersection mit den Schlägen (PostGIS).
-
-Räumliche Abfrage aus Übung 3 (PostGIS, 20-m-Puffer um den Haseufer-Bach). Betroffen sind die Schläge 1, 2, 7 und 8, Schlag 6 nur mit 0,01 ha. Abstände der übrigen: Schlag 3 137 m, Schlag 5 153 m, Schlag 12 273 m, Schlag 4 298 m. VL 4 vertieft.
-
-
-### Szenario: Ein Lohnunternehmer, drei Auftraggeber
-
-- **Betrieb A**: Schläge, Aufträge
-
-**Fragen für die Diskussion**
-
-- 1. Wer ist Nutzer der Maschine, wer hat Interesse an den Flächendaten?
-- 2. Welche Daten sind personenbezogen?
-- 3. Was muss ein Vertrag zur Datennutzung regeln?
-- 4. Wie lassen sich Daten je Auftraggeber trennen?
-
-**Lohnunternehmer**
-
-- vernetzte Maschine
-- Protokolle aller Aufträge
-
-- **Hersteller**: Cloud
-- **Betrieb B**: Schläge, Aufträge
-- **Betrieb C**: Schläge, Aufträge
-
-Fiktives Szenario als Diskussionsgrundlage. Keine Rechtsberatung, Vertiefung in VL 14.
-
-Diskussionsszenario (fiktiv). Ein Lohnunternehmer fährt mit einer vernetzten Maschine für drei Betriebe. Mögliche Punkte: Wer ist Nutzer der Maschine, wer hat Interesse an den Flächendaten, welche Daten sind personenbezogen (Fläche und Eigentümer verknüpft), was regeln Verträge. Keine Rechtsberatung, Vertiefung in VL 14.
-
-
-### Live-Demo: Offene Daten ansehen
-
-- **Schlaggeometrien**: Open Data eines Bundeslandes (falls verfügbar): Vektordaten, Attribute, Koordinatensystem
-- **DWD-Stationsliste**: Stationen mit Koordinaten und Messzeiträumen: Tabelle, Zeichensatz, Zeitbezug
-- **Sentinel-2-Szene**: Rasterdaten mit Bändern: Auflösung, Wolkenbedeckung, Metadatenfile
-
-Fragen an jeden Datensatz: Format? Größe? Koordinatensystem? Lizenz? Aktualität?
-
-Zeigen: je Datensatz Format, Größe, Koordinatensystem, Lizenz, Metadaten. Konkrete Quellen vor der Vorlesung aktuell prüfen.
-
-
-### Werkzeugkasten des Moduls
-
-| Werkzeug | Zweck | ab VL |
-|---|---|---|
-| Python 3.12, JupyterLab | Übungen und Demos | 1 |
-| pandas, numpy, matplotlib | Tabellen und Grafiken | 1 |
-| PostgreSQL 16 mit PostGIS 3 | relationale und räumliche Datenbank | 2 |
-| GeoPandas, Shapely, pyproj | Vektordaten und Koordinatensysteme | 3 |
-| paho-mqtt, Mosquitto | Sensorstrom über MQTT | 6 |
-| rasterio, xarray | Rasterdaten und Satellitenbilder | 7–8 |
-| pystac-client | Szenensuche über STAC-Kataloge | 8 |
-| scikit-learn | einfache Modelle | 12 |
-| Docker Compose, Git | Reproduzierbarkeit | 13 |
-
-Alle Werkzeuge sind frei verfügbar. Die Datenbank läuft per Docker Compose. Installationsanleitung folgt mit Übung 1.
-
-
-### Mini-Aufgabe: Datenquellen einordnen
-
-| Datenpunkt | Quelle? | Takt? | Format? |
-|---|---|---|---|
-| Ertragspunkt mit Position alle 1,8 Sekunden | ? | ? | ? |
-| Bodenfeuchte in 30 cm Tiefe | ? | ? | ? |
-| Sentinel-2-Szene über dem Betrieb | ? | ? | ? |
-| Stundenwert der Lufttemperatur | ? | ? | ? |
-| Schlaggrenze aus dem Förderantrag | ? | ? | ? |
-| Düngemaßnahme mit Datum und Menge | ? | ? | ? |
-
-Aufgabe: Ergänzen Sie in Zweiergruppen und markieren Sie, wo Sie Brüche zwischen den Quellen erwarten.
-
-Zweiergruppen, 5 Minuten. Lösung: 1 Maschine, 1,8 s, CSV oder ISO-XML-Protokoll. 2 Sensor, 10 Minuten, JSON über MQTT. 3 Satellit, etwa 5 Tage, GeoTIFF/COG. 4 Wetterstation, stündlich, CSV oder JSON. 5 Behörde, jährlich, Shapefile oder GeoPackage. 6 Betriebsführung, pro Maßnahme, Datenbankzeile. Diskussion: Wo entstehen Brüche?
-
-
-### Merksätze
+## Merksätze {#merk}
 
 - Daten sind Rohstoff, Datenmanagement ist die Wertschöpfung.
+- Das Problem ist selten der Mangel an Daten, sondern ihre Verknüpfbarkeit.
+- Jede Datenquelle hat einen eigenen Takt, ein eigenes Format und eine eigene Fehlerart.
+- Der Datenlebenszyklus braucht auf jeder Stufe Verantwortliche, Regeln und Dokumentation.
+- Fehler, die früh entstehen, wirken in allen späteren Stufen weiter.
 
-Das Problem ist selten der Mangel an Daten, sondern ihre Verknüpfbarkeit.
+## Kontrollfragen {#fragen}
 
-Jede Datenquelle hat einen eigenen Takt, ein eigenes Format und eine eigene Fehlerart.
-
-Drei Sätze, die man behalten sollte.
-
-
-### Verständnisfragen und Ausblick
-
-- Zum Nachdenken
-
-**Nächste Vorlesung**
-
-- VL 2: Datenmodellierung und Datenbanken
-- ER-Modell für den Hof Hasetal, SQL, PostgreSQL
-- Übung 1: Datenbankschema in PostgreSQL umsetzen
-
+::: {.kontrolle}
 **1. Welche Datenquellen fallen bei einem Winterweizenschlag an? Ordnen Sie Takt und Format zu.**
 
-- 2. Warum ist die Verknüpfung von Maschinen- und Wetterdaten schwieriger, als es scheint?
-- 3. Wer ist in Ihrem Beispielbetrieb für die Datenqualität verantwortlich?
+<details><summary>Antwort anzeigen</summary>
+Maschinen (Aussaat, Düngung, Pflanzenschutz, Ernte) liefern im Takt von etwa 1 bis 10 Hz Positions- und Mengendaten als ISO-XML oder CSV. Bodensensoren senden im Minutentakt, zum Beispiel per MQTT als JSON. Sentinel-2 liefert etwa alle fünf Tage ein Raster als GeoTIFF, mit Lücken bei Wolken. Das Wetter kommt stündlich bis täglich als CSV oder JSON über eine API. Die Schlagkartei ist eine Tabelle in einer Datenbank oder Software.
+</details>
 
-Fragen zur Selbstkontrolle oder als Einstieg in die Diskussion. Überleitung zu VL 2: Wie strukturiert man diese Daten?
+**2. Warum ist die Verknüpfbarkeit oft das größere Problem als die Datenmenge?**
 
+<details><summary>Antwort anzeigen</summary>
+Jede Quelle hat eigenen Takt, eigenes Format, eigene Zeit- und Ortsbezüge und eigene Fehlerarten (Variety und Veracity). Um zwei Quellen zu verbinden, muss man Koordinatensysteme, Zeitzonen, Einheiten und Begriffe angleichen. Das ist Arbeit, die mit der Datenmenge wenig zu tun hat.
+</details>
 
-### Literatur und Quellen
+**3. Rechnen Sie nach: Wie viele Ertragspunkte entstehen bei 6 km/h, 1,8 s Messtakt und 12 m Arbeitsbreite je Hektar?**
 
-**Bücher**
+<details><summary>Antwort anzeigen</summary>
+6 km/h sind 1,67 m/s, in 1,8 s sind das etwa 3 m. Jeder Punkt gehört zu 3 m × 12 m = 36 m². 10.000 m² geteilt durch 36 m² ergibt rund 278 Punkte je Hektar.
+</details>
 
-- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
-- Kemper, A.; Eickler, A.: Datenbanksysteme. De Gruyter.
-- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
-- Dorman, M. et al.: Geocomputation with Python.
+**4. Nennen Sie je ein typisches Problem beim Erfassen, Übertragen und Speichern.**
 
-**Standards und Rechtstexte**
-
-- Wilkinson, M. et al. (2016): The FAIR Guiding Principles. Scientific Data 3.
-- Verordnung (EU) 2023/2854 (Data Act).
-- ISO 11783 (ISOBUS), insbesondere Teil 10 (ISO-XML).
-- Dokumentationen: GeoPandas, PostGIS, DWD Open Data, STAC.
-
-Weiterführende Literatur. Offizielle Dokumentationen der Werkzeuge ergänzen die Bücher.
+<details><summary>Antwort anzeigen</summary>
+Erfassen: falsche Kalibrierung oder Drift, etwa bei der Ertragsmessung. Übertragen: fehlende Netzabdeckung, Funklöcher, verspätete Daten. Speichern: Dubletten, Formatbrüche und uneinheitliche Schreibweisen.
+</details>
+:::

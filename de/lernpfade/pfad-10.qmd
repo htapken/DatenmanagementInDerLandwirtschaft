@@ -1,0 +1,50 @@
+---
+title: "Pfad 10: Mini-Projekt: Pipeline mit Modell"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert.
+
+Zur Vorlesung 12, 13: [Lernskript](../skript/vl08.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="10" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 5 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="10-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-1"><span></span></label><h3>Modul 1: Bronze: Rohdaten sichern</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-10.html">Blatt 10</a></p>
+<ol><li>Kopieren Sie die Eingaben unverändert nach data/bronze.</li><li>Überspringen Sie Dateien mit gleichem Hash.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum werden Rohdaten nie überschrieben?</div>
+<details><summary>Antwort anzeigen</summary><p>Sie sind die Quelle der Wahrheit. Alles Weitere muss sich daraus neu erzeugen lassen.</p></details>
+</section><section class="lp-mod" data-id="10-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-2"><span></span></label><h3>Modul 2: Silber: Merkmale bilden</h3><span class="lp-min">50 min</span></div>
+<p class="lp-ref">Aufgabe 2 im <a href="../uebungen/uebung-10.html">Blatt 10</a></p>
+<ol><li>Berechnen Sie Temperatursumme, Wasserbilanz und NDVI-Maximum.</li><li>Fügen Sie die Bodenpunkte hinzu und speichern Sie als Parquet.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Frage stellen Sie vor jedem Merkmal?</div>
+<details><summary>Antwort anzeigen</summary><p>Liegt es zum Prognosezeitpunkt vor? Sonst entsteht ein Datenleck.</p></details>
+</section><section class="lp-mod" data-id="10-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-3"><span></span></label><h3>Modul 3: Gold: Modelle validieren</h3><span class="lp-min">50 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-10.html">Blatt 10</a></p>
+<ol><li>Vergleichen Sie Mittelwert, lineare Regression und Random Forest.</li><li>Validieren Sie mit GroupKFold nach Schlag.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum gruppiert man nach Schlag?</div>
+<details><summary>Antwort anzeigen</summary><p>Zeilen desselben Schlags sind abhängig. Ohne Gruppierung liegen ähnliche Zeilen in Training und Test, die Güte wäre zu optimistisch.</p></details>
+</section><section class="lp-mod" data-id="10-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-4"><span></span></label><h3>Modul 4: Idempotenz und Bericht</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5 im <a href="../uebungen/uebung-10.html">Blatt 10</a></p>
+<ol><li>Führen Sie die Pipeline zweimal aus.</li><li>Schreiben Sie Kennzahlen und den Hinweis zur Extrapolation in eine JSON-Datei.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Woran erkennen Sie, dass die Pipeline idempotent ist?</div>
+<details><summary>Antwort anzeigen</summary><p>Der zweite Lauf überspringt alle Stufen und erzeugt weder Dubletten noch neue Ergebnisse.</p></details>
+</section><section class="lp-mod" data-id="10-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-5"><span></span></label><h3>Modul 5: Interpretation</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 6 im <a href="../uebungen/uebung-10.html">Blatt 10</a></p>
+<ol><li>Vergleichen Sie die Prognosen mit der Historie.</li><li>Nennen Sie Warnzeichen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Warnzeichen deuten auf eine unglaubwürdige Prognose?</div>
+<details><summary>Antwort anzeigen</summary><p>Werte außerhalb des Bereichs der Historie (Extrapolation), eine Güte, die schlechter als die einfache Basis ist, und unplausible Sprünge zwischen Schlägen.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-09.html">← Pfad 9</a> </p>
+<script src="../../assets/lernpfade.js"></script>
+```

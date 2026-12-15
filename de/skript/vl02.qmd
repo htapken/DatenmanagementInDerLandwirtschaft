@@ -5,685 +5,145 @@ format:
   html:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Folien (Reveal.js)](../folien/vl02.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl02.pdf){.btn .btn-outline-primary .btn-sm download="vl02.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lernskript:** Dieses Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang. Die Folien dazu: [vl02](../folien/vl02.html). Üben: [Praktikum](../praktikum/index.html) · [Lernpfade](../lernpfade/index.html).
+:::
 
-### Lernziele der Vorlesung
+## Worum es in dieser Vorlesung geht {#s0}
 
-- **Einen Sachverhalt als ER-Modell darstellen**: Entitäten, Beziehungen und Kardinalitäten am Beispiel Betrieb, Schlag, Kultur und Maßnahme.
-- **Ein Modell in Tabellen überführen und normalisieren**: Schlüssel, Beziehungen, Normalformen und Constraints.
-- **Daten mit SQL abfragen**: JOIN, Aggregation, Fensterfunktion, Transaktionen und Indizes.
-- **Das passende Datenbanksystem wählen**: Relational, Dokument, Key-Value und Zeitreihen, dazu die Anbindung aus Python.
+In Vorlesung 1 haben wir gesehen, dass Daten aus vielen Quellen mit unterschiedlichen Formaten kommen. Heute geht es um die Frage, wie man sie so **ablegt**, dass sie sich später ohne Widersprüche abfragen lassen. Wir arbeiten dazu mit der Schlagkartei des Hofs Hasetal und bauen sie als relationale Datenbank auf. Am Ende steht ein geprüftes Datenbankschema mit Abfragen, die auf PostgreSQL 16 getestet sind.
 
-Vier Lernziele. Alle Beispiele laufen auf der Datenbank, die in Übung 1 aufgebaut wird.
+Zwei Begriffe halten wir sauber auseinander. Ein **Datenmodell** ist ein Beschreibungsmittel, also eine Sprache mit festen Bausteinen. Beispiele sind das Entity-Relationship-Modell (ER-Modell), das relationale Modell und das Dokumentenmodell. Ein **Datenschema** (auch Datenbankschema) beschreibt mit Hilfe eines Datenmodells die Struktur einer ganz konkreten Datenbank, zum Beispiel die Tabellen `schlag`, `anbau` und `kultur` des Hofs Hasetal. Das Schema des Hofs ist also ein Ergebnis der Modellierung, kein Datenmodell.
 
+## 1 Datenmodellierung {#s1}
 
-### Ablauf dieser Vorlesung (90 Minuten)
+### Drei Ebenen
 
-- **8 min**: Einstieg
-- **25 min**: Teil 1: Modellierung
-- **30 min**: Teil 2: SQL
-- **17 min**: Teil 3: Systeme, Python
-- **10 min**: Abschluss
-- **Modellieren und Normalisieren**: Vom Sachverhalt zum Datenbankschema, an einer Excel-Liste des Hofs gezeigt.
-- **SQL live**: Alle Abfragen sind auf PostgreSQL 16 getestet. Ergebnisse stehen auf den Folien.
-- **Mitmachen**: Mini-Aufgabe: ER-Modell für Bodenproben entwerfen.
+Bei der Modellierung geht man in drei Schritten vom Sachverhalt zur Technik. Auf der **konzeptionellen Ebene** fragt man, was es gibt und wie es zusammenhängt, unabhängig von jeder Technik. Ein Schlag gehört zu einem Betrieb und hat pro Jahr eine Hauptkultur. Das Ergebnis ist ein ER-Schema. Auf der **logischen Ebene** übersetzt man das in Tabellen, Schlüssel und Normalformen, etwa `schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha)`. Auf der **physischen Ebene** legt man Datentypen, Indizes und Speicher im konkreten System fest, zum Beispiel `flaeche_ha NUMERIC(8,2)`. Erst nachdem die Fachfragen geklärt sind, lohnt sich die Technik.
 
-Zeitplan. Teil 2 ist der längste Teil. Die Abfragen können live nachvollzogen werden, wenn die Datenbank aus Übung 1 bereitsteht.
+### Die Bausteine des ER-Modells
 
+Das ER-Modell (nach Elmasri und Navathe) kennt wenige Bausteine. Eine **Entität** ist ein Objekt mit eigener Identität, im Hof Hasetal etwa Schlag, Kultur, Maßnahme oder Betriebsmittel. Ein **Attribut** ist eine Eigenschaft einer Entität, zum Beispiel Bezeichnung, Fläche oder Datum. Eine **Beziehung** verbindet Entitäten, zum Beispiel „Schlag wird bewirtschaftet von Betrieb“. Eine Faustregel hilft im Gespräch mit dem Landwirt: Entitäten sind die Substantive, Beziehungen die Verben.
 
-### Anknüpfung an Vorlesung 1
+Im ER-Diagramm des Hofs stehen die Entitäten Betrieb, Schlag, Kultur, Maßnahme und Betriebsmittel. Weil ein Schlag über die Jahre wechselnde Kulturen hat, kommt eine Beziehungsentität **Anbau** hinzu, die Schlag, Jahr und Kultur verbindet.
 
-- **Rückblick VL 1**: Datenquellen, Lebenszyklus, Akteure. Die Schlagkartei und das Maßnahmenprotokoll sind zentrale Quellen.
-- **Heute**: Wie speichere ich Betrieb, Schläge, Kulturen, Betriebsmittel und Maßnahmen, ohne Widersprüche zu erzeugen?
-- **Ziel**: Die Schlagkartei des Hof Hasetal als relationale Datenbank mit geprüften Abfragen.
+### Kardinalitäten
 
-Leitbeispiel bleibt der Hof Hasetal mit 12 Schlägen und den Daten aus den Übungen.
+Die Kardinalität sagt, wie viele Partner an einer Beziehung beteiligt sind. Ein Betrieb bewirtschaftet viele Schläge, jeder Schlag gehört genau einem Betrieb: das ist eine **1:N-Beziehung**. Zwischen Schlag und Kultur besteht eine **N:M-Beziehung**, denn über die Jahre wechselt die Kultur eines Schlags, und eine Kultur steht auf vielen Schlägen. Eine N:M-Beziehung löst man immer über eine Zwischentabelle auf. Im Beispiel ist das die Tabelle `anbau`.
 
+### Schlüssel
 
-## 1  Datenmodellierung
+Der **Primärschlüssel** identifiziert eine Zeile eindeutig und ist nie NULL, zum Beispiel `schlag_id`. Ein **Fremdschlüssel** verweist auf den Primärschlüssel einer anderen Tabelle, so verweist `massnahme.schlag_id` auf `schlag`. **UNIQUE** verhindert Dubletten: `UNIQUE (schlag_id, jahr)` erlaubt je Schlag und Jahr genau eine Hauptkultur. Wer eine Zweitfrucht erfassen will, muss diese Regel bewusst anpassen.
 
-Teil 1: Vom Sachverhalt zum Datenbankschema.
+### Vom ER-Modell zur Tabelle
 
-
-### Vom Sachverhalt zum Modell: drei Ebenen
-
-| Ebene | Frage | Datenmodell (Beschreibungsmittel) | Datenschema (Ergebnis für den Hof) |
-|---|---|---|---|
-| **Konzeptionell** | Was gibt es, wie hängt es zusammen? | ER-Modell | ER-Schema: Schlag gehört zu Betrieb, pro Jahr eine Kultur |
-| **Logisch** | Wie sieht das in Tabellen aus? | relationales Modell | schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha) |
-| **Physisch** | Wie speichert das System es? | Speicherstrukturen | flaeche_ha NUMERIC(8,2), Index auf (schlag_id, datum) |
-
-**Datenmodell** = Beschreibungsmittel (z. B. ER-Modell, relationales Modell, Dokumentenmodell). **Datenschema** = die mit einem Datenmodell beschriebene Struktur einer konkreten Datenbank, hier die Hof Hasetal Datenbank. Ein Datenbankschema ist also kein Datenmodell.
-
-Erst das konzeptionelle Schema klären, dann die Tabellen, zuletzt die Technik. Fehler im Konzept sind später am teuersten.
-
-Jede Ebene beantwortet eine andere Frage. Die Modellierung beginnt immer mit Gesprächen mit den Fachleuten, nicht mit SQL.
-
-
-### ER-Modell: die Bausteine
-
-| Baustein | Symbol (Elmasri/Navathe) | Beispiel Hof Hasetal |
-|---|---|---|
-| Entität | Rechteck (schwach: Doppelrechteck) | Schlag, Kultur, Maßnahme, Betriebsmittel |
-| Attribut | Oval, Schlüssel unterstrichen, Teilschlüssel gestrichelt | bezeichnung, flaeche_ha, datum, menge_kg_ha |
-| Beziehung | Raute (identifizierend: Doppelraute) | Betrieb besitzt Schlag |
-| Kardinalität | 1, N, M an der Verbindungslinie | 1:N (Betrieb–Schlag), N:M (Schlag–Kultur) |
-
-Faustregel: Entitäten sind die Substantive, Beziehungen die Verben im Gespräch mit dem Landwirt. Notation: Elmasri/Navathe, Grundlagen von Datenbanksystemen.
-
-Vier Bausteine reichen für fast alle Modelle. Entitäten sind Substantive, Beziehungen Verben.
-
-
-### ER-Diagramm des Hof Hasetal
-
-![](../../assets/figs/er-elmasri-de.svg){fig-alt="ER-Diagramm des Hof Hasetal in der Notation nach Elmasri und Navathe"}
-
-Das Modell aus Übung 1. Anbau löst die N:M-Beziehung zwischen Schlag und Kultur auf: je Schlag und Jahr eine Hauptkultur. Maßnahme verweist auf das Betriebsmittel (optional, die Ernte braucht keines).
-
-
-### Vom ER-Diagramm zu Tabellen: Schlüssel
-
-![](../../assets/figs/schema-de.svg){fig-alt="Relationales Schema mit Primär- und Fremdschlüsseln"}
-
-
-### Kardinalitäten: Begründung am Beispiel
-
-| Beziehung | Kardinalität | Begründung |
-|---|---|---|
-| Betrieb – Schlag | 1:N | Ein Betrieb bewirtschaftet viele Schläge, jeder Schlag gehört genau einem Betrieb |
-| Schlag – Kultur | N:M | Über die Jahre wechselt die Kultur, eine Kultur steht auf vielen Schlägen: Zwischentabelle anbau |
-| Schlag – Maßnahme | 1:N | Auf einem Schlag finden viele Maßnahmen statt, jede Maßnahme betrifft einen Schlag |
-| Maßnahme – Betriebsmittel | N:1 (optional) | Viele Maßnahmen nutzen dasselbe Mittel, die Ernte braucht keines |
-
-- Eine N:M-Beziehung wird immer über eine Zwischentabelle aufgelöst.
-
-Jede Kardinalität lässt sich als Satz prüfen: Wie viele X gehören zu einem Y, und umgekehrt?
-
-
-### Schlüssel: Identität und Verknüpfung
-
-- **Primärschlüssel**: Identifiziert eine Zeile eindeutig, nie NULL. Beispiel: schlag_id.
-- **Fremdschlüssel**: Verweist auf den Primärschlüssel einer anderen Tabelle. Beispiel: massnahme.schlag_id verweist auf schlag.
-- **UNIQUE**: Verhindert Dubletten. Beispiel: UNIQUE (schlag_id, jahr) erlaubt je Schlag und Jahr eine Hauptkultur.
-- **Ersatzschlüssel**: Technische ID (SERIAL) statt fachlicher Bezeichnung: „Schlag 1“ kann umbenannt werden, die ID bleibt.
-
-Wer Bezeichnungen als Schlüssel nutzt, bricht bei jeder Umbenennung alle Verknüpfungen.
-
-Der Fremdschlüssel ist das, was Daten wirklich verbindet. Ersatzschlüssel entkoppeln die Identität von der Fachlichkeit.
-
-
-### Vom ER-Modell zur Tabelle: Abbildungsregeln (vereinfacht)
-
-| ER-Element | Wird zu | Beispiel |
-|---|---|---|
-| Entität | Tabelle | Schlag wird zur Tabelle schlag |
-| Attribut | Spalte mit Datentyp | flaeche_ha NUMERIC(8,2) |
-| 1:N-Beziehung | Fremdschlüssel auf der n-Seite | schlag.betrieb_id verweist auf betrieb |
-| N:M-Beziehung | Zwischentabelle mit zwei Fremdschlüsseln | anbau (schlag_id, kultur_id, jahr) |
-
-Mit diesen vier Regeln lässt sich jedes ER-Modell mechanisch in ein Datenbankschema überführen.
-
-
-### Beispiel: Eine Frage über fünf Tabellen
-
-Frage: Wie viel Stickstoff hat Schlag 3 im Jahr 2026 insgesamt erhalten?
-
-```sql
-SELECT s.bezeichnung, k.name AS kultur, s.flaeche_ha,
-       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100) AS n_kg_ha,
-       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-         * s.flaeche_ha AS n_gesamt_kg
-FROM schlag s
-JOIN anbau a USING (schlag_id)
-JOIN kultur k USING (kultur_id)
-JOIN massnahme m USING (schlag_id)
-JOIN betriebsmittel b USING (mittel_id)
-WHERE s.schlag_id = 3 AND a.jahr = 2026
-  AND m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung, k.name, s.flaeche_ha;
-```
-
-| bezeichnung | kultur | flaeche_ha | n_kg_ha | n_gesamt_kg |
-|---|---|---|---|---|
-| Schlag 3 | Silomais | 13,5 | 119,88 | 1.618,38 |
-
-444 kg KAS 27 mit 27 % Stickstoff ergeben 119,88 kg N/ha, auf 13,5 ha sind das 1.618,38 kg N.
-
-
-### Das Datenbankschema in SQL (Auszug)
+Die Übersetzung folgt festen Regeln. Jede Entität wird zu einer Tabelle, jedes Attribut zu einer Spalte mit Datentyp. Eine 1:N-Beziehung wird zu einem Fremdschlüssel auf der n-Seite. Eine N:M-Beziehung wird zu einer eigenen Tabelle mit zwei Fremdschlüsseln. Das so entstehende Datenbankschema schreibt man in SQL, zum Beispiel:
 
 ```sql
 CREATE TABLE schlag (
   schlag_id   INT PRIMARY KEY,
-  betrieb_id  INT NOT NULL
-              REFERENCES betrieb(betrieb_id),
+  betrieb_id  INT NOT NULL REFERENCES betrieb(betrieb_id),
   bezeichnung TEXT NOT NULL UNIQUE,
-  flaeche_ha  NUMERIC(8,2) NOT NULL
-              CHECK (flaeche_ha > 0)
-);
-CREATE TABLE anbau (
-  anbau_id  SERIAL PRIMARY KEY,
-  schlag_id INT NOT NULL REFERENCES schlag(schlag_id),
-  jahr      INT NOT NULL,
-  kultur_id INT NOT NULL REFERENCES kultur(kultur_id),
-  UNIQUE (schlag_id, jahr)
+  flaeche_ha  NUMERIC(8,2) NOT NULL CHECK (flaeche_ha > 0)
 );
 ```
 
-- **REFERENCES**: Fremdschlüssel: Der Wert muss in der Zieltabelle existieren.
-- **CHECK**: Fachliche Regel direkt im Datenbankschema: Fläche größer null.
-- **UNIQUE**: Zwei Hauptkulturen je Schlag und Jahr sind nicht möglich.
+`REFERENCES` sichert den Fremdschlüssel, `CHECK` bildet eine Fachregel direkt im Datenbankschema ab. Fehlerhafte Eingaben werden dann von PostgreSQL abgewiesen: Eine negative Düngemenge verletzt die CHECK-Bedingung, eine Maßnahme auf dem nicht vorhandenen Schlag 99 den Fremdschlüssel. Constraints sind die billigste Qualitätssicherung, denn sie wirken bei jedem Import und von jedem Programm aus.
 
-Auszug aus Übung 1. Das vollständige Schema enthält zusätzlich betriebsmittel und massnahme.
+### Normalisierung
 
+Ausgangspunkt ist eine Excel-Liste des Hofs mit den Spalten Schlag, Fläche, Kultur, Datum, Mittel, N-Gehalt und Menge. Fläche, Kultur und N-Gehalt stehen mehrfach in der Tabelle. Diese **Redundanz** führt zu drei Anomalien. Bei der **Änderungsanomalie** ändert sich der N-Gehalt von KAS 27, und vier Zeilen müssen angepasst werden. Wird eine vergessen, widersprechen sich die Daten. Bei der **Einfügeanomalie** kann ein neues Düngemittel erst erfasst werden, wenn es auf einem Schlag verwendet wurde. Bei der **Löschanomalie** verschwinden mit der einzigen Maßnahme eines Schlags auch dessen Stammdaten.
 
-### Constraints: echte Fehlermeldungen
+Die Normalformen beseitigen das schrittweise. Die **1. Normalform** verlangt atomare Werte in jeder Zelle, es gibt also eine Zeile je Maßnahme. Die **2. Normalform** verlangt, dass kein Attribut nur von einem Teil des Schlüssels abhängt, etwa die Fläche nur vom Schlag. Die **3. Normalform** verlangt, dass Nichtschlüsselattribute nicht voneinander abhängen, etwa der N-Gehalt nur vom Betriebsmittel. Das Ergebnis sind drei Tabellen: `schlag`, `betriebsmittel` und `massnahme`. Der N-Gehalt steht nur noch einmal in `betriebsmittel`.
 
-| Fehlerhafte Eingabe | Meldung von PostgreSQL 16 |
-|---|---|
-| Negative Düngemenge (−50 kg/ha) | violates check constraint „massnahme_menge_kg_ha_check“ |
-| Maßnahme auf unbekanntem Schlag 99 | violates foreign key constraint „massnahme_schlag_id_fkey“, Key (schlag_id)=(99) is not present in table „schlag“ |
-| Zweite Hauptkultur für Schlag 1 im Jahr 2026 | duplicate key value violates unique constraint „anbau_schlag_id_jahr_key“ |
-| Unbekannte Maßnahmenart „Spritzen“ | violates check constraint „massnahme_art_check“ |
+Normalisierung ist kein Dogma. **Stammdaten** (Schlag, Kultur, Betriebsmittel) normalisiert man, damit Änderungen an genau einer Stelle stattfinden. **Auswertungstabellen** wie `ertragsstatistik` darf man bewusst denormalisieren, weil sie schneller zu lesen sind und sich bei Bedarf neu berechnen lassen.
 
-Constraints sind die billigste Qualitätssicherung: Sie wirken bei jedem Import, von jedem Programm.
+## 2 SQL: Abfragen und Auswertung {#s2}
 
-Meldungen im Container getestet (PostgreSQL 16). Die Datenbank weist Fehler ab, bevor sie in der Auswertung auftauchen.
+### Grundlagen: SELECT, JOIN, WHERE
 
-
-### Ausgangslage: eine Excel-Liste des Hofs
-
-| Schlag | Fläche ha | Kultur | Datum | Mittel | N-Gehalt | Menge kg/ha |
-|---|---|---|---|---|---|---|
-| Schlag 1 | 13,5 | Winterweizen | 10.03. | KAS 27 | 27 % | 250 |
-| Schlag 1 | 13,5 | Winterweizen | 20.04. | KAS 27 | 27 % | 200 |
-| Schlag 2 | 13,5 | Zuckerrüben | 05.04. | Harnstoff | 46 % | 150 |
-| Schlag 3 | 13,5 | Silomais | 12.05. | KAS 27 | 27 % | 444 |
-| Schlag 4 | 13,5 | Grünland | 25.04. | KAS 27 | 27 % | 300 |
-
-Redundanz: Fläche, Kultur und N-Gehalt stehen mehrfach in der Tabelle. Welche Probleme folgen daraus?
-
-So führen viele Betriebe ihre Düngung. Fläche, Kultur und N-Gehalt stehen mehrfach: Das ist Redundanz.
-
-
-### Drei Anomalien durch Redundanz
-
-**Änderungsanomalie**
-
-Der N-Gehalt von KAS 27 ändert sich. Vier Zeilen müssen geändert werden. Wird eine vergessen, widersprechen sich die Daten.
-
-- **Einfügeanomalie**: Ein neues Düngemittel kann erst erfasst werden, wenn es auf einem Schlag verwendet wurde.
-- **Löschanomalie**: Wird die einzige Maßnahme von Schlag 2 gelöscht, verschwinden Schlag 2 und der Zuckerrübenanbau aus der Liste.
-
-Normalisierung beseitigt diese Anomalien, indem jede Tatsache nur einmal gespeichert wird.
-
-Auf Basis der Liste der vorigen Folie. KAS 27 kommt in vier Zeilen vor.
-
-
-### Normalformen Schritt für Schritt
-
-| Normalform | Regel | Verstoß im Beispiel | Lösung |
-|---|---|---|---|
-| 1. NF | Nur atomare Werte in jeder Zelle | Zelle „KAS 27, Harnstoff“ | eine Zeile je Maßnahme |
-| 2. NF | Kein Attribut hängt nur von einem Teil des Schlüssels ab | Fläche hängt nur vom Schlag, nicht vom Datum | eigene Tabelle schlag |
-| 3. NF | Keine Abhängigkeit über ein Nichtschlüsselattribut | N-Gehalt hängt vom Mittel, nicht von der Maßnahme | eigene Tabelle betriebsmittel |
-
-Faustregel: Jedes Nichtschlüsselattribut hängt vom Schlüssel, vom ganzen Schlüssel und von nichts als dem Schlüssel ab.
-
-
-### Ergebnis der Normalisierung: drei Tabellen
-
-![](../../assets/figs/normalisiert-de.svg){fig-alt="Drei normalisierte Tabellen mit Primär- und Fremdschlüsseln"}
-Der N-Gehalt von KAS 27 steht jetzt einmal. Eine Änderung betrifft eine Zeile, alle Maßnahmen sehen sofort den neuen Wert.
-
-Aus der Excel-Liste werden drei Tabellen. Jede Tatsache steht einmal: Fläche im Schlag, N-Gehalt im Betriebsmittel. Die Maßnahme verweist nur noch per ID.
-
-
-### Bewusste Denormalisierung für Auswertungen
-
-- **Stammdaten: normalisieren**: Schlag, Kultur, Betriebsmittel: Änderungen an genau einer Stelle, Konsistenz hat Vorrang.
-
-**Auswertungstabellen: denormalisieren**
-
-Beispiel ertragsstatistik(schlag, jahr, kultur, ertrag_dt_ha): schneller zu lesen, wird bei Bedarf neu berechnet.
-
-Regel: Stammdaten normalisiert, Auswertung darf redundant sein, wenn sie reproduzierbar aus den Stammdaten entsteht.
-
-Denormalisierung ist eine bewusste Entscheidung, kein Versehen. Wichtig ist, dass die Quelle der Wahrheit normalisiert bleibt.
-
-
-## 2  SQL: Abfragen und Auswertung
-
-Teil 2: SQL. Alle Abfragen wurden auf PostgreSQL 16 mit den Übungsdaten ausgeführt.
-
-
-### SQL Grundlagen: SELECT, JOIN, WHERE
-
-- Ausgabe
+Eine Abfrage beschreibt, **was** man haben will, nicht, wie die Datenbank es findet. Mit `SELECT` wählt man Spalten, mit `FROM` die Tabelle, mit `WHERE` filtert man Zeilen, mit `ORDER BY` sortiert man. Ein **JOIN** verbindet Tabellen über ihre Schlüssel. Will man für 2026 alle Schläge mit ihrer Kultur sehen, verbindet man `schlag` über `anbau` mit `kultur`:
 
 ```sql
-SELECT s.bezeichnung, s.flaeche_ha,
-       k.name AS kultur
+SELECT s.bezeichnung, s.flaeche_ha, k.name AS kultur
 FROM schlag s
 JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
 WHERE a.jahr = 2026
-ORDER BY s.schlag_id
-LIMIT 5;
-```
-
-| bezeichnung | flaeche_ha | kultur |
-|---|---|---|
-| Schlag 1 | 13,50 | Winterweizen |
-| Schlag 2 | 13,50 | Zuckerrüben |
-| Schlag 3 | 13,50 | Silomais |
-| Schlag 4 | 13,50 | Grünland |
-| Schlag 5 | 13,50 | Winterweizen |
-
-Lesart: Nimm aus schlag, verknüpfe mit anbau und kultur, filtere auf 2026, sortiere und zeige fünf Zeilen.
-
-Erste Abfrage: Schläge mit der Kultur 2026. Ergebnis im Container ermittelt.
-
-
-### JOIN: Tabellen über Schlüssel verbinden
-
-::: {.columns}
-::: {.column width="30%"}
-**schlag**
-
-| schlag_id | bezeichnung |
-|---|---|
-| 1 | Schlag 1 |
-| 2 | Schlag 2 |
-:::
-::: {.column width="36%"}
-**anbau**
-
-| schlag_id | jahr | kultur_id |
-|---|---|---|
-| 1 | 2026 | 1 |
-| 2 | 2026 | 2 |
-:::
-::: {.column width="30%"}
-**kultur**
-
-| kultur_id | name |
-|---|---|
-| 1 | Winterweizen |
-| 2 | Zuckerrüben |
-:::
-:::
-
-```sql
-FROM schlag s
-JOIN anbau a USING (schlag_id)
-JOIN kultur k USING (kultur_id)
-```
-
-**Ergebnis**
-
-| bezeichnung | jahr | name |
-|---|---|---|
-| Schlag 1 | 2026 | Winterweizen |
-| Schlag 2 | 2026 | Zuckerrüben |
-
-Der JOIN folgt den Fremdschlüsseln: schlag_id verbindet schlag und anbau, kultur_id verbindet anbau und kultur.
-
-Der JOIN folgt den Fremdschlüsseln. Aus drei Tabellen entsteht eine Ergebniszeile pro passender Kombination.
-
-
-### INNER JOIN gegen LEFT JOIN: Schläge ohne Düngung
-
-- Ergebnis (12 Zeilen, gekürzt)
-
-```sql
-SELECT s.bezeichnung,
-       COUNT(m.massnahme_id) AS duengungen
-FROM schlag s
-LEFT JOIN massnahme m
-  ON m.schlag_id = s.schlag_id
- AND m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung
 ORDER BY s.schlag_id;
 ```
 
-| bezeichnung | duengungen |
-|---|---|
-| Schlag 1 | 2 |
-| Schlag 2 | 1 |
-| Schlag 3 | 1 |
-| Schlag 4 | 1 |
-| Schlag 5 | 0 |
-| Schlag 6 bis 12 | 0 |
+Ein **INNER JOIN** liefert nur Zeilen mit Partner auf beiden Seiten. Ein **LEFT JOIN** behält alle Zeilen der linken Tabelle, auch ohne Partner. Damit findet man zum Beispiel Schläge ohne Düngung: Deren Maßnahmenzahl ist 0, im INNER JOIN würden sie fehlen.
 
-INNER JOIN: nur Schläge mit Düngung (4 Schläge, 5 Zeilen). LEFT JOIN: alle 12 Schläge, fehlende Werte als 0 oder NULL.
+### Aggregation und Fensterfunktion
 
-Mit LEFT JOIN erscheinen alle 12 Schläge, auch ohne Düngung (Zähler 0). Ein INNER JOIN würde nur die 4 gedüngten Schläge liefern (5 Maßnahmenzeilen).
+Mit `GROUP BY` fasst man Zeilen zu Gruppen zusammen und rechnet mit `COUNT`, `SUM` oder `AVG`. Die Fläche je Kultur ergibt für jede der vier Kulturen drei Schläge und 40,5 Hektar. Eine **Fensterfunktion** rechnet über eine Gruppe, ohne die Zeilen zusammenzufassen. Die kumulierte Stickstoffmenge je Schlag etwa entsteht mit `SUM(...) OVER (PARTITION BY schlag_id ORDER BY datum)`. Auf Schlag 1 sind das 67,5 kg N/ha nach der ersten Gabe und 121,5 kg N/ha nach der zweiten.
 
+### Unterabfragen
 
-### Aggregation: Fläche je Kultur
-
-- Ausgabe
-
-```sql
-SELECT k.name, COUNT(*) AS schlaege,
-       SUM(s.flaeche_ha) AS ha
-FROM anbau a
-JOIN kultur k USING (kultur_id)
-JOIN schlag s USING (schlag_id)
-WHERE a.jahr = 2026
-GROUP BY k.name
-ORDER BY ha DESC;
-```
-
-| name | schlaege | ha |
-|---|---|---|
-| Grünland | 3 | 40,50 |
-| Silomais | 3 | 40,50 |
-| Winterweizen | 3 | 40,50 |
-| Zuckerrüben | 3 | 40,50 |
-
-Regel: Jede Spalte im SELECT ist entweder aggregiert oder steht im GROUP BY.
-
-Vier Kulturen mit je drei Schlägen und 40,5 ha. Zusammen 162 ha.
-
-
-### Fensterfunktion: kumulierte Stickstoffmenge
-
-- Ausgabe
-
-```sql
-SELECT m.schlag_id, m.datum,
-  m.menge_kg_ha * b.n_gehalt_prozent / 100
-    AS n_kg_ha,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    OVER (PARTITION BY m.schlag_id
-          ORDER BY m.datum) AS n_kumuliert
-FROM massnahme m
-JOIN betriebsmittel b USING (mittel_id)
-WHERE m.art = 'Düngung'
-ORDER BY m.schlag_id, m.datum;
-```
-
-| schlag | datum | n_kg_ha | n_kum. |
-|---|---|---|---|
-| 1 | 10.03. | 67,5 | 67,5 |
-| 1 | 20.04. | 54,0 | 121,5 |
-| 2 | 05.04. | 69,0 | 69,0 |
-| 3 | 12.05. | 119,88 | 119,88 |
-| 4 | 25.04. | 81,0 | 81,0 |
-
-PARTITION BY bildet je Schlag eine Gruppe, ORDER BY legt die Reihenfolge der laufenden Summe fest.
-
-Ergebnis aus Übung 1. Schlag 1 erhält zwei Gaben, kumuliert 121,5 kg N/ha.
-
-
-### Unterabfrage: Schläge ohne Düngung 2026
-
-```sql
-SELECT s.bezeichnung
-FROM schlag s
-WHERE NOT EXISTS (
-  SELECT 1 FROM massnahme m
-  WHERE m.schlag_id = s.schlag_id
-    AND m.art = 'Düngung'
-    AND EXTRACT(YEAR FROM m.datum) = 2026)
-ORDER BY s.schlag_id;
-```
-
-- **Ergebnis**: Schlag 5, 6, 7, 8, 9, 10, 11, 12: acht Schläge ohne Düngung.
-- **NOT EXISTS**: Prüft je Schlag, ob keine passende Zeile existiert.
-- **Vorsicht**: NOT IN liefert bei NULL-Werten in der Unterabfrage keine Treffer.
-
-Ergebnis: Schlag 5 bis Schlag 12, also 8 Schläge. Dasselbe liefert ein LEFT JOIN mit Filter auf NULL. NOT EXISTS ist oft besser lesbar.
-
+Mit `NOT EXISTS` prüft man je Schlag, ob keine passende Zeile in einer anderen Tabelle existiert. So findet man, dass 2026 acht Schläge (5 bis 12) noch keine Düngung haben.
 
 ### Transaktionen und ACID
 
-| Eigenschaft | Bedeutung | Beispiel aus dem Betrieb |
-|---|---|---|
-| Atomarität | Alles oder nichts | Düngemaßnahme und Lagerbuchung werden gemeinsam gespeichert oder gar nicht |
-| Konsistenz | Constraints gelten nach jeder Transaktion | Keine Maßnahme auf einem nicht vorhandenen Schlag |
-| Isolation | Parallele Transaktionen stören sich nicht | Zwei Mitarbeiter erfassen gleichzeitig Maßnahmen |
-| Dauerhaftigkeit | Bestätigte Daten bleiben erhalten | Nach COMMIT übersteht die Maßnahme einen Stromausfall |
+Eine **Transaktion** fasst mehrere Änderungen zusammen. Datenbanken garantieren dafür die ACID-Eigenschaften: **Atomarität** (alles oder nichts: Düngemaßnahme und Lagerbuchung werden gemeinsam gespeichert oder gar nicht), **Konsistenz** (Constraints gelten nach jeder Transaktion), **Isolation** (parallele Transaktionen stören sich nicht) und **Dauerhaftigkeit** (Gespeichertes geht nicht verloren). Im Test sieht man das: Nach `BEGIN` und einem `INSERT` sind sieben Zeilen sichtbar, nach `ROLLBACK` wieder sechs.
 
-ACID gilt je Transaktion. Dafür steht BEGIN, COMMIT und ROLLBACK.
+### Index und EXPLAIN
 
+Ein **Index** beschleunigt das Lesen, kostet aber Speicher und Schreibzeit. Bei 2 Millionen Messwerten war die Abfrage mit Index um den Faktor 300 schneller, der Preis waren 60 MB Index zusätzlich zu 100 MB Tabelle. Mit `EXPLAIN ANALYZE` sieht man, was die Datenbank tut: Ein **Seq Scan** liest die ganze Tabelle, ein **Index Scan** springt direkt zu den Treffern. Ein Index lohnt sich bei häufigen Abfragen, die wenige Zeilen treffen.
 
-### Transaktion im Test: ROLLBACK nimmt alles zurück
-
-```sql
-BEGIN;
-INSERT INTO massnahme(schlag_id, datum, art,
-                      mittel_id, menge_kg_ha)
-VALUES (1, '2026-06-01', 'Düngung', 1, 100);
-SELECT count(*) FROM massnahme;   -- 7
-ROLLBACK;
-SELECT count(*) FROM massnahme;   -- 6
-```
-
-- **Innerhalb**: Die neue Zeile ist sichtbar: 7 Zeilen.
-- **Nach ROLLBACK**: Die Zeile ist verschwunden: 6 Zeilen.
-- **Mit COMMIT**: Die Zeile wäre dauerhaft gespeichert.
-
-Im Container getestet. Vor der Transaktion 6 Zeilen, innerhalb 7, nach ROLLBACK wieder 6.
-
-
-### Index: Wirkung auf 2 Millionen Messwerte
-
-![](../../assets/charts/chart-de-2f177f2f2e.svg){fig-alt="Ausführungszeit (ms)"}
-
-- **2.000.000**: Zeilen in der Testtabelle
-- **Faktor 300**: schneller mit Index
-- **100 MB + 60 MB**: Tabelle plus Index: der Preis
-
-Ein Index beschleunigt Lesen und kostet Speicher und Schreibzeit. Er lohnt sich bei häufigen Abfragen auf wenigen Zeilen.
-
-Test im Container: Tabelle messung_test mit 2 Millionen Zeilen (50 Sensoren, 10-Minuten-Takt). Abfrage: Mittelwert eines Sensors für einen Tag (144 Zeilen). Ohne Index paralleler sequentieller Scan 149,8 ms, mit Index auf (sensor_id, ts) Bitmap Index Scan 0,5 ms, etwa Faktor 300. Der Index kostet 60 MB zusätzlich zu 100 MB Tabelle. Zeiten hängen von der Hardware ab.
-
-
-### EXPLAIN lesen: Seq Scan gegen Index Scan
-
-```text
--- ohne Index
-Parallel Seq Scan on messung_test
-  (actual rows=48 loops=3)
-Execution Time: 149.809 ms
--- mit Index auf (sensor_id, ts)
-Bitmap Index Scan on messung_test_sensor_id_ts_idx
-  Index Cond: sensor_id = 's17' AND ts >= ... AND ts < ...
-Execution Time: 0.504 ms
-```
-
-- **Seq Scan**: liest die ganze Tabelle
-- **Index Scan**: springt direkt zu den Treffern
-- **EXPLAIN ANALYZE**: führt die Abfrage aus und zeigt die tatsächliche Zeit
-
-Auszüge aus EXPLAIN (ANALYZE) im Container. Ohne Index liest PostgreSQL die ganze Tabelle (parallel mit 3 Prozessen), mit Index nur die passenden Seiten.
-
-
-## 3  Datenbanksysteme und Python
-
-Teil 3: Welches System wofür, und wie spricht man es aus Python an?
-
+## 3 Datenbanksysteme und Python {#s3}
 
 ### Welche Datenbank wofür?
 
-| Typ | Stärke | Beispiel im Agrarkontext | Produkt |
-|---|---|---|---|
-| Relational | Konsistenz, Verbunde, SQL | Schlagkartei, Stammdaten | PostgreSQL |
-| Räumlich | Geometrien und räumliche Abfragen | Schlaggrenzen, Verschneidungen | PostGIS |
-| Dokument | flexible Struktur | heterogene Herstellerdaten | MongoDB |
-| Key-Value | sehr schneller Zugriff | aktuelle Sensorwerte, Zwischenspeicher | Redis |
-| Zeitreihen | große Messreihen, Zeitaggregation | Sensor- und Telemetriedaten | TimescaleDB, InfluxDB |
+Es gibt kein bestes Datenbanksystem. **Relationale** Systeme wie PostgreSQL sind stark bei Konsistenz, Verbunden und SQL, etwa für Schlagkartei und Stammdaten. **Räumliche** Erweiterungen wie PostGIS speichern Geometrien und beantworten räumliche Fragen. **Dokumentendatenbanken** speichern verschachtelte JSON-Dokumente flexibel, **Zeitreihendatenbanken** sind auf Messwerte mit Zeitstempel ausgelegt, **Key-Value-Speicher** auf sehr schnelle einfache Zugriffe. Für die meisten Betriebe reicht PostgreSQL mit PostGIS als Grundlage.
 
-- Für die meisten Betriebe reicht PostgreSQL mit PostGIS als Grundlage.
+### Relational und Dokument im Vergleich
 
-Es gibt kein bestes System. Entscheidend sind Zugriffsmuster, Datenmenge und Anforderungen an Konsistenz.
+Dieselbe Bodenfeuchtemessung lässt sich als Tabellenzeile (Sensor, Zeitstempel, Feuchte, Temperatur) oder als JSON-Dokument mit verschachtelten Geräteangaben darstellen. Relational sind die Spalten fest und das Schema prüft die Eingabe. Im Dokumentenmodell ist die Struktur frei, jedes Dokument kann anders aussehen, dafür muss die Anwendung selbst prüfen. Welches Datenmodell besser passt, hängt vom Zugriffsmuster ab.
 
+### Zeitreihen und Python
 
-### Dieselbe Messung: relational und als Dokument
+Ein Tagesmittel der Bodenfeuchte erhält man mit `date_trunc('day', ts)` und `AVG`. Auf Schlag 2 sieht man, wie die Feuchte von 0,273 auf 0,158 sinkt. Am 2. Mai liegen nur 84 statt 144 Messwerten vor, der Ausfall ist in den Daten erkennbar. Aus Python holt man das Ergebnis mit `pandas.read_sql` direkt in einen DataFrame, was die Brücke zur Auswertung bildet.
 
-::: {.columns}
-::: {.column width="46%"}
-**Relational: eine Zeile der Tabelle `messwert`**
+### Typische Fehler
 
-| sensor_id | ts | vwc | temp_c |
-|---|---|---|---|
-| schlag3_30cm | 2026-05-01 00:00 | 0,30 | 12,1 |
-:::
-::: {.column width="54%"}
-**Dokument: dieselbe Messung als JSON**
+Eine Kultur als Freitext führt zu uneinheitlichen Schreibweisen und falschen Gruppen. Besser ist eine Tabelle `kultur` mit Fremdschlüssel. Die Düngemenge in kg Produkt statt in kg Stickstoff verfälscht die Nährstoffbilanz. Die Einheit gehört in den Spaltennamen oder in die Dokumentation.
 
-```json
-{
-  "sensor": "schlag3_30cm",
-  "ts": "2026-05-01T00:00:00Z",
-  "vwc": 0.30,
-  "temp_c": 12.1,
-  "geraet": {"typ": "Bodensonde", "firmware": "2.1"}
-}
-```
-:::
-:::
-
-- **Relational**: feste Spalten mit Datentypen, die Prüfung leistet das Datenbankschema (NOT NULL, CHECK). Die Gerätedaten stehen in einer eigenen Tabelle.
-- **Dokument**: die Struktur darf je Dokument abweichen, Geräteangaben sind verschachtelt. Die Prüfung muss die Anwendung leisten.
-- **Faustregel**: feste, stark verknüpfte Daten relational, wechselnde Strukturen als Dokument.
-
-Links als JSON-Dokument mit verschachtelten Geräteangaben, rechts als relationale Zeile. Die Struktur im Dokument darf je Hersteller abweichen, in der Tabelle sind Spalten fest.
-
-
-### Zeitreihen: Tagesmittel mit SQL
-
-- Ausgabe
-
-```sql
-SELECT sensor_id,
-       date_trunc('day', ts) AS tag,
-       ROUND(AVG(vwc)::numeric, 3) AS vwc_mittel,
-       COUNT(*) AS n
-FROM messung
-WHERE sensor_id = 'schlag2_30cm'
-GROUP BY 1, 2 ORDER BY 2;
-```
-
-| tag | vwc_mittel | n |
-|---|---|---|
-| 01.05. | 0,273 | 144 |
-| 02.05. | 0,250 | 84 |
-| 03.05. | 0,205 | 144 |
-| 04.05. | 0,165 | 144 |
-| 05.05. | 0,158 | 24 |
-
-Aufpassen: Das Tagesmittel am 2. Mai beruht nur auf 84 von 144 Werten. Die Anzahl n gehört neben jeden Mittelwert.
-
-Sensor 2 aus Übung 5. Am 2. Mai fehlen 60 Messungen (Ausfall), das Tagesmittel basiert nur auf 84 statt 144 Werten, am 5. Mai gibt es nur 24 Werte (Simulationsende).
-
-
-### Python: Abfrage in einen DataFrame laden
-
-- Ausgabe
-
-```python
-import pandas as pd
-from sqlalchemy import create_engine
-engine = create_engine(
-  "postgresql+psycopg://agrar:agrar@localhost/agrar")
-df = pd.read_sql("""SELECT s.schlag_id, s.bezeichnung,
-  s.flaeche_ha, k.name AS kultur
-  FROM schlag s JOIN anbau a USING (schlag_id)
-  JOIN kultur k USING (kultur_id)
-  ORDER BY 1""", engine)
-print(df.groupby("kultur")["flaeche_ha"].sum())
-```
-
-| Kultur | flaeche_ha (Summe) |
-|---|---|
-| Grünland | 40,5 |
-| Silomais | 40,5 |
-| Winterweizen | 40,5 |
-| Zuckerrüben | 40,5 |
-
-Merke: Filtern, verknüpfen und aggregieren gehört in die Datenbank. Python übernimmt Analyse, Grafik und Modellierung.
-
-
-```{=html}
-<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl02_abfrage_dataframe.py" download>Python</a> · <a href="../../beispiele/java/Vl02AbfrageDataframe.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
-```
-
-Ergebnis der letzten Zeile: Grünland 40,5, Silomais 40,5, Winterweizen 40,5, Zuckerrüben 40,5. Im Container getestet.
-
-
-### Typische Fehler in der Datenbankpraxis
-
-| Fehler | Folge | Besser |
-|---|---|---|
-| Kultur als Freitext | uneinheitliche Schreibweisen, falsche Gruppen | Tabelle kultur mit Fremdschlüssel |
-| Düngemenge in kg Produkt statt kg N | falsche Nährstoffbilanz | Einheit im Spaltennamen, N-Gehalt am Mittel |
-| TIMESTAMP ohne Zeitzone | Fehler bei der Zeitumstellung | TIMESTAMPTZ, Speicherung in UTC |
-| Kein Primärschlüssel | Dubletten durch doppelt gesendete Nachrichten | Schlüssel und ON CONFLICT DO NOTHING |
-| Kein Index auf Zeitreihen | Abfragen werden mit der Datenmenge langsamer | Index auf (sensor_id, ts) |
-
-Die Fehler stammen aus den Übungsdaten und aus der Praxis typischer Betriebsdatenbanken.
-
-
-### Mini-Aufgabe: ER-Modell für Bodenproben
-
-**Szenario**
-
-Ein Labor untersucht Bodenproben. Je Probe: Schlag, Datum, Tiefe und mehrere Messwerte (pH, Humus, Phosphor, Kalium).
-
-- **Aufgabe 1**: Bestimmen Sie Entitäten, Schlüssel und Kardinalitäten.
-- **Aufgabe 2**: Wie vermeiden Sie eine Spalte je Messwert? Begründen Sie.
-- **Aufgabe 3**: Welche Constraints schützen die Daten?
-
-Zweiergruppen, 8 Minuten. Musterlösung: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), Primärschlüssel von messwert (probe_id, parameter_id). Kardinalitäten: Schlag 1:N Probe, Probe N:M Parameter über messwert. Eine Spalte je Messwert würde bei jedem neuen Parameter das Schema ändern. Constraints: wert numerisch, tiefe_cm größer 0, UNIQUE (probe_id, parameter_id), Wertebereich je Parameter (pH 0 bis 14).
-
-
-### Merksätze
+## Merksätze {#merk}
 
 - Stammdaten gehören normalisiert, Messdaten oft nicht.
+- Fremdschlüssel und CHECK-Bedingungen verhindern Fehler, bevor sie in der Auswertung auftauchen.
+- Ein Datenmodell ist ein Beschreibungsmittel, ein Datenschema beschreibt eine konkrete Datenbank.
+- Es gibt kein bestes Datenbanksystem, nur eines, das zu Zugriffsmuster und Datenmenge passt.
 
-Fremdschlüssel und CHECK-Bedingungen verhindern Fehler, bevor sie in der Auswertung auftauchen.
+## Kontrollfragen {#fragen}
 
-Es gibt kein bestes Datenbanksystem, nur eines, das zu Zugriffsmuster und Datenmenge passt.
+::: {.kontrolle}
+**1. Warum ist `UNIQUE (schlag_id, jahr)` in `anbau` sinnvoll, und wann wäre es falsch?**
 
-Drei Sätze zum Mitnehmen.
+<details><summary>Antwort anzeigen</summary>
+Es stellt sicher, dass ein Schlag pro Jahr nur eine Hauptkultur hat und verhindert Dubletten. Falsch wird es, wenn pro Jahr mehrere Kulturen nacheinander angebaut werden (Zweitfrucht, Zwischenfrucht). Dann braucht man zum Beispiel zusätzlich ein Datum oder eine Folgenummer im Schlüssel.
+</details>
 
+**2. Welche Normalform verletzt eine Tabelle, die Kultur und Kulturbeschreibung in jeder Zeile wiederholt?**
 
-### Verständnisfragen und Ausblick
+<details><summary>Antwort anzeigen</summary>
+Die Beschreibung hängt nur von der Kultur ab, nicht vom Schlüssel der Zeile. Das ist eine transitive Abhängigkeit und verletzt die 3. Normalform. Lösung: eine eigene Tabelle `kultur` mit Fremdschlüssel.
+</details>
 
-- Zum Nachdenken
+**3. Worin unterscheiden sich INNER JOIN und LEFT JOIN? Welchen nehmen Sie für „Schläge ohne Düngung“?**
 
-**Nächste Vorlesung**
+<details><summary>Antwort anzeigen</summary>
+INNER JOIN liefert nur Zeilen mit Partner in beiden Tabellen, LEFT JOIN behält alle Zeilen der linken Tabelle und füllt fehlende Partner mit NULL. Für Schläge ohne Düngung nimmt man LEFT JOIN und prüft auf fehlende Partner (oder `NOT EXISTS`).
+</details>
 
-- VL 3: Geodaten I
-- Koordinatensysteme, Vektor und Raster, Dateiformate
-- Übung 1: Datenbankschema in PostgreSQL umsetzen
+**4. Was ist der Unterschied zwischen Datenmodell und Datenschema?**
 
-**1. Warum ist UNIQUE (schlag_id, jahr) in anbau sinnvoll, und wann wäre es falsch (Zweitfrucht)?**
-
-- 2. Welche Normalform verletzt eine Tabelle, die Kultur und Kulturbeschreibung in jeder Maßnahmenzeile speichert?
-- 3. Für welche Daten würden Sie eine Zeitreihendatenbank statt PostgreSQL wählen?
-
-Überleitung: Schläge haben Geometrien. Wie speichert man sie, und was bedeuten Koordinaten?
-
-
-### Literatur und Quellen
-
-**Bücher**
-
-- Kemper, A.; Eickler, A.: Datenbanksysteme. De Gruyter.
-- Elmasri, R.; Navathe, S.: Fundamentals of Database Systems. Pearson.
-- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
-
-**Dokumentation**
-
-- PostgreSQL 16 Dokumentation: SQL-Sprache, Indizes, EXPLAIN.
-- SQLAlchemy und pandas: read_sql.
-- Übung 1: Datenbankschema in PostgreSQL.
+<details><summary>Antwort anzeigen</summary>
+Das Datenmodell ist ein Beschreibungsmittel (zum Beispiel ER-Modell oder relationales Modell). Das Datenschema beschreibt mit diesem Mittel die Struktur einer konkreten Datenbank, etwa die Tabellen des Hofs Hasetal.
+</details>
+:::

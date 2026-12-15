@@ -1,0 +1,44 @@
+---
+title: "Pfad 5: MQTT, Zeitreihen"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen.
+
+Zur Vorlesung 6: [Lernskript](../skript/vl06.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="5" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="5-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-1"><span></span></label><h3>Modul 1: Broker und Schema</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 1, 2 im <a href="../uebungen/uebung-05.html">Blatt 5</a></p>
+<ol><li>Starten Sie Mosquitto mit der mitgelieferten Konfiguration.</li><li>Legen Sie die Tabellen messung und messung_abgelehnt an.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum bildet der Primärschlüssel aus Sensor und Zeit eine Hilfe bei QoS 1?</div>
+<details><summary>Antwort anzeigen</summary><p>QoS 1 kann Nachrichten doppelt zustellen. Der Primärschlüssel verhindert Dubletten, das Speichern wird idempotent.</p></details>
+</section><section class="lp-mod" data-id="5-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-2"><span></span></label><h3>Modul 2: Robuster Empfänger</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-05.html">Blatt 5</a></p>
+<ol><li>Abonnieren Sie hof/hasetal/#.</li><li>Validieren Sie JSON, Pflichtfelder und Wertebereich.</li><li>Protokollieren Sie abgelehnte Nachrichten mit Grund.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was darf ein Empfänger bei einer defekten Nachricht nicht tun?</div>
+<details><summary>Antwort anzeigen</summary><p>Abstürzen oder die Nachricht stillschweigend verwerfen. Er lehnt sie ab und protokolliert den Grund.</p></details>
+</section><section class="lp-mod" data-id="5-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-3"><span></span></label><h3>Modul 3: Daten einlaufen lassen</h3><span class="lp-min">15 min</span></div>
+<p class="lp-ref">Aufgabe 4 im <a href="../uebungen/uebung-05.html">Blatt 5</a></p>
+<ol><li>Starten Sie zuerst den Empfänger, dann den Simulator.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum zuerst der Empfänger?</div>
+<details><summary>Antwort anzeigen</summary><p>Nachrichten, die gesendet werden, bevor jemand zuhört, gehen verloren (ohne Sitzung oder Retained Message).</p></details>
+</section><section class="lp-mod" data-id="5-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-4"><span></span></label><h3>Modul 4: Fehler erkennen</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Aufgabe 5, 6 im <a href="../uebungen/uebung-05.html">Blatt 5</a></p>
+<ol><li>Berechnen Sie Tagesmittel, Lücken (LAG) und festhängende Sensoren.</li><li>Beschreiben Sie je Sensor Fehlerart und automatische Meldung.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Wie erkennt man in SQL einen festhängenden Sensor?</div>
+<details><summary>Antwort anzeigen</summary><p>Mit einer Fensterfunktion über N Messungen: Ist die Spanne von Maximum und Minimum null, liefert der Sensor einen konstanten Wert.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-04.html">← Pfad 4</a> <a href="pfad-06.html">Pfad 6 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

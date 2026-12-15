@@ -20,3 +20,5 @@ format:
 12. [Vorlesung 12: Analyse, maschinelles Lernen und LLMs](vl12.qmd)
 13. [Vorlesung 13: Datenarchitekturen und digitale Zwillinge](vl13.qmd)
 14. [Vorlesung 14: Recht, Datensouveränität, Ethik und Zusammenfassung](vl14.qmd)
+
+Jedes Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang, mit Beispielen aus dem Hof Hasetal, Merksätzen und Kontrollfragen. Zum Üben: [Praktikum](../praktikum/index.qmd), [Lernpfade](../lernpfade/index.qmd) und [Tutorials](../tutorials/index.qmd).

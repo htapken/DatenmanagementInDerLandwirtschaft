@@ -1,0 +1,19 @@
+---
+title: "Tutorials"
+lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+Ein Tutorial zeigt das **Prinzip aus den Folien** mit einer **konkreten Bibliothek**: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit (Python, getestet). Platzhalter für Zugangsdaten (`DEIN_BENUTZER`, `DEIN_PASSWORT`) tragen Sie selbst ein.
+
+-   [Schnittstellen mit FastAPI](fastapi.qmd)
+-   [GeoPandas, Shapely und pyproj](geopandas.qmd)
+-   [ISO-XML und Maschinenprotokolle (ElementTree, pandas)](iso-xml.qmd)
+-   [MQTT mit paho-mqtt](mqtt.qmd)
+-   [Rasterdaten mit rasterio](rasterio.qmd)
+-   [Ertragsmodelle mit scikit-learn](scikit-learn.qmd)
+-   [PostgreSQL aus Python (SQLAlchemy, pandas)](sql-python.qmd)
+-   [Wetterdaten abrufen und aggregieren (requests, pandas)](wetter-api.qmd)
+-   [Zeitreihen bereinigen und glätten (pandas, SciPy)](zeitreihen.qmd)

@@ -1,0 +1,53 @@
+---
+lang: de
+title: "Tutorial: PostgreSQL aus Python (SQLAlchemy, pandas)"
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+**Prinzip aus den Folien:** Die Datenbank rechnet, Python holt das Ergebnis ab (VL 2). **Bibliotheken:** `sqlalchemy` baut die Verbindung auf, `psycopg` ist der Treiber, `pandas.read_sql` lädt Abfrageergebnisse als DataFrame.
+
+## Installieren
+
+```bash
+pip install sqlalchemy "psycopg[binary]" pandas
+```
+
+## Verbindung mit Platzhaltern
+
+Benutzer, Passwort und Datenbankname sind Platzhalter. Tragen Sie Ihre eigenen Werte ein oder lesen Sie sie aus Umgebungsvariablen. Passwörter gehören nie in veröffentlichten Quelltext.
+
+```python
+# --- Zugang zur Datenbank: HIER DEINE WERTE EINTRAGEN ---------------------------
+DB_HOST = "localhost"
+DB_PORT = 5432
+DB_NAME = "DEINE_DATENBANK"      # z. B. "hasetal"
+DB_USER = "DEIN_BENUTZER"        # Benutzername der Datenbank
+DB_PASSWORD = "DEIN_PASSWORT"    # Passwort (nie in ein öffentliches Repository hochladen!)
+# ---------------------------------------------------------------------------------
+
+
+import pandas as pd
+from sqlalchemy import create_engine
+
+# Verbindung aufbauen (die Werte stehen oben bei DB_...)
+engine = create_engine(
+    f"postgresql+psycopg://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
+
+df = pd.read_sql("""SELECT s.schlag_id, s.bezeichnung,
+  s.flaeche_ha, k.name AS kultur
+  FROM schlag s JOIN anbau a USING (schlag_id)
+  JOIN kultur k USING (kultur_id)
+  ORDER BY 1""", engine)
+print(df.groupby("kultur")["flaeche_ha"].sum())
+```
+
+Datei zum Download: [`vl02_abfrage_dataframe.py`](../../beispiele/python/vl02_abfrage_dataframe.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typische Stolpersteine
+
+- Verbindung scheitert: läuft der Datenbankserver (Docker Compose), stimmen Host, Port, Benutzer?
+- Parameter nie per String-Verkettung einbauen, sondern als Parameter übergeben (Schutz vor SQL-Injektion).
+- Zeiten als `TIMESTAMPTZ` speichern.
+
+**Weiter:** [Folien VL 2](../folien/vl02.html) · [Lernpfad Übung 1](../lernpfade/pfad-01.html)

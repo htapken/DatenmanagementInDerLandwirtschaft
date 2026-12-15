@@ -1,0 +1,82 @@
+---
+lang: de
+title: "Tutorial: MQTT mit paho-mqtt"
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+**Prinzip aus den Folien:** Publish/Subscribe entkoppelt Sensoren und Empfänger. Der Broker verteilt Nachrichten nach Topics (VL 6). **Bibliothek:** `paho-mqtt` (Client für Python).
+
+## Installieren
+
+```bash
+pip install paho-mqtt
+```
+
+Für die Übung läuft ein Mosquitto-Broker lokal (Docker Compose im Ordner `umgebung`). Benutzer und Passwort stehen als Platzhalter im Beispiel.
+
+## Ein robuster Empfänger
+
+Er abonniert ein Topic, validiert jede Nachricht und lehnt Defektes ab, ohne abzustürzen. Das Speichern ist idempotent.
+
+```python
+# --- Zugang zur Datenbank: HIER DEINE WERTE EINTRAGEN ---------------------------
+DB_HOST = "localhost"
+DB_PORT = 5432
+DB_NAME = "DEINE_DATENBANK"      # z. B. "hasetal"
+DB_USER = "DEIN_BENUTZER"        # Benutzername der Datenbank
+DB_PASSWORD = "DEIN_PASSWORT"    # Passwort (nie in ein öffentliches Repository hochladen!)
+# ---------------------------------------------------------------------------------
+
+
+import json
+from types import SimpleNamespace
+
+import psycopg
+
+# Verbindung aufbauen (die Werte stehen oben bei DB_...)
+con = psycopg.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, autocommit=True)
+
+
+def ablehnen(topic, text, grund):
+    con.execute("INSERT INTO messung_abgelehnt(topic, payload, grund) VALUES (%s, %s, %s)", (topic, text, grund))
+    print("abgelehnt:", grund)
+
+
+def on_message(client, userdata, msg):
+    """Wird bei jeder MQTT-Nachricht aufgerufen (hier mit simulierten Nachrichten)."""
+    text = msg.payload.decode(errors="replace")
+    try:
+        d = json.loads(text)
+        t = msg.topic.split("/")                     # hof/hasetal/schlag3/bodenfeuchte/30cm
+        sensor = f"{t[2]}_{t[4]}"
+        cur = con.execute("INSERT INTO messung(sensor_id, ts, vwc, temp_c) VALUES (%s, %s, %s, %s) "
+                    "ON CONFLICT (sensor_id, ts) DO NOTHING",       # zweite Lieferung = kein Fehler
+                    (sensor, d["ts"], d["vwc"], d.get("temp_c")))
+        print("gespeichert:" if cur.rowcount else "schon vorhanden, übersprungen:", sensor, d["ts"])
+    except (json.JSONDecodeError, KeyError, IndexError):
+        ablehnen(msg.topic, text, "ungültiges Format")
+    except psycopg.errors.CheckViolation:
+        ablehnen(msg.topic, text, "Wert außerhalb des Bereichs")
+
+
+# Simulierte Nachrichten: gut, doppelt, Ausreißer, kaputt
+T = "hof/hasetal/schlag3/bodenfeuchte/30cm"
+for payload in ['{"ts": "2026-06-01T00:00:00Z", "vwc": 0.31, "temp_c": 12.1}',
+                '{"ts": "2026-06-01T00:00:00Z", "vwc": 0.31, "temp_c": 12.1}',
+                '{"ts": "2026-06-01T00:10:00Z", "vwc": 1.9}',
+                '{kaputt']:
+    on_message(None, None, SimpleNamespace(topic=T, payload=payload.encode()))
+# Mit echtem Broker: import paho.mqtt.client as mqtt; c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+#   c.on_message = on_message; c.connect("localhost", 1883); c.subscribe("hof/hasetal/#"); c.loop_forever()
+```
+
+Datei zum Download: [`vl06_empfaenger.py`](../../beispiele/python/vl06_empfaenger.py) · alle Beispiele: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typische Stolpersteine
+
+- Empfänger nach dem Simulator gestartet: Daten gehen verloren.
+- Nachrichten ungeprüft gespeichert: ein einziges defektes JSON stoppt die Verarbeitung.
+- Ohne Verschlüsselung und Zugangsdaten im Betrieb: nur für lokale Tests.
+
+**Weiter:** [Folien VL 6](../folien/vl06.html) · [Lernpfad Übung 5](../lernpfade/pfad-05.html)

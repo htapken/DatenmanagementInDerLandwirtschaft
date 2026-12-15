@@ -1,0 +1,50 @@
+---
+title: "Pfad 6: Wetter, Temperatursumme, Wasserbilanz"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Wetterdaten aggregieren und daraus agrarmeteorologische Kenngrößen berechnen.
+
+Zur Vorlesung 7: [Lernskript](../skript/vl07.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="6" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 5 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="6-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-1"><span></span></label><h3>Modul 1: Temperatursumme</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-06.html">Blatt 6</a></p>
+<ol><li>Berechnen Sie Tagesmittel und Beiträge mit Basis 5 °C.</li><li>Bilden Sie die kumulierte Summe.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum zählt man negative Beiträge nicht?</div>
+<details><summary>Antwort anzeigen</summary><p>Unterhalb der Basistemperatur findet keine Entwicklung statt. Der Beitrag ist max(0, Mittel − Basis).</p></details>
+</section><section class="lp-mod" data-id="6-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-2"><span></span></label><h3>Modul 2: Verdunstung und Wasserbilanz</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 2, 3 im <a href="../uebungen/uebung-06.html">Blatt 6</a></p>
+<ol><li>Implementieren Sie die Hargreaves-Gleichung.</li><li>Fassen Sie zu Monatswerten zusammen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was beschreibt die klimatische Wasserbilanz?</div>
+<details><summary>Antwort anzeigen</summary><p>Niederschlag minus Referenzverdunstung. Ein negativer Wert bedeutet Defizit, das aus dem Bodenwasser gedeckt werden muss.</p></details>
+</section><section class="lp-mod" data-id="6-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-3"><span></span></label><h3>Modul 3: Kenntage</h3><span class="lp-min">15 min</span></div>
+<p class="lp-ref">Aufgabe 4 im <a href="../uebungen/uebung-06.html">Blatt 6</a></p>
+<ol><li>Zählen Sie Sommertage, heiße Tage, Frosttage und Trockentage.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum sind Kenntage für Vergleiche zwischen Jahren hilfreich?</div>
+<details><summary>Antwort anzeigen</summary><p>Sie sind einfach definiert, leicht zu kommunizieren und unabhängig von der Skala der Rohdaten.</p></details>
+</section><section class="lp-mod" data-id="6-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-4"><span></span></label><h3>Modul 4: Aggregationsfenster</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 5 im <a href="../uebungen/uebung-06.html">Blatt 6</a></p>
+<ol><li>Aggregieren Sie die Stundenwerte zu Kalendertagen (UTC).</li><li>Bilden Sie zusätzlich Summen im Fenster 06 bis 06 UTC.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum ergibt derselbe Regen zwei Tagessummen?</div>
+<details><summary>Antwort anzeigen</summary><p>Das Aggregationsfenster bestimmt, welchem Tag eine Stunde zugerechnet wird.</p></details>
+</section><section class="lp-mod" data-id="6-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-5"><span></span></label><h3>Modul 5: Von der Station zum Schlag</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 6 im <a href="../uebungen/uebung-06.html">Blatt 6</a></p>
+<ol><li>Wenden Sie IDW mit Exponent 2 an.</li><li>Vergleichen Sie mit nächster Station und Mittelwert.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Schwäche hat IDW?</div>
+<details><summary>Antwort anzeigen</summary><p>Es berücksichtigt nur den Abstand, nicht Höhe, Lage oder räumliche Struktur.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-05.html">← Pfad 5</a> <a href="pfad-07.html">Pfad 7 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

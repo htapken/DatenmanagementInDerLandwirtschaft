@@ -1,0 +1,46 @@
+<style>
+#sk-bar{position:fixed;right:14px;bottom:46px;z-index:30;display:flex;gap:6px;font:600 13px system-ui,sans-serif}
+#sk-bar button,#sk-bar a{background:rgba(255,255,255,.92);border:1px solid #9aa7a0;color:#124a3a;border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;line-height:1.4}
+#sk-bar kbd{background:#124a3a;color:#fff;border-radius:3px;padding:0 5px;margin-right:4px;font-size:11px}
+#sk-panel{position:fixed;top:0;right:0;width:min(560px,48vw);height:100%;background:#fff;z-index:60;box-shadow:-6px 0 24px rgba(0,0,0,.35);display:none;flex-direction:column}
+#sk-panel header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#124a3a;color:#fff;font:600 14px system-ui,sans-serif}
+#sk-panel header span{flex:1}
+#sk-panel header button{background:#fff;border:0;border-radius:4px;padding:2px 9px;cursor:pointer}
+#sk-panel iframe{flex:1;border:0;width:100%}
+.print-pdf #sk-bar,html.print-pdf #sk-bar{display:none}
+</style>
+<script>
+(function(){
+  if(/print-pdf/.test(location.search)) return;
+  var m = location.pathname.match(/vl(\d\d)\.html/); if(!m) return;
+  var vl = m[1], de = document.documentElement.lang !== 'en';
+  var REPO = 'https://github.com/htapken/DatenmanagementInDerLandwirtschaft';
+  var L = de ? {i:'Erklärung',k:'Tutor',f:'Feedback',ti:'Lernskript zu dieser Folie',tk:'KI-Tutor (kennt die aktuelle Folie)'} : {i:'Explanation',k:'Tutor',f:'Feedback',ti:'Lecture notes for this slide',tk:'AI tutor (knows the current slide)'};
+  var bar = document.createElement('div'); bar.id = 'sk-bar';
+  bar.innerHTML = '<button id="sk-i" title="'+L.ti+'"><kbd>I</kbd>'+L.i+'</button><button id="sk-k" title="'+L.tk+'"><kbd>K</kbd>'+L.k+'</button><a id="sk-f" target="_blank" rel="noopener" title="'+L.f+'">✏️ '+L.f+'</a>';
+  var panel = document.createElement('div'); panel.id = 'sk-panel';
+  panel.innerHTML = '<header><span id="sk-t"></span><button id="sk-x">✕</button></header><iframe id="sk-fr" title="panel"></iframe>';
+  document.body.appendChild(bar); document.body.appendChild(panel);
+  function info(){
+    var s = window.Reveal && Reveal.getCurrentSlide(); var h = s && s.querySelector('h1,h2'); if(!h && s) h = s.querySelector('h2,h3');
+    var title = h ? h.textContent.trim() : '';
+    var idx = Reveal.getIndices(), sec = 's0', hs = Reveal.getHorizontalSlides();
+    for(var j = Math.min(idx.h, hs.length-1); j >= 0; j--){ var cn = hs[j].className + ' ' + Array.prototype.map.call(hs[j].children, function(c){return c.className;}).join(' '); var mm = cn.match(/\bs([1-4])\b/); if(mm){ sec = 's'+mm[1]; break; } }
+    return {title:title, sec:sec, h:idx.h, v:idx.v};
+  }
+  var mode = '';
+  function open(url, title){ document.getElementById('sk-fr').src = url; var _m = mode; document.getElementById('sk-t').textContent = title; panel.style.display = 'flex'; }
+  function close(){ mode = ''; panel.style.display = 'none'; document.getElementById('sk-fr').src = 'about:blank'; }
+  function openI(){ var d = info(); mode = 'i'; open('../skript/vl'+vl+'.html#'+d.sec, L.ti+' – '+d.title); }
+  function openK(){ var d = info(); mode = 'k'; open('../tutor.html?vl='+vl+'&ctx='+encodeURIComponent(d.title), L.tk); }
+  function fb(){ var d = info(); document.getElementById('sk-f').href = REPO+'/issues/new?title='+encodeURIComponent('Folie VL'+vl+': '+d.title)+'&body='+encodeURIComponent((de?'Folie ':'Slide ')+location.href+'\n\n'); }
+  document.getElementById('sk-i').onclick = openI; document.getElementById('sk-k').onclick = openK;
+  document.getElementById('sk-x').onclick = close; document.getElementById('sk-f').addEventListener('mouseenter', fb); document.getElementById('sk-f').addEventListener('focus', fb); document.getElementById('sk-f').addEventListener('click', fb);
+  function reg(){
+    if(!window.Reveal || !Reveal.addKeyBinding) return setTimeout(reg, 200);
+    Reveal.addKeyBinding({keyCode:73, key:'I', description:L.ti}, function(){ mode==='i' ? close() : openI(); });
+    Reveal.addKeyBinding({keyCode:75, key:'K', description:L.tk}, function(){ mode==='k' ? close() : openK(); });
+  }
+  reg();
+})();
+</script>

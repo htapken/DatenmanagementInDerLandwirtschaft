@@ -12,7 +12,9 @@ format:
     slide-number: c
     footer: "Prof. Dr. Heiko Tapken · [📖 Lernskript](../skript/vl04.html) · [Übersicht](../index.html) · [💾 SQL-Paket](../../downloads/dm-sql-paket.zip) · [Downloads](../downloads.html)"
     scrollable: false
-    include-after-body: ../../assets/fit.html
+    include-after-body:
+      - ../../assets/fit.html
+      - ../../assets/slidekeys.html
     include-in-header:
       - text: |
           <style>.reveal .slides section#title-slide::before { background-image: url(../../assets/titel/vl04-de.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s1::before { background-image: url(../../assets/kapitel/vl04-s1.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s2::before { background-image: url(../../assets/kapitel/vl04-s2.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s3::before { background-image: url(../../assets/kapitel/vl04-s3.svg) !important; background-size: cover !important; } .reveal .slides section.level1.s4::before { background-image: url(../../assets/kapitel/vl04-s4.svg) !important; background-size: cover !important; } </style>

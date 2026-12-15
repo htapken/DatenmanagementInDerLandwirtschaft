@@ -1,0 +1,50 @@
+---
+title: "Pfad 2: Geodaten, CRS, Flächen"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Koordinatensysteme sicher handhaben und Flächen korrekt berechnen.
+
+Zur Vorlesung 3: [Lernskript](../skript/vl03.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="2" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 5 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="2-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-1"><span></span></label><h3>Modul 1: Daten ansehen</h3><span class="lp-min">20 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-02.html">Blatt 2</a></p>
+<ol><li>Laden Sie das GeoPackage und geben Sie CRS, Anzahl, Geometrietyp, Ausdehnung aus.</li><li>Prüfen Sie is_valid für alle Geometrien.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was bedeutet ein fehlendes CRS in einer Datei?</div>
+<details><summary>Antwort anzeigen</summary><p>Die Zahlen sind nicht interpretierbar (Meter oder Grad?). Man muss das CRS aus der Dokumentation bestimmen und beim Import setzen, nicht raten.</p></details>
+</section><section class="lp-mod" data-id="2-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-2"><span></span></label><h3>Modul 2: Flächen in vier Systemen</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 2 im <a href="../uebungen/uebung-02.html">Blatt 2</a></p>
+<ol><li>Transformieren Sie nach EPSG:25832, 3035, 3857 und 4326.</li><li>Berechnen Sie die Fläche zusätzlich geodätisch mit pyproj.Geod.</li><li>Tabellieren Sie in ha und erklären Sie die Abweichungen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum darf man Flächen weder in EPSG:4326 noch in EPSG:3857 berechnen?</div>
+<details><summary>Antwort anzeigen</summary><p>EPSG:4326 rechnet in Grad, EPSG:3857 vergrößert Flächen mit der Breite stark (bei Osnabrück etwa um den Faktor 2,7). Flächen rechnet man in einem metrischen, möglichst flächentreuen System.</p></details>
+</section><section class="lp-mod" data-id="2-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-3"><span></span></label><h3>Modul 3: Punkte und Abstände</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-02.html">Blatt 2</a></p>
+<ol><li>Transformieren Sie den Punkt mit always_xy=True.</li><li>Berechnen Sie den Abstand zum Schwerpunkt und finden Sie den nächsten Schlag.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was passiert, wenn Länge und Breite vertauscht werden?</div>
+<details><summary>Antwort anzeigen</summary><p>Der Punkt liegt an einer völlig anderen Stelle der Erde. `always_xy=True` erzwingt die Reihenfolge Länge, Breite.</p></details>
+</section><section class="lp-mod" data-id="2-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-4"><span></span></label><h3>Modul 4: Formate vergleichen</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 4 im <a href="../uebungen/uebung-02.html">Blatt 2</a></p>
+<ol><li>Exportieren Sie GeoJSON und Shapefile.</li><li>Vergleichen Sie Dateigrößen und Spaltennamen mit dem GeoPackage.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Nennen Sie zwei Einschränkungen des Shapefiles.</div>
+<details><summary>Antwort anzeigen</summary><p>Feldnamen sind auf zehn Zeichen begrenzt, und ein Datensatz besteht aus mehreren Dateien, die zusammenbleiben müssen.</p></details>
+</section><section class="lp-mod" data-id="2-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-5"><span></span></label><h3>Modul 5: Ungültige Geometrie reparieren</h3><span class="lp-min">20 min</span></div>
+<p class="lp-ref">Aufgabe 5 im <a href="../uebungen/uebung-02.html">Blatt 2</a></p>
+<ol><li>Erzeugen Sie einen „Schmetterling“.</li><li>Prüfen Sie is_valid und reparieren Sie mit make_valid.</li><li>Vergleichen Sie die Fläche vorher und nachher.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum ist die Fläche eines ungültigen Polygons unzuverlässig?</div>
+<details><summary>Antwort anzeigen</summary><p>Bei einer Selbstüberschneidung heben sich Teilflächen mit entgegengesetztem Umlaufsinn auf, die berechnete Fläche stimmt nicht mit der gemeinten überein.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-01.html">← Pfad 1</a> <a href="pfad-03.html">Pfad 3 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

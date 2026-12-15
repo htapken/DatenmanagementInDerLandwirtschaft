@@ -1,0 +1,44 @@
+---
+title: "Pfad 1: Datenbankschema, PostgreSQL, SQL"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Ein Betriebsdatenmodell entwerfen, in PostgreSQL umsetzen und mit SQL auswerten.
+
+Zur Vorlesung 2: [Lernskript](../skript/vl02.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="1" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="1-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="1-1"><span></span></label><h3>Modul 1: Sachverhalt modellieren</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-01.html">Blatt 1</a></p>
+<ol><li>Sammeln Sie die Substantive aus dem Betriebsalltag: Schlag, Kultur, Betriebsmittel, Maßnahme.</li><li>Skizzieren Sie Entitäten und Beziehungen nach Elmasri/Navathe.</li><li>Notieren Sie je Beziehung die Kardinalität mit einem Satz Begründung.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum wird aus der Beziehung zwischen Schlag und Kultur eine eigene Tabelle?</div>
+<details><summary>Antwort anzeigen</summary><p>Weil sie n:m ist: Über die Jahre wechselt die Kultur eines Schlags, und eine Kultur steht auf vielen Schlägen. Eine n:m-Beziehung wird über eine Zwischentabelle mit zwei Fremdschlüsseln aufgelöst.</p></details>
+</section><section class="lp-mod" data-id="1-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="1-2"><span></span></label><h3>Modul 2: Datenschema in SQL</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 2 im <a href="../uebungen/uebung-01.html">Blatt 1</a></p>
+<ol><li>Übersetzen Sie jede Entität in eine Tabelle, jede 1:n-Beziehung in einen Fremdschlüssel.</li><li>Fügen Sie mindestens drei CHECK- oder UNIQUE-Bedingungen hinzu.</li><li>Führen Sie das Skript in einer leeren Datenbank aus und beheben Sie Fehlermeldungen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was ist der Unterschied zwischen dem ER-Modell und Ihrem SQL-Datenschema?</div>
+<details><summary>Antwort anzeigen</summary><p>Das ER-Modell ist ein Beschreibungsmittel (konzeptionell, technikunabhängig), das Datenschema beschreibt mit dem relationalen Modell eine konkrete Datenbank mit Datentypen und Constraints.</p></details>
+</section><section class="lp-mod" data-id="1-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="1-3"><span></span></label><h3>Modul 3: Daten laden</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-01.html">Blatt 1</a></p>
+<ol><li>Lesen Sie das GeoPackage mit GeoPandas und überführen Sie Bezeichnung, Fläche und Kultur in die Tabellen.</li><li>Tragen Sie Betriebsmittel und Maßnahmen aus der Tabelle des Aufgabenblatts ein.</li><li>Verwenden Sie Platzhalter für Benutzer und Passwort, nie echte Zugangsdaten im Code.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum gehören Zugangsdaten nicht in den Quelltext?</div>
+<details><summary>Antwort anzeigen</summary><p>Quelltext wird geteilt und versioniert. Zugangsdaten gehören in Umgebungsvariablen oder Konfigurationsdateien, die nicht veröffentlicht werden.</p></details>
+</section><section class="lp-mod" data-id="1-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="1-4"><span></span></label><h3>Modul 4: Abfragen und Constraints testen</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5 im <a href="../uebungen/uebung-01.html">Blatt 1</a></p>
+<ol><li>Formulieren Sie die vier Abfragen (Fläche je Kultur, Stickstoff, Schläge ohne Düngung, kumulierte Menge).</li><li>Prüfen Sie Zwischenergebnisse mit einer Handrechnung.</li><li>Provozieren Sie absichtlich einen Fehler (negative Menge) und lesen Sie die Meldung.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Abfrageart brauchen Sie für „Schläge ohne Düngung“, und warum reicht ein INNER JOIN nicht?</div>
+<details><summary>Antwort anzeigen</summary><p>Einen LEFT JOIN mit Prüfung auf fehlende Partner oder NOT EXISTS. Ein INNER JOIN liefert nur Zeilen mit Partner, die Schläge ohne Düngung würden fehlen.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a>  <a href="pfad-02.html">Pfad 2 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

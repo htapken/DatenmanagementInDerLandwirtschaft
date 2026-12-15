@@ -1,0 +1,44 @@
+---
+title: "Pfad 8: Ertragsdaten bereinigen"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Einen fehlerbehafteten Ertragsdatensatz mit dokumentierten Regeln bereinigen, die Wirkung belegen und eine Ertragskarte erzeugen.
+
+Zur Vorlesung 10: [Lernskript](../skript/vl10.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="8" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="8-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-1"><span></span></label><h3>Modul 1: Qualität prüfen</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 1, 2 im <a href="../uebungen/uebung-08.html">Blatt 8</a></p>
+<ol><li>Prüfen Sie fehlende Werte, Dubletten und Ordnung.</li><li>Berechnen Sie die Randdistanz in Metern.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Dimension der Datenqualität prüft die Suche nach doppelten Zeitstempeln?</div>
+<details><summary>Antwort anzeigen</summary><p>Die Eindeutigkeit.</p></details>
+</section><section class="lp-mod" data-id="8-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-2"><span></span></label><h3>Modul 2: Regeln entwickeln</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-08.html">Blatt 8</a></p>
+<ol><li>Formulieren Sie Regeln für Stillstand, Rand, Wertebereich und Ausreißer.</li><li>Wenden Sie sie nacheinander an und zählen Sie die Entfernungen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum kann die Reihenfolge der Regeln die Zahl der Entfernungen je Regel ändern?</div>
+<details><summary>Antwort anzeigen</summary><p>Regeln überlappen: Ein Punkt, der schon durch die erste Regel entfernt wurde, zählt bei der zweiten nicht mehr.</p></details>
+</section><section class="lp-mod" data-id="8-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-3"><span></span></label><h3>Modul 3: Wirkung belegen</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5 im <a href="../uebungen/uebung-08.html">Blatt 8</a></p>
+<ol><li>Vergleichen Sie Kennzahlen vor und nach der Bereinigung.</li><li>Bilden Sie das 10-m-Raster und erklären Sie NoData.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum entstehen NoData-Zellen, obwohl das Feld vollständig befahren wurde?</div>
+<details><summary>Antwort anzeigen</summary><p>Der Spurabstand ist größer als die Zellgröße, und die Bereinigung entfernt Punkte. Manche Zellen erhalten keinen Punkt.</p></details>
+</section><section class="lp-mod" data-id="8-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-4"><span></span></label><h3>Modul 4: Bericht und Schema</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 6, 7 im <a href="../uebungen/uebung-08.html">Blatt 8</a></p>
+<ol><li>Beschreiben Sie die Regeln mit pandera.</li><li>Schreiben Sie einen Qualitätsbericht als JSON.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was gehört in einen Qualitätsbericht?</div>
+<details><summary>Antwort anzeigen</summary><p>Zahl vor und nach der Bereinigung, entfernte Anteile je Regel, Kennzahlen vor und nach der Bereinigung und die angewandten Regeln.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-07.html">← Pfad 7</a> <a href="pfad-09.html">Pfad 9 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

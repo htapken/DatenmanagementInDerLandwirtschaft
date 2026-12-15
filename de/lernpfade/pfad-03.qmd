@@ -1,0 +1,44 @@
+---
+title: "Pfad 3: PostGIS, Verschneidung, Raumindex"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1.
+
+Zur Vorlesung 4: [Lernskript](../skript/vl04.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="3" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="3-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-1"><span></span></label><h3>Modul 1: Geometrie ins Datenschema</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 1, 2 im <a href="../uebungen/uebung-03.html">Blatt 3</a></p>
+<ol><li>Ergänzen Sie geom geometry(Polygon, 25832) und übernehmen Sie die Geometrien.</li><li>Legen Sie einen GIST-Index an und laden Sie die Zusatzschichten.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was bringt es, Typ und SRID in der Spalte festzulegen?</div>
+<details><summary>Antwort anzeigen</summary><p>Die Datenbank weist falsche Typen und falsche Koordinatensysteme sofort ab, statt Fehler erst in der Auswertung zu zeigen.</p></details>
+</section><section class="lp-mod" data-id="3-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-2"><span></span></label><h3>Modul 2: Bodenanteile</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-03.html">Blatt 3</a></p>
+<ol><li>Verschneiden Sie Schläge und Boden mit ST_Intersection.</li><li>Summieren Sie Flächen je Schlag und Bodenart (ha und Prozent).</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum liefert ein Schlag, der nur an einen Boden grenzt, eine Fläche von 0?</div>
+<details><summary>Antwort anzeigen</summary><p>Der Schnitt zweier Flächen, die sich nur berühren, ist eine Linie. Man filtert Flächen von 0 aus oder prüft vorher mit `ST_Overlaps`.</p></details>
+</section><section class="lp-mod" data-id="3-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-3"><span></span></label><h3>Modul 3: Randstreifen und Abstand</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5 im <a href="../uebungen/uebung-03.html">Blatt 3</a></p>
+<ol><li>Puffern Sie das Gewässer um 20 m und schneiden Sie mit den Schlägen.</li><li>Bestimmen Sie den nächsten Nachbarn mit &lt;-&gt;.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum ist ein Puffer nur in einem metrischen CRS sinnvoll?</div>
+<details><summary>Antwort anzeigen</summary><p>Die Pufferbreite wird in Einheiten des CRS angegeben. In Grad wäre „20“ keine 20 Meter.</p></details>
+</section><section class="lp-mod" data-id="3-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-4"><span></span></label><h3>Modul 4: Raumindex messen</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 6 im <a href="../uebungen/uebung-03.html">Blatt 3</a></p>
+<ol><li>Erzeugen Sie 500.000 Zufallspunkte.</li><li>Messen Sie mit EXPLAIN ANALYZE ohne und mit GIST-Index.</li><li>Notieren Sie Zeit und Indexgröße.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Wie arbeitet ein GIST-Index?</div>
+<details><summary>Antwort anzeigen</summary><p>Zweistufig: Zuerst werden in einer Baumstruktur Hüllrechtecke geprüft, dann nur für die Kandidaten die exakte Geometrie.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-02.html">← Pfad 2</a> <a href="pfad-04.html">Pfad 4 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

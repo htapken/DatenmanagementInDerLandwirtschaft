@@ -1,0 +1,44 @@
+---
+title: "Pfad 9: REST-API, OGC, Metadaten"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Schlagdaten über eine versionierte, abgesicherte Schnittstelle bereitstellen, einen OGC-API-Features-ähnlichen Endpunkt anbieten und Metadaten ausliefern.
+
+Zur Vorlesung 11: [Lernskript](../skript/vl11.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="9" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="9-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-1"><span></span></label><h3>Modul 1: Pfade entwerfen</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-09.html">Blatt 9</a></p>
+<ol><li>Legen Sie /v1/schlaege, /v1/schlaege/{id} und .../massnahmen an.</li><li>Implementieren Sie Filter, limit und offset.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum steht die Version in der URL?</div>
+<details><summary>Antwort anzeigen</summary><p>Änderungen an der Schnittstelle sollen bestehende Clients nicht brechen.</p></details>
+</section><section class="lp-mod" data-id="9-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-2"><span></span></label><h3>Modul 2: Zugriff absichern</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 2 im <a href="../uebungen/uebung-09.html">Blatt 9</a></p>
+<ol><li>Prüfen Sie den Header X-API-Key.</li><li>Antworten Sie mit 401 ohne und 403 mit falschem Schlüssel.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Worin unterscheiden sich 401 und 403?</div>
+<details><summary>Antwort anzeigen</summary><p>401: nicht authentifiziert (kein Schlüssel). 403: authentifiziert, aber nicht berechtigt (falscher Schlüssel).</p></details>
+</section><section class="lp-mod" data-id="9-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-3"><span></span></label><h3>Modul 3: OGC-Endpunkt</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-09.html">Blatt 9</a></p>
+<ol><li>Implementieren Sie limit, bbox, numberMatched und numberReturned.</li><li>Antworten Sie bei ungültigem bbox mit 400.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Wozu dienen standardisierte Schnittstellen wie OGC API Features?</div>
+<details><summary>Antwort anzeigen</summary><p>Beliebige Clients (GIS, Bibliotheken) können sie ohne Sonderlösung nutzen.</p></details>
+</section><section class="lp-mod" data-id="9-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-4"><span></span></label><h3>Modul 4: Metadaten, Tests, Betrieb</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5, 6 im <a href="../uebungen/uebung-09.html">Blatt 9</a></p>
+<ol><li>Liefern Sie Metadaten mit Hash und Lizenz.</li><li>Testen Sie alle Pfade und Fehlerfälle mit TestClient.</li><li>Sammeln Sie, was für den Produktivbetrieb fehlt.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Wozu dient der Hash in den Metadaten?</div>
+<details><summary>Antwort anzeigen</summary><p>Er identifiziert die Version der Rohdatei eindeutig und belegt, auf welchen Daten ein Ergebnis beruht.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-08.html">← Pfad 8</a> <a href="pfad-10.html">Pfad 10 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

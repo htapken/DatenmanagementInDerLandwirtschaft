@@ -1,0 +1,44 @@
+---
+title: "Pfad 7: Sentinel-2, NDVI-Zeitreihe"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Szenen suchen, NDVI je Schlag berechnen, Wolken maskieren und eine geglättete Zeitreihe mit Kennwerten erzeugen.
+
+Zur Vorlesung 8, 9: [Lernskript](../skript/vl08.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="7" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="7-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-1"><span></span></label><h3>Modul 1: Szenen lesen, NDVI rechnen</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 1 im <a href="../uebungen/uebung-07.html">Blatt 7</a></p>
+<ol><li>Lesen Sie die Szenen mit rasterio.</li><li>Rechnen Sie mit Offset und Skalierung in Reflexion um und bilden Sie den NDVI.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was passiert, wenn man den Offset vergisst?</div>
+<details><summary>Antwort anzeigen</summary><p>Die Reflexionen werden zu hoch, der NDVI zu niedrig (zum Beispiel 0,57 statt 0,80).</p></details>
+</section><section class="lp-mod" data-id="7-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-2"><span></span></label><h3>Modul 2: Wolken maskieren</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 2, 3 im <a href="../uebungen/uebung-07.html">Blatt 7</a></p>
+<ol><li>Schließen Sie die SCL-Klassen aus.</li><li>Berechnen Sie Schlagmittel und gültigen Anteil.</li><li>Filtern Sie auf mindestens 80 Prozent.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum protokolliert man den Anteil gültiger Pixel?</div>
+<details><summary>Antwort anzeigen</summary><p>Ohne diese Angabe lässt sich ein Mittelwert nicht beurteilen. Mit wenigen gültigen Pixeln ist er unsicher.</p></details>
+</section><section class="lp-mod" data-id="7-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-3"><span></span></label><h3>Modul 3: Zeitreihe glätten</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 4, 5 im <a href="../uebungen/uebung-07.html">Blatt 7</a></p>
+<ol><li>Interpolieren Sie auf ein Tagesraster.</li><li>Glätten Sie mit Savitzky-Golay.</li><li>Bestimmen Sie Maximum, Datum und Schwellendaten.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum ist Glätten eine Modellannahme?</div>
+<details><summary>Antwort anzeigen</summary><p>Verfahren und Parameter verändern die Kennwerte. Deshalb gehören sie in die Dokumentation.</p></details>
+</section><section class="lp-mod" data-id="7-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-4"><span></span></label><h3>Modul 4: Wirkung der Maske, alle Schläge</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 6, 7 im <a href="../uebungen/uebung-07.html">Blatt 7</a></p>
+<ol><li>Vergleichen Sie NDVI ohne und mit Maske.</li><li>Berechnen Sie das Maximum für alle zwölf Schläge und speichern Sie es.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Wozu wird das Ergebnis in Übung 10 gebraucht?</div>
+<details><summary>Antwort anzeigen</summary><p>Das NDVI-Maximum je Schlag ist ein Merkmal für die Ertragsprognose.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-06.html">← Pfad 6</a> <a href="pfad-08.html">Pfad 8 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

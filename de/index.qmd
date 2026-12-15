@@ -18,7 +18,7 @@ format:
 <h1>Datenmanagement in der Landwirtschaft</h1>
 <p class="lead">Folien, Lernskripte und Übungen von Betriebs-, Geo-, Maschinen- und Sensordaten über Wetter und Satelliten bis zu Datenqualität, Analyse, Architekturen und Recht – mit durchgängigem Beispiel „Hof Hasetal“. Prof. Dr. Heiko Tapken, Hochschule Osnabrück.</p>
 <div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Beispiele: Hof Hasetal (synthetische Daten)</span><span>📄 Folien · Lernskript · PDF</span><span>👥 Übungen in Zweiergruppen</span><span>🤖 AI-Tutor</span></div>
-<p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
+<p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a> <a class="btn hero-btn alt" href="praktikum/index.html">🧪 Praktikum</a> <a class="btn hero-btn alt" href="lernpfade/index.html">🧭 Lernpfade</a> <a class="btn hero-btn alt" href="tutorials/index.html">📘 Tutorials</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
 <section class="grid">

@@ -5,431 +5,129 @@ format:
   html:
     include-before-body: ../../assets/topbar-de-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Folien (Reveal.js)](../folien/vl12.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl12.pdf){.btn .btn-outline-primary .btn-sm download="vl12.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lernskript:** Dieses Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang. Die Folien dazu: [vl12](../folien/vl12.html). Üben: [Praktikum](../praktikum/index.html) · [Lernpfade](../lernpfade/index.html).
+:::
 
-### Lernziele der Vorlesung
+## Worum es in dieser Vorlesung geht {#s0}
 
-- **Merkmale aus Rohdaten bilden**: Wetter, Satellit und Boden zu agronomisch sinnvollen Kennzahlen verdichten.
-- **Ein Modell trainieren und bewerten**: Regressionsmodell, RMSE, R² und Bias.
-- **Validierung richtig wählen**: Gruppierte Kreuzvalidierung, Datenlecks und Überanpassung erkennen.
-- **Grenzen benennen und LLMs einordnen**: Erklärbarkeit, Übertragbarkeit, Unsicherheit, Bildanalyse und LLM-Agenten.
+Sind die Daten integriert und geprüft, lassen sich Modelle trainieren. Agrardaten sind dafür aber ein schwieriges Terrain: Es gibt wenige Jahre, wenige Standorte und viele Abhängigkeiten. Diese Vorlesung zeigt am Beispiel der Ertragsprognose, wie man Merkmale begründet bildet, ein Modell ehrlich validiert, gegen einfache Basismodelle vergleicht und wo die Grenzen liegen. Zum Schluss geht es um Sprachmodelle und Agenten im Datenmanagement.
 
-Vier Ziele.
+## 1 Fragestellung und Merkmale {#s1}
 
+### Typische Aufgaben
 
-### Ablauf dieser Vorlesung (90 Minuten)
+Eine **Ertragsprognose** ist eine Regression: Aus NDVI-Zeitreihe, Wetter und Boden entsteht der Ertrag je Schlag in dt/ha. Die **Kulturartenklassifikation** ordnet aus Zeitreihen von Sentinel-1 und -2 jedem Schlag eine Kultur zu. Weitere Aufgaben sind Schaderregerprognosen, Bildanalysen und Anomalieerkennung. Bevor man ein Modell wählt, fragt man: Welche Entscheidung soll es verbessern, und wie gut ist die einfachste Alternative?
 
-- **8 min**: Einstieg
-- **15 min**: Teil 1: Fragestellung, Merkmale
-- **30 min**: Teil 2: Modell, Validierung
-- **12 min**: Teil 3: Bilder, Grenzen
-- **15 min**: Teil 4: LLMs und Agenten
-- **10 min**: Abschluss
+### Feature Engineering
 
-**Ein durchgängiges Beispiel**
+Aus Rohdaten bildet man **Merkmale** (Features) mit agronomischem Grund. `ndvi_max` (Satellit, VL 8 und 9) beschreibt das Maximum der Vegetationsentwicklung und die Biomasse. `gdd` (Wetter, VL 7) ist die Temperatursumme und bildet den Entwicklungsstand ab. `kwb` (VL 7) steht für die klimatische Wasserbilanz, `bodenpunkte` für die Bodengüte. Gute Merkmale sind erklärbar: Man kann begründen, warum sie den Ertrag beeinflussen.
 
-Ertragsprognose für 12 Schläge über 10 Jahre (120 Zeilen, synthetisch erzeugt). Alle Kennzahlen im Container mit scikit-learn berechnet.
+### Der Beispieldatensatz
 
-- **Validierung im Fokus**: Dasselbe Modell, vier Validierungsarten, sehr verschiedene Güte. Das ist die Kernbotschaft.
-- **Mitmachen**: Mini-Aufgabe: RMSE und Bias von Hand berechnen.
+Der Datensatz hat eine Zeile je Schlag und Jahr (2016 bis 2026) mit `ndvi_max`, `gdd`, `kwb`, `bodenpunkte` und dem Ertrag in dt/ha, zum Beispiel Schlag 1 im Jahr 2016: NDVI-Maximum 0,569, 866 Gradtage, KWB −74 mm, 61 Bodenpunkte, Ertrag 82,7 dt/ha. Der Datensatz ist synthetisch, die Zusammenhänge sind eingebaut, damit man die Verfahren prüfen kann.
 
-Teil 2 enthält die wichtigsten Zahlen.
+## 2 Modell und Validierung {#s2}
 
+### Kennzahlen am Rechenbeispiel
 
-### Anknüpfung an Vorlesung 11
-
-- **Rückblick VL 11**: Daten verbinden: Schnittstellen, Metadaten, gemeinsame Begriffe.
-
-**Heute**
-
-Sind die Daten integriert und geprüft, lassen sich Modelle trainieren. Agrardaten sind dafür heikel: Abhängigkeiten, kleine Stichproben, Überanpassung.
-
-- **Ziel**: Übung 10 (ab Woche 13): Mini-Projekt Pipeline mit einem einfachen Modell.
-
-Überleitung von VL 11 zu VL 12.
-
-
-## 1  Fragestellung und Merkmale
-
-Teil 1: Was soll das Modell leisten, und womit?
-
-
-### Typische Aufgaben im Agrarbereich
-
-| Aufgabe | Art | Eingangsdaten | Ausgabe |
-|---|---|---|---|
-| Ertragsprognose | Regression | NDVI-Zeitreihe, Wetter, Boden | Ertrag je Schlag in dt/ha |
-| Kulturartenklassifikation | Klassifikation | Zeitreihen Sentinel-1/-2 | Kultur je Pixel oder Schlag |
-| Unkrauterkennung | Bildklassifikation, Segmentierung | Drohnen- oder Kamerabilder | Karte oder Spritzbefehl |
-| Anomalieerkennung | unüberwacht | Sensor- oder Maschinendaten | Warnung |
-
-Bevor man ein Modell wählt: Welche Entscheidung soll es verbessern, und wie gut ist die einfachste Alternative?
-
-Die Fragestellung bestimmt Methode und Validierung. Heute: Regression am Beispiel der Ertragsprognose.
-
-
-### Feature Engineering: begründete Merkmale
-
-| Merkmal | Quelle | Agronomischer Grund |
-|---|---|---|
-| ndvi_max | Satellit (VL 8, 9) | Maximum der Vegetationsentwicklung, Biomasse |
-| gdd | Wetter (VL 7) | Temperatursumme, Entwicklungsstand |
-| kwb | Wetter (VL 7) | klimatische Wasserbilanz, Trockenstress |
-| bodenpunkte | Bodenkarte (VL 4) | Standortqualität |
-
-Gute Merkmale sind erklärbar: Man kann begründen, warum sie den Ertrag beeinflussen.
-
-Merkmale aus dem Beispieldatensatz. Weitere Beispiele: Zeitpunkt des NDVI-Maximums, NDVI-Summe, Hangneigung.
-
-
-### Der Beispieldatensatz (Auszug)
-
-| schlag | jahr | ndvi_max | gdd | kwb | bodenpunkte | ertrag dt/ha |
-|---|---|---|---|---|---|---|
-| 1 | 2016 | 0,569 | 866 | -74 | 61 | 82,7 |
-| 1 | 2017 | 0,630 | 933 | -43 | 61 | 86,4 |
-| 1 | 2018 | 0,564 | 859 | -93 | 61 | 83,9 |
-| 1 | 2019 | 0,521 | 891 | -94 | 61 | 78,9 |
-| 1 | 2020 | 0,548 | 959 | -38 | 61 | 83,5 |
-
-- Wichtig: Die Zeilen eines Schlags sind nicht unabhängig voneinander.
-
-Synthetisch erzeugt: 12 Schläge mal 10 Jahre = 120 Zeilen. Der Ertrag liegt zwischen 51,1 und 105,6 dt/ha, im Mittel 77,9. Jeder Schlag hat einen festen Standorteffekt.
-
-
-## 2  Modell und Validierung
-
-Teil 2: Training, Kennzahlen, Kreuzvalidierung, Datenlecks.
-
-
-### Kennzahlen: RMSE, Bias, R² am Rechenbeispiel
-
-|  | beobachtet | vorhergesagt | Fehler | Fehler² |
-|---|---|---|---|---|
-| 1 | 80 | 82 | +2 | 4 |
-| 2 | 85 | 83 | -2 | 4 |
-| 3 | 90 | 93 | +3 | 9 |
-| 4 | 95 | 91 | -4 | 16 |
-| 5 | 100 | 104 | +4 | 16 |
-
-- RMSE 3,13 dt/ha, Bias 0,6 dt/ha, R² 0,80 (nachgerechnet).
-
-Fünf Beispielwerte. RMSE = Wurzel aus dem Mittel der Fehlerquadrate = 3,13 dt/ha. Bias = mittlerer Fehler = 0,6 dt/ha. R² = 1 − Fehlerquadratsumme / Gesamtvarianz = 0,80.
-
-
-### Beispiel: Basismodelle als Maßstab
-
-Ertragshistorie des Hofs (12 Schläge × 10 Jahre, synthetisch):
-
-| Basismodell | RMSE |
-|---|---|
-| Immer der Gesamtmittelwert | 8,2 dt/ha |
-| Mittelwert je Schlag | 4,5 dt/ha |
-
-Ein Modell mit RMSE 4,0 dt/ha ist nur wenig besser als der Schlagmittelwert. Erst der Vergleich zeigt den Wert.
-
+Fünf Schläge mit beobachtetem Ertrag 80, 85, 90, 95, 100 dt/ha und Vorhersage 82, 83, 93, 91, 104. Die Fehler (vorhergesagt minus beobachtet) sind +2, −2, +3, −4, +4. Ihre Summe ist 3, der **Bias** (mittlerer Fehler) beträgt 0,6 dt/ha. Die Quadrate sind 4, 4, 9, 16, 16, ihre Summe 49, der Mittelwert 9,8, die Wurzel daraus der **RMSE** von 3,13 dt/ha. Das **R²** beträgt 0,80. Der Bias zeigt systematische Über- oder Unterschätzung, der RMSE die typische Größe des Fehlers in der Einheit des Ertrags, R² den Anteil der erklärten Streuung.
 
 ### Random Forest mit gruppierter Kreuzvalidierung
 
-```python
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import GroupKFold, cross_val_predict
-from sklearn.metrics import mean_squared_error, r2_score
-X = df[["ndvi_max", "gdd", "kwb", "bodenpunkte"]]
-model = RandomForestRegressor(n_estimators=300,
-                              min_samples_leaf=3, random_state=0)
-pred = cross_val_predict(model, X, df.ertrag,
-                         cv=GroupKFold(n_splits=5), groups=df.schlag)
-rmse = mean_squared_error(df.ertrag, pred) ** 0.5
-print(rmse, r2_score(df.ertrag, pred))
-```
-
-- **GroupKFold**: ein Schlag liegt nie in Training und Test
-- **RMSE**: 7,47 dt/ha
-- **R²**: 0,34
-
-
-```{=html}
-<p class="dl">💾 Lauffähiges Beispiel zum Download: <a href="../../beispiele/python/vl12_random_forest.py" download>Python</a> · <a href="../../beispiele/java/Vl12Regression.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">Daten</a></p>
-```
-
-Ausgeführt im Container. Mit Gruppierung nach Schlag: RMSE 7,47 dt/ha, R² 0,34. Dasselbe Modell mit zufälligen Folds ergibt RMSE 6,26 und R² 0,54.
-
+Als Modell dient ein **Random Forest** (`RandomForestRegressor`). Entscheidend ist die Validierung: `GroupKFold` mit `cross_val_predict` teilt die Daten so, dass zusammengehörige Zeilen (alle Jahre eines Schlags) nie zugleich im Training und im Test liegen.
 
 ### Gleiches Modell, drei Validierungen
 
-![](../../assets/charts/chart-de-aacc04d0fb.svg){fig-alt="R²"}
+Dasselbe Modell erreicht bei zufälliger Aufteilung R² = 0,54 (zu optimistisch, weil Jahre desselben Schlags im Training und Test liegen), bei Aufteilung nach Jahr R² = 0,57 (neue Jahre, bekannte Schläge) und bei Aufteilung nach Schlag nur R² = 0,34 (neue Schläge). Je strenger die Validierung, desto ehrlicher die Güte. Die richtige Aufteilung hängt von der Frage ab: Soll das Modell für neue Jahre oder für neue Standorte prognostizieren?
 
-- **0,54**: zufällig: zu optimistisch
-- **0,57**: nach Jahr: neue Jahre, bekannte Schläge
-- **0,34**: nach Schlag: neue Schläge
+### Vergleich mit Basismodellen
 
-Je strenger die Validierung, desto ehrlicher die Güte. Die Frage ist: Für welchen Fall soll das Modell gelten?
+Jedes Modell bewertet man gegen einfache Basen. Der **Mittelwert aller Erträge** hat einen RMSE von 9,23 dt/ha, der **Vorjahresertrag desselben Schlags** 9,72 dt/ha, dazu kommt eine lineare Regression. Nur wenn das komplexe Modell sie deutlich schlägt, ist es sein Aufwand wert. Im Beispiel liegt der RMSE bei neuen Schlägen bei 7,5 dt/ha.
 
-Bestimmtheitsmaß R² desselben Random Forest je Validierungsart: zufällige Folds 0,54, nach Jahr gruppiert 0,57, nach Schlag gruppiert 0,34. Zufällige Aufteilung verteilt Zeilen desselben Schlags auf Training und Test: Das Modell kennt den Standorteffekt und wirkt besser, als es für neue Schläge wäre. Synthetische Daten mit festem Schlageffekt.
+### Überanpassung
 
+Ein Modell, das die Trainingsdaten fast auswendig lernt (Blätter ≥ 1), erreicht im Training R² = 0,94, in der Validierung nur 0,33. Mit begrenzter Komplexität (Blätter ≥ 10) sind es 0,60 und 0,30. Das Training allein sagt nichts über die Güte bei neuen Daten.
 
-### Vorhersage gegen Beobachtung
+### Datenleck
 
-- **Nähe zur Linie**: gute Vorhersage
-- **Streuung**: RMSE 7,5 dt/ha
-- **Systematik**: Abweichungen nach Schlag prüfen
-
-Jeder Punkt ist ein Schlag-Jahr (120 Punkte). Die gestrichelte Linie ist die perfekte Vorhersage. R² = 0,34, RMSE = 7,5 dt/ha bei Validierung nach Schlag. Synthetische Daten.
-
-
-### Vergleich mit einfachen Basismodellen
-
-| Modell | RMSE dt/ha | Bemerkung |
-|---|---|---|
-| Mittelwert aller Erträge | 9,23 | einfachster Maßstab |
-| Vorjahresertrag desselben Schlags | 9,72 | nutzt den Standort, schwankt mit dem Jahr |
-| Lineare Regression (nach Schlag validiert) | 7,08 | einfaches Modell mit denselben Merkmalen |
-| Random Forest (nach Schlag validiert) | 7,47 | komplexeres Modell |
-
-Jedes Modell wird gegen eine einfache Basis bewertet: Mittelwert, Vorjahr, lineare Regression.
-
-RMSE kleiner = besser. Ein komplexes Modell ist nur dann sinnvoll, wenn es die einfache Basis klar schlägt.
-
-
-### Überanpassung: Training gegen Validierung
-
-![](../../assets/charts/chart-de-e9f234e7d6.svg){fig-alt="Training, Validierung"}
-
-- **0,94 / 0,33**: Training / Validierung, Blätter ≥ 1
-- **0,60 / 0,30**: Training / Validierung, Blätter ≥ 10
-- Training allein sagt nichts über die Güte bei neuen Daten.
-
-Random Forest mit unterschiedlichen Blättergrößen: min_samples_leaf = 1 erreicht auf den Trainingsdaten R² 0,94, validiert nach Schlag 0,33. Bei min_samples_leaf = 10: Training 0,60, Validierung 0,30. Eine große Lücke zwischen Training und Validierung ist ein Warnzeichen.
-
-
-### Datenleck: Merkmal erst nach der Ernte
-
-![](../../assets/charts/chart-de-8e97363858.svg){fig-alt="R² (Validierung nach Schlag)"}
-
-- **0,34**: ehrliche Güte
-- **0,96**: scheinbare Güte durch Leck
-
-Frage vor jedem Merkmal: Liegt es zum Prognosezeitpunkt vor? Ein zu gutes Ergebnis ist verdächtig.
-
-Wird ein Merkmal aufgenommen, das vom Ertrag abhängt und erst nach der Ernte vorliegt (hier: Erntefeuchte, synthetisch aus dem Ertrag erzeugt), steigt das R² bei Validierung nach Schlag von 0,34 auf 0,96. Im Einsatz fehlt das Merkmal zum Prognosezeitpunkt, das Modell versagt.
-
+Ein Merkmal, das erst nach der Ernte bekannt ist (zum Beispiel der Ertrag eines Nachbarschlags im selben Jahr), liefert scheinbar R² = 0,96, die ehrliche Güte liegt bei 0,34. Vor jedem Merkmal fragt man: Liegt es zum Prognosezeitpunkt vor? Ein zu gutes Ergebnis ist verdächtig.
 
 ### Welche Merkmale nutzt das Modell?
 
-![](../../assets/charts/chart-de-324d0a1b23.svg){fig-alt="Abfall des R²"}
+Die Merkmalswichtigkeit zeigt `ndvi_max` als dominierend (es korreliert mit Boden und Wasser), `kwb` und `bodenpunkte` mit geringerem Beitrag und `gdd` mit geringer Wichtigkeit (im synthetischen Datensatz ist kein Einfluss eingebaut). Erklärbarkeit macht Empfehlungen nachvollziehbar und deckt Fehler im Modell auf.
 
-- **ndvi_max**: dominiert, korreliert mit Boden und Wasser
-- **kwb, bodenpunkte**: geringerer Beitrag
-- **gdd**: kein Einfluss eingebaut, Wichtigkeit gering
-
-Erklärbarkeit macht Empfehlungen nachvollziehbar und deckt Fehler im Modell auf.
-
-Permutationswichtigkeit des Random Forest (20 Wiederholungen): Wie stark sinkt R², wenn ein Merkmal zufällig gemischt wird? Synthetische Daten mit bekannter Struktur: ndvi_max trägt am meisten (es korreliert mit Boden und Wasserbilanz), kwb und bodenpunkte weniger, gdd hat im Generator keinen Einfluss. Werte: {'ndvi_max': 0.831, 'gdd': 0.063, 'kwb': 0.155, 'bodenpunkte': 0.16}.
-
-
-## 3  Bilddaten und Grenzen
-
-Teil 3: Deep Learning, Erklärbarkeit, Übertragbarkeit.
-
+## 3 Bilddaten und Grenzen {#s3}
 
 ### Bilddaten und Deep Learning
 
-**Convolutional Neural Networks**
-
-Erkennen Muster in Bildern: Pflanzen, Unkräuter, Schäden. Voraussetzung: beschriftete Daten in ausreichender Menge und Vielfalt.
-
-- **Segmentierung**: Pixelgenaue Zuordnung, etwa Kultur, Unkraut, Boden. Grundlage für Spritzkarten.
-- **Transfer Learning**: Vortrainierte Modelle verringern den Aufwand: Man passt sie mit wenigen eigenen Beispielen an.
-
-Bilddaten brauchen vor allem gute Beschriftung, Vielfalt und Validierung nach Standort.
-
-Foundation Models für Erdbeobachtung (VL 9) ergänzen diese Methoden.
-
+**Convolutional Neural Networks** erkennen Muster in Bildern: Pflanzen, Unkräuter, Schäden. Voraussetzung sind beschriftete Daten in ausreichender Menge und Vielfalt. **Segmentierung** ordnet jedem Pixel eine Klasse zu (Kultur, Unkraut, Boden) und ist Grundlage für Spritzkarten. **Transfer Learning** nutzt vortrainierte Modelle und passt sie mit wenigen eigenen Beispielen an. Bei Bilddaten sind vor allem gute Beschriftungen entscheidend.
 
 ### Ablauf eines Modellprojekts
 
-- **Fragestellung**: Welche Entscheidung, welcher Prognosezeitpunkt, welche Basis?
-- **Daten und Merkmale**: Qualität (VL 10), Merkmale, Verfügbarkeit zum Prognosezeitpunkt.
-- **Validierung planen**: Gruppierung nach Schlag, Jahr oder Region festlegen, bevor man trainiert.
-- **Bewerten und dokumentieren**: Basis, Kennzahlen, Unsicherheit, Grenzen.
+Zuerst die **Fragestellung**: Welche Entscheidung, welcher Prognosezeitpunkt, welche Basis? Dann **Daten und Merkmale** (Qualität, Merkmale, Verfügbarkeit zum Prognosezeitpunkt). Danach die **Validierung planen** (Gruppierung nach Schlag, Jahr oder Region festlegen, bevor man trainiert) und schließlich **bewerten und dokumentieren** (Basis, Kennzahlen, Unsicherheit, Grenzen).
 
-Die Reihenfolge: erst Validierung festlegen, dann Modelle vergleichen. Sonst wird die Validierung dem Wunschergebnis angepasst.
+### Grenzen
 
+Bei wenigen Jahren und wenigen Standorten fehlen extreme Jahre im Training, das Modell kennt sie nicht. Auf andere Regionen, Sorten und Jahre übertragen sich Modelle schlecht, eine Validierung nach Standort ist ein Test dafür. Ein Ergebnis ohne Streuung ist unvollständig, deshalb gibt man die Unsicherheit an (hier RMSE 7,5 dt/ha bei neuen Schlägen). Berater und Landwirte akzeptieren Empfehlungen, die sie nachvollziehen können.
 
-### Grenzen: Übertragbarkeit und Unsicherheit
+## 4 LLMs und Agenten {#s4}
 
-- **Wenige Jahre, wenige Standorte**: Extreme Jahre fehlen im Training. Das Modell kennt sie nicht.
+### Chancen und Risiken
 
-**Übertragung**
+Sprachmodelle ermöglichen **Abfragen in natürlicher Sprache**, aber sie liefern auch falsche, plausibel klingende Antworten. Gegenmaßnahme: Abfrage und Quelle anzeigen, Ergebnis prüfen. Bei automatisierten Pipelines drohen unbeabsichtigte Datenänderungen, deshalb gibt man nur Leserechte. Ein Sprachmodell formuliert, die Datenbank rechnet: Zahlen kommen aus der Abfrage, nicht aus dem Modell.
 
-Auf andere Regionen, Sorten oder Jahre übertragen sich Modelle schlecht. Validierung nach Standort ist ein Test dafür.
+### Text zu SQL
 
-- **Unsicherheit angeben**: Ein Ergebnis ohne Streuung ist unvollständig. Im Beispiel: RMSE 7,5 dt/ha bei neuen Schlägen.
-- **Erklärbarkeit**: Berater und Landwirte akzeptieren Empfehlungen, die sie nachvollziehen können.
+Auf die Frage „Wie viel Stickstoff wurde 2026 je Schlag gedüngt?“ erzeugt das Modell eine SQL-Abfrage, die `massnahme` mit `betriebsmittel` verbindet und `menge_kg_ha * n_gehalt_prozent / 100` summiert, wie in VL 2. Wenn das Modell Spalten erfindet (`duenger_menge`), meldet die Datenbank „column does not exist“, der Fehler ist harmlos. Gefährlich sind Abfragen, die Daten ändern. Deshalb erzwingt man Lesezugriff (`BEGIN READ ONLY`) oder arbeitet mit einem Benutzer ohne Schreibrechte.
 
-Ein Modell ist nur so übertragbar wie die Daten, mit denen es gelernt hat.
+### Agent mit Werkzeugen
 
-Jede Prognose gehört mit Unsicherheitsangabe und Anwendungsgrenzen veröffentlicht.
+Ein typischer Ablauf: Der Nutzer stellt eine **Frage** in Alltagssprache. Das Modell **plant** und wählt ein **Werkzeug** (Datenbank, Wetter-API, Karte). Die Abfrage wird ausgeführt und das Ergebnis kommt zurück. Regeln und ein Mensch **prüfen** Abfrage und Ergebnis. Die **Antwort** enthält Ergebnis, Quelle und Unsicherheit. Je mehr Rechte ein Agent hat, desto wichtiger sind Begrenzung und Nachvollziehbarkeit.
 
+### Datenschutz und Verantwortung
 
-## 4  LLMs und Agenten
+Wer ein Cloud-Modell nutzt, gibt Daten ab. Zweck, Speicherort und Nutzung für Training müssen vertraglich geklärt sein (VL 14). **Lokale Modelle** halten die Daten im Betrieb, verlangen aber Aufwand für Betrieb und Aktualisierung. Empfehlungen aus Modellen bleiben Entscheidungen von Menschen. Neue Werkzeuge ändern nichts an den Pflichten aus VL 14.
 
-Teil 4: Sprachmodelle als Werkzeug für Daten.
+### Typische Fehler
 
+Eine zufällige Kreuzvalidierung bei abhängigen Daten ergibt R² 0,54 statt 0,34, besser ist die Gruppierung nach Schlag oder Region. Ein Merkmal aus der Zukunft ergibt R² 0,96, im Einsatz aber nicht verfügbar.
 
-### LLMs im Datenmanagement: Chancen und Risiken
-
-| Chance | Risiko | Gegenmaßnahme |
-|---|---|---|
-| Abfragen in natürlicher Sprache | falsche, plausibel klingende Antworten | Abfrage und Quelle anzeigen, Ergebnis prüfen |
-| Automatisierte Pipelines | unbeabsichtigte Datenänderung | nur Lesezugriff, Protokoll, Freigabe bei Schreibzugriff |
-| Beratung in Alltagssprache | fehlender Standortbezug, veraltetes Wissen | Anbindung an eigene Daten und aktuelle Quellen |
-| Schnelle Datenaufbereitung | Preisgabe sensibler Betriebsdaten | lokale Modelle oder vertragliche Absicherung (VL 14) |
-
-Ein Sprachmodell formuliert, die Datenbank rechnet: Zahlen kommen aus der Abfrage, nicht aus dem Modell.
-
-Die Maßnahmen gehören zum Einsatz, nicht zur Technik: Prüfen, begrenzen, protokollieren.
-
-
-### Text zu SQL: Frage, Abfrage, Ergebnis
-
-- Ausgabe
-
-```sql
-Frage: Wie viel Stickstoff wurde 2026 je Schlag gedüngt?
-SELECT m.schlag_id,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    AS n_kg_ha
-FROM massnahme m
-JOIN betriebsmittel b USING (mittel_id)
-WHERE m.art = 'Düngung'
-GROUP BY m.schlag_id ORDER BY 1;
-```
-
-| schlag_id | n_kg_ha |
-|---|---|
-| 1 | 121,5 |
-| 2 | 69,0 |
-| 3 | 119,88 |
-| 4 | 81,0 |
-
-Prüfung: Schlag 3: 444 kg KAS 27 × 27 % = 119,88 kg N/ha. Eine unabhängig nachgerechnete Zahl schützt vor falschen Abfragen.
-
-Beispiel für eine von einem Sprachmodell erzeugte Abfrage (hier von Hand geschrieben und gegen die Übungsdatenbank ausgeführt). Das Ergebnis stimmt mit Übung 1 überein. Prüfen Sie jede erzeugte Abfrage gegen das Schema und eine bekannte Zahl.
-
-
-### Wenn das Modell Spalten erfindet
-
-```sql
-SELECT schlag_id, SUM(duenger_menge)
-FROM massnahme GROUP BY 1;
-ERROR:  column "duenger_menge" does not exist
--- Lesezugriff erzwingen:
-BEGIN READ ONLY;
-DELETE FROM massnahme;
-ERROR:  cannot execute DELETE in a read-only transaction
-```
-
-- **Falsche Spalte**: Datenbank weist ab
-- **Nur lesen**: Schutz vor Änderungen
-- **Rollen**: eigene Datenbankrolle ohne Schreibrechte
-
-Leitplanke: Sprachmodelle bekommen nur Lesezugriff, ein Protokoll und eine Freigabe für jede Änderung.
-
-Beide Fehlermeldungen im Container erzeugt. Ein erfundener Spaltenname wird von der Datenbank abgewiesen. Eine schreibende Anweisung scheitert in einer Nur-Lese-Transaktion. Besser ist eine Datenbankrolle ohne Schreibrechte.
-
-
-### Agent mit Werkzeugen: ein typischer Ablauf
-
-- **Frage**: Nutzer stellt eine Frage in Alltagssprache
-- **Plan**: Modell wählt Werkzeug: Datenbank, Wetter-API, Karte
-- **Werkzeug**: Abfrage wird ausgeführt, Ergebnis kommt zurück
-- **Prüfung**: Regeln und Mensch prüfen Abfrage und Ergebnis
-- **Antwort**: Ergebnis mit Quelle und Unsicherheit
-
-Je mehr Rechte ein Agent hat, desto wichtiger sind Begrenzung und Nachvollziehbarkeit.
-
-Der Agent koordiniert, die Fachsysteme rechnen. Prüfung und Protokoll sind Teil des Designs.
-
-
-### Datenschutz und Verantwortung bei LLMs
-
-**Betriebsdaten**
-
-Wer ein Cloud-Modell nutzt, gibt Daten ab. Zweck, Speicherort, Nutzung für Training vertraglich klären (VL 14).
-
-- **Lokale Modelle**: Daten bleiben im Betrieb. Dafür Aufwand für Betrieb und Aktualisierung.
-- **Verantwortung**: Empfehlungen aus Modellen bleiben Entscheidungen von Menschen. Quellen und Unsicherheit angeben.
-- Neue Werkzeuge ändern nichts an den Pflichten aus VL 14.
-
-Die KI-Verordnung (VL 14) kennt Transparenzpflichten für bestimmte KI-Systeme.
-
-
-### Typische Fehler im Modellprojekt
-
-| Fehler | Folge | Besser |
-|---|---|---|
-| Zufällige Kreuzvalidierung bei abhängigen Daten | R² 0,54 statt 0,34 | Gruppierung nach Schlag oder Region |
-| Merkmal aus der Zukunft | R² 0,96, im Einsatz wertlos | Verfügbarkeit zum Prognosezeitpunkt prüfen |
-| Kein Basismodell | Nutzen unklar | Mittelwert, Vorjahr, lineare Regression |
-| Nur Trainingsgüte | 0,94 statt 0,33 | Validierung auf nicht gesehenen Daten |
-| Modell ohne Unsicherheit | falsche Sicherheit | RMSE und Intervall angeben |
-
-Die Zahlen stammen aus den Beispielen dieser Vorlesung (synthetische Daten).
-
-
-### Mini-Aufgabe: RMSE und Bias von Hand
-
-- **Szenario**: Beobachtet 70, 75, 80 dt/ha. Vorhersage 72, 70, 85 dt/ha.
-- **Aufgabe 1**: Berechnen Sie die Fehler und den Bias.
-- **Aufgabe 2**: Berechnen Sie den RMSE.
-- **Aufgabe 3**: Warum kann der Bias klein sein, obwohl der RMSE groß ist?
-
-Zweiergruppen, 5 Minuten. Lösung: Fehler +2, −5, +5, Bias = 0,67 dt/ha. Quadrate 4, 25, 25, Mittel 18, RMSE = 4,24 dt/ha. Positive und negative Fehler heben sich im Bias auf, im RMSE nicht.
-
-
-### Merksätze
+## Merksätze {#merk}
 
 - Die Güte eines Modells steht und fällt mit der Art der Validierung.
+- Ein einfaches Modell mit guten Merkmalen schlägt oft ein komplexes mit rohen Daten.
+- Ein Modell ist nur so übertragbar, wie es validiert wurde.
+- Ein zu gutes Ergebnis ist verdächtig.
 
-Ein einfaches Modell mit guten Merkmalen schlägt oft ein komplexes mit rohen Daten.
+## Kontrollfragen {#fragen}
 
-Ein Modell ist nur so übertragbar wie die Daten, mit denen es gelernt hat.
+::: {.kontrolle}
+**1. Beobachtet: 70, 75, 80 dt/ha. Vorhergesagt: 72, 70, 85. Berechnen Sie Fehler, Bias und RMSE.**
 
-Drei Sätze zum Mitnehmen.
+<details><summary>Antwort anzeigen</summary>
+Fehler (vorhergesagt minus beobachtet): +2, −5, +5. Bias = 2/3 ≈ 0,67 dt/ha. Quadrate: 4, 25, 25, Summe 54, Mittelwert 18, RMSE = √18 ≈ 4,24 dt/ha.
+</details>
 
+**2. Warum liefert eine zufällige Kreuzvalidierung zu gute Werte?**
 
-### Verständnisfragen und Ausblick
+<details><summary>Antwort anzeigen</summary>
+Die Daten sind abhängig (mehrere Jahre desselben Schlags). Bei zufälliger Aufteilung liegen ähnliche Zeilen im Training und im Test, das Modell erkennt den Schlag wieder. Eine Gruppierung nach Schlag prüft ehrlich, ob es auf neue Standorte übertragbar ist.
+</details>
 
-- Zum Nachdenken
+**3. Woran erkennt man ein Datenleck?**
 
-**Nächste Vorlesung**
+<details><summary>Antwort anzeigen</summary>
+An einem auffallend guten Ergebnis (zum Beispiel R² 0,96 statt 0,34) und an Merkmalen, die zum Prognosezeitpunkt nicht verfügbar wären (zum Beispiel Angaben, die erst nach der Ernte vorliegen).
+</details>
 
-- VL 13: Datenarchitekturen
-- FMIS, Edge und Cloud, Pipelines
-- Abgabe Übung 9, Ausgabe Übung 10 nach VL 13
+**4. Warum soll man ein Modell immer gegen eine einfache Basis vergleichen?**
 
-**1. Warum liefert eine zufällige Kreuzvalidierung bei Pixeldaten eines Schlags zu gute Ergebnisse?**
-
-- 2. Welche Merkmale dürfen bei einer Ertragsprognose Ende Juni nicht verwendet werden?
-- 3. Wie bewerten Sie ein Modell mit R² = 0,6, dessen Fehler größer ist als die Differenz zwischen zwei Sorten?
-
-
-### Literatur und Quellen
-
-**Literatur**
-
-- Hastie, T. et al.: The Elements of Statistical Learning.
-- Géron, A.: Hands-On Machine Learning. O'Reilly.
-- Roberts, D. et al. (2017): Cross-validation strategies for data with temporal, spatial, hierarchical structure.
-
-**Dokumentation**
-
-- scikit-learn: Dokumentation, GroupKFold.
-- Übung 10 mit Musterlösung.
-- Dokumentation: Permutationswichtigkeit.
+<details><summary>Antwort anzeigen</summary>
+Nur der Vergleich zeigt, ob das Modell einen Nutzen bringt. Der Mittelwert (RMSE 9,23) oder der Vorjahresertrag (9,72) sind schwer zu schlagen, wenn die Daten wenig Information enthalten.
+</details>
+:::

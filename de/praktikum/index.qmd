@@ -1,0 +1,51 @@
+---
+title: "Praktikum"
+lang: de
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+Das Praktikum begleitet die Vorlesung mit **zehn Übungsblättern**. Jede Woche gibt es einen 90-minütigen Übungstermin. Die Blätter werden wochenweise bearbeitet: **Ausgabe** in Woche x, **Abgabe** in Woche x+1, Besprechung im Übungstermin. Sie arbeiten in kleinen Gruppen mit der Python- und Datenbankumgebung aus dem Ordner `umgebung` (Docker Compose). Alle Daten sind synthetisch und stehen unter [Downloads](../downloads.qmd) bereit.
+
+## So arbeiten Sie
+
+1.  **Vorbereiten:** Lesen Sie das [Lernskript](../skript/index.qmd)-Kapitel zur Vorlesung und sehen Sie sich die Folien an.
+2.  **Üben:** Gehen Sie den [Lernpfad](../lernpfade/index.qmd) zum Blatt durch. Er teilt das Blatt in kleine Mikroaufgaben mit Kontrollfrage und zeigt Ihren Fortschritt.
+3.  **Nachschlagen:** Die [Tutorials](../tutorials/index.qmd) zeigen die verwendeten Bibliotheken mit lauffähigen Beispielen.
+4.  **Fragen:** Der [AI-Tutor](../tutor.qmd) hilft sokratisch und gibt keine fertigen Lösungen.
+5.  **Abgeben:** Geben Sie Ihre Lösung im vorgegebenen Format ab (siehe Tabelle und Blatt).
+
+Hinweise zu Abgabeweg, Gruppengröße und Bewertung gibt die Lehrperson in der ersten Veranstaltung bekannt.
+
+## Übersicht der Blätter
+
+| Blatt | Thema und Lernziel | VL | Aus­gabe | Abgabe | Üben |
+|---|---|---|---|---|---|
+| [1](../uebungen/uebung-01.qmd) | **Datenbankschema, PostgreSQL, SQL.** Ein Betriebsdatenmodell entwerfen, in PostgreSQL umsetzen und mit SQL auswerten. | 2 | Wo. 2 | Wo. 3 | [Lernpfad](../lernpfade/pfad-01.qmd) |
+| [2](../uebungen/uebung-02.qmd) | **Geodaten, CRS, Flächen.** Koordinatensysteme sicher handhaben und Flächen korrekt berechnen. | 3 | Wo. 3 | Wo. 4 | [Lernpfad](../lernpfade/pfad-02.qmd) |
+| [3](../uebungen/uebung-03.qmd) | **PostGIS, Verschneidung, Raumindex.** Räumliche Abfragen in PostGIS formulieren und den Nutzen eines Raumindex messen. Voraussetzung ist die Datenbank aus Übung 1. | 4 | Wo. 4 | Wo. 5 | [Lernpfad](../lernpfade/pfad-03.qmd) |
+| [4](../uebungen/uebung-04.qmd) | **ISO-XML, Maschinendaten.** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen. | 5 | Wo. 5 | Wo. 6 | [Lernpfad](../lernpfade/pfad-04.qmd) |
+| [5](../uebungen/uebung-05.qmd) | **MQTT, Zeitreihen.** Einen Datenstrom robust empfangen, validieren, speichern und auf typische Sensorfehler prüfen. | 6 | Wo. 6 | Wo. 7 | [Lernpfad](../lernpfade/pfad-05.qmd) |
+| [6](../uebungen/uebung-06.qmd) | **Wetter, Temperatursumme, Wasserbilanz.** Wetterdaten aggregieren und daraus agrarmeteorologische Kenngrößen berechnen. | 7 | Wo. 7 | Wo. 8 | [Lernpfad](../lernpfade/pfad-06.qmd) |
+| [7](../uebungen/uebung-07.qmd) | **Sentinel-2, NDVI-Zeitreihe.** Szenen suchen, NDVI je Schlag berechnen, Wolken maskieren und eine geglättete Zeitreihe mit Kennwerten erzeugen. | 8, 9 | Wo. 9 | Wo. 10 | [Lernpfad](../lernpfade/pfad-07.qmd) |
+| [8](../uebungen/uebung-08.qmd) | **Ertragsdaten bereinigen.** Einen fehlerbehafteten Ertragsdatensatz mit dokumentierten Regeln bereinigen, die Wirkung belegen und eine Ertragskarte erzeugen. | 10 | Wo. 10 | Wo. 11 | [Lernpfad](../lernpfade/pfad-08.qmd) |
+| [9](../uebungen/uebung-09.qmd) | **REST-API, OGC, Metadaten.** Schlagdaten über eine versionierte, abgesicherte Schnittstelle bereitstellen, einen OGC-API-Features-ähnlichen Endpunkt anbieten und Metadaten ausliefern. | 11 | Wo. 11 | Wo. 12 | [Lernpfad](../lernpfade/pfad-09.qmd) |
+| [10](../uebungen/uebung-10.qmd) | **Mini-Projekt: Pipeline mit Modell.** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert. | 12, 13 | Wo. 13 | Wo. 14 | [Lernpfad](../lernpfade/pfad-10.qmd) |
+
+## Was Sie abgeben
+
+-   **Blatt 1:** ER-Diagramm (Bild), Datenbankschema (SQL), Ladeskript, Abfragen mit Ergebnissen.
+-   **Blatt 2:** Notebook mit Tabelle der Flächen, Begründung der Abweichungen und kurzem Vergleich der Dateiformate.
+-   **Blatt 3:** SQL-Skripte, Ergebnistabellen, beide Ausführungspläne mit Zeiten und ein kurzer Kommentar.
+-   **Blatt 4:** Notebook mit Tabelle der Prüfungen, Spurkarte und kurzer Bewertung des Protokolls.
+-   **Blatt 5:** Schema, Empfänger, SQL-Abfragen, Ergebnisse und die Fehlerbeschreibung.
+-   **Blatt 6:** Notebook mit Monatstabelle, Diagramm der kumulierten Wasserbilanz und kurzer Interpretation.
+-   **Blatt 7:** Notebook mit Zeitreihendiagramm, Tabelle der Kennwerte und Vergleich mit und ohne Maske.
+-   **Blatt 8:** Notebook mit Regelprotokoll (entfernte Punkte je Regel), Vorher-nachher-Vergleich, Ertragskarte und Bericht.
+-   **Blatt 9:** `api.py`, Testskript mit Ausgaben und eine halbe Seite zu Aufgabe 6.
+-   **Blatt 10:** Pipeline-Skript, die beiden Lauf-Protokolle, Merkmals- und Prognosetabelle, Bericht und eine Seite Dokumentation (Annahmen, Prüfungen, Grenzen). Die Übung eignet sich als Prüfungsleistung (Projektarbeit).
+
+## Gute wissenschaftliche Praxis
+
+Quelltext und Berichte sind Ihre eigene Arbeit. Hilfsmittel (auch KI-Werkzeuge) kennzeichnen Sie. Zugangsdaten gehören nie in abgegebene Dateien. Verwenden Sie Platzhalter wie `DEIN_PASSWORT`.

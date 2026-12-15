@@ -1,0 +1,44 @@
+---
+title: "Pfad 4: ISO-XML, Maschinendaten"
+lang: de
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-de-d2.html
+---
+
+**Lernziel:** Auftragsdaten im ISO-XML-Format lesen, ein Maschinenprotokoll georeferenzieren und auf Plausibilität prüfen.
+
+Zur Vorlesung 5: [Lernskript](../skript/vl05.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="4" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 von 4 Modulen</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="4-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-1"><span></span></label><h3>Modul 1: ISO-XML lesen</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 1, 2 im <a href="../uebungen/uebung-04.html">Blatt 4</a></p>
+<ol><li>Lesen Sie TASKDATA.XML mit ElementTree.</li><li>Bauen Sie die Schläge aus den PFD/PNT-Elementen.</li><li>Verknüpfen Sie Aufträge über die Schlagreferenz.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Welche Gefahr besteht bei der Reihenfolge von Breite und Länge in ISO-XML?</div>
+<details><summary>Antwort anzeigen</summary><p>Werden die Attribute vertauscht, liegt der Schlag an einer falschen Stelle der Erde. Ein Kontrollpunkt und der Vergleich der Flächen entdecken den Fehler.</p></details>
+</section><section class="lp-mod" data-id="4-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-2"><span></span></label><h3>Modul 2: Protokoll georeferenzieren</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Aufgabe 3 im <a href="../uebungen/uebung-04.html">Blatt 4</a></p>
+<ol><li>Laden Sie das CSV, bilden Sie Punkte und projizieren Sie nach UTM.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum projiziert man die Punkte, bevor man Strecken berechnet?</div>
+<details><summary>Antwort anzeigen</summary><p>Strecken in Metern lassen sich nur in einem metrischen CRS berechnen.</p></details>
+</section><section class="lp-mod" data-id="4-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-3"><span></span></label><h3>Modul 3: Plausibilität prüfen</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Aufgabe 4 im <a href="../uebungen/uebung-04.html">Blatt 4</a></p>
+<ol><li>Prüfen Sie, ob die Punkte im Schlag liegen.</li><li>Bestimmen Sie Dauer, Strecke und Geschwindigkeit.</li><li>Zählen Sie die Fahrspuren anhand von Sprüngen.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Warum ist ein Mittelwert allein kein Beleg für gute Ausbringung?</div>
+<details><summary>Antwort anzeigen</summary><p>Der Mittelwert kann das Soll treffen, obwohl einzelne Punkte stark abweichen. Streuung und Anteil der Abweichungen gehören dazu.</p></details>
+</section><section class="lp-mod" data-id="4-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-4"><span></span></label><h3>Modul 4: Auswerten und darstellen</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Aufgabe 5, 6 im <a href="../uebungen/uebung-04.html">Blatt 4</a></p>
+<ol><li>Berechnen Sie Gesamtmenge, Abweichungsanteil und Abdeckungsgrad.</li><li>Stellen Sie die Spurkarte dar.</li></ol>
+<div class="lp-q"><b>Kontrollfrage:</b> Was sagt der Abdeckungsgrad aus?</div>
+<details><summary>Antwort anzeigen</summary><p>Das Verhältnis aus bearbeiteter Fläche (Strecke × Arbeitsbreite) zur Schlagfläche. Werte über 100 Prozent deuten auf Überlappung, darunter auf Lücken.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Übersicht</a> <a href="pfad-03.html">← Pfad 3</a> <a href="pfad-05.html">Pfad 5 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```
