@@ -8,6 +8,13 @@ REPO = 'https://github.com/htapken/DatenmanagementInDerLandwirtschaft'
 ICONS = ['🌾', '🗄️', '🗺️', '🧭', '🚜', '📡', '🌦️', '🛰️', '🚁', '🧹', '🔌', '🤖', '🏗️', '⚖️']
 # Vorlesung -> Uebung(en): aus gen_static.EX (zu VL)
 EXVL = {1: None, 2: [1], 3: [2], 4: [3], 5: [4], 6: [5], 7: [6], 8: [7], 9: [7], 10: [8], 11: [9], 12: [10], 13: [10], 14: None}
+
+NAVT = {'de': [('Übersicht', 'index.html'), ('📖 Lernskript', 'skript/index.html'), ('🧪 Praktikum', 'praktikum/index.html'), ('🧭 Lernpfade', 'lernpfade/index.html'), ('📘 Tutorials', 'tutorials/index.html'), ('📅 Ablaufplan', 'plan.html'), ('💾 Downloads', 'downloads.html'), ('🤖 AI-Tutor', 'tutor.html')],
+        'en': [('Overview', 'index.html'), ('📖 Lecture notes', 'skript/index.html'), ('🧪 Lab', 'praktikum/index.html'), ('🧭 Learning paths', 'lernpfade/index.html'), ('📘 Tutorials', 'tutorials/index.html'), ('📅 Schedule', 'plan.html'), ('💾 Downloads', 'downloads.html'), ('🤖 AI tutor', 'tutor.html')]}
+NAVJS = """<script>(function(){var n=document.currentScript.previousElementSibling,p=location.pathname.replace(/index\\.html$/,'');n.querySelectorAll('a').forEach(function(a){var h=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\\.html$/,''),o=a.getAttribute('data-root')==='1';if(o?p===h:(a.getAttribute('href').indexOf('praktikum/')>=0&&p.indexOf('/uebungen/')>0)||(h.slice(-1)==='/'?p.indexOf(h)===0:p===h))a.setAttribute('aria-current','page');});})();</script>"""
+def sitenav(lang, prefix):
+    items = ''.join(f'<a href="{prefix}{h}"{" data-root=\"1\"" if h == "index.html" else ""}>{t}</a>' for t, h in NAVT[lang])
+    return f'<nav class="sitenav" aria-label="{"Navigation" if lang=="de" else "Site navigation"}">{items}</nav>{NAVJS}\n'
 def esc(s): return html.escape(s, quote=False)
 def md_plain(s): return re.sub(r'[*`]', '', s)
 def vl_info(i, lang):
@@ -34,7 +41,7 @@ def home(lang):
         other='🇬🇧 English' if de else '🇩🇪 Deutsch', otherhref='../en/index.html' if de else '../de/index.html',
         lec='Vorlesung' if de else 'Lecture', wk='Woche' if de else 'Week', sl='Folien' if de else 'slides',
         l_sl='Folien' if de else 'Slides', l_sk='Lernskript' if de else 'Lecture notes', l_dl='Download', l_ex='Übung' if de else 'Exercise',
-        open='▶ Öffnen' if de else '▶ Open', read='Lesen' if de else 'Read', sheet='Blatt' if de else 'Sheet')
+        open='▶ Öffnen' if de else '▶ Open', read='Lesen' if de else 'Read', sheet='Blatt' if de else 'Sheet', l_lp='Lernpfad' if de else 'Learning path')
     cards = []
     for i in range(14):
         n, heads = vl_info(i, lang)
@@ -42,14 +49,15 @@ def home(lang):
         if ex: tag = ' / '.join(f'{"Übung" if de else "Exercise"} {k}: {gs.ueb_title(k, lang)}' for k in ex)
         else: tag = ('Gruppenbildung, Umgebung einrichten' if de else 'Form groups, set up environment') if i == 0 else ('Prüfungsvorbereitung' if de else 'Exam preparation')
         exl = ''.join(f'<a class="btn" href="uebungen/uebung-{k:02d}.html">{T["sheet"]} {k}</a>' for k in ex) if ex else '<span style="color:var(--grau)">–</span>'
-        cards.append(f'''<article class="card">
+        lpl = (f'<div class="lbl">{T["l_lp"]}</div><div class="lnk">' + ''.join(f'<a class="btn" href="lernpfade/pfad-{k:02d}.html">🧭 {k}</a>' for k in ex) + '</div>') if ex else ''
+        cards.append(f'''<article class="card" id="vl{i+1}">
 <div class="ch"><div class="ico">{ICONS[i]}</div><div><div class="kap">{T["lec"]} {i+1} · {T["wk"]} {i+1}</div><h2>{esc(gs.vl_title(i, lang))}</h2></div></div>
 <p>{esc(heads)}</p>
 <div class="tags"><span>{n} {T["sl"]}</span><span>{esc(tag)}</span></div>
 <div class="links"><div class="lbl">{T["l_sl"]}</div><div class="lnk"><a class="btn pri" href="folien/vl{i+1:02d}.html">{T["open"]}</a></div>
 <div class="lbl">{T["l_sk"]}</div><div class="lnk"><a class="btn" href="skript/vl{i+1:02d}.html">{T["read"]}</a></div>
 <div class="lbl">{T["l_dl"]}</div><div class="lnk"><a class="btn" href="folien/downloads/vl{i+1:02d}.pdf" download="vl{i+1:02d}.pdf">⬇ PDF</a></div>
-<div class="lbl">{T["l_ex"]}</div><div class="lnk">{exl}</div></div>
+<div class="lbl">{T["l_ex"]}</div><div class="lnk">{exl}</div>{lpl}</div>
 </article>''')
     rows = []
     for k in range(1, 11):
@@ -69,6 +77,25 @@ def home(lang):
     fb_h = '✏️ Fehler gefunden? Eine Idee?' if de else '✏️ Found an error? An idea?'
     fb_p = 'Hinweise zu Folien und Übungen erscheinen als Issue im GitHub-Repository. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen.' if de else 'Feedback on slides and exercises goes in as an issue in the GitHub repository. You need a free GitHub account – please do not enter personal data.'
     fb_b = '✏️ Hinweis geben' if de else '✏️ Give feedback'
+    from lp_data import LP as _LP
+    ntu = len(os.listdir(f'{ROOT}/content/tutorials/{lang}'))
+    nmod = sum(len(v) for v in _LP.values())
+    AR = ([('📖', 'Lernskript', '14 zusammenhängende Kapitel zum Nachlesen, mit Merksätzen und Kontrollfragen.', 'skript/index.html', 'Kapitel lesen'),
+           ('🧪', 'Praktikum', '10 Übungsblätter in Zweiergruppen mit Aufgaben, Abgabe und Terminplan.', 'praktikum/index.html', 'Zum Praktikum'),
+           ('🧭', 'Lernpfade', f'{nmod} Mikroaufgaben in 10 Pfaden als Vorbereitung auf die Blätter, freiwillig.', 'lernpfade/index.html', 'Pfade ansehen'),
+           ('📘', 'Tutorials', f'{ntu} Anleitungen: Umgebung, Docker Compose, SQL, PostGIS und Python-Bibliotheken.', 'tutorials/index.html', 'Tutorials öffnen')] if de else
+          [('📖', 'Lecture notes', '14 connected chapters for reading, with key points and check questions.', 'skript/index.html', 'Read chapters'),
+           ('🧪', 'Lab', '10 exercise sheets in groups of two with tasks, submission and schedule.', 'praktikum/index.html', 'Go to the lab'),
+           ('🧭', 'Learning paths', f'{nmod} micro tasks in 10 paths to prepare for the sheets, optional.', 'lernpfade/index.html', 'View paths'),
+           ('📘', 'Tutorials', f'{ntu} guides: environment, Docker Compose, SQL, PostGIS and Python libraries.', 'tutorials/index.html', 'Open tutorials')])
+    areas_h = 'Vier Bereiche' if de else 'Four areas'
+    areas_html = ''.join(f'<a class="area" href="{h}"><span class="ai">{i}</span><b>{esc(t)}</b><span>{esc(d)}</span><em>{esc(b)} →</em></a>' for i, t, d, h, b in AR)
+    lpr = '\n'.join(f'<tr><td><strong>{"Lernpfad" if de else "Path"} {k}</strong></td><td>{esc(gs.ueb_title(k, lang))}</td><td>{len(_LP[k])} {"Module" if de else "modules"} · {sum(m[1] for m in _LP[k])} min</td><td><a class="btn" href="lernpfade/pfad-{k:02d}.html">{"Öffnen" if de else "Open"}</a><a class="btn" href="uebungen/uebung-{k:02d}.html">{"Blatt" if de else "Sheet"} {k}</a></td></tr>' for k in range(1, 11))
+    lp_h = 'Lernpfade' if de else 'Learning paths'
+    lp_hint = 'Freiwillige Mikroaufgaben zu jedem Übungsblatt. Der Fortschritt bleibt nur in Ihrem Browser gespeichert.' if de else 'Optional micro tasks for every exercise sheet. Progress is stored only in your browser.'
+    secnav = ([('Bereiche', '#bereiche'), ('Vorlesungen', '#vorlesungen'), ('Übungsblätter', '#uebungen'), ('Lernpfade', '#lernpfade'), ('Hilfe', '#hilfe')] if de else
+              [('Areas', '#bereiche'), ('Lectures', '#vorlesungen'), ('Exercise sheets', '#uebungen'), ('Learning paths', '#lernpfade'), ('Help', '#hilfe')])
+    secnav_html = '<div class="secnav">' + ''.join(f'<a href="{h}">{t}</a>' for t, h in secnav) + '</div>'
     foot = '© 2026 Prof.&nbsp;Dr.&nbsp;Heiko Tapken · Hochschule Osnabrück · Fakultät IuI · CC BY 4.0 · ' + ('alle Daten synthetisch' if de else 'all data synthetic')
     body = f'''---
 title: "{T["title"]}"
@@ -90,17 +117,24 @@ format:
 <h1>{T["title"]}</h1>
 <p class="lead">{T["lead"]}</p>
 <div class="badges">{''.join(f'<span>{esc(b)}</span>' for b in T["badges"])}</div>
-<p><a class="btn hero-btn" href="plan.html">{T["plan"]}</a> <a class="btn hero-btn alt" href="tutor.html">{T["tutor"]}</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a>{(' <a class="btn hero-btn alt" href="praktikum/index.html">🧪 Praktikum</a> <a class="btn hero-btn alt" href="lernpfade/index.html">🧭 Lernpfade</a> <a class="btn hero-btn alt" href="tutorials/index.html">📘 Tutorials</a>' if de else ' <a class="btn hero-btn alt" href="praktikum/index.html">🧪 Lab</a> <a class="btn hero-btn alt" href="lernpfade/index.html">🧭 Learning paths</a> <a class="btn hero-btn alt" href="tutorials/index.html">📘 Tutorials</a>')}</p>
+<p><a class="btn hero-btn" href="plan.html">{T["plan"]}</a> <a class="btn hero-btn alt" href="tutor.html">{T["tutor"]}</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
+{sitenav(lang, '')}
 <main class="wrap" style="padding-top:14px">
-<section class="grid">
+{secnav_html}
+<section class="areas" id="bereiche"><h3>{areas_h}</h3><div class="areagrid">{areas_html}</div></section>
+<section class="grid" id="vorlesungen">
 {chr(10).join(cards)}
 </section>
-<section class="uebs"><h3>{ue_h}</h3><p class="uhint">{ue_hint}</p>
+<section class="uebs" id="uebungen"><h3>{ue_h}</h3><p class="uhint">{ue_hint}</p>
 <table><thead><tr>{''.join(f'<th>{x}</th>' for x in th)}</tr></thead><tbody>
 {chr(10).join(rows)}
 </tbody></table></section>
-<section class="howto"><h3>{how_h}</h3><div class="how">{how}</div></section>
+<section class="uebs" id="lernpfade"><h3>{lp_h}</h3><p class="uhint">{lp_hint}</p>
+<table><tbody>
+{lpr}
+</tbody></table></section>
+<section class="howto" id="hilfe"><h3>{how_h}</h3><div class="how">{how}</div></section>
 <section class="feedback"><div><h3>{fb_h}</h3><p>{fb_p}</p></div><a class="btn pri" href="{REPO}/issues/new/choose">{fb_b}</a></section>
 </main>
 ```
@@ -115,7 +149,7 @@ def topbar():
             other = f'{up}{"en" if de else "de"}/index.html'
             W(f'{ROOT}/assets/topbar-{lang}-d{depth}.html',
               f'<div class="hs-topbar"><a class="hs-brand" href="https://www.hs-osnabrueck.de/"><img src="{up}assets/hs-logo.png" alt="Hochschule Osnabrück"></a>'
-              f'<span class="hs-links"><a class="hs-back" href="{back}">{"← Übersicht" if de else "← Overview"}</a><a href="{other}">{"🇬🇧 English" if de else "🇩🇪 Deutsch"}</a></span></div>\n')
+              f'<span class="hs-links"><a href="{other}">{"🇬🇧 English" if de else "🇩🇪 Deutsch"}</a></span></div>\n' + sitenav(lang, '' if depth == 1 else '../'))
 def inject():
     """Topbar in alle reinen HTML-Seiten (nicht Startseite, nicht Folien vlNN)."""
     for f in glob.glob(f'{ROOT}/de/**/*.qmd', recursive=True) + glob.glob(f'{ROOT}/en/**/*.qmd', recursive=True):

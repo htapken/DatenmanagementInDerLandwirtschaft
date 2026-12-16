@@ -5,6 +5,7 @@ import gen_static as gs
 from common import *
 from lp_data import LP as LP_DE
 from lp_data_en import LP as LP_EN
+from gen_site import sitenav
 ROOT = os.path.join(HERE, '..')
 W = gs.W
 esc = html.escape
@@ -70,6 +71,7 @@ format:
 <p class="lead">{lead}</p>
 <p>{btn}</p>
 </div></header>
+{sitenav(lang, '../')}
 <main class="wrap" style="padding-top:14px">
 {body}
 </main>
