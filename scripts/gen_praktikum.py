@@ -64,6 +64,7 @@ format:
 ```{{=html}}
 <style>#title-block-header{{display:none}}</style>
 <link rel="stylesheet" href="../../assets/lernpfade.css">
+{sitenav(lang, '../')}
 <header class="hero green"><div class="wrap">
 <div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">{L['back']}</a></div>
 <p class="eyebrow">{eyebrow}</p>
@@ -71,7 +72,6 @@ format:
 <p class="lead">{lead}</p>
 <p>{btn}</p>
 </div></header>
-{sitenav(lang, '../')}
 <main class="wrap" style="padding-top:14px">
 {body}
 </main>
