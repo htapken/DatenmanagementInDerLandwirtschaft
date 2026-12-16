@@ -24,6 +24,21 @@ Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Reposit
 -   Java: `java Vl01SchlaegeFlaeche.java` startet eine Datei direkt, ohne vorher zu kompilieren (JDK 17 oder neuer).
 -   Beispiele mit Internetzugriff (Wetter-API, STAC) fallen ohne Netz auf Beispieldaten in `daten/` zurück.
 
+### Datenbank und MQTT-Broker mit Docker Compose einrichten
+
+Statt PostgreSQL und Mosquitto einzeln zu installieren, startet eine einzige Datei beide Dienste: `umgebung/docker-compose.yml` (liegt in `dm-daten.zip`). Docker Compose beschreibt darin, welche Programme in welchen Containern laufen. Ein Container ist eine abgeschottete, sofort lauffähige Umgebung, die nichts auf Ihrem Rechner dauerhaft verändert.
+
+1.  **Docker installieren.** Windows und macOS: *Docker Desktop* von docker.com installieren und starten (unter Windows mit WSL 2, die Installation schlägt das vor; danach neu starten). Linux: *Docker Engine* und das Paket *docker-compose-plugin* über die Paketverwaltung installieren. Prüfen Sie in einem Terminal mit `docker --version` und `docker compose version`, ob beides vorhanden ist.
+2.  **Ordner öffnen.** Entpacken Sie `dm-daten.zip` und wechseln Sie im Terminal in den Ordner `umgebung` (`cd pfad/zu/umgebung`). Dort müssen `docker-compose.yml` und `mosquitto.conf` liegen.
+3.  **Starten:** `docker compose up -d`. Beim ersten Mal lädt Docker die Images herunter (einige hundert MB, dauert ein paar Minuten). `-d` lässt die Dienste im Hintergrund laufen.
+4.  **Prüfen:** `docker compose ps` zeigt `db` und `mqtt` mit dem Status *running*. Bei Problemen hilft `docker compose logs db`.
+5.  **Verbindungsdaten für Ihre Programme.** Datenbank: Host `localhost`, Port `5432`, Datenbank `agrar`, Benutzer `agrar`, Passwort `agrar`. MQTT-Broker: Host `localhost`, Port `1883`. Das sind Werte nur für Ihren eigenen Rechner. Tragen Sie sie anstelle der Platzhalter `DEINE_DATENBANK`, `DEIN_BENUTZER` und `DEIN_PASSWORT` ein. Für echte Server verwenden Sie nie diese einfachen Zugangsdaten.
+6.  **Datenbank füllen** (aus dem Ordner mit den SQL-Dateien, ohne dass `psql` auf Ihrem Rechner installiert sein muss):
+    `docker compose -f umgebung/docker-compose.yml exec -T db psql -U agrar -d agrar < 01_ddl.sql`, danach ebenso `02_inserts.sql` und `03_inserts_messung.sql`. Unter Windows PowerShell funktioniert die Umleitung `<` nicht, nutzen Sie dort `Get-Content 01_ddl.sql | docker compose -f umgebung/docker-compose.yml exec -T db psql -U agrar -d agrar`.
+7.  **Beenden:** `docker compose stop` hält die Dienste an, die Daten bleiben erhalten. `docker compose down` entfernt die Container, die Daten bleiben im Volume `pgdata`. `docker compose down -v` löscht zusätzlich alle Daten. Das ist nützlich für einen sauberen Neustart, aber unwiderruflich.
+
+Häufige Probleme: *Port 5432 is already allocated* heißt, dass schon ein PostgreSQL auf Ihrem Rechner läuft. Beenden Sie es oder ändern Sie in der Compose-Datei `"5432:5432"` zu `"5433:5432"` und verwenden Sie dann Port 5433 in Ihrem Programm. *Cannot connect to the Docker daemon* heißt, dass Docker Desktop noch nicht gestartet ist. Nach `up -d` braucht die Datenbank einige Sekunden, bis sie Verbindungen annimmt.
+
 ## Python-Beispiele
 
 | VL | Folie | Datei |

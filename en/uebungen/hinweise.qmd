@@ -31,7 +31,7 @@ About 6 hours per exercise per student. Work is done in groups of two, formed in
 
 ## Tools
 
-Python 3.12 with JupyterLab, pandas, numpy, matplotlib, geopandas, shapely, pyproj, rasterio, scipy, scikit-learn, pandera, paho-mqtt, psycopg, SQLAlchemy, fastapi and httpx. PostgreSQL 16 with PostGIS 3 and Mosquitto 2 via Docker Compose (`umgebung/docker-compose.yml`).
+Python 3.12 with JupyterLab, pandas, numpy, matplotlib, geopandas, shapely, pyproj, rasterio, scipy, scikit-learn, pandera, paho-mqtt, psycopg, SQLAlchemy, fastapi and httpx. PostgreSQL 16 with PostGIS 3 and Mosquitto 2 via Docker Compose (`umgebung/docker-compose.yml`). A step-by-step setup guide is on the “Downloads” page under “Notes for programming beginners”.
 
 ## Schedule
 
