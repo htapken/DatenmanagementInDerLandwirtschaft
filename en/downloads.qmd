@@ -26,6 +26,8 @@ All files are also available individually in the `beispiele/` and `daten/` folde
 
 ### Setting up the database and MQTT broker with Docker Compose
 
+In more detail with examples: [Docker Compose tutorial](tutorials/docker-compose.html).
+
 Instead of installing PostgreSQL and Mosquitto separately, a single file starts both services: `umgebung/docker-compose.yml` (in `dm-daten.zip`). Docker Compose describes in it which programs run in which containers. A container is an isolated, ready-to-run environment that does not permanently change anything on your computer.
 
 1.  **Install Docker.** Windows and macOS: install and start *Docker Desktop* from docker.com (on Windows with WSL 2, the installer suggests it; restart afterwards). Linux: install *Docker Engine* and the *docker-compose-plugin* package with your package manager. In a terminal, check with `docker --version` and `docker compose version` that both are available.

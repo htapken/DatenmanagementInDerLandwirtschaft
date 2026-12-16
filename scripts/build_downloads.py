@@ -69,6 +69,8 @@ PAGE = {
 
 ### Datenbank und MQTT-Broker mit Docker Compose einrichten
 
+Ausführlich mit Beispielen: [Tutorial Docker Compose](tutorials/docker-compose.html).
+
 Statt PostgreSQL und Mosquitto einzeln zu installieren, startet eine einzige Datei beide Dienste: `umgebung/docker-compose.yml` (liegt in `dm-daten.zip`). Docker Compose beschreibt darin, welche Programme in welchen Containern laufen. Ein Container ist eine abgeschottete, sofort lauffähige Umgebung, die nichts auf Ihrem Rechner dauerhaft verändert.
 
 1.  **Docker installieren.** Windows und macOS: *Docker Desktop* von docker.com installieren und starten (unter Windows mit WSL 2, die Installation schlägt das vor; danach neu starten). Linux: *Docker Engine* und das Paket *docker-compose-plugin* über die Paketverwaltung installieren. Prüfen Sie in einem Terminal mit `docker --version` und `docker compose version`, ob beides vorhanden ist.
@@ -109,6 +111,8 @@ Häufige Probleme: *Port 5432 is already allocated* heißt, dass schon ein Postg
 -   Examples that need internet access (weather API, STAC) fall back to sample data in `daten/` when offline.
 
 ### Setting up the database and MQTT broker with Docker Compose
+
+In more detail with examples: [Docker Compose tutorial](tutorials/docker-compose.html).
 
 Instead of installing PostgreSQL and Mosquitto separately, a single file starts both services: `umgebung/docker-compose.yml` (in `dm-daten.zip`). Docker Compose describes in it which programs run in which containers. A container is an isolated, ready-to-run environment that does not permanently change anything on your computer.
 

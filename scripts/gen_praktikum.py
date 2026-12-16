@@ -21,7 +21,7 @@ T = {
   lp_eb='Mikroaufgaben · 10 Pfade', lp_lead='{tot} kleine Module zu den zehn Übungsblättern, mit Kontrollfragen und eigenem Fortschritt.',
   lp_prog='Ihr Gesamtfortschritt', lp_of='0 von {tot} Modulen', lp_note='Jedes Übungsblatt ist in kleine Module zerlegt. Ein Modul dauert 15 bis 50 Minuten: Ziel, ein paar Schritte, eine Kontrollfrage. Haken Sie ab, wenn Sie die Frage beantworten können. Der Fortschritt wird nur in Ihrem Browser gespeichert (kein Konto, keine Rangliste). Abzeichen: 🌱 erstes Modul · 🧭 halber Pfad · 🏁 Pfad abgeschlossen · 🌾 alle zehn Pfade.',
   lp_reset='Fortschritt zurücksetzen', pfad='Pfad', modules='Module', approx='ca.', of='0 von {n}', of_m='0 von {n} Modulen', modul='Modul', task='Aufgabe', inn='im', q='Kontrollfrage:', ans='Antwort anzeigen', goal='Lernziel:', tovl_long='Zur Vorlesung', skript='Lernskript', overview='Übersicht',
-  tu_eb='Bibliotheken · lauffähiger Code', tu_lead='Neun Tutorials zu den Python-Bibliotheken des Moduls.', tu_note='Ein Tutorial zeigt das <b>Prinzip aus den Folien</b> mit einer <b>konkreten Bibliothek</b>: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit. Platzhalter für Zugangsdaten (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) tragen Sie selbst ein.',
+  tu_eb='Bibliotheken · lauffähiger Code', tu_lead='Fünfzehn Tutorials: Einrichtung von Umgebung und Datenbank, SQL und PostGIS sowie die Python-Bibliotheken des Moduls.', tu_note='Ein Tutorial zeigt das <b>Prinzip aus den Folien</b> mit einer <b>konkreten Bibliothek</b>: erst die Idee, dann lauffähiger Code mit Daten des Hofs Hasetal, dann typische Stolpersteine. Alle Beispiele stehen als Datei zum Download bereit. Platzhalter für Zugangsdaten (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) tragen Sie selbst ein.',
   tu_open='Öffnen', tu_kap='Tutorial', dlfile='Datei zum Download', allex='alle Beispiele', tutprefix='Tutorial: ', pyzip='dm-beispiele-python.zip', alt_logo='Hochschule Osnabrück'),
  'en': dict(
   back='← Overview', pr='Lab', lp='Learning paths', tu='Tutorials', dl='Downloads',
@@ -34,7 +34,7 @@ T = {
   lp_eb='Micro tasks · 10 paths', lp_lead='{tot} small modules for the ten exercise sheets, with check questions and your own progress.',
   lp_prog='Your overall progress', lp_of='0 of {tot} modules', lp_note='Every exercise sheet is split into small modules. A module takes 15 to 50 minutes: a goal, a few steps and a check question. Tick it off when you can answer the question. Progress is stored in your browser only (no account, no ranking). Badges: 🌱 first module · 🧭 half a path · 🏁 path completed · 🌾 all ten paths.',
   lp_reset='Reset progress', pfad='Path', modules='modules', approx='approx.', of='0 of {n}', of_m='0 of {n} modules', modul='Module', task='Task', inn='in', q='Check question:', ans='Show answer', goal='Learning goal:', tovl_long='For lecture', skript='Lecture notes', overview='Overview',
-  tu_eb='Libraries · runnable code', tu_lead='Nine tutorials on the Python libraries of the module.', tu_note='A tutorial shows the <b>principle from the slides</b> with a <b>concrete library</b>: first the idea, then runnable code with Hof Hasetal data, then typical pitfalls. All examples are available as files to download. Fill in placeholders for credentials (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) yourself.',
+  tu_eb='Libraries · runnable code', tu_lead='Fifteen tutorials: setting up environment and database, SQL and PostGIS, and the Python libraries of the module.', tu_note='A tutorial shows the <b>principle from the slides</b> with a <b>concrete library</b>: first the idea, then runnable code with Hof Hasetal data, then typical pitfalls. All examples are available as files to download. Fill in placeholders for credentials (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) yourself.',
   tu_open='Open', tu_kap='Tutorial', dlfile='File to download', allex='all examples', tutprefix='Tutorial: ', pyzip='dm-beispiele-python.zip', alt_logo='Hochschule Osnabrück'),
 }
 
@@ -156,7 +156,9 @@ def tutorials(lang):
     L = T[lang]
     d = f'{ROOT}/content/tutorials/{lang}'
     items = []
-    for fn in sorted(os.listdir(d)):
+    ORDER = ['docker-compose.md','python-umgebung.md','git.md','sql-grundlagen.md','postgis.md','pandas.md']
+    files = sorted(os.listdir(d), key=lambda x: (ORDER.index(x) if x in ORDER else 99, x))
+    for fn in files:
         t = open(f'{d}/{fn}', encoding='utf-8').read()
         t = re.sub(r'\{\{CODE:([\w.]+)\}\}', lambda m: f'```python\n{code_of(m.group(1))}\n```\n\n{L["dlfile"]}: [`{m.group(1)}`](../../beispiele/python/{m.group(1)}) · {L["allex"]}: [{L["pyzip"]}](../../downloads/dm-beispiele-python.zip)', t)
         t = t.replace('---\n', f'---\nlang: {lang}\n', 1)
@@ -164,7 +166,7 @@ def tutorials(lang):
         title = re.search(r'title: "(.+?)"', t).group(1)
         W(f'{ROOT}/{lang}/tutorials/{name}.qmd', t)
         items.append((name, title))
-    ic = {'geopandas':'🗺️','rasterio':'🛰️','sql-python':'🗄️','mqtt':'📡','wetter-api':'🌦️','zeitreihen':'📈','fastapi':'🔌','scikit-learn':'🤖','iso-xml':'🚜'}
+    ic = {'geopandas':'🗺️','rasterio':'🛰️','sql-python':'🗄️','mqtt':'📡','wetter-api':'🌦️','zeitreihen':'📈','fastapi':'🔌','scikit-learn':'🤖','iso-xml':'🚜','docker-compose':'🐳','python-umgebung':'🐍','git':'🔀','sql-grundlagen':'🗄️','postgis':'📍','pandas':'🐼'}
     cs = ''.join(f'<article class="card g"><div class="ch"><div class="ico">{ic.get(n, "📘")}</div><div><div class="kap">{L["tu_kap"]}</div><h2>{esc(t.replace(L["tutprefix"], ""))}</h2></div></div><a class="btn pri" href="{n}.html">{L["tu_open"]}</a></article>' for n, t in items)
     body = f'<div class="note" style="margin-top:22px">{L["tu_note"]}</div><section class="grid g3" style="margin-top:0">{cs}</section>'
     W(f'{ROOT}/{lang}/tutorials/index.qmd', shell(lang, L['tu'], L['tu_eb'], L['tu_lead'], [(f"🧪 {L['pr']}", '../praktikum/index.html'), (f"🧭 {L['lp']}", '../lernpfade/index.html'), (f"💾 {L['dl']}", '../downloads.html')], body))

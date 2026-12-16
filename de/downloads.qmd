@@ -26,6 +26,8 @@ Alle Dateien liegen auch einzeln im Ordner `beispiele/` und `daten/` des Reposit
 
 ### Datenbank und MQTT-Broker mit Docker Compose einrichten
 
+Ausführlich mit Beispielen: [Tutorial Docker Compose](tutorials/docker-compose.html).
+
 Statt PostgreSQL und Mosquitto einzeln zu installieren, startet eine einzige Datei beide Dienste: `umgebung/docker-compose.yml` (liegt in `dm-daten.zip`). Docker Compose beschreibt darin, welche Programme in welchen Containern laufen. Ein Container ist eine abgeschottete, sofort lauffähige Umgebung, die nichts auf Ihrem Rechner dauerhaft verändert.
 
 1.  **Docker installieren.** Windows und macOS: *Docker Desktop* von docker.com installieren und starten (unter Windows mit WSL 2, die Installation schlägt das vor; danach neu starten). Linux: *Docker Engine* und das Paket *docker-compose-plugin* über die Paketverwaltung installieren. Prüfen Sie in einem Terminal mit `docker --version` und `docker compose version`, ob beides vorhanden ist.
