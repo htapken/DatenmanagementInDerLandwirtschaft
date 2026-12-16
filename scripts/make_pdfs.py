@@ -48,12 +48,19 @@ with sync_playwright() as pw:
         p = b.new_page(viewport={'width': 1200, 'height': 1600})
         for name in [f'uebung-{k:02d}' for k in range(1, 11)] + ['hinweise']:
             if only and name not in only: continue
-            p.goto(f'{base}/{lang}/uebungen/{name}.html'); p.wait_for_timeout(500); p.evaluate(FIXLINKS, PUB); ttl = (p.locator('h1').first.inner_text() if p.locator('h1').count() else name).strip()
+            p.goto(f'{base}/{lang}/uebungen/{name}.html'); p.wait_for_timeout(500); p.evaluate(FIXLINKS, PUB)
+            p.evaluate('''t => { const b = document.querySelector('.hs-topbar'); if (!b) return;
+              b.querySelectorAll('.hs-links').forEach(e => e.remove());
+              b.style.cssText += ';display:flex;align-items:center;gap:18px;border-bottom:1px solid #009fe3;padding-bottom:8px;margin-bottom:14px';
+              const d = document.createElement('div'); d.style.cssText = 'margin-left:auto;text-align:right;line-height:1.35;font-size:12px;color:#1d3557';
+              d.innerHTML = '<div style="font-size:14px;font-weight:700">' + t[0] + '</div><div>' + t[1] + ' · ' + t[2] + '</div>';
+              b.appendChild(d); }''', [MOD[lang], AUTH, ORG[lang]])
+            ttl = (p.locator('h1').first.inner_text() if p.locator('h1').count() else name).strip()
             p.emulate_media(media='print')
             p.pdf(path=f'{ROOT}/{lang}/uebungen/downloads/{name}.pdf', format='A4', print_background=True, display_header_footer=True,
-                  header_template=f'<div style="font-size:8px;width:100%;padding:0 16mm;color:#555;font-family:sans-serif"><b>{MOD[lang]}</b> · {AUTH} · {ORG[lang]}</div>',
+                  header_template='<div></div>',
                   footer_template=f'<div style="font-size:8px;width:100%;padding:0 16mm;color:#555;font-family:sans-serif;display:flex;justify-content:space-between"><span>{MOD[lang]} · {AUTH} · CC BY 4.0</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
-                  margin={'top': '20mm', 'bottom': '20mm', 'left': '16mm', 'right': '16mm'}); stamp(f'{ROOT}/{lang}/uebungen/downloads/{name}.pdf', ttl, lang); n += 1
+                  margin={'top': '16mm', 'bottom': '20mm', 'left': '16mm', 'right': '16mm'}); stamp(f'{ROOT}/{lang}/uebungen/downloads/{name}.pdf', ttl, lang); n += 1
         p.close()
     b.close()
 print(n, 'PDFs erzeugt')
