@@ -1,0 +1,44 @@
+---
+title: "Path 7: Sentinel-2, NDVI time series"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Search scenes, compute NDVI per field, mask clouds and produce a smoothed time series with key figures.
+
+For lecture 8, 9: [Lecture notes](../skript/vl08.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="7" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="7-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-1"><span></span></label><h3>Module 1: Read scenes, compute NDVI</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 1 in <a href="../uebungen/uebung-07.html">Sheet 7</a></p>
+<ol><li>Read the scenes with rasterio.</li><li>Convert to reflectance with offset and scaling and form the NDVI.</li></ol>
+<div class="lp-q"><b>Check question:</b> What happens if you forget the offset?</div>
+<details><summary>Show answer</summary><p>The reflectances become too high and the NDVI too low (for example 0.57 instead of 0.80).</p></details>
+</section><section class="lp-mod" data-id="7-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-2"><span></span></label><h3>Module 2: Mask clouds</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 2, 3 in <a href="../uebungen/uebung-07.html">Sheet 7</a></p>
+<ol><li>Exclude the SCL classes.</li><li>Compute field mean and valid share.</li><li>Filter to at least 80 percent.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why do you record the share of valid pixels?</div>
+<details><summary>Show answer</summary><p>Without it a mean cannot be judged. With few valid pixels it is uncertain.</p></details>
+</section><section class="lp-mod" data-id="7-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-3"><span></span></label><h3>Module 3: Smooth the time series</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 4, 5 in <a href="../uebungen/uebung-07.html">Sheet 7</a></p>
+<ol><li>Interpolate to a daily grid.</li><li>Smooth with Savitzky-Golay.</li><li>Determine maximum, date and threshold dates.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why is smoothing a modelling assumption?</div>
+<details><summary>Show answer</summary><p>Method and parameters change the indicators. That is why they belong in the documentation.</p></details>
+</section><section class="lp-mod" data-id="7-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="7-4"><span></span></label><h3>Module 4: Effect of the mask, all fields</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 6, 7 in <a href="../uebungen/uebung-07.html">Sheet 7</a></p>
+<ol><li>Compare NDVI without and with the mask.</li><li>Compute the maximum for all twelve fields and save it.</li></ol>
+<div class="lp-q"><b>Check question:</b> What do you need the result for in exercise 10?</div>
+<details><summary>Show answer</summary><p>The NDVI maximum per field is a feature for the yield forecast.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-06.html">← Path 6</a> <a href="pfad-08.html">Path 8 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

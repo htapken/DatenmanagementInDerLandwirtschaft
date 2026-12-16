@@ -1,0 +1,87 @@
+---
+lang: en
+title: "Tutorial: interfaces with FastAPI"
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+**Principle from the slides:** an interface is a contract with all future users: resources instead of verbs, versioning, explained errors, documentation (L11). **Library:** `fastapi` (interface), `uvicorn` (server), `httpx` (tests).
+
+## Install
+
+```bash
+pip install fastapi uvicorn httpx geopandas
+```
+
+## A small interface
+
+Every function is a resource. At start-up FastAPI generates the interactive documentation under `/docs` automatically.
+
+```python
+import json
+
+import geopandas as gpd
+import uvicorn
+from fastapi import FastAPI, HTTPException
+
+S = gpd.read_file(DATEN / "hof_hasetal.gpkg", layer="schlaege")
+app = FastAPI(title="Hof Hasetal API", version="1.0")
+
+
+@app.get("/schlaege/{schlag_id}")
+def schlag(schlag_id: int):
+    r = S[S.schlag_id == schlag_id]
+    if r.empty:
+        raise HTTPException(404, "Schlag nicht gefunden")
+    return json.loads(r.to_crs(4326).to_json())["features"][0]
+
+
+if __name__ == "__main__":
+    # Starten, dann im Browser http://127.0.0.1:8000/schlaege/3 öffnen (Beenden mit Strg+C).
+    uvicorn.run(app, host="127.0.0.1", port=8000)
+```
+
+File to download: [`vl11_api_schlaege.py`](../../beispiele/python/vl11_api_schlaege.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+Start: `uvicorn vl11_api_schlaege:app --reload`, then open `http://127.0.0.1:8000/docs` in the browser.
+
+## Code lists and OGC queries
+
+```python
+import pandas as pd
+
+ser = pd.Series(["WW", "W-Weizen", "Weizen (Winter)", "ZR", "Wiese", "Mais", "WW", "Gerste"])
+mapping = {"WW": "Winterweizen", "W-Weizen": "Winterweizen", "Weizen (Winter)": "Winterweizen",
+           "ZR": "Zuckerrüben", "Wiese": "Grünland", "Mais": "Silomais"}
+gemappt = ser.map(mapping)
+print(ser.nunique(), gemappt.nunique())            # 7 verschiedene Schreibweisen -> 4 Werte (5 mit Gerste)
+print(ser[gemappt.isna()].tolist())                # nicht zugeordnet: ['Gerste'] -> Codeliste erweitern
+```
+
+File to download: [`vl11_codeliste.py`](../../beispiele/python/vl11_codeliste.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+```python
+import urllib.parse
+
+q = urllib.parse.urlencode({
+    "service": "WFS", "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "agrar:schlaege",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:25832", "count": 5})
+url = "https://example.org/geoserver/wfs?" + q      # Platzhalter-Server
+print(url)
+# Mit einem echten WFS-Server (URL ersetzen):
+#   import geopandas as gpd
+#   schlaege = gpd.read_file(url)
+```
+
+File to download: [`vl11_wfs_url.py`](../../beispiele/python/vl11_wfs_url.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typical pitfalls
+
+- Returning errors without a status code or message.
+- Key in the source code instead of environment variables.
+- Versioning forgotten: changes break existing clients.
+
+**Next:** [Slides L11](../folien/vl11.html) · [Learning path, exercise 9](../lernpfade/pfad-09.html)

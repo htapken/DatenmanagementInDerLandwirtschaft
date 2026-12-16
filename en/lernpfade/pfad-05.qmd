@@ -1,0 +1,44 @@
+---
+title: "Path 5: MQTT, time series"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Receive a data stream robustly, validate it, store it and check for typical sensor errors.
+
+For lecture 6: [Lecture notes](../skript/vl06.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="5" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="5-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-1"><span></span></label><h3>Module 1: Broker and schema</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 1, 2 in <a href="../uebungen/uebung-05.html">Sheet 5</a></p>
+<ol><li>Start Mosquitto with the supplied configuration.</li><li>Create the tables messung and messung_abgelehnt.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why does a primary key made of sensor and time help with QoS 1?</div>
+<details><summary>Show answer</summary><p>QoS 1 can deliver messages twice. The primary key prevents duplicates, so storing becomes idempotent.</p></details>
+</section><section class="lp-mod" data-id="5-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-2"><span></span></label><h3>Module 2: Robust receiver</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-05.html">Sheet 5</a></p>
+<ol><li>Subscribe to hof/hasetal/#.</li><li>Validate JSON, mandatory fields and value range.</li><li>Log rejected messages with the reason.</li></ol>
+<div class="lp-q"><b>Check question:</b> What must a receiver not do with a defective message?</div>
+<details><summary>Show answer</summary><p>Crash, or silently discard the message. It rejects it and logs the reason.</p></details>
+</section><section class="lp-mod" data-id="5-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-3"><span></span></label><h3>Module 3: Let the data flow in</h3><span class="lp-min">15 min</span></div>
+<p class="lp-ref">Task 4 in <a href="../uebungen/uebung-05.html">Sheet 5</a></p>
+<ol><li>Start the receiver first, then the simulator.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why the receiver first?</div>
+<details><summary>Show answer</summary><p>Messages sent before anyone listens are lost (without a session or retained message).</p></details>
+</section><section class="lp-mod" data-id="5-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="5-4"><span></span></label><h3>Module 4: Detect errors</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Task 5, 6 in <a href="../uebungen/uebung-05.html">Sheet 5</a></p>
+<ol><li>Compute daily means, gaps (LAG) and stuck sensors.</li><li>Describe the error type and the automatic alert for each sensor.</li></ol>
+<div class="lp-q"><b>Check question:</b> How do you detect a stuck sensor in SQL?</div>
+<details><summary>Show answer</summary><p>With a window function over N measurements: if the range of maximum and minimum is zero, the sensor delivers a constant value.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-04.html">← Path 4</a> <a href="pfad-06.html">Path 6 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

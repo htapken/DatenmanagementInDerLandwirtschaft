@@ -1,0 +1,50 @@
+---
+title: "Path 2: Geodata, CRS, areas"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Handle coordinate systems confidently and compute areas correctly.
+
+For lecture 3: [Lecture notes](../skript/vl03.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="2" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 5 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="2-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-1"><span></span></label><h3>Module 1: Look at the data</h3><span class="lp-min">20 min</span></div>
+<p class="lp-ref">Task 1 in <a href="../uebungen/uebung-02.html">Sheet 2</a></p>
+<ol><li>Load the GeoPackage and print CRS, count, geometry type and extent.</li><li>Check is_valid for all geometries.</li></ol>
+<div class="lp-q"><b>Check question:</b> What does a missing CRS in a file mean?</div>
+<details><summary>Show answer</summary><p>The numbers cannot be interpreted (metres or degrees?). You have to determine the CRS from the documentation and set it on import, not guess.</p></details>
+</section><section class="lp-mod" data-id="2-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-2"><span></span></label><h3>Module 2: Areas in four systems</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 2 in <a href="../uebungen/uebung-02.html">Sheet 2</a></p>
+<ol><li>Transform to EPSG:25832, 3035, 3857 and 4326.</li><li>Also compute the area geodetically with pyproj.Geod.</li><li>Tabulate in ha and explain the differences.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why must areas not be computed in EPSG:4326 or EPSG:3857?</div>
+<details><summary>Show answer</summary><p>EPSG:4326 works in degrees, EPSG:3857 enlarges areas strongly with latitude (around Osnabrück by a factor of about 2.7). Areas are computed in a metric, preferably equal-area system.</p></details>
+</section><section class="lp-mod" data-id="2-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-3"><span></span></label><h3>Module 3: Points and distances</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-02.html">Sheet 2</a></p>
+<ol><li>Transform the point with always_xy=True.</li><li>Compute the distance to the centroid and find the nearest field.</li></ol>
+<div class="lp-q"><b>Check question:</b> What happens if longitude and latitude are swapped?</div>
+<details><summary>Show answer</summary><p>The point ends up in a completely different place on Earth. `always_xy=True` enforces the order longitude, latitude.</p></details>
+</section><section class="lp-mod" data-id="2-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-4"><span></span></label><h3>Module 4: Compare formats</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 4 in <a href="../uebungen/uebung-02.html">Sheet 2</a></p>
+<ol><li>Export GeoJSON and Shapefile.</li><li>Compare file sizes and column names with the GeoPackage.</li></ol>
+<div class="lp-q"><b>Check question:</b> Name two limitations of the Shapefile.</div>
+<details><summary>Show answer</summary><p>Field names are limited to ten characters, and a dataset consists of several files that must stay together.</p></details>
+</section><section class="lp-mod" data-id="2-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="2-5"><span></span></label><h3>Module 5: Repair an invalid geometry</h3><span class="lp-min">20 min</span></div>
+<p class="lp-ref">Task 5 in <a href="../uebungen/uebung-02.html">Sheet 2</a></p>
+<ol><li>Create a &quot;bow tie&quot;.</li><li>Check is_valid and repair with make_valid.</li><li>Compare the area before and after.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why is the area of an invalid polygon unreliable?</div>
+<details><summary>Show answer</summary><p>With a self-intersection, partial areas with opposite orientation cancel each other, so the computed area does not match the intended one.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-01.html">← Path 1</a> <a href="pfad-03.html">Path 3 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

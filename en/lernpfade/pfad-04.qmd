@@ -1,0 +1,44 @@
+---
+title: "Path 4: ISO-XML, machine data"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Read task data in ISO-XML format, georeference a machine log and check it for plausibility.
+
+For lecture 5: [Lecture notes](../skript/vl05.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="4" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="4-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-1"><span></span></label><h3>Module 1: Read ISO-XML</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 1, 2 in <a href="../uebungen/uebung-04.html">Sheet 4</a></p>
+<ol><li>Read TASKDATA.XML with ElementTree.</li><li>Build the fields from the PFD/PNT elements.</li><li>Link tasks via the field reference.</li></ol>
+<div class="lp-q"><b>Check question:</b> What is the risk regarding the order of latitude and longitude in ISO-XML?</div>
+<details><summary>Show answer</summary><p>If the attributes are swapped, the field lies in the wrong place on Earth. A check point and a comparison of the areas reveal the error.</p></details>
+</section><section class="lp-mod" data-id="4-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-2"><span></span></label><h3>Module 2: Georeference the log</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-04.html">Sheet 4</a></p>
+<ol><li>Load the CSV, build points and project to UTM.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why do you project the points before computing distances?</div>
+<details><summary>Show answer</summary><p>Distances in metres can only be computed in a metric CRS.</p></details>
+</section><section class="lp-mod" data-id="4-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-3"><span></span></label><h3>Module 3: Check plausibility</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 4 in <a href="../uebungen/uebung-04.html">Sheet 4</a></p>
+<ol><li>Check whether the points lie inside the field.</li><li>Determine duration, distance and speed.</li><li>Count the driving tracks from the jumps.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why is a mean alone no proof of good application?</div>
+<details><summary>Show answer</summary><p>The mean can hit the target even though individual points deviate strongly. Spread and the share of deviations belong with it.</p></details>
+</section><section class="lp-mod" data-id="4-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="4-4"><span></span></label><h3>Module 4: Evaluate and display</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 5, 6 in <a href="../uebungen/uebung-04.html">Sheet 4</a></p>
+<ol><li>Compute total amount, share of deviation and coverage.</li><li>Plot the track map.</li></ol>
+<div class="lp-q"><b>Check question:</b> What does the coverage tell you?</div>
+<details><summary>Show answer</summary><p>The ratio of worked area (distance × working width) to field area. Values above 100 percent indicate overlap, values below indicate gaps.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-03.html">← Path 3</a> <a href="pfad-05.html">Path 5 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

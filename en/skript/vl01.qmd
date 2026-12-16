@@ -5,812 +5,150 @@ format:
   html:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Slides (Reveal.js)](../folien/vl01.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl01.pdf){.btn .btn-outline-primary .btn-sm download="vl01.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lecture notes:** This chapter explains the content of the lecture in context. The slides: [vl01](../folien/vl01.html). Practise: [Lab](../praktikum/index.html) · [Learning paths](../lernpfade/index.html).
+:::
 
-### Learning objectives
+## What this lecture is about {#s0}
 
-- **Classify data sources**: Distinguish machine, sensor, satellite, weather and authority data by type, cycle and format.
-- **Describe the data life cycle**: From capture to archiving: name the stages and typical weak points.
-- **Understand actors and interests**: Who produces data, who uses it, and why is linking the real problem?
+Digital agriculture is often described through machines: autonomous tractors, drones, milking robots. This module looks at what this technology produces and needs, namely **data**. Today a farm collects measurements from machines, sensors, satellites and weather services. In addition there are details from applications and records. Value only arises when these data are stored, checked, linked and analysed. That is the task of **data management**.
 
-Three goals: classify sources, understand the life cycle, know actors and interests.
+The lecture gives an overview in three parts. First the data themselves: where they come from, how often and in what form. Then the data life cycle and the actors who work with data. Finally we show with examples from Hof Hasetal how the terms appear in practice. All numbers in these notes come from synthetic data for this fictitious farm. They are chosen realistically but do not describe a real farm.
 
+At the end you can distinguish data sources by type, rate and format, name the stages of the data life cycle and explain which actors have which interests in data.
 
-### Structure of this lecture (90 minutes)
+## 1 Data in agriculture {#s1}
 
-- **10 min**: Introduction
-- **25 min**: Part 1: Data in agriculture
-- **20 min**: Part 2: Life cycle, actors
-- **25 min**: Part 3: Examples and demo
-- **10 min**: Wrap-up
-- **Talk with examples**: Concepts and terms, always using the example farm "Hof Hasetal". All numbers come from the exercise data.
+### From measurement to decision
 
-**Working through examples**
+A single measurement is initially just a number. A soil moisture of 0.31 means nothing without place, time, depth and unit. Only with this **context** does it become **information**. Comparing the information with earlier values yields **knowledge**: soil moisture has been falling for four days. Only at this stage can a **decision** follow, for example to plan irrigation or to keep observing. Every decision involves a person responsible and documentation.
 
-Part 3: coordinates, yield data, sensor series, growing degree days, NDVI and SQL at Hof Hasetal. A selection is shown, depending on time.
+With every stage the value of the data rises, but so do the demands on context, quality and documentation. For the decision you must know where and when the measurement was taken, with which device, and whether the value is plausible.
 
-- **Join in**: Mini task in groups of two: classify data sources by cycle and format. Discussion in plenary.
+### Digital farming as a data cycle
 
-Timing: 10 min introduction, 25 min part 1, 20 min part 2, 25 min part 3 (examples and demo, selection depending on time), 10 min wrap-up with mini task and questions. The mini task (slide "Classify") can be solved in groups of two.
+In digital agriculture data flow in a circle. You **measure** (sensors, satellites, weather, soil samples), **decide** (analysis, models, advice), **execute** (machines, application maps, site-specific control) and **document** (field record, evidence, evaluation). The results improve the next measurement and the next decision. An example is fertilising: the soil sample and the satellite image lead to a recommendation, the fertiliser spreader carries it out, the log proves it, and the yield in autumn shows whether the decision was good.
 
+### Increasing resolution
 
-### Organisation of the module
+Data exist at different spatial resolutions. At the level of the **farm** there is one record per year, for instance a balance sheet. At the level of the **field** there is one crop per year. Hof Hasetal has twelve fields. At the level of the **sub-field** one works with zones, application maps and rasters. A Sentinel-2 pixel measures ten by ten metres, which is about 100 pixels per hectare. At the level of the **individual plant** or animal data come from cameras, drones and sensor collars. The finer the resolution, the larger the data volumes and the more important storage and quality assurance become.
 
-| Key figure | Value |
-|---|---|
-| **Lectures** | 14 of 90 minutes |
-| **Exercise sessions** | 14 of 90 minutes |
-| **Exercises** | 10, in groups of two |
-| **ECTS credits** | 5 |
-| **Workload** | 150 h per student |
+### Overview of data sources
 
-| Share of work | Hours (planned) |
-|---|---|
-| Lectures (14 × 90 min) | 21 h |
-| Preparation and follow-up | 21 h |
-| Exercises: 14 sessions (21 h) and work in groups of two (39 h) | 60 h |
-| Assessment and preparation | 48 h |
+A farm has several kinds of data sources. **Machines** deliver positions, speeds, yields and application rates at a rate of one to ten hertz, mostly as ISO-XML, in manufacturer formats or as CSV. **Sensors** measure for example soil moisture or barn climate. **Satellites** deliver an image about every five days if clouds do not interfere. **Weather services** provide hourly and daily values, **authorities** fields, waters and soils. Every source has its own rate, its own format and its own kind of error. This produces the central difficulty: the data do not fit together without further work.
 
-Workload: 150 h. Each week has one lecture and one exercise session of 90 minutes each, held separately. Exercises make up the largest share with 60 h; they are the core of the module and are done in groups of two.
-
-
-### Exercise routine: weekly, in groups of two
-
-| Phase | When | Content |
-|---|---|---|
-| **Release** | week x | Worksheet and data are available. Start in the exercise session. |
-| **Working** | groups of two | In the session and independently, with support. |
-| **Submission** | week x+1 | One notebook per group, both names and contributions. |
-| **Review** | session x+1 | Sample solution, typical errors, open questions. |
-
-| Rule | Setting |
-|---|---|
-| Exercise session | weekly 90 minutes, separate from the lecture (14 sessions) |
-| Groups | 2 students, formed in week 1 |
-
-Besides the lecture there is an exercise session of 90 minutes every week. An exercise is released in week x and submitted in week x+1; it is discussed in the exercise session of the following week. Groups of two students form in week 1. Each group submits one notebook, and both members name their contributions.
-
-
-### Exercise plan: release and submission
-
-| Exercise | Topic | for L | Release | Submission |
-|---|---|---|---|---|
-| 1 | Database schema in PostgreSQL and SQL queries | 2 | Week 2 | Week 3 |
-| 2 | Load geodata, transform, compute areas | 3 | Week 3 | Week 4 |
-| 3 | PostGIS queries, overlay, spatial index | 4 | Week 4 | Week 5 |
-| 4 | Evaluate ISO-XML and machine log | 5 | Week 5 | Week 6 |
-| 5 | MQTT sensor stream into a time-series table | 6 | Week 6 | Week 7 |
-| 6 | Weather data, growing degree days, water balance | 7 | Week 7 | Week 8 |
-| 7 | Sentinel-2 via STAC, NDVI time series | 8, 9 | Week 9 | Week 10 |
-| 8 | Clean yield data, yield map | 10 | Week 10 | Week 11 |
-| 9 | REST API, OGC service, metadata | 11 | Week 11 | Week 12 |
-| 10 | Mini project: pipeline with model | 12, 13 | Week 13 | Week 14 |
-
-No new release in weeks 1, 8 and 12: group formation, discussion, questions.
-
-The exercises follow the lectures. In weeks 8 and 12 there is no new exercise; the session is used for discussion and questions. Exercise 10 (mini project) is released after L 13 in week 13 and is due in week 14.
-
-
-### Common thread: the path of the data
-
-| Step | Lecture | Key question |
-|---|---|---|
-| **Model** | L 2 | How do I structure data? |
-| **Locate** | L 3–4 | Where is it, in which reference system? |
-| **Capture** | L 5–9 | Where does the data come from? |
-| **Check** | L 10 | Can I trust the data? |
-| **Connect** | L 11 | How do the data fit together? |
-| **Analyse** | L 12 | What follows, how certain? |
-| **Operate** | L 13 | Does it run permanently? |
-| **Take responsibility** | L 14 | Who may do what, with what consequences? |
-
-Today (L 1): overview of sources, life cycle and actors.
-
-The module follows this path. Today we get the overview; details follow in the lectures named.
-
-
-## 1  Data in agriculture
-
-Section 1: How does data arise on the farm?
-
-
-### From measured value to decision
-
-The value rises with every level, and so do the demands on context, quality and documentation.
-
-**Decision**
-
-- Plan irrigation or keep observing
-- Action with a responsible person and documentation
-
-**Knowledge**
-
-- Soil moisture has been falling for four days
-- Placed in time series and in comparison
-
-**Information**
-
-- Soil moisture 0.27 (volume fraction), field 3, 30 cm, 3 May, 06:00 UTC
-- Value with sensor, place, time and unit
-
-**Data**
-
-- 0,27
-- a number without context
-
-A single measured value is not yet information. Only context (sensor, place, time, unit) makes it so. Errors in the chain affect every higher level. Example with the soil moisture from exercise 5.
-
-
-### Digital farming is a data cycle
-
-| Step | Examples |
-|---|---|
-| **Measure** | sensors, satellites, weather, soil samples |
-| **Decide** | analysis, models, advice |
-| **Execute** | machines, application maps, site-specific control |
-| **Document** | field register, evidence, evaluation |
-
-Feedback: results improve the next measurement.
-
-Every step produces data that must fit the next step. Value only arises when the data are combined, checked and used.
-
-Every step produces data that must fit the next step. Whoever has a gap breaks the cycle.
-
-
-### Example: fertilising as a data cycle
-
-![](../../assets/figs/kreislauf-en.svg){fig-alt="Cycle measure, decide, execute, document"}
-
-Measure: soil sample and NDVI. Decide: 120 kg N/ha. Execute: fertiliser spreader. Document: field register (444 kg CAN per ha).
-
-
-### From farm to single plant: increasing resolution
-
-| Level | Typical data | Example |
-|---|---|---|
-| **Farm** | balance sheets, annual values | 1 record per year |
-| **Field** | field register, one crop per year | Hof Hasetal: 12 fields |
-| **Sub-field** | zones, application maps, rasters | Sentinel-2: 100 pixels per ha |
-| **Single plant, single animal** | camera, drone, sensor collar | centimetres to single object |
-
-**Satellite example:** A Sentinel-2 pixel (10 m × 10 m) covers 100 m², so one hectare has 100 pixels. A 13.5 ha field consists of about 1,350 pixels per spectral band.
-
-Consequence: the finer the resolution, the more important coordinate system, positioning accuracy and quality checks become (L 3, 5, 10).
-
-Precision agriculture shifts the view from the field to the sub-field and to the single plant or animal. With each level the data volume and the demand for spatial reference grow. Sentinel-2: 10 m pixels, so 100 pixels per hectare.
-
-
-### Data sources of a farm at a glance
-
-| Source | Example | Typical cycle | Typical format |
-|---|---|---|---|
-| Machines | Tractor, combine harvester, fertiliser spreader | 1 to 10 Hz | ISO-XML, manufacturer formats, CSV |
-| Sensors | Soil moisture, barn climate, weather station | Minutes | MQTT/JSON, CSV |
-| Remote sensing | Sentinel-2, drone | 5 days to once | GeoTIFF, COG |
-| Weather | DWD stations, radar, reanalyses | Hour to day | CSV, GRIB, NetCDF |
-| Authorities | Parcels, soil, subsidy applications | yearly | Shapefile, GeoPackage, WFS |
-| Farm management | Field record, inputs, jobs | per action | Database, Excel, API |
-
-Every source has its own cycle, its own format and its own kind of error.
-
-Cycle and format differ greatly. That is why integration later (L 11) takes so much effort.
-
-
-### Example winter wheat: data over the year
-
-| Source | Rhythm | Examples through the year (Oct–Aug) |
-|---|---|---|
-| **Weather** | hourly to daily | continuous |
-| **Satellite (Sentinel-2)** | about every 5 days | clouds cause gaps |
-| **Soil sensors** | every minute | continuous |
-| **Machines** | per operation | sowing, fertilising (2×), plant protection, harvest |
-| **Farm and authority** | single events | planning, application, documentation |
-
-Field 1 (winter wheat): five sources, five rhythms, five formats.
-
-One winter wheat field from October to August. Questions: which source delivers data when? Where do gaps arise?
-
+Winter wheat shows this over the year. The weather delivers values continuously, the satellite about every five days, soil sensors every minute. The machine produces data only at points in time: at sowing, fertilising, crop protection and harvest.
 
 ### Data types and their storage
 
-| Data type | Example | Structure | Storage | L |
-|---|---|---|---|---|
-| Tables, master data | Field record, inputs | structured | relational database | 2 |
-| Vector data | Field boundaries, tracks | structured with geometry | GeoPackage, PostGIS | 3, 4 |
-| Raster data | Sentinel-2, elevation model | Grid of cells | GeoTIFF, COG | 3, 8 |
-| Time series | Soil moisture, telemetry | Value with timestamp | Time-series database | 6 |
-| Exchange formats | ISO-XML, JSON | semi-structured | Files, document database | 5, 11 |
-| Images | Drone, barn camera | unstructured | Object storage | 9, 12 |
+By structure one distinguishes tables and master data (for example the field record) from vector data (field boundaries, tracks), raster data (satellite images, elevation models), time series (sensors, weather) and documents (reports, contracts). Whoever knows the data type also knows the effort for storage, query and quality assurance. Tables belong in a relational database. Raster data need their own formats, time series a timestamp logic. This assignment accompanies the whole module.
 
-Whoever knows the data type knows the effort for storage, querying and quality assurance.
+### One farm, three formats
 
-This table is the map of the module: each data type gets its own lecture. Time series and rasters each have their own requirements for storage and querying.
-
-
-### One farm, three formats: variety in practice
-
-- **Machine**: Yield as CSV
-
-```text
-zeit,rechtswert,hochwert,geschw_kmh,ertrag_dt_ha,feuchte_pct
-2026-08-05T10:00:01.800000Z,434995.4,5794320.1,6.56,45.8,15.7
-2026-08-05T10:00:03.600000Z,434995.4,5794323.1,6.44,43.5,15.1
-```
-
-- **Sensor**: MQTT message
-
-```text
-Topic:   hof/hasetal/schlag3/bodenfeuchte/30cm
-Payload: {"ts": "2026-05-01T00:00:00+00:00", "vwc": 0.30, "temp_c": 12.1}
-```
-
-- **Standard**: ISO-XML
-
-```xml
-<PFD A="PFD1" C="Schlag 1" D="135000" E="CTR1" F="FRM1">
-  <PNT A="2" C="52.29260862" D="8.05149235" />
-```
-
-Differences: time with and without time zone, location as easting/northing (EPSG:25832) or latitude/longitude (EPSG:4326), area in m² instead of ha.
-
-Excerpts from the exercise data (synthetic). Same world, three representations: time with and without time zone, location as easting/northing or latitude/longitude, area in m². These very differences make integration laborious.
-
+How different the data of the same farm look is shown by a comparison. A yield file from the machine is a **CSV file** with one row per measuring point: timestamp, easting, northing, speed, yield and moisture. A soil moisture sensor sends **MQTT messages** with a topic such as `hof/hasetal/schlag3/bodenfeuchte/30cm` and a small JSON message. A satellite delivers **raster data** as a multi-band GeoTIFF. Three sources mean three formats, three time logics and three error patterns. That is what **variety** means.
 
 ### Worked example: data points per field
 
-- Driving speed 6 km/h equals 1.67 m/s
-- 278  yield points per ha
-- Measuring interval 1.8 s: one point about every 3 m
-- 100  Sentinel-2 pixels per ha
-- Working width 12 m: 3 m × 12 m = 36 m² per point
-- 10,000 m² / 36 m² ≈ 278 points per hectare
-- 144  values per day and sensor
-- Field 1 with 13.5 ha: about 3,750 points
+How large do the data get? The combine drives at 6 km/h, that is 1.67 m/s. With a measuring interval of 1.8 seconds, a point arises about every 3 metres. With 12 metres working width each point belongs to an area of 3 m × 12 m = 36 m². A hectare has 10,000 m². This gives about 278 yield points per hectare. On a field of 13.5 ha that is a good 3,700 points, in the example 3,748 before cleaning. In the same area the satellite delivers 100 pixels per hectare, so far fewer points, but regularly and covering the whole area.
 
-In the exercise data set: 3,748 rows, 227 KB as CSV. The volume is small; quality is the challenge.
+### The four V
 
-Work through the calculation together. Driving speed 6 km/h = 1.67 m/s; at a 1.8 s measuring interval that is 3 m. With a 12 m working width, 36 m² fall on one measuring point, so about 278 points per hectare and around 3,750 points for 13.5 ha. The exercise data set has 3,748 rows (227 KB as CSV). The data volume is small; the difficulty lies in quality and linking.
+Four terms come from data science. **Volume** means the amount of data, **velocity** the speed at which data arise, **variety** the diversity of formats and **veracity** the reliability. In agriculture variety and veracity dominate: there are many manufacturers with little standardisation, and sensors fail or drift. The mere amount of data is seldom the problem.
 
-
-### Big data and the four Vs
-
-**Big data** means data sets that are hard to store and analyse with classical methods because of their volume, velocity, variety and uncertainty. They are described by the four Vs:
-
-| V | Meaning | Example in agriculture | Effort on the farm |
-|---|---|---|---|
-| **Volume** | amount of data | satellite time series, drone orthomosaics | rarely the problem |
-| **Velocity** | data stream, speed | machine telemetry, sensors every minute | medium |
-| **Variety** | variety of formats and sources | many manufacturers, little standardisation | **high** |
-| **Veracity** | reliability of the data | calibration, outages, drift, input errors | **high** |
-
-In agriculture the greatest effort lies in variety and veracity, not in the raw data volume.
-
-Pure data volume is rarely the problem. The difficulties are the many manufacturers and formats and the reliability of measurement.
-
-
-## 2  Data life cycle and actors
-
-Section 2: What happens to data, and who is involved?
-
+## 2 Data life cycle and actors {#s2}
 
 ### The data life cycle
 
-![](../../assets/figs/lebenszyklus-en.svg){fig-alt="Data life cycle in eight numbered stages with feedback"}
-Every stage needs people in charge, rules and documentation. Errors that arise early affect all later stages.
+Data have a life that runs in stages: **capture, transfer, store, clean, integrate, analyse, use, archive or delete**. Use gives rise to new capture, which is why it is a cycle. At every stage there must be people responsible, rules and documentation. Errors that arise early continue to act in all later stages. A wrongly calibrated yield measurement stays wrong even after perfect storage and analysis.
 
-Eight stages. Each needs people in charge and documentation. The arrow on the left shows the feedback.
+In the module we assign the lectures to the stages. Capture concerns L5 to L9, cleaning L10, integration L11, analysis L12 and running the pipeline L13.
 
+### Case study: one fertiliser application
 
-### Example: life cycle of a fertilisation record
-
-| Stage | What happens to the fertilisation record of field 3? |
-
-|---|---|
-
-| 1 Capture | The spreader measures 120.4 kg N/ha per position |
-
-| 2 Transfer | Log via USB stick or cloud |
-
-| 3 Store | File `protokoll_schlag3.csv`, field register in the database |
-
-| 4 Clean | Plausibility check of the 1,129 log points |
-
-| 5 Integrate | Assignment to field 3 via field ID and coordinate system |
-
-| 6 Analyse | Mean, deviation from the target of 120 kg N/ha |
-
-| 7 Use | Fertilisation evidence, planning of the next application |
-
-| 8 Archive | Observe retention periods, then delete |
-
-
-### Life cycle: key questions and tools in the module
-
-| Stage | Key question | Tool or format in the module | L |
-|---|---|---|---|
-| Capture | Which source, how accurate? | GNSS, ISOBUS, sensors, satellites | 5–9 |
-| Transmit | How does the data reach the storage? | MQTT, REST, file import, platforms | 5, 6, 11 |
-| Store | Where and in which model? | PostgreSQL/PostGIS, GeoPackage, Parquet | 2–4, 13 |
-| Clean | How good is the data? | pandas, pandera, plausibility rules | 10 |
-| Integrate | How does data fit together? | Coordinate systems, metadata, OGC services | 3, 11 |
-| Analyse | What does the data say? | GeoPandas, scikit-learn | 4, 12 |
-| Use | Who may do what? | APIs, contracts, Data Act | 11, 14 |
-| Archive, delete | How long, under which rules? | Retention periods, reproducibility | 13, 14 |
-
-This table assigns each stage to the later lectures. It also serves as a revision aid before the exam.
-
-
-### Case study fertilising: a data item on a journey
-
-| Step | Format | Content |
-|---|---|---|
-| **1 Order** | ISO-XML | Target: 120 kg N/ha on field 3 (silage maize) |
-| **2 Machine** | log | 1,129 points, 24 m working width, 10 km/h on average |
-| **3 Analysis** | Python | mean 120.4 kg N/ha, 14.3 % of points deviate more than 10 % from target, total about 1,625 kg N |
-| **4 Field register** | SQL | 444 kg CAN 27 per ha, i.e. 119.88 kg N/ha |
-| **5 Evidence** | documentation | prove fertilisation, explain deviations |
-
-Question: target, actual and register differ slightly. Which value counts as evidence, and who decides?
-
-Where the numbers come from: order and machine log (`TASKDATA.XML`, `protokoll_schlag3.csv`) are from exercise 4, the field register from exercise 1. All data are synthetic.
-
-Running example from exercises 1 and 4 (synthetic data). Target 120 kg N/ha on field 3. The machine log gives on average 120.4 kg N/ha, the field record 119.88 (444 kg CAN 27 with 27 % N). Question to the students: which number counts for documentation, and why do they differ?
-
+How a single datum travels through the cycle is shown by the fertilising on field 3 (silage maize). The **order** exists as ISO-XML and says: target rate 120 kg N/ha. The **machine** records a log with 1,129 points at 24 m working width and on average 10 km/h. The **evaluation** in Python gives on average 120.4 kg N/ha. 14.3 percent of the points deviate by more than 10 percent from the target. In total about 1,625 kg of nitrogen were applied. Finally the operation is documented in the **field record**. The example shows three formats (XML, CSV, database), three tools and several possible breaking points on one path.
 
 ### Where it gets stuck in practice
 
-| Stage | Typical problem | Example from agriculture |
-|---|---|---|
-| Capture | wrong calibration, drift | Yield measurement without moisture calibration |
-| Transmit | missing network coverage | Dead spots, data stay in the terminal |
-| Store | Format variety, media breaks | Manufacturer formats, USB stick, Excel lists |
-| Clean | Outliers, gaps, duplicates | Headlands and edge effects in the yield data set |
-| Integrate | different reference systems | Field boundaries in ETRS89/UTM, machine in WGS 84 |
-| Use | unclear rights | Who may pass machine data to advisers? |
-
-Usually the problem lies not in the model but in the data before it.
-
-Examples from practice. Each row is deepened in a later lecture.
-
+Every stage has typical problems. When capturing these are wrong calibration and drift. When transferring there is missing network coverage, dead spots and late data. When storing, duplicates and format breaks arise. Usually the problem lies not in the model but in the data before it. That is why a separate lecture is devoted to data quality.
 
 ### Data quality: six dimensions
 
-| Dimension | Key question | Example |
-|---|---|---|
-| **Completeness** | Are values or periods missing? | sensor outage over the weekend |
-| **Accuracy** | Does the value match reality? | wrong calibration of the yield monitor |
-| **Consistency** | Do records contradict each other? | area in the register differs from the geometry |
-| **Timeliness** | How old is the value? | soil map from the 1970s |
-| **Uniqueness** | Are there duplicates? | field in two systems with different IDs |
-| **Validity** | Does the value meet format and range? | water content of 140 % |
-
-Preview of L 10. Quality is not a property of the data but of their fitness for a purpose. One example from the farm for each dimension.
-
+Data quality is described in six dimensions. **Completeness**: are values or periods missing? A sensor failure over the weekend is an example. **Accuracy**: does the value agree with reality? **Consistency**: do records contradict each other, for example the area in the field record and in the application? **Timeliness**, **uniqueness** and **validity** (values in the permitted range and format) complete the list. For every dataset it is worth asking which dimension might be violated.
 
 ### Actors and their interests
 
-- **Farmer**: Decisions, evidence, costs
-- **Contractor**: Jobs and billing across several farms
-- **Manufacturer (farm machinery)**: Machine optimisation, service, business models
-- **Advisers and software**: Recommendations, platforms, subscriptions
-- **Trade and processing**: Quality, traceability
-- **Authorities**: Subsidies, control, environmental monitoring
-- **Research**: Models, methods, comparability
-- **Platform operators**: Data access, network effects
+Many parties work with data. The **farmer** wants decisions, evidence and low costs. The **contractor** invoices jobs for several farms. **Manufacturers** of agricultural machinery want to optimise machines, offer service and develop business models. **Advisers and software providers** supply recommendations and platforms, **trade and processing** are interested in quality and traceability, **authorities** in evidence and inspections. The interests are not identical, and exactly there conflicts about data sovereignty arise.
 
-Key question: who produces the data, who owns it, who may use it? (L 14)
+### Data flow and legal framework
 
-Each actor has different interests in the same data. We deepen the legal questions in L 14.
+From the machine there are three typical routes: the **USB stick** with ISO-XML (manual, with a media break), the **manufacturer cloud** with an API (automatic, but dependent on the manufacturer) and **data platforms** such as agrirouter, which exchange data across manufacturers. The legal framework is deepened in L14. Three things are already important here: the **GDPR** protects data that can be attributed to a person and requires a legal basis, purpose limitation and deletion periods. The **EU Data Act** has applied since 12 September 2025 and gives users of connected products access to the data they generate. The Digital Omnibus package would amend the Data Act and is still in the legislative procedure (status 9 November 2026). These notes are not legal advice.
 
+## 3 Examples from Hof Hasetal {#s3}
 
-### Data flow: three ways from the machine
+### The example farm
 
-- **USB stick (ISO-XML)**: manual, media break
-- **Adviser**: Recommendations
-- **Machine**: Tractor, combine harvester
-- **Manufacturer cloud with API**: automatic, depends on the manufacturer
-- **Farm software**: FMIS, field record
-- **Authority**: Application, control
-- **Data platform (e.g. agrirouter)**: cross-manufacturer, both sides must support it
+**Hof Hasetal** is a fictitious arable farm with twelve fields of 13.5 ha each, 162 hectares in total. In 2026 each of winter wheat, sugar beet, silage maize and grassland stands on three fields. All examples of the module, from the field boundaries via the sensor measurements to the machine logs, belong to this farm. This keeps numbers and relationships comparable across all lectures.
 
-The more paths, the more formats, access rights and possible media breaks.
+### Concrete examples
 
-Three typical paths. USB stick: media break, cross-manufacturer. Manufacturer cloud with API: automatic, but dependent on the manufacturer. Data exchange platform (e.g. agrirouter): cross-manufacturer, requires support on both sides. At the end are farm software, adviser and authority.
+The example slides of this lecture show small, targeted excerpts:
 
+- **One point, four coordinate systems.** The same position has degree values in WGS 84 (EPSG:4326), metre values in ETRS89/UTM 32N (EPSG:25832) and again different numbers in Web Mercator (EPSG:3857). Areas should only be computed in a metric reference system such as UTM 32N; in the example field 1 cleanly gives 13.50 ha.
+- **Loading fields.** With a few lines of Python and `geopandas` you read the GeoPackage and compute the area.
+- **A yield file.** Row by row you recognise the drive: the northing rises by 3 metres every 1.8 seconds, the combine drives north at about 6 km/h.
+- **Raw and cleaned data.** From 3,748 points 3,022 remain, 19 percent fewer. The mean rises from 85.0 to 88.5 dt/ha. The cause is 40 zero values and 28 implausibly high values, which distort the mean.
+- **Three sensors, three error patterns.** On field 1 an impossible value is rejected (outlier). On field 2 data are missing for a good ten hours (outage). On field 3 the value stays constant at 0.331 (stuck sensor).
+- **Temperature sum and NDVI.** Both are simple calculation rules on measurements: the temperature sum adds the daily means above a base temperature, the NDVI forms from the red and near-infrared bands a measure of vitality.
+- **Unit traps.** 250 kg CAN 27 per hectare correspond to 67.5 kg nitrogen, not 250. And 85 dt/ha are 8.5 t/ha.
+- **Timestamps.** A measurement at 10:00:01 UTC in August is 12:00:01 local time (CEST). At the end of daylight saving time the local time 02:30 occurs twice, which is why you store in UTC.
+- **Code lists.** "WW", "Winterweizen" and "Weizen (Winter)" mean the same. Without a code list there are five groups, with a code list one.
+- **A question to the field record.** An SQL query links operations, inputs and fields and returns kg nitrogen per hectare and in total.
+- **Fields at the stream.** With a 20-metre buffer around the stream, affected area shares result for fields 1, 2, 7 and 8.
 
-### Legal framework at a glance (preview of L 14)
+### A scenario to discuss
 
-| Regulation | Key point | Consequence for farms |
-|---|---|---|
-| GDPR | Data attributable to a person are protected | Legal basis, purpose limitation, deletion periods |
-| EU Data Act (since 12 Sep 2025) | Users of connected products, including farm machinery, get access to the data generated | Passing on to advisers or software possible |
-| Fertiliser law, plant protection law | Actions must be recorded | Duty to document, evidence |
-| CAP area monitoring | Applications are increasingly monitored with satellite data | Data quality, deadlines, evidence |
-| Open data, INSPIRE | Official geodata are partly freely usable | Soil, protected areas, waters as a source |
+A contractor works for three clients with a connected machine. Who is the user of the machine, and who has an interest in the field data? Which data are personal? What must a contract on data use regulate? Such questions have no single right answer but train the eye for actors and interests.
 
-As of 9 Nov 2026. The Digital Omnibus package would amend the Data Act and is still in the legislative process. Not legal advice.
+### The toolbox
 
-Overview only, deepened in L 14. Research status 9 Nov 2026: the EU Data Act (Regulation (EU) 2023/2854) has applied since 12 Sep 2025. The Commission's Digital Omnibus package of 19 Nov 2025 would amend it and is still in the legislative process. Update before the start of the semester. Not legal advice.
+In the module we work with Python 3.12 and JupyterLab, with pandas, numpy and matplotlib, with PostgreSQL 16 and PostGIS 3 as well as further libraries that are introduced in the matching lecture. These include geopandas, rasterio and paho-mqtt.
 
+## Key points {#merk}
 
-## 3  Examples from Hof Hasetal
+- Data are raw material, data management is the value creation.
+- The problem is seldom a lack of data but their linkability.
+- Every data source has its own rate, its own format and its own kind of error.
+- The data life cycle needs people responsible, rules and documentation at every stage.
+- Errors that arise early continue to act in all later stages.
 
-Section 3: Concrete examples with recalculated numbers from the exercise data. They anticipate later lectures and show what the students will do themselves. Show a selection depending on time; the rest serves for follow-up.
+## Check questions {#fragen}
 
+::: {.kontrolle}
+**1. Which data sources arise on a winter wheat field? Assign rate and format.**
 
-### Example farm "Hof Hasetal"
+<details><summary>Show answer</summary>
+Machines (sowing, fertilising, crop protection, harvest) deliver position and quantity data at a rate of about 1 to 10 Hz as ISO-XML or CSV. Soil sensors send every minute, for example via MQTT as JSON. Sentinel-2 delivers a raster about every five days as GeoTIFF, with gaps under clouds. The weather comes hourly to daily as CSV or JSON via an API. The field record is a table in a database or software.
+</details>
 
-::: {.columns}
+**2. Why is linkability often a bigger problem than data volume?**
 
-::: {.column width="52%"}
+<details><summary>Show answer</summary>
+Every source has its own rate, format, time and spatial reference and its own kinds of error (variety and veracity). To combine two sources you have to align coordinate systems, time zones, units and terms. That is work that has little to do with data volume.
+</details>
 
-![](../../assets/figs/hofkarte-en.svg){fig-alt="Map of the twelve fields"}
+**3. Calculate: how many yield points per hectare arise at 6 km/h, 1.8 s measuring interval and 12 m working width?**
 
+<details><summary>Show answer</summary>
+6 km/h is 1.67 m/s, in 1.8 s that is about 3 m. Each point belongs to 3 m × 12 m = 36 m². 10,000 m² divided by 36 m² gives about 278 points per hectare.
+</details>
+
+**4. Name one typical problem each for capturing, transferring and storing.**
+
+<details><summary>Show answer</summary>
+Capturing: wrong calibration or drift, for example in yield measurement. Transferring: missing network coverage, dead spots, late data. Storing: duplicates, format breaks and inconsistent spellings.
+</details>
 :::
-
-::: {.column width="48%"}
-
-| Crop 2026 | Fields | Area |
-|---|---|---|
-| Winter wheat | 1–3 | 40.5 ha |
-| Sugar beet | 4–6 | 40.5 ha |
-| Silage maize | 7–9 | 40.5 ha |
-| Grassland | 10–12 | 40.5 ha |
-
-12 fields of 13.5 ha, 162 ha in total. Farm data: geodata and soil (L 3, 4), machine logs (L 5), soil sensors (L 6), weather and satellite (L 7–9), yield data (L 10).
-
-
-
-:::
-
-:::
-
-Fictitious farm, all data are synthetic. It accompanies all lectures and exercises. The map is schematic; the actual fields are slightly rotated.
-
-
-### Example: one point, four coordinate systems
-
-| EPSG | Name | Unit | Longitude / easting | Latitude / northing |
-|---|---|---|---|---|
-| 4326 | WGS 84 (GPS) | degrees | 8,0472 | 52,2799 |
-| 25832 | ETRS89 / UTM 32N | m | 434.999 | 5.792.598 |
-| 3857 | Web Mercator (map tiles) | m | 895.810 | 6.850.894 |
-| 3035 | ETRS89 / LAEA Europe | m | 4.187.741 | 3.242.931 |
-
-- Area of field 1 per reference system
-- **13.50 ha**: UTM 32N (EPSG:25832)
-- **13.51 ha**: equal-area (EPSG:3035)
-- **36.06 ha**: Web Mercator (EPSG:3857)
-
-Never compute in degrees (EPSG:4326) and never in Web Mercator: there the area is wrong or meaningless.
-
-The point Osnabrück Cathedral (52.2799 N, 8.0472 E) in four systems. The area of field 1 (13.5 ha in UTM) is inflated to 36.06 ha in Web Mercator, a factor of about 2.7 (1 / cos² of latitude). Values from exercise 2. L 3 deepens this.
-
-
-### Example: load fields, compute area
-
-- Output (shortened)
-
-```python
-import geopandas as gpd
-s = gpd.read_file("hof_hasetal.gpkg", layer="schlaege")
-print(s.crs.to_epsg(), len(s))   # 25832 12
-s["flaeche_ha"] = s.area / 10_000
-print(s[["bezeichnung", "kultur_2026", "flaeche_ha"]].head(3))
-```
-
-| Field | Crop | ha |
-|---|---|---|
-| Field 1 | Winter wheat | 13,5 |
-| Field 2 | Sugar beet | 13,5 |
-| Field 3 | Silage maize | 13,5 |
-
-Typical mistake: if the file were in EPSG:4326, .area would return degrees² instead of square metres. So first switch to a metric system with to_crs(25832).
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl01_schlaege_flaeche.py" download>Python</a> · <a href="../../beispiele/java/Vl01SchlaegeFlaeche.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-First Python example with GeoPandas. Result from exercise 2: all twelve fields have 13.5 ha. Typical mistake: .area on EPSG:4326 returns degrees², GeoPandas warns.
-
-
-### Example: the first rows of a yield file
-
-| time (UTC) | Easting | Northing | km/h | Yield dt/ha | Moisture % |
-|---|---|---|---|---|---|
-| 2026-08-05 10:00:01,8 | 434.995,4 | 5.794.320,1 | 6,56 | 45,8 | 15,7 |
-| 2026-08-05 10:00:03,6 | 434.995,4 | 5.794.323,1 | 6,44 | 43,5 | 15,1 |
-| 2026-08-05 10:00:05,4 | 434.995,4 | 5.794.326,1 | 5,92 | 49,0 | 15,8 |
-| 2026-08-05 10:00:07,2 | 434.995,4 | 5.794.329,1 | 6,21 | 47,2 | 15,3 |
-| 2026-08-05 10:00:09,0 | 434.995,4 | 5.794.332,1 | 5,59 | 45,3 | 15,4 |
-
-- **Position**: Northing rises by 3.0 m every 1.8 s: driving north at about 6 km/h
-- **Yield**: about 45 dt/ha at the edge, about 85 dt/ha on average over the field: edge effect
-- **Coordinates**: Easting and northing in metres (EPSG:25832), time in UTC
-
-Real excerpt from ertrag_schlag1.csv (synthetic). The first points lie at the field edge: the yield there is clearly lower at 45 dt/ha than the field mean of about 85 dt/ha (edge effect). Northing rises by exactly 3.0 m every 1.8 s, i.e. about 6 km/h.
-
-
-### Example: yield data raw and cleaned
-
-![](../../assets/charts/chart-en-9174c73096.svg){fig-alt="raw, cleaned"}
-
-- **3.748 → 3.022**: Points before and after cleaning (−19 %)
-- **85,0 → 88,5**: Mean in dt/ha
-- **87,3 → 88,8**: Median in dt/ha
-
-Yield in dt/ha, class width 20 dt/ha. Barely visible but affecting the mean: 40 zero values and 28 values from 240 dt/ha.
-
-Distribution of the 3,748 yield points of field 1 before and after cleaning (standstill below 1 km/h, edge zone below 15 m, value range 0 to 200 dt/ha, outliers beyond 3 interquartile ranges). Afterwards 3,022 points, the mean rises from 85.0 to 88.5 dt/ha. The zero values and the values above 140 dt/ha are measurement errors. Details in L 10 and exercise 8.
-
-
-### Example: three sensors, three error patterns
-
-![](../../assets/figs/sensoren-en.svg){fig-alt="Three sensor curves with outlier, outage and stuck value"}
-
-- **Field 1: outlier**: Value 1.9 on 3 May at 02:00, impossible and rejected
-- **Field 2: outage**: no data 2 May 09:10 to 19:20 (10 h 10 min)
-- **Field 3: stuck**: constant 0.331 from 3 May 18:40
-
-Simulated soil moisture from exercise 5, shown every two hours, 1 to 5 May. Sensor 2 fails for 10 h 10 min (60 measurements missing), sensor 3 is stuck at 0.331 from 3 May 18:40, and for sensor 1 an impossible value (1.9) on 3 May at 02:00 is already rejected in the receiver and is therefore missing. Moisture falls in the simulated dry phase.
-
-
-### Example: compute growing degree days
-
-| Day | Tmax °C | Tmin °C | Mean °C | Contribution (degree days) | Sum |
-|---|---|---|---|---|---|
-| 1 | 14 | 4 | 9 | 4 | 4 |
-| 2 | 18 | 8 | 13 | 8 | 12 |
-| 3 | 9 | 1 | 5 | 0 | 12 |
-| 4 | 6 | −2 | 2 | 0 | 12 |
-| 5 | 20 | 10 | 15 | 10 | 22 |
-
-**How it is calculated** (base temperature 5 °C in the example)
-
-- **Mean** = (Tmax + Tmin) / 2, on day 1: (14 + 4) / 2 = 9
-- **Contribution** = the warmth the day adds to development: mean − base, at least 0. Day 1: 9 − 5 = 4. Cold days give 0, never a negative value (days 3 and 4).
-- **Sum** = running sum of the contributions, 22 degree days after five days
-
-Use: predicting development stages and harvest date (L 7).
-
-Five days with example values, base temperature 5 °C (example value, depends on crop). Day 3: mean 5 °C minus base gives 0. Day 4: mean 2 °C is below the base, the contribution is not negative but 0. Sum 22 degree days. L 7 deepens this with real DWD data.
-
-
-### Example: compute NDVI from two bands
-
-![](../../assets/charts/chart-en-c9f47f8897.svg){fig-alt="NDVI"}
-
-| Surface | Red | NIR | NDVI | Interpretation |
-|---|---|---|---|---|
-| dense crop | 0.05 | 0.45 | 0.80 | healthy, dense vegetation |
-| patchy crop | 0.10 | 0.30 | 0.50 | patchy or young vegetation |
-| bare soil | 0.25 | 0.30 | 0.09 | hardly any vegetation |
-| water | 0.04 | 0.02 | −0.33 | negative: water absorbs near infrared |
-
-**Red and NIR** are reflectances (0 to 1): the share of light reflected in the red or near-infrared band. **NDVI** = (NIR − Red) / (NIR + Red), values from −1 to +1. Green plants absorb red and reflect near infrared strongly, so NDVI rises with vegetation density.
-
-Example dense crop: (0.45 − 0.05) / (0.45 + 0.05) = 0.40 / 0.50 = 0.80. The chart shows the four NDVI values. Example values, not measurements.
-
-Example values for illustration, not measured values. For Sentinel-2, red = band B04 and NIR = band B08. NDVI = (NIR − red) / (NIR + red). Healthy vegetation reflects much near-infrared and absorbs red. L 8 deepens this with real scenes.
-
-
-### Example: unit traps with amounts and yields
-
-| Input | Amount (kg product/ha) | N content | Calculation | kg N/ha |
-|---|---|---|---|---|
-| CAN 27 | 250 | 27 % | 250 × 0,27 | 67,5 |
-| CAN 27 | 200 | 27 % | 200 × 0,27 | 54,0 |
-| Urea | 150 | 46 % | 150 × 0,46 | 69,0 |
-| CAN 27 | 444 | 27 % | 444 × 0,27 | 119,88 |
-
-- **85 dt/ha**: = 8.5 t/ha = 8,500 kg/ha
-- **135.000 m²**: = 13.5 ha
-- **Factor 10**: Mixing up dt and t costs an order of magnitude
-
-The unit belongs in the column name (menge_kg_ha) or in the metadata.
-
-Product amount is not nutrient amount: 444 kg CAN 27 per hectare gives 119.88 kg N per hectare. Further traps: dt/ha versus t/ha (factor 10) and m² versus ha (factor 10,000). The unit belongs in the column name or in the metadata. Values from exercise 1.
-
-
-### Example: timestamps, UTC and daylight saving time
-
-| Timestamp in UTC | Local time | Time zone |
-|---|---|---|
-| 2026-08-05T10:00:01Z | 12:00:01 | CEST (UTC+2), summer time |
-| 2026-01-15T10:00:00Z | 11:00:00 | CET (UTC+1), winter time |
-| 2026-10-25T00:30:00Z | 02:30:00 | CEST (UTC+2), last hour of summer time |
-| 2026-10-25T01:30:00Z | 02:30:00 | CET (UTC+1), first hour of winter time |
-
-**When summer time ends, the local time 02:30 occurs twice. **
-
-Without a time zone the two measurements cannot be distinguished; a primary key of sensor and time would collide. Solution: store timestamps in UTC (PostgreSQL: TIMESTAMPTZ).
-
-On 25 Oct 2026 summer time ends at 01:00 UTC. The local time 02:30 therefore occurs twice: at 00:30 UTC as CEST and at 01:30 UTC as CET. Without a time zone the two measurements are indistinguishable, and a primary key (sensor, time) would collide (see exercise 5, TIMESTAMPTZ).
-
-
-### Example: harmonise terms with a code list
-
-| Spelling | Source | Crop (code list) | kultur_id |
-|---|---|---|---|
-| WW | Machine terminal | Winter wheat | 1 |
-| Winter wheat | Field record | Winter wheat | 1 |
-| Wheat (winter) | Subsidy application | Winter wheat | 1 |
-| W-Wheat | Adviser's Excel list | Winter wheat | 1 |
-| Winter-Wheat | Service provider's software | Winter wheat | 1 |
-
-- **5 groups**: without code list: GROUP BY on the free text
-- **1 group**: with code list: GROUP BY on kultur_id
-
-Five spellings for the same crop from five systems (examples). Without a code list GROUP BY yields five groups, with a code list one. In exercise 1 this is the table kultur with UNIQUE on the name. L 11 deepens this with vocabularies such as AGROVOC.
-
-
-### Example: a question to the field record
-
-- Result
-
-```sql
-SELECT s.bezeichnung,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    AS n_kg_ha,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    * s.flaeche_ha AS n_kg_gesamt
-FROM massnahme m
-JOIN betriebsmittel b USING (mittel_id)
-JOIN schlag s USING (schlag_id)
-WHERE m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung,
-         s.flaeche_ha;
-```
-
-| Field | kg N/ha | kg N total |
-|---|---|---|
-| Field 1 | 121,5 | 1.640,25 |
-| Field 2 | 69,0 | 931,5 |
-| Field 3 | 119,88 | 1.618,38 |
-| Field 4 | 81,0 | 1.093,5 |
-
-Fields 5 to 12 have no fertilising in 2026 and are missing from the result. A LEFT JOIN would show them with null values.
-
-Query (b) from exercise 1, tested in the container. Result: field 1 121.5 kg N/ha (two applications), field 2 69.0, field 3 119.88, field 4 81.0. Fields 5 to 12 have no fertilising and do not appear. L 2 deepens this.
-
-
-### Example: which fields lie by the stream?
-
-![](../../assets/charts/chart-en-1c7973d0fd.svg){fig-alt="Area in the 20 m buffer strip (ha)"}
-
-- Share of the field area
-
-| Field | ha | Share |
-|---|---|---|
-| Field 1 | 1,23 | 9,1 % |
-| Field 2 | 0,38 | 2,8 % |
-| Field 7 | 1,29 | 9,5 % |
-| Field 8 | 1,23 | 9,1 % |
-
-All other fields are not affected, e.g. field 3 at 137 m distance from the stream.
-
-Method: ST_Buffer around the water body, ST_Intersection with the fields (PostGIS).
-
-Spatial query from exercise 3 (PostGIS, 20 m buffer around the Haseufer stream). Fields 1, 2, 7 and 8 are affected, field 6 only with 0.01 ha. Distances of the others: field 3 137 m, field 5 153 m, field 12 273 m, field 4 298 m. L 4 deepens this.
-
-
-### Scenario: one contractor, three clients
-
-- **Farm A**: Fields, jobs
-
-**Questions for discussion**
-
-- 1. Who is the user of the machine, who has an interest in the area data?
-- 2. Which data are personal?
-- 3. What must a data usage contract regulate?
-- 4. How can data be separated per client?
-
-**Contractor**
-
-- connected machine
-- Logs of all jobs
-
-- **Manufacturer**: Cloud
-- **Farm B**: Fields, jobs
-- **Farm C**: Fields, jobs
-
-Fictitious scenario as a basis for discussion. Not legal advice, deepened in L 14.
-
-Discussion scenario (fictitious). A contractor drives a connected machine for three farms. Possible points: who is the user of the machine, who has an interest in the area data, which data are personal (area and owner linked), what do contracts regulate. Not legal advice, deepened in L 14.
-
-
-### Live demo: look at open data
-
-- **Field geometries**: Open data of a federal state (if available): vector data, attributes, coordinate system
-- **DWD station list**: Stations with coordinates and measuring periods: table, character set, time reference
-- **Sentinel-2 scene**: Raster data with bands: resolution, cloud cover, metadata file
-
-Questions for every data set: format? size? coordinate system? licence? timeliness?
-
-Show: format, size, coordinate system, licence and metadata for each data set. Check concrete sources for currency before the lecture.
-
-
-### Toolbox of the module
-
-| Tool | Purpose | from L |
-|---|---|---|
-| Python 3.12, JupyterLab | Exercises and demos | 1 |
-| pandas, numpy, matplotlib | Tables and charts | 1 |
-| PostgreSQL 16 with PostGIS 3 | relational and spatial database | 2 |
-| GeoPandas, Shapely, pyproj | Vector data and coordinate systems | 3 |
-| paho-mqtt, Mosquitto | Sensor stream via MQTT | 6 |
-| rasterio, xarray | Raster data and satellite images | 7–8 |
-| pystac-client | Scene search via STAC catalogues | 8 |
-| scikit-learn | simple models | 12 |
-| Docker Compose, Git | Reproducibility | 13 |
-
-All tools are freely available. The database runs via Docker Compose. Installation guide follows with exercise 1.
-
-
-### Mini task: classify data sources
-
-| Data point | Source? | Cycle? | Format? |
-|---|---|---|---|
-| Yield point with position every 1.8 seconds | ? | ? | ? |
-| Soil moisture at 30 cm depth | ? | ? | ? |
-| Sentinel-2 scene over the farm | ? | ? | ? |
-| Hourly value of air temperature | ? | ? | ? |
-| Field boundary from the subsidy application | ? | ? | ? |
-| Fertilising action with date and amount | ? | ? | ? |
-
-Task: complete in groups of two and mark where you expect breaks between the sources.
-
-Groups of two, 5 minutes. Solution: 1 machine, 1.8 s, CSV or ISO-XML log. 2 sensor, 10 minutes, JSON via MQTT. 3 satellite, about 5 days, GeoTIFF/COG. 4 weather station, hourly, CSV or JSON. 5 authority, yearly, Shapefile or GeoPackage. 6 farm management, per action, database row. Discussion: where do breaks arise?
-
-
-### Key sentences
-
-- Data are raw material; data management is the value creation.
-
-The problem is rarely a lack of data but their linkability.
-
-Every data source has its own cycle, its own format and its own kind of error.
-
-Three sentences worth remembering.
-
-
-### Review questions and outlook
-
-- Food for thought
-
-**Next lecture**
-
-- L 2: Data modelling and databases
-- ER model for Hof Hasetal, SQL, PostgreSQL
-- Exercise 1: implement the database schema in PostgreSQL
-
-**1. Which data sources arise for a winter wheat field? Assign cycle and format.**
-
-- 2. Why is linking machine and weather data harder than it seems?
-- 3. Who is responsible for data quality in your example farm?
-
-Questions for self-check or as a start for discussion. Transition to L 2: how do we structure these data?
-
-
-### Literature and sources
-
-**Books**
-
-- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
-- Kemper, A.; Eickler, A.: Datenbanksysteme. De Gruyter.
-- Longley, P. et al.: Geographic Information Science and Systems. Wiley.
-- Dorman, M. et al.: Geocomputation with Python.
-
-**Standards and legal texts**
-
-- Wilkinson, M. et al. (2016): The FAIR Guiding Principles. Scientific Data 3.
-- Regulation (EU) 2023/2854 (Data Act).
-- ISO 11783 (ISOBUS), in particular part 10 (ISO-XML).
-- Documentation: GeoPandas, PostGIS, DWD Open Data, STAC.
-
-Further reading. Official documentation of the tools complements the books.

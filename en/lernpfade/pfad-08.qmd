@@ -1,0 +1,44 @@
+---
+title: "Path 8: Cleaning yield data"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Clean an error-prone yield data set with documented rules, demonstrate the effect and produce a yield map.
+
+For lecture 10: [Lecture notes](../skript/vl10.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="8" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="8-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-1"><span></span></label><h3>Module 1: Check quality</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 1, 2 in <a href="../uebungen/uebung-08.html">Sheet 8</a></p>
+<ol><li>Check missing values, duplicates and ordering.</li><li>Compute the distance to the edge in metres.</li></ol>
+<div class="lp-q"><b>Check question:</b> Which data quality dimension does the search for duplicate timestamps check?</div>
+<details><summary>Show answer</summary><p>Uniqueness.</p></details>
+</section><section class="lp-mod" data-id="8-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-2"><span></span></label><h3>Module 2: Develop rules</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-08.html">Sheet 8</a></p>
+<ol><li>Formulate rules for standstill, edge, value range and outliers.</li><li>Apply them one after another and count the removals.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why can the order of the rules change the number of removals per rule?</div>
+<details><summary>Show answer</summary><p>Rules overlap: a point already removed by the first rule is no longer counted for the second.</p></details>
+</section><section class="lp-mod" data-id="8-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-3"><span></span></label><h3>Module 3: Prove the effect</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 4, 5 in <a href="../uebungen/uebung-08.html">Sheet 8</a></p>
+<ol><li>Compare key figures before and after the cleaning.</li><li>Build the 10 m grid and explain NoData.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why do NoData cells occur even though the whole field was driven over?</div>
+<details><summary>Show answer</summary><p>The track spacing is larger than the cell size, and the cleaning removes points. Some cells receive no point.</p></details>
+</section><section class="lp-mod" data-id="8-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="8-4"><span></span></label><h3>Module 4: Report and schema</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 6, 7 in <a href="../uebungen/uebung-08.html">Sheet 8</a></p>
+<ol><li>Describe the rules with pandera.</li><li>Write a quality report as JSON.</li></ol>
+<div class="lp-q"><b>Check question:</b> What belongs in a quality report?</div>
+<details><summary>Show answer</summary><p>Number of points before and after cleaning, removed shares per rule, key figures before and after, and the rules applied.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-07.html">← Path 7</a> <a href="pfad-09.html">Path 9 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

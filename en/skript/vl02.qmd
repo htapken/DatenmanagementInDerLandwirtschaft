@@ -5,682 +5,145 @@ format:
   html:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Slides (Reveal.js)](../folien/vl02.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl02.pdf){.btn .btn-outline-primary .btn-sm download="vl02.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lecture notes:** This chapter explains the content of the lecture in context. The slides: [vl02](../folien/vl02.html). Practise: [Lab](../praktikum/index.html) · [Learning paths](../lernpfade/index.html).
+:::
 
-### Learning objectives
+## What this lecture is about {#s0}
 
-- **Represent a situation as an ER model**: Entities, relationships and cardinalities using the example of farm, field, crop and action.
-- **Turn a model into tables and normalise it**: Keys, relationships, normal forms and constraints.
-- **Query data with SQL**: JOIN, aggregation, window function, transactions and indexes.
-- **Choose a suitable database system**: Relational, document, key-value and time series, plus connection from Python.
+In lecture 1 we saw that data come from many sources with different formats. Today the question is how to **store** them so that they can later be queried without contradictions. For this we work with the field record of Hof Hasetal and build it as a relational database. At the end there is a tested database schema with queries that have been tested on PostgreSQL 16.
 
-Four learning objectives. All examples run on the database built in exercise 1.
+We keep two terms strictly apart. A **data model** is a means of description, i.e. a language with fixed building blocks. Examples are the entity-relationship model (ER model), the relational model and the document model. A **data schema** (also database schema) uses a data model to describe the structure of one very concrete database, for example the tables `schlag`, `anbau` and `kultur` of Hof Hasetal. The schema of the farm is thus a result of modelling, not a data model.
 
+## 1 Data modelling {#s1}
 
-### Structure of this lecture (90 minutes)
+### Three levels
 
-- **8 min**: Introduction
-- **25 min**: Part 1: Modelling
-- **30 min**: Part 2: SQL
-- **17 min**: Part 3: Systems, Python
-- **10 min**: Wrap-up
-- **Modelling and normalising**: From the situation to the database schema, shown with a farm's Excel list.
-- **SQL live**: All queries are tested on PostgreSQL 16. Results are shown on the slides.
-- **Join in**: Mini task: design an ER model for soil samples.
+In modelling one goes from the subject matter to the technology in three steps. At the **conceptual level** one asks what exists and how it is connected, independent of any technology. A field belongs to a farm and has one main crop per year. The result is an ER schema. At the **logical level** this is translated into tables, keys and normal forms, for example `schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha)`. At the **physical level** data types, indexes and storage are fixed in the concrete system, for example `flaeche_ha NUMERIC(8,2)`. Only after the domain questions are clarified does the technology pay off.
 
-Timing. Part 2 is the longest part. The queries can be followed live if the database from exercise 1 is available.
+### The building blocks of the ER model
 
+The ER model (after Elmasri and Navathe) knows few building blocks. An **entity** is an object with its own identity, in Hof Hasetal for example field, crop, operation or input. An **attribute** is a property of an entity, for example name, area or date. A **relationship** connects entities, for example "field is managed by farm". A rule of thumb helps in conversation with the farmer: entities are the nouns, relationships the verbs.
 
-### Link to lecture 1
+In the ER diagram of the farm the entities are farm, field, crop, operation and input. Because a field has changing crops over the years, a relationship entity **Anbau** (cultivation) is added that connects field, year and crop.
 
-- **Recap L 1**: Data sources, life cycle, actors. The field record and the action log are central sources.
-- **Today**: How do I store farm, fields, crops, inputs and actions without creating contradictions?
-- **Goal**: The field record of Hof Hasetal as a relational database with verified queries.
+### Cardinalities
 
-The running example remains Hof Hasetal with 12 fields and the data from the exercises.
+The cardinality says how many partners take part in a relationship. A farm manages many fields, each field belongs to exactly one farm: this is a **1:N relationship**. Between field and crop there is an **N:M relationship**, because over the years the crop of a field changes, and a crop stands on many fields. An N:M relationship is always resolved through an intermediate table. In the example that is the table `anbau`.
 
+### Keys
 
-## 1  Data modelling
+The **primary key** identifies a row uniquely and is never NULL, for example `schlag_id`. A **foreign key** refers to the primary key of another table, so `massnahme.schlag_id` refers to `schlag`. **UNIQUE** prevents duplicates: `UNIQUE (schlag_id, jahr)` allows exactly one main crop per field and year. Whoever wants to record a second crop has to adapt this rule deliberately.
 
-Part 1: From the situation to the database schema.
+### From the ER model to the table
 
-
-### From the situation to the model: three levels
-
-| Level | Question | Data model (means of description) | Database schema (result for the farm) |
-|---|---|---|---|
-| **Conceptual** | What exists, how is it related? | ER model | ER schema: a field belongs to a farm, one crop per year |
-| **Logical** | What does it look like in tables? | relational model | schlag(schlag_id, betrieb_id, bezeichnung, flaeche_ha) |
-| **Physical** | How does the system store it? | storage structures | flaeche_ha NUMERIC(8,2), index on (schlag_id, datum) |
-
-**Data model** = means of description (e.g. ER model, relational model, document model). **Database schema** = the structure of a concrete database described with a data model, here the Hof Hasetal database. A database schema is therefore not a data model.
-
-Clarify the conceptual schema first, then the tables, the technology last. Errors in the concept are the most expensive later.
-
-Each level answers a different question. Modelling always starts with conversations with the experts, not with SQL.
-
-
-### ER model: the building blocks
-
-| Building block | Symbol (Elmasri/Navathe) | Example Hof Hasetal |
-|---|---|---|
-| Entity | rectangle (weak: double rectangle) | field, crop, operation, input |
-| Attribute | oval, key underlined, partial key dashed | bezeichnung, flaeche_ha, datum, menge_kg_ha |
-| Relationship | diamond (identifying: double diamond) | farm owns field |
-| Cardinality | 1, N, M on the connecting line | 1:N (farm–field), N:M (field–crop) |
-
-Rule of thumb: entities are the nouns, relationships the verbs in the talk with the farmer. Notation: Elmasri/Navathe, Fundamentals of Database Systems.
-
-Four building blocks suffice for almost all models. Entities are nouns, relationships verbs.
-
-
-### ER diagram of Hof Hasetal
-
-![](../../assets/figs/er-elmasri-en.svg){fig-alt="ER diagram of Hof Hasetal in Elmasri and Navathe notation"}
-
-The model from exercise 1. Cultivation resolves the N:M relationship between field and crop: one main crop per field and year. Action refers to the input (optional; the harvest needs none).
-
-
-### From ER diagram to tables: keys
-
-![](../../assets/figs/schema-en.svg){fig-alt="Relational schema with primary and foreign keys"}
-
-
-### Cardinalities: justification by example
-
-| Relationship | Cardinality | Justification |
-|---|---|---|
-| Farm – field | 1:N | A farm manages many fields, each field belongs to exactly one farm |
-| Field – crop | N:M | The crop changes over the years, a crop grows on many fields: junction table anbau |
-| Field – action | 1:N | Many actions take place on a field, each action concerns one field |
-| Action – input | N:1 (optional) | Many actions use the same input, the harvest needs none |
-
-- An N:M relationship is always resolved with a junction table.
-
-Every cardinality can be checked as a sentence: how many X belong to one Y, and vice versa?
-
-
-### Keys: identity and linking
-
-- **Primary key**: Identifies a row uniquely, never NULL. Example: schlag_id.
-- **Foreign key**: Refers to the primary key of another table. Example: massnahme.schlag_id refers to schlag.
-- **UNIQUE**: Prevents duplicates. Example: UNIQUE (schlag_id, jahr) allows one main crop per field and year.
-- **Surrogate key**: Technical ID (SERIAL) instead of a business name: "Field 1" can be renamed, the ID stays.
-
-Whoever uses names as keys breaks all links with every renaming.
-
-The foreign key is what really connects data. Surrogate keys decouple identity from the business meaning.
-
-
-### From ER model to table: mapping rules (simplified)
-
-| ER element | Becomes | Example |
-|---|---|---|
-| Entity | Table | Field becomes the table schlag |
-| Attribute | Column with data type | flaeche_ha NUMERIC(8,2) |
-| 1:N relationship | Foreign key on the n side | schlag.betrieb_id refers to betrieb |
-| N:M relationship | Junction table with two foreign keys | anbau (schlag_id, kultur_id, jahr) |
-
-With these four rules every ER model can be turned mechanically into a database schema.
-
-
-### Example: one question across five tables
-
-Question: how much nitrogen did field 3 receive in total in 2026?
-
-```sql
-SELECT s.bezeichnung, k.name AS kultur, s.flaeche_ha,
-       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100) AS n_kg_ha,
-       SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-         * s.flaeche_ha AS n_gesamt_kg
-FROM schlag s
-JOIN anbau a USING (schlag_id)
-JOIN kultur k USING (kultur_id)
-JOIN massnahme m USING (schlag_id)
-JOIN betriebsmittel b USING (mittel_id)
-WHERE s.schlag_id = 3 AND a.jahr = 2026
-  AND m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung, k.name, s.flaeche_ha;
-```
-
-| bezeichnung | kultur | flaeche_ha | n_kg_ha | n_gesamt_kg |
-|---|---|---|---|---|
-| Schlag 3 | Silage maize | 13.5 | 119.88 | 1,618.38 |
-
-444 kg CAN 27 with 27 % nitrogen give 119.88 kg N/ha, on 13.5 ha that is 1,618.38 kg N.
-
-
-### The database schema in SQL (excerpt)
+The translation follows fixed rules. Every entity becomes a table, every attribute a column with a data type. A 1:N relationship becomes a foreign key on the n side. An N:M relationship becomes a table of its own with two foreign keys. The database schema created this way is written in SQL, for example:
 
 ```sql
 CREATE TABLE schlag (
   schlag_id   INT PRIMARY KEY,
-  betrieb_id  INT NOT NULL
-              REFERENCES betrieb(betrieb_id),
+  betrieb_id  INT NOT NULL REFERENCES betrieb(betrieb_id),
   bezeichnung TEXT NOT NULL UNIQUE,
-  flaeche_ha  NUMERIC(8,2) NOT NULL
-              CHECK (flaeche_ha > 0)
-);
-CREATE TABLE anbau (
-  anbau_id  SERIAL PRIMARY KEY,
-  schlag_id INT NOT NULL REFERENCES schlag(schlag_id),
-  jahr      INT NOT NULL,
-  kultur_id INT NOT NULL REFERENCES kultur(kultur_id),
-  UNIQUE (schlag_id, jahr)
+  flaeche_ha  NUMERIC(8,2) NOT NULL CHECK (flaeche_ha > 0)
 );
 ```
 
-- **REFERENCES**: Foreign key: the value must exist in the target table.
-- **CHECK**: Business rule directly in the database schema: area greater than zero.
-- **UNIQUE**: Two main crops per field and year are not possible.
+`REFERENCES` secures the foreign key, `CHECK` maps a domain rule directly into the schema. Erroneous input is then rejected by PostgreSQL: a negative fertiliser amount violates the CHECK condition, an operation on the non-existent field 99 the foreign key. Constraints are the cheapest quality assurance, because they act on every import and from every program.
 
-Excerpt from exercise 1. The full database schema additionally contains betriebsmittel and massnahme.
+### Normalisation
 
+The starting point is an Excel list of the farm with the columns field, area, crop, date, input, N content and amount. Area, crop and N content appear several times in the table. This **redundancy** leads to three anomalies. With the **update anomaly** the N content of CAN 27 changes and four rows have to be adjusted. If one is forgotten, the data contradict each other. With the **insertion anomaly** a new fertiliser can only be recorded once it has been used on a field. With the **deletion anomaly** the master data of a field disappear together with its only operation.
 
-### Constraints: real error messages
+The normal forms remove this step by step. The **1st normal form** demands atomic values in every cell, so one row per operation. The **2nd normal form** demands that no attribute depends on only part of the key, for example the area only on the field. The **3rd normal form** demands that non-key attributes do not depend on each other, for example the N content only on the input. The result is three tables: `schlag`, `betriebsmittel` and `massnahme`. The N content now stands only once, in `betriebsmittel`.
 
-| Faulty input | Message from PostgreSQL 16 |
-|---|---|
-| Negative fertiliser amount (−50 kg/ha) | violates check constraint "massnahme_menge_kg_ha_check" |
-| Action on unknown field 99 | violates foreign key constraint "massnahme_schlag_id_fkey", Key (schlag_id)=(99) is not present in table "schlag" |
-| Second main crop for field 1 in 2026 | duplicate key value violates unique constraint "anbau_schlag_id_jahr_key" |
-| Unknown action type "Spritzen" | violates check constraint "massnahme_art_check" |
+Normalisation is not a dogma. **Master data** (field, crop, input) are normalised so that changes happen in exactly one place. **Evaluation tables** such as `ertragsstatistik` may be deliberately denormalised because they are faster to read and can be recalculated when needed.
 
-Constraints are the cheapest quality assurance: they act on every import, from every program.
+## 2 SQL: queries and evaluation {#s2}
 
-Messages tested in the container (PostgreSQL 16). The database rejects errors before they show up in the analysis.
+### Basics: SELECT, JOIN, WHERE
 
-
-### Starting point: a farm's Excel list
-
-| Field | Area ha | Crop | Date | Input | N content | Amount kg/ha |
-|---|---|---|---|---|---|---|
-| Field 1 | 13,5 | Winter wheat | 10.03. | CAN 27 | 27 % | 250 |
-| Field 1 | 13,5 | Winter wheat | 20.04. | CAN 27 | 27 % | 200 |
-| Field 2 | 13,5 | Sugar beet | 05.04. | Urea | 46 % | 150 |
-| Field 3 | 13,5 | Silage maize | 12.05. | CAN 27 | 27 % | 444 |
-| Field 4 | 13,5 | Grassland | 25.04. | CAN 27 | 27 % | 300 |
-
-Redundancy: area, crop and N content appear several times in the table. What problems follow?
-
-This is how many farms keep their fertilising records. Area, crop and N content appear several times: that is redundancy.
-
-
-### Three anomalies caused by redundancy
-
-**Update anomaly**
-
-The N content of CAN 27 changes. Four rows must be changed. If one is forgotten, the data contradict each other.
-
-- **Insertion anomaly**: A new fertiliser can only be recorded once it has been used on a field.
-- **Deletion anomaly**: If the only action of field 2 is deleted, field 2 and the sugar beet cultivation disappear from the list.
-
-Normalisation removes these anomalies by storing every fact only once.
-
-Based on the list of the previous slide. CAN 27 appears in four rows.
-
-
-### Normal forms step by step
-
-| Normal form | Rule | Violation in the example | Solution |
-|---|---|---|---|
-| 1st NF | Only atomic values in each cell | Cell "CAN 27, urea" | one row per action |
-| 2nd NF | No attribute depends on only part of the key | Area depends only on the field, not on the date | separate table schlag |
-| 3rd NF | No dependency via a non-key attribute | N content depends on the input, not on the action | separate table betriebsmittel |
-
-Rule of thumb: every non-key attribute depends on the key, the whole key and nothing but the key.
-
-
-### Result of normalisation: three tables
-
-![](../../assets/figs/normalisiert-en.svg){fig-alt="Three normalised tables with primary and foreign keys"}
-The N content of CAN 27 now appears once. A change affects one row; all actions immediately see the new value.
-
-The Excel list becomes three tables. Every fact appears once: area in the field, N content in the input. The action only refers by ID.
-
-
-### Deliberate denormalisation for analyses
-
-- **Master data: normalise**: Field, crop, input: changes in exactly one place, consistency takes priority.
-- **Analysis tables: denormalise**: Example ertragsstatistik(schlag, jahr, kultur, ertrag_dt_ha): faster to read, recomputed when needed.
-
-Rule: master data normalised; analysis may be redundant if it can be reproduced from the master data.
-
-Denormalisation is a deliberate decision, not an oversight. What matters is that the source of truth stays normalised.
-
-
-## 2  SQL: queries and analysis
-
-Part 2: SQL. All queries were run on PostgreSQL 16 with the exercise data.
-
-
-### SQL basics: SELECT, JOIN, WHERE
-
-- Release
+A query describes **what** you want, not how the database finds it. With `SELECT` you choose columns, with `FROM` the table, with `WHERE` you filter rows, with `ORDER BY` you sort. A **JOIN** connects tables via their keys. If you want to see all fields with their crop for 2026, you join `schlag` via `anbau` with `kultur`:
 
 ```sql
-SELECT s.bezeichnung, s.flaeche_ha,
-       k.name AS kultur
+SELECT s.bezeichnung, s.flaeche_ha, k.name AS kultur
 FROM schlag s
 JOIN anbau a USING (schlag_id)
 JOIN kultur k USING (kultur_id)
 WHERE a.jahr = 2026
-ORDER BY s.schlag_id
-LIMIT 5;
-```
-
-| name | flaeche_ha | crop |
-|---|---|---|
-| Field 1 | 13,50 | Winter wheat |
-| Field 2 | 13,50 | Sugar beet |
-| Field 3 | 13,50 | Silage maize |
-| Field 4 | 13,50 | Grassland |
-| Field 5 | 13,50 | Winter wheat |
-
-Reading: take from schlag, join with anbau and kultur, filter on 2026, sort and show five rows.
-
-First query: fields with the crop 2026. Result determined in the container.
-
-
-### JOIN: connect tables via keys
-
-::: {.columns}
-::: {.column width="30%"}
-**schlag**
-
-| schlag_id | name |
-|---|---|
-| 1 | Schlag 1 |
-| 2 | Schlag 2 |
-:::
-::: {.column width="36%"}
-**anbau**
-
-| schlag_id | year | kultur_id |
-|---|---|---|
-| 1 | 2026 | 1 |
-| 2 | 2026 | 2 |
-:::
-::: {.column width="30%"}
-**kultur**
-
-| kultur_id | name |
-|---|---|
-| 1 | Winter wheat |
-| 2 | Sugar beet |
-:::
-:::
-
-```sql
-FROM schlag s
-JOIN anbau a USING (schlag_id)
-JOIN kultur k USING (kultur_id)
-```
-
-**Result**
-
-| name | year | name |
-|---|---|---|
-| Schlag 1 | 2026 | Winter wheat |
-| Schlag 2 | 2026 | Sugar beet |
-
-The JOIN follows the foreign keys: schlag_id connects schlag and anbau, kultur_id connects anbau and kultur.
-
-The JOIN follows the foreign keys. Three tables yield one result row per matching combination.
-
-
-### INNER JOIN versus LEFT JOIN: fields without fertilising
-
-- Result (12 rows, shortened)
-
-```sql
-SELECT s.bezeichnung,
-       COUNT(m.massnahme_id) AS duengungen
-FROM schlag s
-LEFT JOIN massnahme m
-  ON m.schlag_id = s.schlag_id
- AND m.art = 'Düngung'
-GROUP BY s.schlag_id, s.bezeichnung
 ORDER BY s.schlag_id;
 ```
 
-| name | applications |
-|---|---|
-| Field 1 | 2 |
-| Field 2 | 1 |
-| Field 3 | 1 |
-| Field 4 | 1 |
-| Field 5 | 0 |
-| Fields 6 to 12 | 0 |
+An **INNER JOIN** returns only rows with a partner on both sides. A **LEFT JOIN** keeps all rows of the left table, even without a partner. With it you find, for example, fields without fertilising: their number of operations is 0, whereas in an INNER JOIN they would be missing.
 
-INNER JOIN: only fields with fertilising (4 fields, 5 rows). LEFT JOIN: all 12 fields, missing values as 0 or NULL.
+### Aggregation and window function
 
-With LEFT JOIN all 12 fields appear, even without fertilising (count 0). An INNER JOIN would return only the 4 fertilised fields (5 action rows).
+With `GROUP BY` you combine rows into groups and compute with `COUNT`, `SUM` or `AVG`. The area per crop gives three fields and 40.5 hectares for each of the four crops. A **window function** computes over a group without collapsing the rows. The cumulative nitrogen amount per field, for example, arises with `SUM(...) OVER (PARTITION BY schlag_id ORDER BY datum)`. On field 1 that is 67.5 kg N/ha after the first application and 121.5 kg N/ha after the second.
 
+### Subqueries
 
-### Aggregation: area per crop
-
-- Release
-
-```sql
-SELECT k.name, COUNT(*) AS schlaege,
-       SUM(s.flaeche_ha) AS ha
-FROM anbau a
-JOIN kultur k USING (kultur_id)
-JOIN schlag s USING (schlag_id)
-WHERE a.jahr = 2026
-GROUP BY k.name
-ORDER BY ha DESC;
-```
-
-| name | fields | ha |
-|---|---|---|
-| Grassland | 3 | 40,50 |
-| Silage maize | 3 | 40,50 |
-| Winter wheat | 3 | 40,50 |
-| Sugar beet | 3 | 40,50 |
-
-Rule: every column in the SELECT is either aggregated or appears in the GROUP BY.
-
-Four crops with three fields and 40.5 ha each. Together 162 ha.
-
-
-### Window function: cumulative nitrogen amount
-
-- Release
-
-```sql
-SELECT m.schlag_id, m.datum,
-  m.menge_kg_ha * b.n_gehalt_prozent / 100
-    AS n_kg_ha,
-  SUM(m.menge_kg_ha * b.n_gehalt_prozent / 100)
-    OVER (PARTITION BY m.schlag_id
-          ORDER BY m.datum) AS n_kumuliert
-FROM massnahme m
-JOIN betriebsmittel b USING (mittel_id)
-WHERE m.art = 'Düngung'
-ORDER BY m.schlag_id, m.datum;
-```
-
-| schlag | date | n_kg_ha | n_cum. |
-|---|---|---|---|
-| 1 | 10.03. | 67,5 | 67,5 |
-| 1 | 20.04. | 54,0 | 121,5 |
-| 2 | 05.04. | 69,0 | 69,0 |
-| 3 | 12.05. | 119,88 | 119,88 |
-| 4 | 25.04. | 81,0 | 81,0 |
-
-PARTITION BY forms one group per field, ORDER BY sets the order of the running sum.
-
-Result from exercise 1. Field 1 receives two applications, cumulatively 121.5 kg N/ha.
-
-
-### Subquery: fields without fertilising 2026
-
-```sql
-SELECT s.bezeichnung
-FROM schlag s
-WHERE NOT EXISTS (
-  SELECT 1 FROM massnahme m
-  WHERE m.schlag_id = s.schlag_id
-    AND m.art = 'Düngung'
-    AND EXTRACT(YEAR FROM m.datum) = 2026)
-ORDER BY s.schlag_id;
-```
-
-- **Result**: Fields 5, 6, 7, 8, 9, 10, 11, 12: eight fields without fertilising.
-- **NOT EXISTS**: Checks for each field whether no matching row exists.
-- **Caution**: NOT IN returns no hits when the subquery contains NULL values.
-
-Result: field 5 to field 12, i.e. 8 fields. A LEFT JOIN with a filter on NULL gives the same. NOT EXISTS is often more readable.
-
+With `NOT EXISTS` you check for each field whether no matching row exists in another table. This shows that in 2026 eight fields (5 to 12) have no fertilising yet.
 
 ### Transactions and ACID
 
-| Property | Meaning | Example from the farm |
-|---|---|---|
-| Atomicity | All or nothing | Fertilising action and stock entry are saved together or not at all |
-| Consistency | Constraints hold after every transaction | No action on a non-existent field |
-| Isolation | Parallel transactions do not interfere | Two employees record actions at the same time |
-| Durability | Confirmed data are preserved | After COMMIT the action survives a power failure |
+A **transaction** groups several changes. For this, databases guarantee the ACID properties: **atomicity** (all or nothing: fertiliser operation and stock booking are stored together or not at all), **consistency** (constraints hold after every transaction), **isolation** (parallel transactions do not disturb each other) and **durability** (what is stored is not lost). In the test you can see it: after `BEGIN` and an `INSERT` seven rows are visible, after `ROLLBACK` six again.
 
-ACID applies per transaction. BEGIN, COMMIT and ROLLBACK are used for this.
+### Index and EXPLAIN
 
+An **index** speeds up reading but costs storage and write time. With 2 million measurements the query with index was faster by a factor of 300, the price was 60 MB of index in addition to 100 MB of table. With `EXPLAIN ANALYZE` you see what the database does: a **seq scan** reads the whole table, an **index scan** jumps directly to the hits. An index pays off for frequent queries that hit few rows.
 
-### Transaction in the test: ROLLBACK undoes everything
-
-```sql
-BEGIN;
-INSERT INTO massnahme(schlag_id, datum, art,
-                      mittel_id, menge_kg_ha)
-VALUES (1, '2026-06-01', 'Düngung', 1, 100);
-SELECT count(*) FROM massnahme;   -- 7
-ROLLBACK;
-SELECT count(*) FROM massnahme;   -- 6
-```
-
-- **Inside**: The new row is visible: 7 rows.
-- **After ROLLBACK**: The row has disappeared: 6 rows.
-- **With COMMIT**: The row would be stored permanently.
-
-Tested in the container. Before the transaction 6 rows, inside 7, after ROLLBACK 6 again.
-
-
-### Index: effect on 2 million measured values
-
-![](../../assets/charts/chart-en-ae63597649.svg){fig-alt="Execution time (ms)"}
-
-- **2.000.000**: Rows in the test table
-- **Factor 300**: faster with index
-- **100 MB + 60 MB**: Table plus index: the price
-
-An index speeds up reading and costs storage and write time. It pays off for frequent queries on few rows.
-
-Test in the container: table messung_test with 2 million rows (50 sensors, 10-minute interval). Query: mean of one sensor for one day (144 rows). Without index parallel sequential scan 149.8 ms, with index on (sensor_id, ts) bitmap index scan 0.5 ms, about a factor of 300. The index costs 60 MB in addition to the 100 MB table. Times depend on the hardware.
-
-
-### Reading EXPLAIN: Seq Scan versus Index Scan
-
-```text
--- ohne Index
-Parallel Seq Scan on messung_test
-  (actual rows=48 loops=3)
-Execution Time: 149.809 ms
--- mit Index auf (sensor_id, ts)
-Bitmap Index Scan on messung_test_sensor_id_ts_idx
-  Index Cond: sensor_id = 's17' AND ts >= ... AND ts < ...
-Execution Time: 0.504 ms
-```
-
-- **Seq Scan**: reads the whole table
-- **Index Scan**: jumps directly to the hits
-- **EXPLAIN ANALYZE**: runs the query and shows the actual time
-
-Excerpts from EXPLAIN (ANALYZE) in the container. Without an index PostgreSQL reads the whole table (in parallel with 3 processes), with an index only the matching pages.
-
-
-## 3  Database systems and Python
-
-Part 3: which system for what, and how do you address it from Python?
-
+## 3 Database systems and Python {#s3}
 
 ### Which database for what?
 
-| Type | Strength | Example in agriculture | Product |
-|---|---|---|---|
-| Relational | Consistency, joins, SQL | Field record, master data | PostgreSQL |
-| Spatial | Geometries and spatial queries | Field boundaries, overlays | PostGIS |
-| Document | flexible structure | heterogeneous manufacturer data | MongoDB |
-| Key-value | very fast access | current sensor values, caching | Redis |
-| Time series | large measurement series, time aggregation | Sensor and telemetry data | TimescaleDB, InfluxDB |
+There is no best database system. **Relational** systems such as PostgreSQL are strong in consistency, joins and SQL, for example for field record and master data. **Spatial** extensions such as PostGIS store geometries and answer spatial questions. **Document databases** store nested JSON documents flexibly, **time-series databases** are designed for measurements with timestamps, **key-value stores** for very fast simple access. For most farms PostgreSQL with PostGIS is enough as a foundation.
 
-- For most farms PostgreSQL with PostGIS is sufficient as a basis.
+### Relational and document compared
 
-There is no best system. Access patterns, data volume and consistency requirements are decisive.
+The same soil moisture measurement can be represented as a table row (sensor, timestamp, moisture, temperature) or as a JSON document with nested device details. Relationally the columns are fixed and the schema checks the input. In the document model the structure is free, every document can look different, but the application has to check itself. Which data model fits better depends on the access pattern.
 
+### Time series and Python
 
-### The same measurement: relational and as a document
+A daily mean of soil moisture is obtained with `date_trunc('day', ts)` and `AVG`. On field 2 you can see how moisture falls from 0.273 to 0.158. On 2 May only 84 instead of 144 measurements exist, the outage is visible in the data. From Python you fetch the result with `pandas.read_sql` directly into a DataFrame, which forms the bridge to the analysis.
 
-::: {.columns}
-::: {.column width="46%"}
-**Relational: one row of the table `messwert`**
+### Typical errors
 
-| sensor_id | ts | vwc | temp_c |
-|---|---|---|---|
-| schlag3_30cm | 2026-05-01 00:00 | 0.30 | 12.1 |
-:::
-::: {.column width="54%"}
-**Document: the same measurement as JSON**
+A crop as free text leads to inconsistent spellings and wrong groups. Better is a table `kultur` with a foreign key. The fertiliser amount in kg product instead of kg nitrogen distorts the nutrient balance. The unit belongs in the column name or in the documentation.
 
-```json
-{
-  "sensor": "schlag3_30cm",
-  "ts": "2026-05-01T00:00:00Z",
-  "vwc": 0.30,
-  "temp_c": 12.1,
-  "device": {"type": "soil probe", "firmware": "2.1"}
-}
-```
-:::
-:::
-
-- **Relational**: fixed columns with data types, checking is done by the database schema (NOT NULL, CHECK). Device data live in a table of their own.
-- **Document**: the structure may differ per document, device data are nested. The application has to do the checking.
-- **Rule of thumb**: fixed, strongly linked data relational, changing structures as documents.
-
-On the left as a JSON document with nested device information, on the right as a relational row. The structure in the document may differ per manufacturer; in the table the columns are fixed.
-
-
-### Time series: daily mean with SQL
-
-- Release
-
-```sql
-SELECT sensor_id,
-       date_trunc('day', ts) AS tag,
-       ROUND(AVG(vwc)::numeric, 3) AS vwc_mittel,
-       COUNT(*) AS n
-FROM messung
-WHERE sensor_id = 'schlag2_30cm'
-GROUP BY 1, 2 ORDER BY 2;
-```
-
-| day | vwc_mean | n |
-|---|---|---|
-| 01.05. | 0,273 | 144 |
-| 02.05. | 0,250 | 84 |
-| 03.05. | 0,205 | 144 |
-| 04.05. | 0,165 | 144 |
-| 05.05. | 0,158 | 24 |
-
-Watch out: the daily mean on 2 May rests on only 84 of 144 values. The count n belongs next to every mean.
-
-Sensor 2 from exercise 5. On 2 May 60 measurements are missing (outage); the daily mean is based on only 84 instead of 144 values; on 5 May there are only 24 values (end of simulation).
-
-
-### Python: load a query into a DataFrame
-
-- Release
-
-```python
-import pandas as pd
-from sqlalchemy import create_engine
-engine = create_engine(
-  "postgresql+psycopg://agrar:agrar@localhost/agrar")
-df = pd.read_sql("""SELECT s.schlag_id, s.bezeichnung,
-  s.flaeche_ha, k.name AS kultur
-  FROM schlag s JOIN anbau a USING (schlag_id)
-  JOIN kultur k USING (kultur_id)
-  ORDER BY 1""", engine)
-print(df.groupby("kultur")["flaeche_ha"].sum())
-```
-
-| Crop | flaeche_ha (sum) |
-|---|---|
-| Grassland | 40,5 |
-| Silage maize | 40,5 |
-| Winter wheat | 40,5 |
-| Sugar beet | 40,5 |
-
-Remember: filtering, joining and aggregating belong in the database. Python takes over analysis, plotting and modelling.
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl02_abfrage_dataframe.py" download>Python</a> · <a href="../../beispiele/java/Vl02AbfrageDataframe.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-Result of the last row: grassland 40.5, silage maize 40.5, winter wheat 40.5, sugar beet 40.5. Tested in the container.
-
-
-### Typical mistakes in database practice
-
-| Mistake | Consequence | Better |
-|---|---|---|
-| Crop as free text | inconsistent spellings, wrong groups | Table kultur with foreign key |
-| Fertiliser amount in kg product instead of kg N | wrong nutrient balance | Unit in the column name, N content on the input |
-| TIMESTAMP without time zone | Errors at the time change | TIMESTAMPTZ, storage in UTC |
-| No primary key | Duplicates through messages sent twice | Key and ON CONFLICT DO NOTHING |
-| No index on time series | Queries get slower with the data volume | Index on (sensor_id, ts) |
-
-The mistakes come from the exercise data and from the practice of typical farm databases.
-
-
-### Mini task: ER model for soil samples
-
-**Scenario**
-
-A laboratory analyses soil samples. Per sample: field, date, depth and several measured values (pH, humus, phosphorus, potassium).
-
-- **Task 1**: Determine entities, keys and cardinalities.
-- **Task 2**: How do you avoid one column per measured value? Justify.
-- **Task 3**: Which constraints protect the data?
-
-Groups of two, 8 minutes. Model solution: probe(probe_id, schlag_id FK, datum, tiefe_cm), parameter(parameter_id, name, einheit), messwert(probe_id FK, parameter_id FK, wert), primary key of messwert (probe_id, parameter_id). Cardinalities: field 1:N sample, sample N:M parameter via messwert. One column per measured value would change the schema with every new parameter. Constraints: wert numeric, tiefe_cm greater than 0, UNIQUE (probe_id, parameter_id), value range per parameter (pH 0 to 14).
-
-
-### Key sentences
+## Key points {#merk}
 
 - Master data should be normalised, measurement data often not.
+- Foreign keys and CHECK conditions prevent errors before they show up in the evaluation.
+- A data model is a means of description, a data schema describes a concrete database.
+- There is no best database system, only one that fits access pattern and data volume.
 
-Foreign keys and CHECK conditions prevent errors before they show up in the analysis.
+## Check questions {#fragen}
 
-There is no best database system, only one that fits access pattern and data volume.
+::: {.kontrolle}
+**1. Why does `UNIQUE (schlag_id, jahr)` make sense in `anbau`, and when would it be wrong?**
 
-Three sentences to take away.
+<details><summary>Show answer</summary>
+It ensures that a field has only one main crop per year and prevents duplicates. It becomes wrong when several crops are grown one after another in a year (second crop, catch crop). Then you need, for example, an additional date or a sequence number in the key.
+</details>
 
+**2. Which normal form is violated by a table that repeats crop and crop description in every row?**
 
-### Review questions and outlook
+<details><summary>Show answer</summary>
+The description depends only on the crop, not on the key of the row. That is a transitive dependency and violates the 3rd normal form. Solution: a separate table `kultur` with a foreign key.
+</details>
 
-- Food for thought
+**3. How do INNER JOIN and LEFT JOIN differ? Which do you use for "fields without fertilising"?**
 
-**Next lecture**
+<details><summary>Show answer</summary>
+INNER JOIN returns only rows with a partner in both tables, LEFT JOIN keeps all rows of the left table and fills missing partners with NULL. For fields without fertilising you use LEFT JOIN and check for missing partners (or `NOT EXISTS`).
+</details>
 
-- L 3: Geodata I
-- Coordinate systems, vector and raster, file formats
-- Exercise 1: implement the database schema in PostgreSQL
+**4. What is the difference between data model and data schema?**
 
-**1. Why is UNIQUE (schlag_id, jahr) in anbau sensible, and when would it be wrong (second crop)?**
-
-- 2. Which normal form does a table violate that stores crop and crop description in every action row?
-- 3. For which data would you choose a time-series database instead of PostgreSQL?
-
-Transition: fields have geometries. How do you store them, and what do coordinates mean?
-
-
-### Literature and sources
-
-**Books**
-
-- Kemper, A.; Eickler, A.: Datenbanksysteme. De Gruyter.
-- Elmasri, R.; Navathe, S.: Fundamentals of Database Systems. Pearson.
-- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
-
-**Documentation**
-
-- PostgreSQL 16 documentation: SQL language, indexes, EXPLAIN.
-- SQLAlchemy and pandas: read_sql.
-- Exercise 1: database schema in PostgreSQL.
+<details><summary>Show answer</summary>
+The data model is a means of description (for example ER model or relational model). The data schema uses it to describe the structure of a concrete database, such as the tables of Hof Hasetal.
+</details>
+:::

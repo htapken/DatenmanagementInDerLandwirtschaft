@@ -5,455 +5,115 @@ format:
   html:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Slides (Reveal.js)](../folien/vl06.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl06.pdf){.btn .btn-outline-primary .btn-sm download="vl06.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lecture notes:** This chapter explains the content of the lecture in context. The slides: [vl06](../folien/vl06.html). Practise: [Lab](../praktikum/index.html) · [Learning paths](../lernpfade/index.html).
+:::
 
-### Learning objectives
+## What this lecture is about {#s0}
 
-- **Sketch an IoT architecture**: Sensor, radio, gateway, broker, storage, analysis for a use case.
-- **Choose a radio technology**: LoRaWAN, NB-IoT, WLAN, Bluetooth by range, energy and data rate.
-- **Apply MQTT**: Topics, wildcards, QoS, message formats, security.
-- **Store and check a data stream robustly**: Receiver, database schema, idempotency, detect gaps and stuck sensors.
+Machines deliver data when they work. **Sensors**, in contrast, measure continuously: soil moisture, barn climate, weather, fill levels. The lecture shows the architecture from field sensor to database, the **MQTT** protocol as backbone and the question of how to detect outages, outliers and stuck sensors. In exercise 5 you build a small receiver for soil moisture data.
 
-Four goals. Examples run with the exercise data from exercise 5.
+## 1 IoT architecture {#s1}
 
+### The chain from sensor to evaluation
 
-### Structure of this lecture (90 minutes)
+A battery-powered **sensor** measures soil moisture and temperature. Via **radio** (LoRaWAN, NB-IoT or mobile network) the packets reach a **gateway**, which forwards them into the network. A **broker** (MQTT) decouples sender and receiver. A **time-series database** stores the values, the **evaluation** displays them or triggers alarms. Every stage can fail, and every one needs monitoring.
 
-- **8 min**: Introduction
-- **20 min**: Part 1: Architecture
-- **25 min**: Part 2: MQTT
-- **27 min**: Part 3: Receiving, storage
-- **10 min**: Wrap-up
-- **Architecture and protocol**: From field sensor to database, with MQTT as the backbone.
-- **Receiver live**: Receiver and simulator from exercise 5. All results produced in the container with Mosquitto and PostgreSQL.
-- **Join in**: Mini task: design topics and estimate the data volume of one year.
+### Sensors and rate
 
-Part 3 is the longest part and contains the results from exercise 5.
+A soil moisture probe measures water and temperature every 10 to 60 minutes, the weather station temperature, precipitation and wind every 1 to 10 minutes. The rate determines the data volume: with one measurement per minute, 525,600 rows arise per sensor and year, for 50 sensors that is 26.28 million. At a 10-minute rate it is 52,560 per sensor and 2.6 million for 50 sensors, hourly 8,760 and 438,000. The rate also determines energy demand and informative value: ten minutes are usually enough for soil moisture, for barn climate every second may be necessary.
 
+### Radio technologies
 
-### Link to lecture 5
+LoRaWAN has a range of several kilometres, very low energy demand and a very low data rate, ideal for soil moisture and fill levels. NB-IoT and LTE-M use the mobile network, need little energy and have moderate data rates. WLAN and Bluetooth reach only short distances, need more energy and allow high data rates. The choice depends on range, energy and data rate. LoRaWAN also has limited airtime (duty cycle), so messages must stay small.
 
-- **Recap L 5**: Machines supply positions and amounts as a log; ISO-XML is the exchange standard.
-- **Today**: Sensors supply measured values continuously: soil moisture, barn climate, weather, fill levels.
-- **Goal**: Exercise 5: store a sensor stream via MQTT in PostgreSQL and evaluate it.
+## 2 MQTT {#s2}
 
-Transition from L 5 to L 6.
+### Publish/subscribe
 
-
-## 1  IoT architecture
-
-Part 1: sensor to analysis.
-
-
-### IoT architecture for a soil moisture sensor
-
-- **Sensor**: measures soil moisture and temperature, battery-powered
-- **Radio**: LoRaWAN, NB-IoT or mobile network
-- **Gateway**: collects radio packets, forwards to the network
-- **Broker (MQTT)**: decouples sender and receiver
-- **Time-series storage**: PostgreSQL or time-series DB
-- **Analysis**: Dashboard, alarm, model
-
-Every stage can fail. A robust solution stores raw data and detects outages.
-
-The broker decouples sender and receiver. Several receivers (storage, alarm) get the same messages.
-
-
-### Example: path of a soil moisture value
-
-![](../../assets/figs/mqtt-en.svg){fig-alt="Path of a measurement from sensor to dashboard"}
-
-```json
-{"ts": "2026-05-12T08:00:00Z", "value": 27.4, "unit": "vol-%"}
-```
-
-
-### Typical sensors on the farm
-
-| Sensor | Measured quantity | Typical cycle | Radio |
-|---|---|---|---|
-| Soil moisture probe | Volume fraction of water, temperature | 10 to 60 minutes | LoRaWAN, NB-IoT |
-| Weather station | Temperature, precipitation, wind | 1 to 10 minutes | Mobile network, LoRaWAN |
-| Barn climate | Temperature, humidity, ammonia | 1 minute | WLAN, cable |
-| Fill level (silo, tank) | Fill height | hourly | LoRaWAN |
-| Animal tracking | Position, activity | Minutes | Radio, Bluetooth LE |
-
-- Depending on the cycle, a few sensors produce a large number of rows.
-
-Typical cycles; they depend on the use case.
-
-
-### Radio technologies compared
-
-| Technology | Range | Energy demand | Data rate | Use |
-|---|---|---|---|---|
-| LoRaWAN | several km | very low | very low | Soil moisture, fill level |
-| NB-IoT, LTE-M | Mobile network coverage | low | low to medium | Single sensors, trackers |
-| WLAN | Buildings | high | high | Barn, farmstead |
-| Bluetooth LE | a few metres | very low | low | Connection to the smartphone |
-
-With LoRaWAN the payload at the slowest data rate is only about 51 bytes: messages must be compact.
-
-Guide values. In the field the power supply usually decides, not the data rate.
-
-
-### Measuring cycle and data volume: rows per year
-
-| Measuring cycle | Rows per sensor and year | 50 sensors |
-|---|---|---|
-| 1 minute | 525.600 | 26.280.000 |
-| 10 minutes | 52.560 | 2.628.000 |
-| 1 hour | 8.760 | 438.000 |
-
-The cycle determines data volume, energy demand and significance. Ten minutes usually suffice for soil moisture.
-
-Calculation: 60 × 24 × 365 divided by the cycle in minutes. 50 sensors scaled from the exercise database.
-
-
-## 2  MQTT
-
-Part 2: publish/subscribe, topics, QoS, formats, security.
-
-
-### Publish/subscribe: decoupled communication
-
-- **Sensor field 1**: publish: …/bodenfeuchte/30cm
-- **Receiver storage**: subscribe: hof/hasetal/#
-- **Broker**: Mosquitto: topics, delivery, QoS
-- **Sensor field 2**: publish: …/bodenfeuchte/30cm
-- **Receiver alarm**: subscribe: hof/hasetal/+/alarm
-- **Sensor field 3**: publish: …/bodenfeuchte/30cm
-- **Dashboard**: subscribe: hof/hasetal/schlag3/#
-- New receivers can be added without changing the sensors.
-
-The sensor publishes to a topic, the broker distributes to all subscribers. Sender and receiver do not know each other. This allows adding a receiver for storage and another for alarms without changing the sensor.
-
+In MQTT, sensors send their messages (**publish**) to a **broker** (for example Mosquitto) under a **topic**. Receivers **subscribe** to topics. Sender and receiver do not know each other, the broker distributes. This lets you add receivers without changing the sensors.
 
 ### Topics and wildcards
 
-| Subscription | Matches | Does not match |
-|---|---|---|
-| hof/hasetal/+/bodenfeuchte/30cm | …/schlag3/bodenfeuchte/30cm | …/schlag3/temperatur/30cm |
-| hof/hasetal/# | everything under hof/hasetal | hof/anderer/… |
-| hof/+/bodenfeuchte/# | hof/hasetal/bodenfeuchte/30cm | hof/hasetal/schlag3/bodenfeuchte/30cm |
+Topics are hierarchical, for example `hof/hasetal/schlag3/bodenfeuchte/30cm`. The subscription `hof/hasetal/+/bodenfeuchte/30cm` with the placeholder `+` (exactly one level) matches the soil moisture at 30 cm of all fields. `hof/hasetal/#` with `#` (any number of levels) matches everything below `hof/hasetal`. You should plan the hierarchy early, because it can later only be changed with effort.
 
-- Plan the topic hierarchy early: farm, field, quantity, depth.
+### QoS
 
-Results checked in the container with the function topic_matches_sub of the paho library. + stands for one level, # for any number of levels at the end.
+The **quality of service** determines how reliably delivery happens. **QoS 0**: at most once, without acknowledgement, suitable for barn climate every second, where single losses are tolerable. **QoS 1**: at least once, duplicates possible, suitable for soil moisture if the receiver detects duplicates. **QoS 2**: exactly once, with high effort, rarely needed. Important: the delivery guarantee applies only between the parties involved, you must still build the receiver robustly.
 
+### Message format
 
-### QoS: how reliable is the delivery?
-
-| QoS | Guarantee | Example |
-|---|---|---|
-| 0 | at most once, without acknowledgement | Barn climate every second, loss of single values tolerable |
-| 1 | at least once, duplicates possible | Soil moisture, duplicates are caught in the database |
-| 2 | exactly once, costly | Billing data, rarely needed |
-
-Important: QoS applies per leg (sensor to broker and broker to receiver), not end to end.
-
-QoS 1 is a good compromise for most sensor data. The primary key catches duplicates.
-
-
-### Message format: JSON versus compact binary
-
-![](../../assets/charts/chart-en-9a874207e9.svg){fig-alt="Bytes per message"}
-
-```json
-{"ts":"2026-05-01T00:00:00+00:00",
- "vwc":0.3023,"temp_c":12.1}
-```
-
-```text
-00edf369cf0b7900   (8 Byte)
-```
-
-- **160 MB**: JSON, 50 sensors, 1 year
-- **21 MB**: binary, same amount of data
-- Binary saves airtime and battery, JSON is readable and extensible.
-
-The same measurement: JSON 61 bytes, compact binary 8 bytes (timestamp 4 bytes, moisture 2 bytes, temperature 2 bytes). For 50 sensors at a 10-minute cycle that gives about 160 MB versus 21 MB per year (payload only, without protocol overhead). JSON is readable and flexible, binary saves energy and airtime.
-
+JSON is readable: `{"ts":"2026-05-01T00:00:00+00:00","vwc":0.3023,"temp_c":12.1}`. A compact binary form needs only 8 bytes for this. For 50 sensors and one year this gives 160 MB as JSON against 21 MB as binary format. Binary saves airtime and battery, JSON is easier to check and extend. The decision depends on the radio technology.
 
 ### Retained, last will and security
 
-**Retained message**
+A **retained message** is kept by the broker per topic and delivered to new subscribers immediately, useful for the current state. The **last will** is a prepared message that the broker publishes when a device unexpectedly loses its connection, which is how you detect outages. For operation, **encryption (TLS, port 8883)**, users with passwords and no anonymous access are mandatory. A Mosquitto configuration sets `allow_anonymous false` and uses certificates. In examples there is never a real password in the code.
 
-The broker keeps the last value per topic and delivers it to new subscribers immediately. Useful for the current state.
+## 3 Reception, storage, checking {#s3}
 
-**Last will**
+### The receiver
 
-The broker publishes a prepared message when a sensor disappears without logging off. Basis for outage detection.
+The receiver is a program that subscribes to messages, **validates** them and stores them **idempotently**. Validating means: decode JSON, check mandatory fields and value ranges, reject defective ones and log them. Idempotent means: storing the same message twice changes nothing, because a primary key of sensor and timestamp rejects duplicates (`ON CONFLICT DO NOTHING`). This is important with QoS 1.
 
-**Security**
+### Schema for measurements
 
-TLS for transmission, user accounts and access rights per topic, separate credentials per device, firmware updates.
+The table `messung` has `sensor_id`, `ts` (TIMESTAMPTZ, UTC) and values with CHECK conditions, for example `vwc BETWEEN 0 AND 0.7`. The primary key of sensor and timestamp prevents duplicates. `TIMESTAMP without time zone` leads to errors at the clock change, so always `TIMESTAMPTZ`.
 
-The open exercise configuration (anonymous, without TLS) is unsuitable for operation.
+### Result of the test run
 
-Last will is a simple way to report sensor outages. Security is mandatory as soon as data travel over the internet.
+In the test run in exercise 5 each sensor sends 600 measurements (100 hours at a 10-minute rate). Stored are 599 rows for field 1, 540 for field 2 and 600 for field 3. Two messages were rejected: a defective JSON and a value out of range. Field 2 has 60 measurements fewer because of an outage. Every deviation is explainable, which is the aim of the check.
 
+### Three error patterns
 
-### Example configuration for operation (Mosquitto)
+An **outlier** is a single impossible value. An **outage** is a gap without values. A **stuck sensor** permanently delivers the same value. In the curve the three look completely different and need different detection.
 
-```text
-listener 8883
-cafile   /etc/mosquitto/certs/ca.crt
-certfile /etc/mosquitto/certs/server.crt
-keyfile  /etc/mosquitto/certs/server.key
-allow_anonymous false
-password_file /etc/mosquitto/passwd
-acl_file /etc/mosquitto/acl
-```
+### Evaluation in SQL
 
-- **Port 8883**: MQTT over TLS
-- **Password and ACL**: Access and rights per device
-- **Certificates**: Authenticate the server, encrypt the connection
+You obtain daily means and the number of values per day with `date_trunc('day', ts)`, `AVG` and `COUNT`. Fewer than the expected 144 values per day point to an outage. You find **gaps** with `LAG(ts)`: you compare each timestamp with the previous one and report differences above a threshold. You recognise **stuck sensors** with a window: if the range (MAX minus MIN) over N measurements is zero, the sensor is stuck.
 
-Example configuration, not run in the course. Compared with the exercise (listener 1883, allow_anonymous true): encrypted port, user accounts and access rights per topic.
+### Detection and alerting
 
+An outage shows as a gap above the threshold and triggers an alarm after X minutes without data. A stuck sensor creates an entry on the maintenance list. You recognise outliers via value range and statistical methods and flag them instead of silently deleting them.
 
-## 3  Receiving, storage, checking
+### Typical errors
 
-Part 3: receiver, database schema, error detection (results from exercise 5).
+If you start the receiver after the simulator, data are lost: start the receiver first, use QoS 1 with a persistent session. `TIMESTAMP` instead of `TIMESTAMPTZ` leads to errors at the clock change. Interpolating gaps without marking them pretends data.
 
+## Key points {#merk}
 
-### Receiver: validate and store idempotently
-
-```python
-def on_message(client, userdata, msg):
-    text = msg.payload.decode(errors="replace")
-    try:
-        d = json.loads(text)
-        t = msg.topic.split("/")
-        sensor = f"{t[2]}_{t[4]}"
-        con.execute("INSERT INTO messung(...) VALUES (...) "
-                    "ON CONFLICT (sensor_id, ts) DO NOTHING", ...)
-    except (json.JSONDecodeError, KeyError, IndexError):
-        ablehnen(msg.topic, text, "ungültiges Format")
-    except psycopg.errors.CheckViolation:
-        ablehnen(msg.topic, text, "Wert außerhalb des Bereichs")
-```
-
-- **Validate**: Check JSON and range
-- **Idempotent**: duplicate messages do no harm
-- **Log**: rejected messages with reason
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl06_empfaenger.py" download>Python</a> · <a href="../../beispiele/java/Vl06Empfaenger.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-Excerpt from the receiver of exercise 5. Faulty messages are logged with the reason, processing continues. ON CONFLICT DO NOTHING makes storing idempotent.
-
-
-### Database schema for measured values
-
-```sql
-CREATE TABLE messung (
-  sensor_id TEXT        NOT NULL,
-  ts        TIMESTAMPTZ NOT NULL,
-  vwc       DOUBLE PRECISION
-            CHECK (vwc BETWEEN 0 AND 0.7),
-  temp_c    DOUBLE PRECISION,
-  PRIMARY KEY (sensor_id, ts)
-);
-CREATE TABLE messung_abgelehnt (
-  id SERIAL PRIMARY KEY,
-  empfangen TIMESTAMPTZ NOT NULL DEFAULT now(),
-  topic TEXT, payload TEXT, grund TEXT);
-```
-
-- **Primary key**: Sensor and time unique
-- **CHECK**: Moisture only between 0 and 0.7
-- **Rejected**: separate table for checking and tracing
-
-The primary key (sensor, time) prevents duplicates and speeds up queries per sensor and period. TIMESTAMPTZ avoids time zone errors.
-
-
-### Result of the test run from exercise 5
-
-| Check point | Result |
-|---|---|
-| Rows in messung | Field 1: 599, field 2: 540, field 3: 600 |
-| Sent per sensor | 600 measurements (100 hours at a 10-minute cycle) |
-| Rejected | 2 messages: 1 defective JSON, 1 value 1.9 outside the range |
-| Missing for field 2 | 60 measurements (outage, 10 h 10 min) |
-
-Every deviation can be traced to a built-in disturbance: that is the value of a test run.
-
-Measured with Mosquitto 2 and PostgreSQL 16 in the container. The simulator publishes in time lapse.
-
-
-### Three sensors, three error patterns
-
-![](../../assets/figs/sensoren-en.svg){fig-alt="Three sensor curves with outlier, outage and stuck value"}
-
-Outlier, outage and stuck sensor look completely different in the curve.
-
-Simulated soil moisture, every two hours. Field 2 fails for 10 h 10 min, field 3 is stuck at 0.331 from 3 May 18:40, for field 1 the impossible value 1.9 is rejected (gap in the curve on 3 May at 02:00). Moisture falls in the simulated dry phase.
-
-
-### Daily mean and number of values
-
-- Release
-
-```sql
-SELECT date_trunc('day', ts) AS tag,
-       ROUND(AVG(vwc)::numeric, 3) AS vwc_mittel,
-       COUNT(*) AS n
-FROM messung
-WHERE sensor_id = 'schlag2_30cm'
-GROUP BY 1 ORDER BY 1;
-```
-
-| day | vwc_mean | n |
-|---|---|---|
-| 01.05. | 0,273 | 144 |
-| 02.05. | 0,250 | 84 |
-| 03.05. | 0,205 | 144 |
-| 04.05. | 0,165 | 144 |
-| 05.05. | 0,158 | 24 |
-
-Rule: the count n belongs next to every mean. Never interpolate gaps silently.
-
-Field 2 from exercise 5. On 2 May 60 measurements are missing; the daily mean rests on 84 of 144 values.
-
-
-### Detect gaps with LAG
-
-- Release
-
-```sql
-SELECT sensor_id, vorher AS letzte_messung,
-       ts AS naechste_messung, ts - vorher AS luecke
-FROM (
-  SELECT sensor_id, ts,
-    LAG(ts) OVER (PARTITION BY sensor_id ORDER BY ts)
-      AS vorher
-  FROM messung) t
-WHERE ts - vorher > interval '30 minutes';
-```
-
-| Field | Value |
-|---|---|
-| sensor_id | schlag2_30cm |
-| last measurement | 02.05. 09:10 UTC |
-| next measurement | 02.05. 19:20 UTC |
-| Gap | 10 h 10 min |
-
-LAG: window function that returns the previous timestamp per sensor.
-
-Detects gaps over 30 minutes (three missed measurements). Result in the container: exactly one gap for field 2.
-
-
-### Detect stuck sensors
-
-- Release
-
-```sql
-SELECT sensor_id, MIN(ts) AS ab, MAX(ts) AS bis,
-       COUNT(*) AS n
-FROM (
-  SELECT sensor_id, ts,
-    MAX(vwc) OVER w - MIN(vwc) OVER w AS spanne,
-    COUNT(*) OVER w AS anzahl
-  FROM messung
-  WINDOW w AS (PARTITION BY sensor_id ORDER BY ts
-    ROWS BETWEEN 11 PRECEDING AND CURRENT ROW)) x
-WHERE spanne = 0 AND anzahl = 12
-GROUP BY sensor_id;
-```
-
-| Field | Value |
-|---|---|
-| sensor_id | schlag3_30cm |
-| from (first report) | 03.05. 20:30 UTC |
-| Window (n) | 189 |
-| actually since | 03.05. 18:40 UTC |
-
-Trade-off: a small window reports early but with false alarms. Without anzahl = 12 the first measurement of every sensor would be a false alarm.
-
-12 measurements in a row with range 0. Field 3 is reported from 3 May 20:30 (189 windows until 5 May 03:50). But the sensor has been stuck since 18:40: the window must fill up first.
-
-
-### Sensor faults: detection and reporting
-
-| Mistake | Detection | Report |
-|---|---|---|
-| Outage | Gap over threshold (LAG) | Alarm after X minutes without data |
-| Stuck | Range zero over N measurements | Maintenance list |
-| Outlier | Value range, statistical test | reject and log |
-| Drift | Comparison with neighbouring sensor or reference | Plan calibration |
-| Battery drop | Operating voltage in the payload | Plan replacement |
-
-Check queries as a regular job, alarm by e-mail or messenger, entry in a maintenance list.
-
-
-### Typical mistakes with sensor streams
-
-| Mistake | Consequence | Better |
-|---|---|---|
-| Receiver started after the simulator | Data are lost | Start receiver first, QoS 1 with session |
-| TIMESTAMP instead of TIMESTAMPTZ | Errors at the time change | TIMESTAMPTZ, UTC |
-| except Exception | Programming errors are booked as data errors | targeted exceptions |
-| Window without anzahl = 12 | False alarm at the first measurement | Check window size |
-| Anonymous broker on the network | Outsiders send and read along | TLS, account, ACL |
-
-The mistakes come from exercise 5 and typical practice cases.
-
-
-### Mini task: topics and data volume
-
-- **Scenario**: Farm "hasetal" has 20 soil probes (depth 30 cm) and 4 weather stations. Cycle 5 minutes.
-- **Task 1**: Design the topic hierarchy for both sensor types.
-- **Task 2**: Which subscription delivers all soil moisture values of all fields?
-- **Task 3**: How many rows arise per year?
-
-Groups of two, 6 minutes. Solution: topics e.g. hof/hasetal/schlagN/bodenfeuchte/30cm and hof/hasetal/wetter/stationN/temperatur. Subscription hof/hasetal/+/bodenfeuchte/30cm. Rows: 365 × 288 = 105,120 per sensor and year (5-minute cycle), with 24 sensors about 2.52 million rows (20 soil probes = 2.10 million).
-
-
-### Key sentences
-
-Every measurement needs a timestamp in UTC and a unique sensor identifier.
-
+- Every measurement needs a timestamp in UTC and a unique sensor identifier.
 - Gaps are information: never interpolate silently.
+- A sensor that delivers no values is easier to recognise than one that delivers wrong ones.
+- The rate determines data volume, energy demand and informative value.
 
-A sensor that delivers no values is easier to recognise than one that delivers wrong ones.
+## Check questions {#fragen}
 
-Three sentences to take away.
+::: {.kontrolle}
+**1. Why is QoS 1 usually sufficient for soil moisture values, and QoS 0 for barn climate?**
 
+<details><summary>Show answer</summary>
+Soil moisture changes slowly and is measured rarely, a lost value would be a gap, so you want it delivered at least once (the primary key catches duplicates). For barn climate values arrive every second, losing single measurements is unproblematic, and QoS 0 saves effort.
+</details>
 
-### Review questions and outlook
+**2. How many rows arise per year with 20 soil probes and 4 weather stations at a 5-minute rate?**
 
-- Food for thought
+<details><summary>Show answer</summary>
+At a 5-minute rate there are 12 measurements per hour, 288 per day, 105,120 per year. With 24 sensors that is about 2.5 million rows (24 × 105,120 = 2,522,880).
+</details>
 
-**Next lecture**
+**3. How do you detect a stuck sensor in SQL?**
 
-- L 7: Weather and climate data
-- DWD, ERA5, interpolation
-- Exercise 5: MQTT and time series
+<details><summary>Show answer</summary>
+With a window function over N consecutive measurements: if `MAX(vwc) - MIN(vwc)` in the window is zero (and the count matches the window), the sensor delivers a constant value.
+</details>
 
-**1. Why is QoS 1 usually sufficient for soil moisture values, but QoS 0 also for barn climate?**
+**4. Which topic hierarchy do you suggest for soil probes and weather stations?**
 
-- 2. How do you recognise a stuck sensor in a measurement series?
-- 3. Why choose TIMESTAMPTZ instead of TIMESTAMP?
-
-
-### Literature and sources
-
-**Books and standards**
-
-- Kleppmann, M.: Designing Data-Intensive Applications. O'Reilly.
-- OASIS: MQTT specification.
-- LoRa Alliance: LoRaWAN specification.
-
-**Tools**
-
-- Mosquitto documentation.
-- paho-mqtt for Python.
-- PostgreSQL: window functions.
+<details><summary>Show answer</summary>
+For example `hof/hasetal/schlagN/bodenfeuchte/30cm` and `hof/hasetal/wetter/stationN/temperatur`. With `hof/hasetal/+/bodenfeuchte/30cm` you subscribe to all soil probes at 30 cm.
+</details>
+:::

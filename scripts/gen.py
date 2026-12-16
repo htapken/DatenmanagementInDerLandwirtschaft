@@ -258,7 +258,10 @@ def build_vl(i, lang):
         _prose = open(_pf, encoding='utf-8').read()
         _ex = [u for u, v in UEB_VL_G.items() if v == i + 1] if 'UEB_VL_G' in globals() else []
         _head = skr[0] + skr[1]
-        _head += f'\n::: {{.callout-note appearance="minimal"}}\n**Lernskript:** Dieses Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang. Die Folien dazu: [{slug(i)}](../folien/{slug(i)}.html). Üben: [Praktikum](../praktikum/index.html) · [Lernpfade](../lernpfade/index.html).\n:::\n\n'
+        if lang == 'de':
+            _head += f'\n::: {{.callout-note appearance="minimal"}}\n**Lernskript:** Dieses Kapitel erklärt die Inhalte der Vorlesung im Zusammenhang. Die Folien dazu: [{slug(i)}](../folien/{slug(i)}.html). Üben: [Praktikum](../praktikum/index.html) · [Lernpfade](../lernpfade/index.html).\n:::\n\n'
+        else:
+            _head += f'\n::: {{.callout-note appearance="minimal"}}\n**Lecture notes:** This chapter explains the content of the lecture in context. The slides: [{slug(i)}](../folien/{slug(i)}.html). Practise: [Lab](../praktikum/index.html) · [Learning paths](../lernpfade/index.html).\n:::\n\n'
         skr_txt = _head + _prose
     write(f'{ROOT}/{lang}/skript/{slug(i)}.qmd', skr_txt)
 if __name__ == '__main__':

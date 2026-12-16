@@ -20,3 +20,5 @@ format:
 12. [Lecture 12: Analysis, machine learning and LLMs](vl12.qmd)
 13. [Lecture 13: Data architectures and digital twins](vl13.qmd)
 14. [Lecture 14: Law, data sovereignty, ethics and summary](vl14.qmd)
+
+Each chapter explains the content of the lecture in context, with examples from Hof Hasetal, key points and check questions. To practise: [Lab](../praktikum/index.qmd), [learning paths](../lernpfade/index.qmd) and [tutorials](../tutorials/index.qmd).

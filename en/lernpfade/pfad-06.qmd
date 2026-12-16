@@ -1,0 +1,50 @@
+---
+title: "Path 6: Weather, growing degree days, water balance"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Aggregate weather data and compute agrometeorological indicators from it.
+
+For lecture 7: [Lecture notes](../skript/vl07.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="6" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 5 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="6-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-1"><span></span></label><h3>Module 1: Temperature sum</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 1 in <a href="../uebungen/uebung-06.html">Sheet 6</a></p>
+<ol><li>Compute daily means and contributions with a base of 5 °C.</li><li>Form the cumulative sum.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why are negative contributions not counted?</div>
+<details><summary>Show answer</summary><p>Below the base temperature no development takes place. The contribution is max(0, mean − base).</p></details>
+</section><section class="lp-mod" data-id="6-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-2"><span></span></label><h3>Module 2: Evaporation and water balance</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 2, 3 in <a href="../uebungen/uebung-06.html">Sheet 6</a></p>
+<ol><li>Implement the Hargreaves equation.</li><li>Aggregate to monthly values.</li></ol>
+<div class="lp-q"><b>Check question:</b> What does the climatic water balance describe?</div>
+<details><summary>Show answer</summary><p>Precipitation minus reference evaporation. A negative value means a deficit that has to be covered from soil water.</p></details>
+</section><section class="lp-mod" data-id="6-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-3"><span></span></label><h3>Module 3: Indicator days</h3><span class="lp-min">15 min</span></div>
+<p class="lp-ref">Task 4 in <a href="../uebungen/uebung-06.html">Sheet 6</a></p>
+<ol><li>Count summer days, hot days, frost days and dry days.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why are indicator days useful for comparing years?</div>
+<details><summary>Show answer</summary><p>They are simply defined, easy to communicate and independent of the scale of the raw data.</p></details>
+</section><section class="lp-mod" data-id="6-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-4"><span></span></label><h3>Module 4: Aggregation window</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 5 in <a href="../uebungen/uebung-06.html">Sheet 6</a></p>
+<ol><li>Aggregate the hourly values to calendar days (UTC).</li><li>Additionally form sums over the window 06 to 06 UTC.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why does the same rain give two daily totals?</div>
+<details><summary>Show answer</summary><p>The aggregation window decides which day an hour is assigned to.</p></details>
+</section><section class="lp-mod" data-id="6-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="6-5"><span></span></label><h3>Module 5: From station to field</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 6 in <a href="../uebungen/uebung-06.html">Sheet 6</a></p>
+<ol><li>Apply IDW with exponent 2.</li><li>Compare with the nearest station and the mean.</li></ol>
+<div class="lp-q"><b>Check question:</b> What is the weakness of IDW?</div>
+<details><summary>Show answer</summary><p>It only considers distance, not elevation, position or spatial structure.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-05.html">← Path 5</a> <a href="pfad-07.html">Path 7 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

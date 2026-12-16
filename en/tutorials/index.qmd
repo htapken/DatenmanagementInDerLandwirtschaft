@@ -1,0 +1,26 @@
+---
+title: "Tutorials"
+lang: en
+pagetitle: "Tutorials"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
+---
+
+```{=html}
+<style>#title-block-header{display:none}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Overview</a></div>
+<p class="eyebrow">Libraries · runnable code</p>
+<h1>Tutorials</h1>
+<p class="lead">Nine tutorials on the Python libraries of the module.</p>
+<p><a class="btn hero-btn" href="../praktikum/index.html">🧪 Lab</a> <a class="btn hero-btn alt" href="../lernpfade/index.html">🧭 Learning paths</a> <a class="btn hero-btn alt" href="../downloads.html">💾 Downloads</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<div class="note" style="margin-top:22px">A tutorial shows the <b>principle from the slides</b> with a <b>concrete library</b>: first the idea, then runnable code with Hof Hasetal data, then typical pitfalls. All examples are available as files to download. Fill in placeholders for credentials (<code>DEIN_BENUTZER</code>, <code>DEIN_PASSWORT</code>) yourself.</div><section class="grid g3" style="margin-top:0"><article class="card g"><div class="ch"><div class="ico">🔌</div><div><div class="kap">Tutorial</div><h2>interfaces with FastAPI</h2></div></div><a class="btn pri" href="fastapi.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🗺️</div><div><div class="kap">Tutorial</div><h2>GeoPandas, Shapely and pyproj</h2></div></div><a class="btn pri" href="geopandas.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🚜</div><div><div class="kap">Tutorial</div><h2>ISO-XML and machine logs (ElementTree, pandas)</h2></div></div><a class="btn pri" href="iso-xml.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">📡</div><div><div class="kap">Tutorial</div><h2>MQTT with paho-mqtt</h2></div></div><a class="btn pri" href="mqtt.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🛰️</div><div><div class="kap">Tutorial</div><h2>raster data with rasterio</h2></div></div><a class="btn pri" href="rasterio.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🤖</div><div><div class="kap">Tutorial</div><h2>yield models with scikit-learn</h2></div></div><a class="btn pri" href="scikit-learn.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🗄️</div><div><div class="kap">Tutorial</div><h2>PostgreSQL from Python (SQLAlchemy, pandas)</h2></div></div><a class="btn pri" href="sql-python.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">🌦️</div><div><div class="kap">Tutorial</div><h2>fetching and aggregating weather data (requests, pandas)</h2></div></div><a class="btn pri" href="wetter-api.html">Open</a></article><article class="card g"><div class="ch"><div class="ico">📈</div><div><div class="kap">Tutorial</div><h2>cleaning and smoothing time series (pandas, SciPy)</h2></div></div><a class="btn pri" href="zeitreihen.html">Open</a></article></section>
+</main>
+```

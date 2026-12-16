@@ -9,7 +9,7 @@ format:
 
 **Lernziel:** Eine reproduzierbare, idempotente Pipeline bauen, die Wetter-, Satelliten- und Schlagdaten zu Merkmalen verbindet, ein Ertragsmodell validiert und eine Prognose mit Bericht liefert.
 
-Zur Vorlesung 12, 13: [Lernskript](../skript/vl08.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+Zur Vorlesung 12, 13: [Lernskript](../skript/vl12.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
 
 ```{=html}
 <link rel="stylesheet" href="../../assets/lernpfade.css">

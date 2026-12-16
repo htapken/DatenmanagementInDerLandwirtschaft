@@ -18,7 +18,7 @@ format:
 <h1>Data Management in Agriculture</h1>
 <p class="lead">Slides, lecture notes and exercises from farm, geo, machine and sensor data through weather and satellites to data quality, analytics, architectures and law – with the running example “Hof Hasetal”. Prof. Dr. Heiko Tapken, Osnabrück University of Applied Sciences.</p>
 <div class="badges"><span>🗄️ PostgreSQL 16 + PostGIS</span><span>🌾 Examples: Hof Hasetal (synthetic data)</span><span>📄 Slides · notes · PDF</span><span>👥 Exercises in groups of two</span><span>🤖 AI tutor</span></div>
-<p><a class="btn hero-btn" href="plan.html">📅 View schedule</a> <a class="btn hero-btn alt" href="tutor.html">🤖 Ask the AI tutor</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
+<p><a class="btn hero-btn" href="plan.html">📅 View schedule</a> <a class="btn hero-btn alt" href="tutor.html">🤖 Ask the AI tutor</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a> <a class="btn hero-btn alt" href="praktikum/index.html">🧪 Lab</a> <a class="btn hero-btn alt" href="lernpfade/index.html">🧭 Learning paths</a> <a class="btn hero-btn alt" href="tutorials/index.html">📘 Tutorials</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
 <section class="grid">

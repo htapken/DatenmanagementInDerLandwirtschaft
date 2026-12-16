@@ -1,0 +1,44 @@
+---
+title: "Path 9: REST API, OGC, metadata"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Provide field data through a versioned, secured interface, offer an endpoint similar to OGC API Features and deliver metadata.
+
+For lecture 11: [Lecture notes](../skript/vl11.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="9" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="9-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-1"><span></span></label><h3>Module 1: Design paths</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 1 in <a href="../uebungen/uebung-09.html">Sheet 9</a></p>
+<ol><li>Create /v1/schlaege, /v1/schlaege/{id} and .../massnahmen.</li><li>Implement filters, limit and offset.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why is the version in the URL?</div>
+<details><summary>Show answer</summary><p>Changes to the interface should not break existing clients.</p></details>
+</section><section class="lp-mod" data-id="9-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-2"><span></span></label><h3>Module 2: Secure access</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 2 in <a href="../uebungen/uebung-09.html">Sheet 9</a></p>
+<ol><li>Check the header X-API-Key.</li><li>Answer with 401 without a key and 403 with a wrong key.</li></ol>
+<div class="lp-q"><b>Check question:</b> How do 401 and 403 differ?</div>
+<details><summary>Show answer</summary><p>401: not authenticated (no key). 403: authenticated but not authorised (wrong key).</p></details>
+</section><section class="lp-mod" data-id="9-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-3"><span></span></label><h3>Module 3: OGC endpoint</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-09.html">Sheet 9</a></p>
+<ol><li>Implement limit, bbox, numberMatched and numberReturned.</li><li>Answer an invalid bbox with 400.</li></ol>
+<div class="lp-q"><b>Check question:</b> What are standardised interfaces such as OGC API Features good for?</div>
+<details><summary>Show answer</summary><p>Any client (GIS, libraries) can use them without a special solution.</p></details>
+</section><section class="lp-mod" data-id="9-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="9-4"><span></span></label><h3>Module 4: Metadata, tests, operation</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 4, 5, 6 in <a href="../uebungen/uebung-09.html">Sheet 9</a></p>
+<ol><li>Deliver metadata with hash and licence.</li><li>Test all paths and error cases with TestClient.</li><li>Collect what is missing for production use.</li></ol>
+<div class="lp-q"><b>Check question:</b> What is the hash in the metadata for?</div>
+<details><summary>Show answer</summary><p>It identifies the version of the raw file uniquely and proves which data a result is based on.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-08.html">← Path 8</a> <a href="pfad-10.html">Path 10 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

@@ -1,0 +1,30 @@
+---
+title: "Learning paths"
+lang: en
+pagetitle: "Learning paths"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
+---
+
+```{=html}
+<style>#title-block-header{display:none}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Overview</a></div>
+<p class="eyebrow">Micro tasks · 10 paths</p>
+<h1>Learning paths</h1>
+<p class="lead">43 small modules for the ten exercise sheets, with check questions and your own progress.</p>
+<p><a class="btn hero-btn" href="../praktikum/index.html">🧪 Lab</a> <a class="btn hero-btn alt" href="../tutorials/index.html">📘 Tutorials</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="sec" style="margin-top:22px"><div id="lp-total" class="lp-total" data-total="43"><b>Your overall progress</b><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 43 modules</div><div id="lp-badges" class="lp-badges"></div></div></section>
+<div class="note">Every exercise sheet is split into small modules. A module takes 15 to 50 minutes: a goal, a few steps and a check question. Tick it off when you can answer the question. Progress is stored in your browser only (no account, no ranking). Badges: 🌱 first module · 🧭 half a path · 🏁 path completed · 🌾 all ten paths.</div>
+<div class="lp-grid"><a class="lp-card" href="pfad-01.html" data-pfad="1" data-n="4"><div class="lp-h">Path 1</div><div class="lp-t">Database schema, PostgreSQL, SQL</div><div class="lp-m">4 modules · approx. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-02.html" data-pfad="2" data-n="5"><div class="lp-h">Path 2</div><div class="lp-t">Geodata, CRS, areas</div><div class="lp-m">5 modules · approx. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 5</div></a><a class="lp-card" href="pfad-03.html" data-pfad="3" data-n="4"><div class="lp-h">Path 3</div><div class="lp-t">PostGIS, overlay, spatial index</div><div class="lp-m">4 modules · approx. 115 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-04.html" data-pfad="4" data-n="4"><div class="lp-h">Path 4</div><div class="lp-t">ISO-XML, machine data</div><div class="lp-m">4 modules · approx. 120 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-05.html" data-pfad="5" data-n="4"><div class="lp-h">Path 5</div><div class="lp-t">MQTT, time series</div><div class="lp-m">4 modules · approx. 125 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-06.html" data-pfad="6" data-n="5"><div class="lp-h">Path 6</div><div class="lp-t">Weather, growing degree days, water balance</div><div class="lp-m">5 modules · approx. 130 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 5</div></a><a class="lp-card" href="pfad-07.html" data-pfad="7" data-n="4"><div class="lp-h">Path 7</div><div class="lp-t">Sentinel-2, NDVI time series</div><div class="lp-m">4 modules · approx. 135 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-08.html" data-pfad="8" data-n="4"><div class="lp-h">Path 8</div><div class="lp-t">Cleaning yield data</div><div class="lp-m">4 modules · approx. 125 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-09.html" data-pfad="9" data-n="4"><div class="lp-h">Path 9</div><div class="lp-t">REST API, OGC, metadata</div><div class="lp-m">4 modules · approx. 130 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 4</div></a><a class="lp-card" href="pfad-10.html" data-pfad="10" data-n="5"><div class="lp-h">Path 10</div><div class="lp-t">Mini project: pipeline with model</div><div class="lp-m">5 modules · approx. 205 min</div><div class="lp-bar"><i></i></div><div class="lp-s">0 of 5</div></a></div>
+<p><button id="lp-reset" class="lp-btn">Reset progress</button></p>
+<script src="../../assets/lernpfade.js"></script>
+</main>
+```

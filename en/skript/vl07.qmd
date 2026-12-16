@@ -5,383 +5,101 @@ format:
   html:
     include-before-body: ../../assets/topbar-en-d2.html
 ---
-
 ::: {.callout-tip appearance="minimal"}
 [Slides (Reveal.js)](../folien/vl07.html){.btn .btn-outline-primary .btn-sm} [PDF](../folien/downloads/vl07.pdf){.btn .btn-outline-primary .btn-sm download="vl07.pdf"}
 :::
 
+::: {.callout-note appearance="minimal"}
+**Lecture notes:** This chapter explains the content of the lecture in context. The slides: [vl07](../folien/vl07.html). Practise: [Lab](../praktikum/index.html) · [Learning paths](../lernpfade/index.html).
+:::
 
-### Learning objectives
+## What this lecture is about {#s0}
 
-- **Classify weather data sources**: Stations, radar and reanalyses by resolution, availability and suitability.
-- **Retrieve and prepare data**: Hourly values to daily values, mind time zone and aggregation window.
-- **Compute agrometeorological indicators**: Growing degree days, reference evapotranspiration and climatic water balance.
-- **Transfer data spatially to the field**: Nearest station, IDW, radar and reanalysis with their uncertainty.
+Weather determines sowing, development, crop protection and yield. It is the most important external data source of a farm, and at the same time one that is easily misused. This lecture leads from the sources (stations, radar, reanalyses) through retrieval and aggregation to agrometeorological key figures such as temperature sum and water balance. After that it deals with how to get from the point value of a station to the value at the field, and briefly with climate data.
 
-Four goals. The example series are synthetic and computed in the container.
+## 1 Sources and preparation {#s1}
 
+### Overview of sources
 
-### Structure of this lecture (90 minutes)
+**Stations** (for example those of the German Weather Service, DWD) deliver point values from 10 minutes to daily, retrievable via DWD Open Data (CDC) or the Bright Sky API. **Radar** covers above all precipitation across the whole area and at high resolution. **Reanalyses** such as ERA5 combine models and observations into gap-free raster data over decades. Every source has strengths and weaknesses. A station is measured, checked and has long series, but it is a point value, often far from the field. Radar is area-wide but an estimate from reflection and must be corrected. Reanalyses are gap-free but coarse (a few kilometres).
 
-- **8 min**: Introduction
-- **22 min**: Part 1: Sources
-- **25 min**: Part 2: Indicators
-- **20 min**: Part 3: Spatial
-- **15 min**: Part 4: Climate, wrap-up
-- **Sources and computing**: From the station list to the water balance, with worked examples.
+### Retrieval via a REST API
 
-**Synthetic weather data**
+With `requests` you call the Bright Sky API and pass latitude, longitude and date as parameters. The answer comes as JSON, with pandas you turn it into a table. When retrieving, you must check time zone and units of the answer: timestamps are in UTC, precipitation in mm per hour.
 
-All series in this lecture come from a random generator (Osnabrück, April to July), not from measurements. They show the methods.
+### Hourly values to daily values
 
-- **Join in**: Mini task: compute growing degree days for one week.
+With `resample("D").agg(...)` you turn hourly values into daily values: Tmin, Tmax, Tmean and the precipitation sum. That sounds trivial but has pitfalls. The **aggregation window** matters: the calendar day from 00 to 24 UTC shows 9.0 mm on 10 June, whereas a day from 06 to 06 UTC shows 2.5 mm on 9 June and 6.5 mm on 10 June. The same rain gives two different daily totals. Therefore the aggregation window belongs in the documentation and must be the same for comparisons.
 
-Note to the students: exercise 6 uses real data.
+## 2 Agrometeorological key figures {#s2}
 
+### Temperature sum
 
-### Link to lecture 6
+The temperature sum (degree days) adds daily warmth contributions: contribution = max(0, mean − base) with mean = (Tmax + Tmin) / 2. It describes plant development better than calendar days. In the example, after 122 days (synthetic) 1,203 degree days accumulate. Two degree days in the week of sowing count differently for development than later: the base temperature depends on the crop (for example 10 °C for maize, 0 °C for wheat).
 
-- **Recap L 6**: Sensors supply data in the field: recognise measuring cycle, gaps and errors.
+### Reference evaporation and water balance
 
-**Today**
+The **reference evaporation ET0** after Hargreaves estimates, from temperature and radiation at the top of the atmosphere (depending on latitude and day of year), how much water a well-supplied grass stand would evaporate. The **climatic water balance (CWB)** is precipitation minus ET0. In the synthetic series from April to July 213 mm of precipitation fall against 407 mm of reference evaporation. The balance is −194 mm: in such a summer a deficit arises. It is also visible month by month, for example in June with a minus of about 59 mm.
 
-Weather determines sowing, development, plant protection and yield. It is the most important external data source.
+### Indicator days
 
-- **Goal**: Exercise 6: retrieve DWD weather data, compute growing degree days and water balance.
+Simple indicators count days with certain properties: summer days (Tmax ≥ 25 °C), hot days (Tmax ≥ 30 °C), frost days (Tmin < 0 °C) and dry days. In the synthetic series from April to July there are nine summer days but no hot day and no frost days. Such numbers are easy to communicate and suit comparisons between years.
 
-Transition from L 6 to L 7.
+## 3 From point to field {#s3}
 
+### Why station and field do not match
 
-## 1  Sources and preparation
+Station and field are rarely at the same place. **Distance** acts differently: precipitation is spatially very variable, temperature much less so. **Elevation and position** play a role, because cold air in valleys and slopes change the temperature. The **time reference** also counts when stations and fields are measured differently.
 
-Part 1: stations, radar, reanalysis, aggregation.
+### Inverse distance weighting (IDW)
 
-
-### Weather data sources at a glance
-
-| Source | Spatial resolution | Temporal resolution | Access |
-|---|---|---|---|
-| DWD stations | Point, a few hundred stations with daily values | 10 min to day | DWD Open Data (CDC), Bright Sky API |
-| DWD radar (RADOLAN) | Raster, about 1 km | hourly | DWD Open Data |
-| Reanalysis ERA5, ERA5-Land | about 31 km and 9 km respectively | hourly, from 1940 | Copernicus Climate Data Store |
-| Farm's own station | Point at the field | Minutes | own sensor, MQTT (L 6) |
-
-No source is suitable for everything: station exactly at the point, radar areal for precipitation, reanalysis gap-free.
-
-Resolutions are guide values. Check concrete products in the documentation before use.
-
-
-### Strengths and weaknesses of the sources
-
-- **Station**: Measured, long series, checked. But point value, often far from the field.
-
-**Radar**
-
-Areal coverage for precipitation, high resolution. But estimate from reflection, correction with stations necessary.
-
-- **Reanalysis**: Gap-free, many quantities, global. But coarse, especially for precipitation and in terrain.
-
-In practice: station data plus radar for precipitation, reanalysis for gaps and radiation.
-
-The choice depends on the question: water balance needs good precipitation, for phenology temperature often suffices.
-
-
-### Retrieval via a REST API (example Bright Sky)
-
-```python
-import requests, pandas as pd
-r = requests.get("https://api.brightsky.dev/weather",
-    params={"lat": 52.28, "lon": 8.05,
-            "date": "2026-05-01",
-            "last_date": "2026-05-31"})
-r.raise_for_status()
-df = pd.DataFrame(r.json()["weather"])
-df["timestamp"] = pd.to_datetime(df["timestamp"])
-```
-
-- **Parameter**: Location by latitude and longitude, period
-- **Response**: List of hourly weather records
-- **Check**: Units, time zone, missing values
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_rest_wetter.py" download>Python</a> · <a href="../../beispiele/java/Vl07RestWetter.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-Example code, not run against the live API in the course (no network access in the test system). Bright Sky provides data of the German Weather Service via a simple API. Check field names and availability in the documentation before use.
-
-
-### Aggregate hourly values to daily values
-
-- Release
-
-```text
-dd = hd.resample("D").agg({
-    "temp": ["min", "max", "mean"],
-    "rain": "sum"})
-```
-
-| Day | Tmin | Tmax | Tmean | Rain mm |
-|---|---|---|---|---|
-| 09.06. | 9,0 | 19,0 | 14,0 | 0,0 |
-| 10.06. | 10,5 | 20,5 | 15,5 | 9,0 |
-| 11.06. | 8,0 | 18,0 | 13,0 | 0,0 |
-
-Note: aggregation and time zone belong in the documentation, otherwise analyses are not comparable.
-
-Synthetic hourly series from 9 to 11 June (UTC) with a rain event on 10 June from 04 to 09 (9 mm). resample("D") forms calendar days in UTC.
-
-
-### Aggregation window: same rain, two sums
-
-| Window | 9.6. | 10.6. | 11.6. |
-|---|---|---|---|
-| Calendar day 00 to 24 UTC | 0,0 | 9,0 | 0,0 |
-| Day from 06 to 06 UTC | 2,5 | 6,5 | 0,0 |
-
-The same rain, two daily sums: the aggregation window is part of the measured quantity.
-
-The rain falls from 04 to 09 UTC. With the window 06 to 06 UTC (as usual for some precipitation measurements) it is split over two days.
-
-
-## 2  Agrometeorological indicators
-
-Part 2: growing degree days, evapotranspiration, water balance. Synthetic series April to July.
-
-
-### Growing degree days: rule and course
-
-![](../../assets/charts/chart-en-6fb658e6a1.svg){fig-alt="Growing degree days (degree days)"}
-
-**Rule**
-
-- Contribution = max(0, mean − base)
-- Mean = (Tmax + Tmin) / 2
-
-- **1203**: Degree days after 122 days (synthetic)
-
-Two degree days in the week of sowing count differently from two degree days at flowering: the sum is a measure of development.
-
-Growing degree days with base temperature 5 degrees (example value, depends on crop): contribution = max(0, daily mean − base), summed from 1 April. Synthetic series, after 122 days about 1203 degree days.
-
-
-### Example: weather April to July 2026
-
-![](../../assets/figs/wetter-en.svg){fig-alt="Rainfall and growing degree days April to July"}
-
-122 days: **212.9 mm** rainfall and **1,813 °C·d** growing degree days (daily mean of Tmax and Tmin, base 0 °C).
-
-
-### Reference evapotranspiration after Hargreaves
-
-```python
-import math
-def ra_mm(lat, doy):                 # Strahlung am Oberrand
-    phi = math.radians(lat)
-    dr = 1 + 0.033 * math.cos(2 * math.pi * doy / 365)
-    dec = 0.409 * math.sin(2 * math.pi * doy / 365 - 1.39)
-    ws = math.acos(-math.tan(phi) * math.tan(dec))
-    s1 = ws * math.sin(phi) * math.sin(dec)
-    s2 = math.cos(phi) * math.cos(dec) * math.sin(ws)
-    ra = 24 * 60 / math.pi * 0.0820 * dr * (s1 + s2)
-    return ra * 0.408                # in mm/Tag
-et0 = 0.0023 * (tmean + 17.8) * math.sqrt(tmax - tmin) * ra_mm(52.3, doy)
-```
-
-- **Input**: Tmax, Tmin and latitude
-- **Approximation**: Hargreaves replaces missing radiation data
-- **Better**: Penman-Monteith with complete data
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_hargreaves.py" download>Python</a> · <a href="../../beispiele/java/Vl07Hargreaves.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-Simplified method after Hargreaves with temperatures and astronomical radiation (FAO-56 for Ra). On 21 June Ra at 52.3° N gives about 41.7 MJ/m² per day. The standard method FAO-56 Penman-Monteith additionally needs radiation, wind and humidity and is more accurate.
-
-
-### Climatic water balance (CWB)
-
-![](../../assets/charts/chart-en-18f032db11.svg){fig-alt="Cumulative water balance (mm)"}
-
-- **213 mm**: Precipitation April to July
-- **407 mm**: Reference evapotranspiration ET0
-- **-194 mm**: Climatic water balance
-
-Synthetic series: in such a summer a deficit arises, precipitation fills it only briefly.
-
-Cumulative climatic water balance (CWB = P − ET0) from 1 April, synthetic series. Negative values mean water deficit. Sum of precipitation 213 mm, ET0 407 mm, CWB -194 mm. The series is generated, not a measurement.
-
-
-### Monthly values of the synthetic series
-
-| Month | Tmean °C | Precipitation mm | ET0 mm | CWB mm | Degree days |
-|---|---|---|---|---|---|
-| April | 9,1 | 44,2 | 65,9 | -21,7 | 124 |
-| May | 13,5 | 77,5 | 104,3 | -26,8 | 263 |
-| June | 17,6 | 58,8 | 117,4 | -58,6 | 378 |
-| July | 19,1 | 32,4 | 119,5 | -87,1 | 438 |
-
-Monthly values are the usual reporting level, daily values the computing level.
-
-Computed from the synthetic daily series. Evapotranspiration rises with temperature and radiation, the balance turns negative in summer.
-
-
-### Counting characteristic days: simple indicators
-
-| Indicator | Definition | Count (synthetic, April to July) |
-|---|---|---|
-| Summer days | Tmax ≥ 25 °C | 9 |
-| Hot days | Tmax ≥ 30 °C | 0 |
-| Frost days | Tmin < 0 °C | 0 |
-| Dry days | Precipitation < 1 mm | 87 |
-
-Characteristic days are simple, robust indicators: one condition, one count.
-
-The definitions of summer day, hot day and frost day correspond to common characteristic days of the German Weather Service. Counts from the random series.
-
-
-## 3  From point to field
-
-Part 3: spatial transfer and its uncertainty.
-
-
-### Station and field are rarely together
-
-- **Distance**: Precipitation is spatially very variable, temperature much less so.
-- **Elevation and position**: Valley location, cold air, slope: temperatures deviate from the station value.
-- **Time reference**: Aggregation window and time zone must match the farm data.
-
-A station 20 km away does not describe the field, it estimates it.
-
-With precipitation even a few kilometres of distance can mean a different event. That is why uncertainty statements are needed.
-
-
-### IDW: worked example with four stations
-
-| Station | Distance to the field | Precipitation mm | Weight 1/d² | Share |
-|---|---|---|---|---|
-| A | 3 km | 4,0 | 0,1111 | 64 % |
-| B | 5 km | 7,0 | 0,0400 | 23 % |
-| C | 8 km | 10,0 | 0,0156 | 9 % |
-| D | 12 km | 2,0 | 0,0069 | 4 % |
-
-IDW result: 5.15 mm. Near stations count more, distant ones contribute hardly anything.
-
-Inverse distance weighting with exponent 2. Result 5.15 mm. For comparison: nearest station 4.0 mm, simple mean 5.75 mm. Example values.
-
-
-### IDW in Python
-
-```python
-import numpy as np
-d = np.array([3.0, 5.0, 8.0, 12.0])    # km
-v = np.array([4.0, 7.0, 10.0, 2.0])    # mm
-w = 1 / d**2
-print(round((w * v).sum() / w.sum(), 2))   # 5.15
-```
-
-- **Advantage**: simple, traceable
-- **Limits**: no elevation, no uncertainty
-- **Alternative**: Kriging with error estimate
-
-Remember: the interpolation error belongs to every result, not only the value.
-
-
-```{=html}
-<p class="dl">💾 Runnable example to download: <a href="../../beispiele/python/vl07_idw.py" download>Python</a> · <a href="../../beispiele/java/Vl07Idw.java" download>Java</a> · <a href="../../downloads/dm-daten.zip">data</a></p>
-```
-
-Output in the container: 5.15. The weights correspond to 1 divided by the square of the distance. IDW does not take elevation and terrain into account.
-
+The simplest method for estimating a field value from several stations weights each station with 1/d², the reciprocal of the squared distance. Example with four stations: A (3 km, 4.0 mm), B (5 km, 7.0 mm), C (8 km, 10.0 mm) and D (12 km, 2.0 mm). The weights are 0.1111, 0.0400, 0.0156 and 0.0069, the shares roughly 64, 23, 9 and 4 percent. The estimated precipitation at the field is 5.15 mm. In Python three lines with numpy suffice. The advantage is traceability, the weakness that elevation and position are not considered.
 
 ### Methods at a glance
 
-- **Nearest station**: simple, often sufficient for temperature
-- **IDW**: weighted by distance, simple
-- **Kriging**: takes spatial correlation into account, delivers error
-- **Radar plus station**: Radar supplies the pattern, stations the absolute values
+The **nearest station** is simple and often sufficient for temperature. **IDW** weights by distance. **Kriging** takes spatial correlation into account and additionally yields an error. **Radar plus station** combines the area information of radar with the accuracy of stations. The choice depends on data situation and requirements.
 
-For precipitation the combination of radar and stations is often the best choice.
+## 4 Climate and practice {#s4}
 
-The choice depends on effort and the accuracy needed.
+### Climate data
 
+**Long-term means** over 30 years (climate normal period) serve as a yardstick, **anomalies** show the deviation of the current year. **Scenarios** describe possible developments and can help with variety choice and cultivation decisions. They are uncertain but better than no estimate at all. **Extremes** such as drought and heavy rain determine the risk of the farm more than the mean.
 
-## 4  Climate and practice
+### Typical errors
 
-Part 4: long-term means, extremes, mistakes, mini task.
+Equating the daily mean from Tmax and Tmin with the mean of the hourly values leads to deviations of a few tenths of a degree; you document the method. A time zone not taken into account moves rain to the wrong day. Mean daily temperatures must not simply be averaged when gaps exist.
 
-
-### Climate data: means, scenarios, extremes
-
-- **Long-term means**: 30 years as a benchmark (climate normal period). Anomalies show deviations.
-- **Scenarios**: Projections for cultivation and variety decisions. Uncertain, but indicative.
-- **Extreme events**: Drought, heavy rain, late frost: frequency and intensity decide risk and insurance.
-- Cultivation decisions need distributions, not only means.
-
-Climate data complement weather data. Examples: late frost after early flowering, drought stress in early summer.
-
-
-### Typical mistakes with weather data
-
-| Mistake | Consequence | Better |
-|---|---|---|
-| Daily mean from Tmax and Tmin equated with the mean of the hours | Deviation up to a few tenths of a degree | Document the method |
-| Time zone ignored | Precipitation booked on the wrong day | Store UTC, fix the window |
-| Negative degree days summed up | wrong development | max(0, …) |
-| Single station for a large area | Precipitation wrong | Radar, IDW, uncertainty |
-| ET0 without radiation data | Deviation | Hargreaves only as an approximation |
-
-All examples were shown or computed in this lecture.
-
-
-### Mini task: compute growing degree days
-
-- **Scenario**: Base temperature 10 °C (maize). Five days with (Tmax/Tmin): 20/8, 24/12, 16/6, 12/2, 26/14.
-- **Task 1**: Compute the daily contributions and the sum.
-- **Task 2**: How does the sum change with base 5 °C?
-- **Task 3**: What role does the contribution of zero on cold days play?
-
-Groups of two, 5 minutes. Solution base 10: means 14, 18, 11, 7, 20, contributions 4, 8, 1, 0, 10, sum 23. Base 5: contributions 9, 13, 6, 2, 15, sum 45. Cold days do not count negatively; they only stop development.
-
-
-### Key sentences
+## Key points {#merk}
 
 - Precipitation is spatially very variable, temperature much less so.
+- A station 20 km away does not describe the field, it estimates it.
+- Aggregation rules belong in the documentation.
+- Always fix and state time zone and aggregation window.
 
-A station 20 km away does not describe the field, it estimates it.
+## Check questions {#fragen}
 
-Aggregation rules belong in the documentation, otherwise analyses are not comparable.
+::: {.kontrolle}
+**1. Compute the temperature sum for maize (base 10 °C): Tmax/Tmin = 20/8, 24/12, 16/6, 12/2, 26/14.**
 
-Three sentences to take away.
+<details><summary>Show answer</summary>
+Daily means: 14, 18, 11, 7, 20. Contributions (mean − 10, at least 0): 4, 8, 1, 0, 10. Sum: 23 degree days.
+</details>
 
+**2. Why can two daily precipitation totals for the same rain differ?**
 
-### Review questions and outlook
+<details><summary>Show answer</summary>
+Because the aggregation window can differ (calendar day 00–24 UTC or 06–06 UTC). The rain then falls into different days. The window must be documented and uniform.
+</details>
 
-- Food for thought
+**3. Why is IDW not always the best choice?**
 
-**Next lecture**
+<details><summary>Show answer</summary>
+IDW considers only distance, not elevation, position or spatial structure. For temperature in hilly terrain it gives errors. Kriging or the combination with radar are better but need more effort.
+</details>
 
-- L 8: Satellite data I
-- Sentinel-2, STAC, NDVI
-- Exercise 6: weather data, growing degree days, water balance
+**4. What does a climatic water balance of −194 mm tell you?**
 
-**1. Why must daily mean temperatures not be summed negatively when you want to model the development of winter wheat?**
-
-- 2. When does ERA5 have an advantage over a station measurement, and when a disadvantage?
-- 3. How does the choice of base temperature influence the forecast of the harvest date?
-
-
-### Literature and sources
-
-**Literature**
-
-- Allen, R. et al.: FAO Irrigation and Drainage Paper 56 (Evapotranspiration).
-- DWD Open Data and Bright Sky documentation.
-- Copernicus Climate Data Store: ERA5.
-
-**Documentation**
-
-- pandas: resample and window functions.
-- Exercise 6 with model solution.
-- Climate data of the DWD (climate normal period).
+<details><summary>Show answer</summary>
+In the period considerably more water evaporates (reference evaporation) than falls as precipitation (213 mm against 407 mm). A deficit arises that uses up soil water and means drought stress or irrigation demand.
+</details>
+:::

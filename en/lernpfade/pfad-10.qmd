@@ -1,0 +1,50 @@
+---
+title: "Path 10: Mini project: pipeline with model"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Build a reproducible, idempotent pipeline that combines weather, satellite and field data into features, validates a yield model and delivers a forecast with a report.
+
+For lecture 12, 13: [Lecture notes](../skript/vl12.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="10" data-n="5"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 5 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="10-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-1"><span></span></label><h3>Module 1: Bronze: secure raw data</h3><span class="lp-min">35 min</span></div>
+<p class="lp-ref">Task 1 in <a href="../uebungen/uebung-10.html">Sheet 10</a></p>
+<ol><li>Copy the inputs unchanged to data/bronze.</li><li>Skip files with the same hash.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why are raw data never overwritten?</div>
+<details><summary>Show answer</summary><p>They are the source of truth. Everything else must be reproducible from them.</p></details>
+</section><section class="lp-mod" data-id="10-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-2"><span></span></label><h3>Module 2: Silver: build features</h3><span class="lp-min">50 min</span></div>
+<p class="lp-ref">Task 2 in <a href="../uebungen/uebung-10.html">Sheet 10</a></p>
+<ol><li>Compute temperature sum, water balance and NDVI maximum.</li><li>Add the soil points and save as Parquet.</li></ol>
+<div class="lp-q"><b>Check question:</b> Which question do you ask before every feature?</div>
+<details><summary>Show answer</summary><p>Is it available at the time of the forecast? Otherwise a data leak arises.</p></details>
+</section><section class="lp-mod" data-id="10-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-3"><span></span></label><h3>Module 3: Gold: validate models</h3><span class="lp-min">50 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-10.html">Sheet 10</a></p>
+<ol><li>Compare mean, linear regression and random forest.</li><li>Validate with GroupKFold by field.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why do you group by field?</div>
+<details><summary>Show answer</summary><p>Rows of the same field are dependent. Without grouping, similar rows land in training and test, and the score would be too optimistic.</p></details>
+</section><section class="lp-mod" data-id="10-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-4"><span></span></label><h3>Module 4: Idempotence and report</h3><span class="lp-min">40 min</span></div>
+<p class="lp-ref">Task 4, 5 in <a href="../uebungen/uebung-10.html">Sheet 10</a></p>
+<ol><li>Run the pipeline twice.</li><li>Write key figures and the note on extrapolation to a JSON file.</li></ol>
+<div class="lp-q"><b>Check question:</b> How do you recognise that the pipeline is idempotent?</div>
+<details><summary>Show answer</summary><p>The second run skips all stages and produces neither duplicates nor new results.</p></details>
+</section><section class="lp-mod" data-id="10-5">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="10-5"><span></span></label><h3>Module 5: Interpretation</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 6 in <a href="../uebungen/uebung-10.html">Sheet 10</a></p>
+<ol><li>Compare the forecasts with the history.</li><li>Name warning signs.</li></ol>
+<div class="lp-q"><b>Check question:</b> Which warning signs point to an implausible forecast?</div>
+<details><summary>Show answer</summary><p>Values outside the range of the history (extrapolation), a score that is worse than the simple baseline, and implausible jumps between fields.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-09.html">← Path 9</a> </p>
+<script src="../../assets/lernpfade.js"></script>
+```

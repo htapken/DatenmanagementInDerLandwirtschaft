@@ -1,0 +1,44 @@
+---
+title: "Path 3: PostGIS, overlay, spatial index"
+lang: en
+toc: false
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+
+**Learning goal:** Formulate spatial queries in PostGIS and measure the benefit of a spatial index. The prerequisite is the database from exercise 1.
+
+For lecture 4: [Lecture notes](../skript/vl04.qmd) · [Tutorials](../tutorials/index.qmd) · [AI-Tutor](../tutor.qmd)
+
+```{=html}
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<div class="lp-path" data-pfad="3" data-n="4"><div class="lp-bar big"><i></i></div><div class="lp-s">0 of 4 modules</div><div class="lp-badges" id="lp-badges"></div></div>
+<section class="lp-mod" data-id="3-1">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-1"><span></span></label><h3>Module 1: Put geometry into the database schema</h3><span class="lp-min">25 min</span></div>
+<p class="lp-ref">Task 1, 2 in <a href="../uebungen/uebung-03.html">Sheet 3</a></p>
+<ol><li>Add geom geometry(Polygon, 25832) and transfer the geometries.</li><li>Create a GIST index and load the additional layers.</li></ol>
+<div class="lp-q"><b>Check question:</b> What do you gain by fixing type and SRID in the column?</div>
+<details><summary>Show answer</summary><p>The database rejects wrong types and wrong coordinate systems immediately, instead of the errors showing up only in the analysis.</p></details>
+</section><section class="lp-mod" data-id="3-2">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-2"><span></span></label><h3>Module 2: Soil shares</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 3 in <a href="../uebungen/uebung-03.html">Sheet 3</a></p>
+<ol><li>Intersect fields and soil with ST_Intersection.</li><li>Sum areas per field and soil type (ha and percent).</li></ol>
+<div class="lp-q"><b>Check question:</b> Why does a field that only borders a soil area give an area of 0?</div>
+<details><summary>Show answer</summary><p>The intersection of two areas that only touch is a line. You filter out areas of 0 or check beforehand with `ST_Overlaps`.</p></details>
+</section><section class="lp-mod" data-id="3-3">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-3"><span></span></label><h3>Module 3: Buffer strip and distance</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 4, 5 in <a href="../uebungen/uebung-03.html">Sheet 3</a></p>
+<ol><li>Buffer the stream by 20 m and intersect with the fields.</li><li>Find the nearest neighbour with &lt;-&gt;.</li></ol>
+<div class="lp-q"><b>Check question:</b> Why does a buffer only make sense in a metric CRS?</div>
+<details><summary>Show answer</summary><p>The buffer width is given in units of the CRS. In degrees, &quot;20&quot; would not be 20 metres.</p></details>
+</section><section class="lp-mod" data-id="3-4">
+<div class="lp-mh"><label class="lp-chk"><input type="checkbox" class="lp-cb" data-id="3-4"><span></span></label><h3>Module 4: Measure the spatial index</h3><span class="lp-min">30 min</span></div>
+<p class="lp-ref">Task 6 in <a href="../uebungen/uebung-03.html">Sheet 3</a></p>
+<ol><li>Generate 500,000 random points.</li><li>Measure with EXPLAIN ANALYZE without and with a GIST index.</li><li>Note the time and the index size.</li></ol>
+<div class="lp-q"><b>Check question:</b> How does a GIST index work?</div>
+<details><summary>Show answer</summary><p>In two steps: first bounding boxes are checked in a tree structure, then the exact geometry only for the candidates.</p></details>
+</section>
+<p class="lp-nav"><a href="index.html">Overview</a> <a href="pfad-02.html">← Path 2</a> <a href="pfad-04.html">Path 4 →</a></p>
+<script src="../../assets/lernpfade.js"></script>
+```

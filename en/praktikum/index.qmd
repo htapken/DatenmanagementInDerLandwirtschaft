@@ -1,0 +1,108 @@
+---
+title: "Lab"
+lang: en
+pagetitle: "Lab"
+format:
+  html:
+    page-layout: custom
+    toc: false
+    title-block-style: none
+    code-copy: false
+---
+
+```{=html}
+<style>#title-block-header{display:none}</style>
+<link rel="stylesheet" href="../../assets/lernpfade.css">
+<header class="hero green"><div class="wrap">
+<div class="top"><a class="logo" href="https://www.hs-osnabrueck.de/"><img src="../../assets/hs-logo.png" alt="Hochschule Osnabrück"></a><a class="btn" href="../index.html" style="margin-left:auto">← Overview</a></div>
+<p class="eyebrow">Exercises · 10 sheets</p>
+<h1>Lab</h1>
+<p class="lead">Ten exercise sheets accompany the lectures. In addition there are learning paths with micro tasks, tutorials for each library and the AI tutor.</p>
+<p><a class="btn hero-btn" href="../lernpfade/index.html">🧭 Learning paths</a> <a class="btn hero-btn alt" href="../tutorials/index.html">📘 Tutorials</a> <a class="btn hero-btn alt" href="../downloads.html">💾 Downloads</a></p>
+</div></header>
+<main class="wrap" style="padding-top:14px">
+<section class="sec" style="margin-top:22px"><h3>How the lab works</h3><div class="steps"><div><b>Prepare</b>Read the chapter in the <a href="../skript/index.html">lecture notes</a> and look at the slides.</div><div><b>Practise</b>Work through the <a href="../lernpfade/index.html">learning path</a> for the sheet in small modules.</div><div><b>Look things up</b><a href="../tutorials/index.html">Tutorials</a> show the libraries with runnable code.</div><div><b>Submit</b>Hand in your solution in the format given in the card. Questions? The <a href="../tutor.html">AI tutor</a> helps without ready-made solutions.</div></div></section>
+<div class="note">Ten exercise sheets, week by week: <b>release</b> in week x, <b>due</b> in week x+1, discussion in the exercise session. The working environment (Docker Compose) and the synthetic data are under <a href="../downloads.html">Downloads</a>. The instructor announces how to submit, group size and grading in the first session.</div>
+<section class="grid g3" style="margin-top:0"><article class="card g">
+<div class="ch"><div class="ico">1</div><div><div class="kap">Sheet 1 · for L 2</div><h2>Database schema, PostgreSQL, SQL</h2></div></div>
+<p>Design an ER model of the farm, derive the database schema, implement it in PostgreSQL and analyse it with SQL.</p>
+<div class="tags"><span>Release week 2</span><span>Due week 3</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> ER diagram (image), database schema (SQL), loading script, queries with results.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-01.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-01.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-01.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">2</div><div><div class="kap">Sheet 2 · for L 3</div><h2>Geodata, CRS, areas</h2></div></div>
+<p>Handle coordinate systems confidently and compute areas correctly.</p>
+<div class="tags"><span>Release week 3</span><span>Due week 4</span><span>5 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Notebook with a table of the areas, an explanation of the deviations and a short comparison of the file formats.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-02.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-02.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-02.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">3</div><div><div class="kap">Sheet 3 · for L 4</div><h2>PostGIS, overlay, spatial index</h2></div></div>
+<p>Formulate spatial queries in PostGIS and measure the benefit of a spatial index. The prerequisite is the database from exercise 1.</p>
+<div class="tags"><span>Release week 4</span><span>Due week 5</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> SQL scripts, result tables, both execution plans with times and a short comment.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-03.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-03.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-03.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">4</div><div><div class="kap">Sheet 4 · for L 5</div><h2>ISO-XML, machine data</h2></div></div>
+<p>Read task data in ISO-XML format, georeference a machine log and check it for plausibility.</p>
+<div class="tags"><span>Release week 5</span><span>Due week 6</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Notebook with a table of the checks, track map and a short assessment of the log.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-04.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-04.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-04.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">5</div><div><div class="kap">Sheet 5 · for L 6</div><h2>MQTT, time series</h2></div></div>
+<p>Receive a data stream robustly, validate it, store it and check for typical sensor errors.</p>
+<div class="tags"><span>Release week 6</span><span>Due week 7</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Schema, receiver, SQL queries, results and the error description.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-05.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-05.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-05.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">6</div><div><div class="kap">Sheet 6 · for L 7</div><h2>Weather, growing degree days, water balance</h2></div></div>
+<p>Aggregate weather data and compute agrometeorological indicators from it.</p>
+<div class="tags"><span>Release week 7</span><span>Due week 8</span><span>5 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Notebook with a monthly table, a chart of the cumulative water balance and a short interpretation.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-06.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-06.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-06.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">7</div><div><div class="kap">Sheet 7 · for L 8, 9</div><h2>Sentinel-2, NDVI time series</h2></div></div>
+<p>Search scenes, compute NDVI per field, mask clouds and produce a smoothed time series with key figures.</p>
+<div class="tags"><span>Release week 9</span><span>Due week 10</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Notebook with a time series chart, a table of the key figures and a comparison with and without the mask.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-07.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-07.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-07.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">8</div><div><div class="kap">Sheet 8 · for L 10</div><h2>Cleaning yield data</h2></div></div>
+<p>Clean an error-prone yield data set with documented rules, demonstrate the effect and produce a yield map.</p>
+<div class="tags"><span>Release week 10</span><span>Due week 11</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Notebook with a rule log (points removed per rule), before-and-after comparison, yield map and report.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-08.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-08.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-08.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">9</div><div><div class="kap">Sheet 9 · for L 11</div><h2>REST API, OGC, metadata</h2></div></div>
+<p>Provide field data through a versioned, secured interface, offer an endpoint similar to OGC API Features and deliver metadata.</p>
+<div class="tags"><span>Release week 11</span><span>Due week 12</span><span>4 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> api.py, test script with outputs and half a page on task 6.</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-09.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-09.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-09.html">Learning path</a></div></div>
+</article>
+<article class="card g">
+<div class="ch"><div class="ico">10</div><div><div class="kap">Sheet 10 · for L 12, 13</div><h2>Mini project: pipeline with model</h2></div></div>
+<p>Build a reproducible, idempotent pipeline that combines weather, satellite and field data into features, validates a yield model and delivers a forecast with a report.</p>
+<div class="tags"><span>Release week 13</span><span>Due week 14</span><span>5 learning modules</span></div>
+<p style="font-size:.85rem"><b>Submit:</b> Pipeline script, the two run logs, feature and forecast table, report and one page of documentation (assumptions, checks, limits). The exercise is suitable as an assessed piece of work (project work).</p>
+<div class="links" style="grid-template-columns:90px 1fr"><div class="lbl">Sheet</div><div class="lnk"><a class="btn pri" href="../uebungen/uebung-10.html">Tasks</a> <a class="btn" href="../uebungen/downloads/uebung-10.pdf" download>⬇ PDF</a></div>
+<div class="lbl">Practise</div><div class="lnk"><a class="btn" href="../lernpfade/pfad-10.html">Learning path</a></div></div>
+</article></section>
+<section class="sec"><h3>Good scientific practice</h3><p style="margin:0">Source code and reports are your own work. Mark any aids you used (including AI tools). Never put credentials into files you hand in; use placeholders such as <code>DEIN_PASSWORT</code> (as in the example files).</p></section>
+</main>
+```

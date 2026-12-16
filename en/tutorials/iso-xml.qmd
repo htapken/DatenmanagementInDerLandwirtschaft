@@ -1,0 +1,94 @@
+---
+lang: en
+title: "Tutorial: ISO-XML and machine logs (ElementTree, pandas)"
+format:
+  html:
+    include-before-body: ../../assets/topbar-en-d2.html
+---
+**Principle from the slides:** ISO-XML (`TASKDATA.XML`) transports fields and tasks between office software and terminal. A machine log is a time series with position (L5). **Libraries:** `xml.etree.ElementTree` (standard library), `pandas`, `geopandas`.
+
+## Install
+
+```bash
+pip install pandas geopandas
+```
+
+## 1. Read TASKDATA.XML
+
+```python
+import xml.etree.ElementTree as ET
+from collections import Counter
+
+root = ET.parse(DATEN / "TASKDATA.XML").getroot()
+print(Counter(ch.tag for ch in root))        # welche Elemente kommen wie oft vor?
+print(len(list(root.iter("PNT"))))           # Anzahl der Grenzpunkte
+```
+
+File to download: [`vl05_taskdata_lesen.py`](../../beispiele/python/vl05_taskdata_lesen.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## 2. Fields as a GeoDataFrame
+
+```python
+import xml.etree.ElementTree as ET
+
+import geopandas as gpd
+from shapely.geometry import Polygon
+
+root = ET.parse(DATEN / "TASKDATA.XML").getroot()
+zeilen = []
+for pfd in root.findall("PFD"):
+    pts = [(float(p.get("D")), float(p.get("C")))
+           for p in pfd.iter("PNT")]        # (Länge, Breite)
+    zeilen.append({"pfd_id": pfd.get("A"),
+                   "flaeche_m2_xml": int(pfd.get("D")),
+                   "geometry": Polygon(pts)})
+felder = gpd.GeoDataFrame(zeilen, crs=4326).to_crs(25832)
+felder["flaeche_m2_geom"] = felder.area.round()
+print(felder[["pfd_id", "flaeche_m2_xml", "flaeche_m2_geom"]].head())
+```
+
+File to download: [`vl05_isoxml_schlaege.py`](../../beispiele/python/vl05_isoxml_schlaege.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## 3. Load the log and check GNSS sentences
+
+```python
+import geopandas as gpd
+import pandas as pd
+
+p = pd.read_csv(DATEN / "protokoll_schlag3.csv", parse_dates=["zeit"])
+g = gpd.GeoDataFrame(p, geometry=gpd.points_from_xy(p.lon, p.lat),
+                     crs=4326).to_crs(25832)
+print(len(g), g.zeit.iloc[0], g.zeit.iloc[-1])
+print("Mittel Ausbringmenge:", round(g.menge_kg_ha.mean(), 1), "kg/ha")
+```
+
+File to download: [`vl05_protokoll_laden.py`](../../beispiele/python/vl05_protokoll_laden.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+```python
+import functools
+import operator
+
+# Ein GGA-Satz eines GNSS-Empfängers. Die Prüfsumme nach * ist hier passend berechnet.
+body = "GPGGA,100001.00,5217.5565,N,00803.0894,E,4,12,0.8,60.1,M,45.5,M,,"
+x = functools.reduce(operator.xor, map(ord, body))
+s = f"${body}*{x:02X}"
+print(s)
+
+body, check = s[1:].split("*")
+x = functools.reduce(operator.xor, map(ord, body))      # XOR aller Zeichen zwischen $ und *
+ok = f"{x:02X}" == check
+f = body.split(",")
+lat = int(f[2][:2]) + float(f[2][2:]) / 60              # Grad + Minuten / 60
+lon = int(f[4][:3]) + float(f[4][3:]) / 60
+print(ok, round(lat, 6), round(lon, 6), f[6], f[7], f[8])   # Prüfsumme, Breite, Länge, Qualität, Satelliten, HDOP
+```
+
+File to download: [`vl05_nmea_parsen.py`](../../beispiele/python/vl05_nmea_parsen.py) · all examples: [dm-beispiele-python.zip](../../downloads/dm-beispiele-python.zip)
+
+## Typical pitfalls
+
+- Latitude and longitude swapped: the field lies in the wrong place on Earth.
+- Fix quality ignored: inaccurate positions stay in the dataset.
+- Raw file not archived: imports can lose information.
+
+**Next:** [Slides L5](../folien/vl05.html) · [Learning path, exercise 4](../lernpfade/pfad-04.html)
