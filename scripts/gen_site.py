@@ -128,8 +128,8 @@ def home(lang):
     lpr = '\n'.join(f'<tr><td><strong>{"Lernpfad" if de else "Path"} {k}</strong></td><td>{esc(gs.ueb_title(k, lang))}</td><td>{len(_LP[k])} {"Module" if de else "modules"} · {sum(m[1] for m in _LP[k])} min</td><td><a class="btn" href="lernpfade/pfad-{k:02d}.html">{"Öffnen" if de else "Open"}</a><a class="btn" href="uebungen/uebung-{k:02d}.html">{"Blatt" if de else "Sheet"} {k}</a></td></tr>' for k in range(1, 11))
     lp_h = 'Lernpfade' if de else 'Learning paths'
     lp_hint = 'Freiwillige Mikroaufgaben zu jedem Übungsblatt. Der Fortschritt bleibt nur in Ihrem Browser gespeichert.' if de else 'Optional micro tasks for every exercise sheet. Progress is stored only in your browser.'
-    secnav = ([('Bereiche', '#bereiche'), ('Vorlesungen', '#vorlesungen'), ('Übungsblätter', '#uebungen'), ('Lernpfade', '#lernpfade'), ('Hilfe', '#hilfe')] if de else
-              [('Areas', '#bereiche'), ('Lectures', '#vorlesungen'), ('Exercise sheets', '#uebungen'), ('Learning paths', '#lernpfade'), ('Help', '#hilfe')])
+    secnav = ([('Bereiche', '#bereiche'), ('Vorlesungen', '#vorlesungen'), ('Hilfe', '#hilfe')] if de else
+              [('Areas', '#bereiche'), ('Lectures', '#vorlesungen'), ('Help', '#hilfe')])
     secnav_html = '<div class="secnav">' + ''.join(f'<a href="{h}">{t}</a>' for t, h in secnav) + '</div>'
     foot = '© 2026 Prof.&nbsp;Dr.&nbsp;Heiko Tapken · Hochschule Osnabrück · Fakultät IuI · CC BY 4.0 · ' + ('alle Daten synthetisch' if de else 'all data synthetic')
     body = f'''---
@@ -161,14 +161,6 @@ format:
 <section class="grid" id="vorlesungen">
 {chr(10).join(cards)}
 </section>
-<section class="uebs" id="uebungen"><h3>{ue_h}</h3><p class="uhint">{ue_hint}</p>
-<table><thead><tr>{''.join(f'<th>{x}</th>' for x in th)}</tr></thead><tbody>
-{chr(10).join(rows)}
-</tbody></table></section>
-<section class="uebs" id="lernpfade"><h3>{lp_h}</h3><p class="uhint">{lp_hint}</p>
-<table><tbody>
-{lpr}
-</tbody></table></section>
 <section class="howto" id="hilfe"><h3>{how_h}</h3><div class="how">{how}</div></section>
 <section class="feedback"><div><h3>{fb_h}</h3><p>{fb_p}</p></div><a class="btn pri" href="{REPO}/issues/new/choose">{fb_b}</a></section>
 </main>

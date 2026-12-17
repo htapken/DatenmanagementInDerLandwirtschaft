@@ -28,7 +28,7 @@ document.addEventListener('click',function(){n.querySelectorAll('.dd.open').forE
 <p><a class="btn hero-btn" href="plan.html">📅 Ablaufplan ansehen</a> <a class="btn hero-btn alt" href="tutor.html">🤖 AI-Tutor fragen</a> <a class="btn hero-btn alt" href="downloads.html">💾 Downloads</a></p>
 </div></header>
 <main class="wrap" style="padding-top:14px">
-<div class="secnav"><a href="#bereiche">Bereiche</a><a href="#vorlesungen">Vorlesungen</a><a href="#uebungen">Übungsblätter</a><a href="#lernpfade">Lernpfade</a><a href="#hilfe">Hilfe</a></div>
+<div class="secnav"><a href="#bereiche">Bereiche</a><a href="#vorlesungen">Vorlesungen</a><a href="#hilfe">Hilfe</a></div>
 <section class="areas" id="bereiche"><h3>Vier Bereiche</h3><div class="areagrid"><a class="area" href="skript/index.html"><span class="ai">📖</span><b>Lernskript</b><span>14 zusammenhängende Kapitel zum Nachlesen, mit Merksätzen und Kontrollfragen.</span><em>Kapitel lesen →</em></a><a class="area" href="praktikum/index.html"><span class="ai">🧪</span><b>Praktikum</b><span>10 Übungsblätter in Zweiergruppen mit Aufgaben, Abgabe und Terminplan.</span><em>Zum Praktikum →</em></a><a class="area" href="lernpfade/index.html"><span class="ai">🧭</span><b>Lernpfade</b><span>43 Mikroaufgaben in 10 Pfaden als Vorbereitung auf die Blätter, freiwillig.</span><em>Pfade ansehen →</em></a><a class="area" href="tutorials/index.html"><span class="ai">📘</span><b>Tutorials</b><span>15 Anleitungen: Umgebung, Docker Compose, SQL, PostGIS und Python-Bibliotheken.</span><em>Tutorials öffnen →</em></a></div></section>
 <section class="grid" id="vorlesungen">
 <article class="card" id="vl1">
@@ -158,32 +158,6 @@ document.addEventListener('click',function(){n.querySelectorAll('.dd.open').forE
 <div class="lbl">Übung</div><div class="lnk"><span style="color:var(--grau)">–</span></div></div>
 </article>
 </section>
-<section class="uebs" id="uebungen"><h3>Übungsblätter</h3><p class="uhint">Ausgabe in Woche <em>x</em>, Abgabe in Woche <em>x</em>+1, Gruppen mit zwei Studierenden. Datenbasis und Umgebung: <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/daten">daten/</a> · <a href="https://github.com/htapken/DatenmanagementInDerLandwirtschaft/tree/main/umgebung">umgebung/</a> (Docker Compose). <a href="uebungen/hinweise.html">Allgemeine Hinweise</a>.</p>
-<table><thead><tr><th>Blatt</th><th>Thema</th><th>Ausgabe → Abgabe</th><th></th></tr></thead><tbody>
-<tr><td><strong>Blatt 1</strong></td><td>Datenbankschema, PostgreSQL, SQL</td><td>Woche 2 → 3</td><td><a class="btn" href="uebungen/uebung-01.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-01.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 2</strong></td><td>Geodaten, CRS, Flächen</td><td>Woche 3 → 4</td><td><a class="btn" href="uebungen/uebung-02.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-02.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 3</strong></td><td>PostGIS, Verschneidung, Raumindex</td><td>Woche 4 → 5</td><td><a class="btn" href="uebungen/uebung-03.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-03.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 4</strong></td><td>ISO-XML, Maschinendaten</td><td>Woche 5 → 6</td><td><a class="btn" href="uebungen/uebung-04.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-04.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 5</strong></td><td>MQTT, Zeitreihen</td><td>Woche 6 → 7</td><td><a class="btn" href="uebungen/uebung-05.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-05.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 6</strong></td><td>Wetter, Temperatursumme, Wasserbilanz</td><td>Woche 7 → 8</td><td><a class="btn" href="uebungen/uebung-06.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-06.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 7</strong></td><td>Sentinel-2, NDVI-Zeitreihe</td><td>Woche 9 → 10</td><td><a class="btn" href="uebungen/uebung-07.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-07.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 8</strong></td><td>Ertragsdaten bereinigen</td><td>Woche 10 → 11</td><td><a class="btn" href="uebungen/uebung-08.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-08.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 9</strong></td><td>REST-API, OGC, Metadaten</td><td>Woche 11 → 12</td><td><a class="btn" href="uebungen/uebung-09.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-09.pdf">⬇ PDF</a></td></tr>
-<tr><td><strong>Blatt 10</strong></td><td>Mini-Projekt: Pipeline mit Modell</td><td>Woche 13 → 14</td><td><a class="btn" href="uebungen/uebung-10.html">Aufgaben</a><a class="btn" href="uebungen/downloads/uebung-10.pdf">⬇ PDF</a></td></tr>
-</tbody></table></section>
-<section class="uebs" id="lernpfade"><h3>Lernpfade</h3><p class="uhint">Freiwillige Mikroaufgaben zu jedem Übungsblatt. Der Fortschritt bleibt nur in Ihrem Browser gespeichert.</p>
-<table><tbody>
-<tr><td><strong>Lernpfad 1</strong></td><td>Datenbankschema, PostgreSQL, SQL</td><td>4 Module · 120 min</td><td><a class="btn" href="lernpfade/pfad-01.html">Öffnen</a><a class="btn" href="uebungen/uebung-01.html">Blatt 1</a></td></tr>
-<tr><td><strong>Lernpfad 2</strong></td><td>Geodaten, CRS, Flächen</td><td>5 Module · 120 min</td><td><a class="btn" href="lernpfade/pfad-02.html">Öffnen</a><a class="btn" href="uebungen/uebung-02.html">Blatt 2</a></td></tr>
-<tr><td><strong>Lernpfad 3</strong></td><td>PostGIS, Verschneidung, Raumindex</td><td>4 Module · 115 min</td><td><a class="btn" href="lernpfade/pfad-03.html">Öffnen</a><a class="btn" href="uebungen/uebung-03.html">Blatt 3</a></td></tr>
-<tr><td><strong>Lernpfad 4</strong></td><td>ISO-XML, Maschinendaten</td><td>4 Module · 120 min</td><td><a class="btn" href="lernpfade/pfad-04.html">Öffnen</a><a class="btn" href="uebungen/uebung-04.html">Blatt 4</a></td></tr>
-<tr><td><strong>Lernpfad 5</strong></td><td>MQTT, Zeitreihen</td><td>4 Module · 125 min</td><td><a class="btn" href="lernpfade/pfad-05.html">Öffnen</a><a class="btn" href="uebungen/uebung-05.html">Blatt 5</a></td></tr>
-<tr><td><strong>Lernpfad 6</strong></td><td>Wetter, Temperatursumme, Wasserbilanz</td><td>5 Module · 130 min</td><td><a class="btn" href="lernpfade/pfad-06.html">Öffnen</a><a class="btn" href="uebungen/uebung-06.html">Blatt 6</a></td></tr>
-<tr><td><strong>Lernpfad 7</strong></td><td>Sentinel-2, NDVI-Zeitreihe</td><td>4 Module · 135 min</td><td><a class="btn" href="lernpfade/pfad-07.html">Öffnen</a><a class="btn" href="uebungen/uebung-07.html">Blatt 7</a></td></tr>
-<tr><td><strong>Lernpfad 8</strong></td><td>Ertragsdaten bereinigen</td><td>4 Module · 125 min</td><td><a class="btn" href="lernpfade/pfad-08.html">Öffnen</a><a class="btn" href="uebungen/uebung-08.html">Blatt 8</a></td></tr>
-<tr><td><strong>Lernpfad 9</strong></td><td>REST-API, OGC, Metadaten</td><td>4 Module · 130 min</td><td><a class="btn" href="lernpfade/pfad-09.html">Öffnen</a><a class="btn" href="uebungen/uebung-09.html">Blatt 9</a></td></tr>
-<tr><td><strong>Lernpfad 10</strong></td><td>Mini-Projekt: Pipeline mit Modell</td><td>5 Module · 205 min</td><td><a class="btn" href="lernpfade/pfad-10.html">Öffnen</a><a class="btn" href="uebungen/uebung-10.html">Blatt 10</a></td></tr>
-</tbody></table></section>
 <section class="howto" id="hilfe"><h3>So arbeiten Sie mit den Folien</h3><div class="how"><div><strong>Navigieren</strong><p><kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>S</kbd> Sprechernotizen</p></div>
 <div><strong>📄 Lernskript</strong><p>Alle Folien als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken.</p></div>
 <div><strong>🤖 AI-Tutor</strong><p>Fragen zum Kurs und zu den Übungen – sokratisch, ohne fertige Lösungen. Wahlweise Anthropic, OpenAI, Google, Mistral oder ein lokales Modell (Ollama, LM Studio).</p></div></div></section>
